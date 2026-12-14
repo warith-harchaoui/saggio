@@ -271,6 +271,10 @@ filterwarnings = [
     # whole class of warning back into a non-error to silence one library would
     # hide the next deprecation that is ours.
     "ignore:The `__get_pydantic_core_schema__` method of the `BaseModel` class is deprecated:DeprecationWarning",
+    # Raised since opentelemetry 1.46 when fastapi's own telemetry module imports
+    # `opentelemetry._logs`, on importing fastapi itself: the same situation as
+    # above, one library's import inside another's.
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
 ]
 markers = [
     # Run by default, deliberately. Three tests that spawn a real subprocess are
