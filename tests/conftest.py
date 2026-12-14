@@ -9,6 +9,7 @@ machine to check a package.
 from __future__ import annotations
 
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -42,10 +43,15 @@ def consent_file(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def sound_model() -> dict[str, Any]:
-    """A small model that passes every rule, for tests that break one thing at a time."""
+    """A small model that passes every rule, for tests that break one thing at a time.
+
+    Its dates are a week before today, never a fixed day: a pinned date ages past
+    the validator's 90-day mark and turns a passing model into one with a warning.
+    """
+    week_ago = (date.today() - timedelta(days=7)).isoformat()
     return {
         "schema_version": "2.0",
-        "date_updated": "2026-09-12",
+        "date_updated": week_ago,
         "unit_of_work": {"name": "one request", "status": "estimated"},
         "deployment": {"provider": "on-prem", "country": "FR"},
         "assumptions": {
@@ -54,7 +60,7 @@ def sound_model() -> dict[str, Any]:
                 "unit": "W",
                 "status": "estimated",
                 "source_url": "https://example.invalid/datasheet",
-                "retrieved_date": "2026-09-12",
+                "retrieved_date": week_ago,
             },
             "electricity_price": {
                 "value": 0.24,
@@ -62,7 +68,7 @@ def sound_model() -> dict[str, Any]:
                 "currency": "USD",
                 "status": "estimated",
                 "source_url": "https://example.invalid/tariff",
-                "retrieved_date": "2026-09-12",
+                "retrieved_date": week_ago,
             },
         },
         "scenarios": [

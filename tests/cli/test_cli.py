@@ -350,7 +350,10 @@ def test_audit_writes_a_model_and_its_notes_to_different_streams(
     )
     assert code == OK
     assert yaml.safe_load(target.read_text(encoding="utf-8"))["schema_version"] == SCHEMA_VERSION
-    assert err == "" or "Read before trusting" in err
+    # Standard error holds notes and validation warnings, whatever their number,
+    # never the model itself. Pinning it to "no warning" made the test fail the
+    # day a catalogue row it reads passed the validator's 90-day mark.
+    assert "schema_version" not in err
 
 
 def test_audit_emits_json_on_request(training_repository: Path, capsys) -> None:
