@@ -47,6 +47,7 @@ from __future__ import annotations
 import ctypes
 import functools
 import platform
+import time
 from dataclasses import dataclass
 from typing import Any, Final
 
@@ -75,6 +76,9 @@ _UTF8: Final[int] = 0x08000100
 #: Long enough for any channel name the library publishes, short enough to sit on
 #: the stack without thinking about it.
 _NAME_BUFFER_BYTES: Final[int] = 512
+
+#: How long the availability probe waits between its two samples, in seconds.
+_PROBE_SECONDS: Final[float] = 0.25
 
 #: What one unit of each label is worth in joules. A channel carries its own
 #: label, so nothing here assumes millijoules and silently reports a thousandth
@@ -297,9 +301,10 @@ def _counters_answer() -> bool:
     """Return whether a pair of samples comes back with the processor's energy.
 
     Which channels a chip publishes is a property of the machine rather than of
-    the moment, so the question is asked once per process. The pair is taken back
-    to back: what is being asked is whether the channels are there, not what they
-    drew, and the library computes its own difference either way.
+    the moment, so the question is asked once per process. The pair is taken a
+    quarter of a second apart, long enough for idle cores to draw a few
+    millijoules: a processor that drew nothing in that time has counters that
+    stopped, which is the answer this question exists to give.
 
     Returns
     -------
@@ -312,7 +317,10 @@ def _counters_answer() -> bool:
     True
     """
     meter = SocMeter.start()
-    return meter is not None and meter.stop() is not None
+    if meter is None:
+        return False
+    time.sleep(_PROBE_SECONDS)
+    return meter.stop() is not None
 
 
 def available() -> bool:
@@ -588,6 +596,8 @@ def _assemble(joules: dict[str, float]) -> SocEnergy | None:
     True
     >>> _assemble({}) is None
     True
+    >>> _assemble({"CPU Energy": 0.0, "GPU Energy": 1.0}) is None
+    True
     """
     by_domain: dict[str, float] = {}
     used: list[str] = []
@@ -597,9 +607,13 @@ def _assemble(joules: dict[str, float]) -> SocEnergy | None:
                 by_domain[domain] = sum(joules[name] for name in names)
                 used.extend(names)
                 break
-    if "cpu" not in by_domain:
+    if not by_domain.get("cpu"):
         # Every Apple chip reports its cores. A sample without them is a sample
         # this package has misread, and half a chip is not a measurement of it.
+        # Cores that drew exactly nothing are frozen counters, not idle ones:
+        # on macOS 27.2 the power manager's totals stopped moving while the
+        # graphics counter beside them kept counting, and 0 W was printed for a
+        # processor running flat out.
         return None
     return SocEnergy(
         compute_joules=sum(by_domain.get(domain, 0.0) for domain in _COMPUTE_DOMAINS),

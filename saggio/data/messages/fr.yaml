@@ -1652,12 +1652,14 @@ apple.unknown_layout: >-
   reconnaît pas : rien n'a donc été mesuré plutôt que quelque chose deviné.
   Signaler les noms de canaux dans un ticket suffit à ajouter la pièce.
 apple.silent_counters: >-
-  La bibliothèque de relevé de ce Mac se charge, et le groupe d'énergie qu'elle
-  publie ne porte aucun canal pour les cœurs processeur : rien n'a donc été
-  mesuré plutôt que quelque chose deviné. Deux machines répondent ainsi : celle
-  dont la puce est atteinte à travers un hyperviseur, qui garde les compteurs
-  pour l'hôte, et celle dont ce paquet n'a pas appris à lire les noms de canaux.
-  Signaler ces noms dans un ticket permet de les distinguer.
+  La bibliothèque de relevé de ce Mac se charge, mais aucun canal des cœurs
+  processeur ne répond dans son groupe d'énergie. Rien n'a donc été mesuré, plutôt
+  que quelque chose deviné. Trois machines répondent ainsi. Sur la
+  première, la puce passe par un hyperviseur qui garde les compteurs pour l'hôte.
+  Sur la deuxième, ce paquet n'a pas appris à lire les noms de canaux. Sur la
+  troisième, les compteurs des cœurs restent figés pendant que celui du
+  processeur graphique avance, comme sous macOS 27.2. Signaler la version de
+  macOS et les noms de canaux dans un ticket permet de les distinguer.
 soc.figure_covers: "Le chiffre couvre {scope}, lu sur les compteurs {channels}."
 soc.figure_covers_both: >-
   Le chiffre couvre {scope} et {memory}, lus sur les compteurs {channels}.

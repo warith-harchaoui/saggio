@@ -44,7 +44,7 @@
 # What is still not covered:
 #
 #   - Only the floor of the supported range is run. `requires-python` is
-#     ">=3.10,<3.14"; 3.10 is the version most likely to reject something, so it
+#     ">=3.10"; 3.10 is the version most likely to reject something, so it
 #     is the one worth the slot, and uv fetches it on both runners rather than
 #     either taking whatever the image ships. macOS runs the same floor, so the
 #     matrix is two cells rather than four.

@@ -53,6 +53,13 @@ def test_a_sample_without_the_processor_is_not_a_measurement() -> None:
     assert _assemble({"GPU Energy": 1.0, "DRAM0": 0.5}) is None
 
 
+def test_frozen_processor_counters_are_not_a_zero_watt_reading() -> None:
+    # On macOS 27.2 the power manager's totals stopped moving while the graphics
+    # counter kept counting. Read as a difference, that is 0 J for cores running
+    # flat out, and it was printed as 0 W rather than refused.
+    assert _assemble({"CPU Energy": 0.0, "GPU Energy": 3.1, "DRAM0": 0.0}) is None
+
+
 def test_memory_is_kept_out_of_the_compute_figure() -> None:
     energy = _assemble({"CPU Energy": 10.0, "DRAM0": 4.0})
     assert energy is not None

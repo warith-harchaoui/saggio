@@ -14,6 +14,21 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### A Mac whose processor counters froze is refused, not read as 0 W
+
+On macOS 27.2 the power manager's energy totals stopped moving while the
+graphics counter beside them kept counting. Over a run, the difference came back
+as 0 J for the processor cores. A calculation running them flat out was printed
+at 0 W. A processor that drew exactly nothing now makes the reading
+absent with its reason. The availability probe now takes its two samples a
+quarter of a second apart, long enough for a healthy Mac's idle cores to register.
+
+### No upper bound on Python any more
+
+`requires-python` was capped at `>=3.10,<3.14` with no recorded reason, which
+refused every newer Python at install time. It is now `>=3.10`, in
+`pyproject.toml` and in the conda `environment.yaml` alike.
+
 ### Forty-eight machines carry a footprint, and four that were read do not
 
 The `machines` section ships its first rows: 33 Apple Silicon Macs, from

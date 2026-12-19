@@ -16,6 +16,23 @@ endroit-là.
 
 ## Non publié
 
+### Un Mac dont les compteurs processeur se sont figés est refusé, plus lu à 0 W
+
+Sous macOS 27.2, les totaux d'énergie du gestionnaire d'alimentation ont cessé
+d'avancer, alors que le compteur graphique voisin continuait de compter. Sur
+un calcul, la différence valait 0 J pour les cœurs. Un calcul qui les occupait
+entièrement s'affichait donc à 0 W. Un processeur qui n'a consommé
+exactement rien rend désormais la mesure absente, avec sa raison. La sonde de
+disponibilité espace ses deux relevés d'un quart de seconde, pour que les cœurs
+au repos d'un Mac sain comptent encore.
+
+### Plus de borne haute sur Python
+
+`requires-python` limitait Python à `>=3.10,<3.14` sans raison écrite nulle part, ce
+qui refusait toute version plus récente de Python dès l'installation. Il vaut
+désormais `>=3.10`, dans `pyproject.toml` comme dans `environment.yaml` pour
+conda.
+
 ### Quarante-huit machines portent une empreinte, et quatre qui ont été lues n'en portent pas
 
 La section `machines` reçoit ses premières lignes : 33 Mac à puce Apple, tirés

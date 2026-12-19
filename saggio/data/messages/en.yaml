@@ -1527,12 +1527,12 @@ apple.unknown_layout: >-
   recognise, so nothing was measured rather than something guessed. Reporting the
   channel names in an issue is enough to add the part.
 apple.silent_counters: >-
-  This Mac's reporting library loads, and the energy group behind it holds no
-  channel for the processor cores, so nothing was measured rather than something
-  guessed. Two machines answer this way: one whose chip is reached through a
-  hypervisor, which keeps the counters with the host, and one whose channel names
-  this package has not been taught to read. Reporting the names in an issue
-  separates them.
+  This Mac's reporting library loads, but no processor-core channel in its energy
+  group answers. Nothing was measured, rather than something guessed. Three machines answer this way. On the first, the chip is reached
+  through a hypervisor that keeps the counters for the host. On the second, this
+  package has not been taught to read the channel names. On the third, the core
+  counters stay frozen while the graphics counter moves on, as under macOS 27.2.
+  Reporting the macOS version and the channel names in an issue separates them.
 soc.figure_covers: "The figure covers {scope}, read from the {channels} counters."
 soc.figure_covers_both: >-
   The figure covers {scope} and {memory}, read from the {channels} counters.
