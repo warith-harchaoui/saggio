@@ -13,6 +13,8 @@ from saggio.estimate.context import (
     country_from_timezone,
     local_timezone_name,
 )
+from saggio.estimate.energy import generation_water_from_energy
+from saggio.model import Quantity
 
 
 def build(**kwargs) -> DeploymentContext:
@@ -227,6 +229,25 @@ def test_a_scaleway_hall_closes_its_water_where_the_fleet_cannot() -> None:
     assert build(provider="scaleway").water_effectiveness().status == "TODO"
     assert build(provider="scaleway-par2").pue().value == 1.25
     assert build(provider="scaleway-par2").water_effectiveness().value == 0.25
+
+
+def test_the_power_plants_water_is_read_per_country_and_left_open_where_unpublished() -> None:
+    # The second water: what the grid's power plants evaporate per kilowatt-hour,
+    # from the World Resources Institute's 2020 table, which prints gallons.
+    france = build(country="FR").generation_water()
+    assert france.unit == "L/kWh"
+    assert france.value == 3.67
+    assert "0.970 gal/kWh" in france.notes
+    assert build(country="US").generation_water().value == 3.13
+    # Singapore is not in the table: no neighbour's figure is borrowed.
+    assert build(country="SG").generation_water().status == "TODO"
+
+
+def test_the_second_water_follows_the_buildings_energy_not_the_machines() -> None:
+    facility = Quantity(value=1.25, unit="kWh", status="measured")
+    water = generation_water_from_energy(facility, build(country="FR").generation_water())
+    assert round(water.value, 4) == round(1.25 * 3.67, 4)
+    assert water.status == "estimated"
 
 
 def test_a_self_run_room_in_the_union_is_told_where_a_published_figure_is() -> None:

@@ -194,6 +194,16 @@ WATER: Final[Dimension] = Dimension(
     unit="L",
     description="Datacenter cooling water for that energy, when a sourced WUE exists.",
 )
+WATER_GENERATION: Final[Dimension] = Dimension(
+    key="water_generation",
+    label="Water (electricity generation)",
+    unit="L",
+    description=(
+        "Water the power plants consumed to generate the facility's energy, at the "
+        "grid's published factor: the second water, spent far from the data centre "
+        "and often larger than the cooling water beside it."
+    ),
+)
 
 #: The dimensions every model reports by default, in the order reports read.
 CANONICAL_DIMENSIONS: Final[tuple[Dimension, ...]] = (
@@ -204,13 +214,14 @@ CANONICAL_DIMENSIONS: Final[tuple[Dimension, ...]] = (
     CARBON_MARKET_BASED,
     EMBODIED_CARBON,
     WATER,
+    WATER_GENERATION,
 )
 
 
 class DimensionRegistry:
     """An ordered collection of the dimensions one cost model reports.
 
-    The registry starts from the canonical five and accepts more. It keeps
+    The registry starts from the canonical dimensions and accepts more. It keeps
     insertion order so report columns are stable across runs, and refuses a
     duplicate key so two dimensions can never collide silently.
 
@@ -230,7 +241,7 @@ class DimensionRegistry:
     >>> "carbon" in registry
     True
     >>> len(registry)
-    7
+    8
     """
 
     def __init__(self, dimensions: Iterable[Dimension] = CANONICAL_DIMENSIONS) -> None:

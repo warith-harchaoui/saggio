@@ -287,6 +287,9 @@ energy.needs.market: >-
   ici.
 energy.needs.water: >-
   Exige l'énergie de la machine et une efficacité d'usage de l'eau publiée.
+energy.needs.generation_water: >-
+  Exige l'énergie tirée et l'eau que les centrales du réseau consomment par
+  kilowattheure là où le code tourne.
 energy.needs.money: "Exige l'énergie tirée et un prix du kilowattheure."
 energy.negative.it: >-
   Un temps ou une puissance négatifs sont une erreur de signe, pas un coût.
@@ -299,6 +302,8 @@ energy.negative.market: >-
   Une énergie ou un facteur négatifs sont une erreur de signe, pas un coût.
 energy.negative.water: >-
   Une énergie ou une efficacité négatives sont une erreur de signe, pas un coût.
+energy.negative.generation_water: >-
+  Une énergie ou un facteur d'eau négatifs sont une erreur de signe, pas un coût.
 energy.negative.money: >-
   Une énergie ou un prix négatifs sont une erreur de signe, pas un coût.
 energy.method.it: "temps en heures x puissance moyenne en watts / 1000."
@@ -314,7 +319,12 @@ energy.method.market: >-
   place.
 energy.method.water: >-
   Énergie de la machine x efficacité d'usage de l'eau sur site ; l'eau utilisée
-  pour produire l'électricité n'est pas comptée.
+  pour produire l'électricité est comptée à part, sous `water_generation`.
+energy.method.generation_water: >-
+  Énergie du site x l'eau que les centrales du réseau consomment par
+  kilowattheure, évaporation des barrages comprise, extraction des combustibles
+  exclue ; l'eau de refroidissement du centre de données est comptée à part,
+  sous `water`.
 energy.method.money: >-
   Énergie du site x prix du kilowattheure ; le matériel et les salaires ne sont
   pas compris.
@@ -435,7 +445,14 @@ context.wue.eu_available: >-
   ressemble.
 context.wue.published: >-
   Efficacité d'usage de l'eau sur site publiée par {provider} ; elle exclut l'eau
-  utilisée pour produire l'électricité.
+  utilisée pour produire l'électricité, que compte `water_generation`.
+context.generation_water.missing: >-
+  Aucun facteur d'eau au catalogue pour les centrales de {country} : la table
+  du World Resources Institute (2020) ne couvre pas ce pays. Le chiffre reste
+  ouvert plutôt que d'emprunter celui d'un voisin.
+context.generation_water.published: >-
+  Eau consommée par les centrales de {country} par kilowattheure, World
+  Resources Institute (2020), annexe 2, imprimée {printed}.
 context.instance.unnamed: >-
   Aucun type d'instance nommé ; mesurez la machine ou nommez sa forme.
 context.instance.missing: "L'instance {instance} n'est pas dans le catalogue des instances."

@@ -95,6 +95,10 @@ DEFAULT_STALE_AFTER_DAYS: Final[int] = 31
 #: ``timezones_retrieved_date``.
 COLUMN_STALE_AFTER_DAYS: Final[dict[str, int]] = {
     "timezones": 365,
+    # The water a grid's power plants consume comes from one working paper
+    # (World Resources Institute, 2020) that is not reissued monthly. A yearly
+    # re-read looks for a new edition; a monthly one would only re-date it.
+    "water": 365,
 }
 
 #: The ``source_url`` reserved for a figure this package chose itself, such as a

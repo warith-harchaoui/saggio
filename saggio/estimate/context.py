@@ -470,6 +470,54 @@ class DeploymentContext:
             notes=self._country_derived_note(note),
         )
 
+    def generation_water(self) -> Quantity:
+        """Return the water the grid's power plants consume per kilowatt-hour.
+
+        This is the second water, spent at the power stations rather than in
+        the data centre, so it multiplies the facility's energy -- everything
+        the building draws was generated somewhere -- where the on-site water
+        usage effectiveness multiplies the machine's.
+
+        Returns
+        -------
+        Quantity
+            Litres consumed per kilowatt-hour of the national mix, from the
+            grid catalogue, or a ``TODO`` when the country is unknown or the
+            source does not cover it. Never stronger than the country.
+
+        Examples
+        --------
+        >>> DeploymentContext.build(country="FR").generation_water().unit
+        'L/kWh'
+        >>> DeploymentContext.build(country="SG").generation_water().status
+        'TODO'
+        """
+        row = self._country_row()
+        if row is None or row.get("water_l_per_kwh") is None:
+            return Quantity(
+                unit="L/kWh",
+                status=TODO,
+                notes=(
+                    self.country_note
+                    if self.country is None
+                    else say("context.generation_water.missing", country=self.country)
+                ),
+            )
+        return Quantity(
+            value=row["water_l_per_kwh"],
+            unit="L/kWh",
+            status=ESTIMATED,
+            source_url=row.get("water_source_url"),
+            retrieved_date=row.get("water_retrieved_date"),
+            notes=self._country_derived_note(
+                say(
+                    "context.generation_water.published",
+                    country=row.get("name"),
+                    printed=row.get("water_source_row"),
+                )
+            ),
+        )
+
     def electricity_price(self) -> Quantity:
         """Return the price of a kilowatt-hour where the code runs.
 

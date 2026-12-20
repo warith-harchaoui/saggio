@@ -24,6 +24,7 @@ from ..catalog.registry import Catalog
 from ..estimate.energy import (
     carbon_from_energy,
     facility_energy,
+    generation_water_from_energy,
     it_energy_from_runtime,
     market_carbon_from_energy,
     money_from_energy,
@@ -41,6 +42,7 @@ from ..model.quantity import Quantity
 from ..model.taxonomy import ESTIMATED
 from .options import AuditOptions
 from .paths import (
+    GENERATION_WATER_PATH,
     GRID_PATH,
     MARKET_FACTOR_PATH,
     PRICE_PATH,
@@ -293,6 +295,12 @@ def _cost_on_other_hardware(
                 machine_energy, site.get("water_usage_effectiveness", Quantity())
             )
             .with_derivation(PROJECTED_IT_ENERGY_PATH, WUE_PATH)
+            .to_mapping(),
+            # The second water follows the facility energy, like carbon.
+            "water_generation": generation_water_from_energy(
+                energy, site.get("generation_water_intensity", Quantity())
+            )
+            .with_derivation(PROJECTED_ENERGY_PATH, GENERATION_WATER_PATH)
             .to_mapping(),
         },
         "held_constant": (

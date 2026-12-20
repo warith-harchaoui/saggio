@@ -26,7 +26,7 @@ which `help()` will show you.
 | `questions_payload(model: 'CostModel \| dict[str, Any]') -> 'dict[str, Any]'` | Return the questions as data, in the shape every surface reports. |
 | `Dimension` | One measurable axis of the cost of running a unit of work. |
 | `DimensionRegistry` | An ordered collection of the dimensions one cost model reports. |
-| `CANONICAL_DIMENSIONS` | `money`, `time`, `energy`, `carbon`, `carbon_market_based`, `embodied_carbon`, `water` |
+| `CANONICAL_DIMENSIONS` | `money`, `time`, `energy`, `carbon`, `carbon_market_based`, `embodied_carbon`, `water`, `water_generation` |
 | `SCHEMA_VERSION` | `'2.1'` |
 | `MEASURED` | `'measured'` |
 | `ESTIMATED` | `'estimated'` |
@@ -59,6 +59,7 @@ which `help()` will show you.
 | `it_energy_from_runtime(runtime: 'Quantity', power: 'Quantity') -> 'Quantity'` | Return the energy the machine itself draws over a runtime. |
 | `energy_from_runtime(runtime: 'Quantity', power: 'Quantity', pue: 'Quantity') -> 'Quantity'` | Return facility energy directly from runtime, power, and overhead. |
 | `carbon_from_energy(energy: 'Quantity', intensity: 'Quantity') -> 'Quantity'` | Return the grid emissions for an amount of facility energy. |
+| `generation_water_from_energy(energy: 'Quantity', factor: 'Quantity') -> 'Quantity'` | Return the water the power plants consumed to generate an amount of energy. |
 | `water_from_energy(it_energy: 'Quantity', effectiveness: 'Quantity') -> 'Quantity'` | Return the cooling water for an amount of machine energy. |
 | `money_from_energy(energy: 'Quantity', price: 'Quantity') -> 'Quantity'` | Return what an amount of facility energy costs. |
 | `tree_months(carbon: 'Quantity') -> 'Quantity'` | Restate a carbon figure as months of sequestration by one mature tree. |

@@ -14,6 +14,18 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### The power plants' water is counted, beside the data centre's
+
+A new dimension, `water_generation`, counts the water that power plants
+evaporate to generate the electricity a run draws. It is often larger than the
+cooling water of the data centre itself, which `water` keeps counting. It
+multiplies the building's energy by a factor per country, read from the World
+Resources Institute's 2020 table: 3.67 L/kWh in France, 3.13 in the United
+States, 18.6 in Brazil, whose dams lose water to evaporation. Thirty-two of the
+catalogue's countries are covered. The other six, among them Singapore and the
+United Arab Emirates, stay `TODO`. The model also shows the factor itself as
+`assumptions.generation_water_intensity`.
+
 ### Scaleway is a known provider, with its Paris AI hall apart
 
 `--provider scaleway` applies the fleet's 2024 PUE (power usage effectiveness)

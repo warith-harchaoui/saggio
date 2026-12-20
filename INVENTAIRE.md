@@ -159,7 +159,8 @@ plutôt que sur des relevés. Chaque nombre ici le dit de lui-même ;
 
 **Un chiffre ouvert reste ouvert.** Un pays que personne n'a renseigné donne un
 `TODO`, pas un zéro. Un fournisseur qui ne publie aucun chiffre d'eau donne un
-`TODO`, pas un chiffre plausible. Rien ici ne comblera un trou par une moyenne
+`TODO`, pas un chiffre plausible. Un pays dont aucune source ne couvre l'eau des
+centrales aussi. Rien ici ne comblera un trou par une moyenne
 en la laissant se lire comme une mesure — c'est le mode de défaillance qui rend
 un chiffre carbone invérifiable, et celui que toute cette conception existe pour
 empêcher.
@@ -256,6 +257,7 @@ donnez à sa ligne de catalogue `operated_by: self` ou `operated_by: vendor`.
 - [Article L. 229-25 du code de l'environnement](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039369665) · [bilans-ges.ademe.fr](https://bilans-ges.ademe.fr/) — le bilan GES réglementaire français et son dépôt.
 - [Base Empreinte de l'ADEME (Agence de la transition écologique)](https://base-empreinte.ademe.fr/) — la base de facteurs d'émission française, pour les chiffres que cet outil ne porte pas.
 - [Données annuelles d'électricité d'Ember](https://ember-energy.org/data/yearly-electricity-data/) — les intensités réseau d'ici, location-based par construction.
+- [World Resources Institute, *Guidance for Calculating Water Use Embedded in Purchased Electricity* (2020)](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity) — l'eau que les centrales consomment par kilowattheure, pays par pays.
 - [Le mix résiduel européen de l'AIB](https://www.aib-net.org/facts/european-residual-mix) — le facteur market-based de dernier recours, pour l'électricité qu'aucun instrument ne revendique. Cet outil n'en porte rien : le chiffre est à vous de l'énoncer.
 
 ---

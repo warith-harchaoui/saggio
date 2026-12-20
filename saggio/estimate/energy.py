@@ -6,7 +6,8 @@ Module summary
 This is the arithmetic at the centre of the package, and it is deliberately
 small. Power multiplied by time is energy; energy multiplied by a grid intensity
 is carbon; energy multiplied by a tariff is money; energy multiplied by a water
-usage effectiveness is water. The method and the coefficients follow Lannelongue,
+usage effectiveness is the data centre's water; energy multiplied by the grid's
+water factor is the power plants' water. The method and the coefficients follow Lannelongue,
 Grealey, and Inouye, *Green Algorithms: Quantifying the Carbon Footprint of
 Computation* (Advanced Science, 2021).
 
@@ -484,6 +485,49 @@ def water_from_energy(it_energy: Quantity, effectiveness: Quantity) -> Quantity:
         unit="L",
         status=_combine(it_energy, effectiveness) or ESTIMATED,
         notes=say("energy.method.water"),
+    )
+
+
+def generation_water_from_energy(energy: Quantity, factor: Quantity) -> Quantity:
+    """Return the water the power plants consumed to generate an amount of energy.
+
+    The second water. :func:`water_from_energy` counts what the data centre
+    evaporates to cool its machines; this counts what the power stations
+    evaporate to produce the electricity, often the larger of the two. It takes
+    facility energy, like carbon, because the grid generated every kilowatt-hour
+    the building drew, cooling included.
+
+    Parameters
+    ----------
+    energy : Quantity
+        Facility kilowatt-hours.
+    factor : Quantity
+        Litres consumed per kilowatt-hour of the grid mix.
+
+    Returns
+    -------
+    Quantity
+        Litres, or a ``TODO`` when the grid has no published factor.
+
+    Examples
+    --------
+    >>> generation_water_from_energy(Quantity(value=2.0, status="measured"),
+    ...                              Quantity(value=3.5, status="estimated")).value
+    7.0
+    >>> generation_water_from_energy(Quantity(value=2.0, status="measured"),
+    ...                              Quantity(status="TODO")).status
+    'TODO'
+    """
+    if not (energy.is_known() and factor.is_known()):
+        return _unresolved("L", say("energy.needs.generation_water"))
+    if _negative(energy, factor):
+        return _unresolved("L", say("energy.negative.generation_water"))
+    return Quantity(
+        value=float(energy.value) * float(factor.value),
+        unit="L",
+        status=_combine(energy, factor) or ESTIMATED,
+        source_url=factor.source_url,
+        notes=say("energy.method.generation_water"),
     )
 
 

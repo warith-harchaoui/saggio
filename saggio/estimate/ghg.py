@@ -268,6 +268,7 @@ _NOT_AN_EMISSION: Final[dict[str, str]] = {
     "time": "ghg.not_an_emission.time",
     "energy": "ghg.not_an_emission.energy",
     "water": "ghg.not_an_emission.water",
+    "water_generation": "ghg.not_an_emission.water",
 }
 
 

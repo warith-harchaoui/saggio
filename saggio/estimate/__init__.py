@@ -49,6 +49,7 @@ from .energy import (
     carbon_from_energy,
     energy_from_runtime,
     facility_energy,
+    generation_water_from_energy,
     it_energy_from_runtime,
     money_from_energy,
     node_power,
@@ -152,5 +153,6 @@ __all__ = [
     "software_carbon_intensity",
     "total_money",
     "tree_months",
+    "generation_water_from_energy",
     "water_from_energy",
 ]

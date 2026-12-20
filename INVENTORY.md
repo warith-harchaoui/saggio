@@ -148,7 +148,7 @@ says so for itself; `saggio scopes --json` counts them.
 
 **An open figure stays open.** A country nobody stated gives a `TODO`, not a
 zero. A provider that publishes no water figure gives a `TODO`, not a plausible
-one. Nothing in this tool will fill a gap with an average and let it read like a
+one. So does a country whose power plants' water no source covers. Nothing in this tool will fill a gap with an average and let it read like a
 measurement — which is the failure mode that makes a carbon figure
 unverifiable, and the one this whole design exists to prevent.
 
@@ -239,6 +239,7 @@ catalogue row `operated_by: self` or `operated_by: vendor`.
 - [Article L. 229-25, code de l'environnement](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039369665) · [bilans-ges.ademe.fr](https://bilans-ges.ademe.fr/) — the French regulatory GHG report and where it is filed.
 - [Base Empreinte, from the Agence de la transition écologique (ADEME)](https://base-empreinte.ademe.fr/) — the French emission-factor database, for the figures this tool does not carry.
 - [Ember's yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/) — the grid intensities here, location-based by construction.
+- [World Resources Institute, *Guidance for Calculating Water Use Embedded in Purchased Electricity* (2020)](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity) — the water the power plants consume per kilowatt-hour, per country.
 - [The AIB's European Residual Mix](https://www.aib-net.org/facts/european-residual-mix) — the market-based factor of last resort, for electricity no instrument claims. This tool carries none of it: the figure is yours to state.
 
 ---

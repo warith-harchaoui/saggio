@@ -47,7 +47,7 @@ deployment:
   country: "FR"                    # ISO 3166-1 alpha-2
   country_provenance: "Stated by the maintainer."
 
-dimensions:                        # optional, beyond the canonical five
+dimensions:                        # optional, beyond the canonical ones
   - key: "egress"
     label: "Network egress"
     unit: "GB"

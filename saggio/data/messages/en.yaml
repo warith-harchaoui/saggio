@@ -270,12 +270,16 @@ energy.needs.market: >-
   Needs the energy drawn and the emission factor of the electricity you
   contracted for. A grid average is the other method and will not do here.
 energy.needs.water: "Needs the machine's energy and a published water usage effectiveness."
+energy.needs.generation_water: >-
+  Needs the energy drawn and the water the grid's power plants consume per
+  kilowatt-hour where it runs.
 energy.needs.money: "Needs the energy drawn and a price per kilowatt-hour."
 energy.negative.it: "A negative runtime or power draw is a sign error, not a cost."
 energy.negative.facility: "A negative energy or overhead ratio is a sign error, not a cost."
 energy.negative.carbon: "A negative energy or intensity is a sign error, not a cost."
 energy.negative.market: "A negative energy or factor is a sign error, not a cost."
 energy.negative.water: "A negative energy or effectiveness is a sign error, not a cost."
+energy.negative.generation_water: "A negative energy or water factor is a sign error, not a cost."
 energy.negative.money: "A negative energy or price is a sign error, not a cost."
 energy.method.it: "runtime in hours x average power in watts / 1000."
 energy.method.facility: "Machine energy x power usage effectiveness: what the building draws."
@@ -285,7 +289,11 @@ energy.method.market: >-
   Market-based: reported beside the location-based figure, not instead of it.
 energy.method.water: >-
   Machine energy x on-site water usage effectiveness; the water used to generate
-  the electricity is not included.
+  the electricity is counted apart, under `water_generation`.
+energy.method.generation_water: >-
+  Facility energy x the water the grid's power plants consume per kilowatt-hour,
+  reservoir evaporation included, fuel extraction excluded; the data centre's
+  own cooling water is counted apart, under `water`.
 energy.method.money: >-
   Facility energy x price per kilowatt-hour; hardware and staff are not included.
 energy.method.total: "Sum of the money costs of one unit of work."
@@ -395,7 +403,14 @@ context.wue.eu_available: >-
   average published from that duty. Name it only if this room resembles it.
 context.wue.published: >-
   On-site water usage effectiveness published by {provider}; it excludes the
-  water used to generate the electricity.
+  water used to generate the electricity, which `water_generation` counts.
+context.generation_water.missing: >-
+  No water factor catalogued for the power plants of {country}: the World
+  Resources Institute's 2020 table does not cover it. Leave this open rather
+  than borrow a neighbour's.
+context.generation_water.published: >-
+  Water consumed by the power plants of {country} per kilowatt-hour, World
+  Resources Institute (2020), Appendix 2, printed as {printed}.
 context.instance.unnamed: "No instance type named; measure the machine or name its shape."
 context.instance.missing: "Instance {instance} is not in the instances catalogue."
 context.instance.nameplate: >-

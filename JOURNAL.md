@@ -16,6 +16,19 @@ endroit-là.
 
 ## Non publié
 
+### L'eau des centrales est comptée, à côté de celle du centre de données
+
+Une dimension neuve, `water_generation`, compte l'eau que les centrales
+évaporent pour produire l'électricité qu'un calcul consomme. Elle dépasse
+souvent l'eau de refroidissement du centre de données, que `water` continue de
+compter. Elle multiplie l'énergie du bâtiment par un facteur propre à chaque
+pays, lu dans la table publiée en 2020 par le World Resources Institute :
+3,67 L/kWh en France, 3,13 aux États-Unis, 18,6 au Brésil, dont les barrages
+perdent de l'eau par évaporation. Trente-deux pays du catalogue sont couverts.
+Les six autres, dont Singapour et les Émirats arabes unis, restent `TODO`. Le
+modèle affiche aussi le facteur lui-même, sous
+`assumptions.generation_water_intensity`.
+
 ### Scaleway devient un fournisseur connu, sa salle d'IA parisienne à part
 
 `--provider scaleway` applique le PUE (indicateur d'efficacité énergétique) moyen

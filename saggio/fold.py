@@ -49,6 +49,7 @@ from .analyze.repeat import spread_note
 from .estimate.energy import (
     carbon_from_energy,
     facility_energy,
+    generation_water_from_energy,
     it_energy_from_runtime,
     market_carbon_from_energy,
     money_from_energy,
@@ -69,6 +70,7 @@ _PRICE_PATH = "assumptions.electricity_price"
 _GRID_PATH = "assumptions.grid_carbon_intensity"
 _MARKET_FACTOR_PATH = "assumptions.market_carbon_intensity"
 _WUE_PATH = "assumptions.water_usage_effectiveness"
+_GENERATION_WATER_PATH = "assumptions.generation_water_intensity"
 _IT_ENERGY_PATH = "assumptions.machine_energy"
 _PSF_PATH = "assumptions.pragmatic_scaling_factor"
 
@@ -322,16 +324,19 @@ def fold_measurement(
         "water": water_from_energy(
             machine_energy, _assumption(updated, "water_usage_effectiveness")
         ).with_derivation(_IT_ENERGY_PATH, _WUE_PATH),
+        "water_generation": generation_water_from_energy(
+            energy, _assumption(updated, "generation_water_intensity")
+        ).with_derivation(f"{scenario_path}.costs.energy", _GENERATION_WATER_PATH),
     }
     # A dimension the model never carried is not introduced here — with one
-    # exception. Money and both carbon figures derive from the energy cost by
+    # exception. Money, both carbon figures and the second water derive from the energy cost by
     # path, so a model that watches any of them without watching energy still
     # needs the energy row written, or its derivations would name nothing and
     # the fold would invalidate a model it just improved. A market-based row is
     # never created by a fold: whether it belongs at all is a fact about who
     # operates the machine, settled when the model was built.
     wanted = {key for key in recomputed if key in costs or key == "time"}
-    if wanted & {"money", "carbon", "carbon_market_based"}:
+    if wanted & {"money", "carbon", "carbon_market_based", "water_generation"}:
         wanted.add("energy")
     for key, quantity in recomputed.items():
         if key not in wanted:

@@ -28,6 +28,7 @@ def test_the_canonical_dimensions_are_registered_in_report_order() -> None:
         "carbon_market_based",
         "embodied_carbon",
         "water",
+        "water_generation",
     )
     assert DimensionRegistry().keys() == tuple(d.key for d in CANONICAL_DIMENSIONS)
 
