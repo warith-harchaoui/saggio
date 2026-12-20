@@ -220,6 +220,15 @@ def test_a_provider_that_publishes_one_gives_a_number() -> None:
     assert build(provider="gcp").water_effectiveness().value == 0.99
 
 
+def test_a_scaleway_hall_closes_its_water_where_the_fleet_cannot() -> None:
+    # Scaleway publishes water per hall, from almost none to 1.64 L/kWh, and no
+    # fleet average: inventing one would hide a factor of ten thousand.
+    assert build(provider="scaleway").pue().value == 1.37
+    assert build(provider="scaleway").water_effectiveness().status == "TODO"
+    assert build(provider="scaleway-par2").pue().value == 1.25
+    assert build(provider="scaleway-par2").water_effectiveness().value == 0.25
+
+
 def test_a_self_run_room_in_the_union_is_told_where_a_published_figure_is() -> None:
     """The refusal names a way out when the reporting duty creates one.
 

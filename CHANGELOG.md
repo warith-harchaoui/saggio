@@ -14,6 +14,15 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### Scaleway is a known provider, with its Paris AI hall apart
+
+`--provider scaleway` applies the fleet's 2024 PUE (power usage effectiveness)
+of 1.37, as Scaleway publishes it. Water stays open for the fleet: Scaleway
+gives one water usage effectiveness per hall, from 0.00002 L/kWh to 1.64, and
+no average. `--provider scaleway-par2` is DC5, in zone fr-par-2, where the
+rented H100s run: PUE 1.25, 0.25 L/kWh, because that hall cools with water
+sprayed into outside air.
+
 ### A Mac whose processor counters froze is refused, not read as 0 W
 
 On macOS 27.2 the power manager's energy totals stopped moving while the

@@ -16,6 +16,15 @@ endroit-là.
 
 ## Non publié
 
+### Scaleway devient un fournisseur connu, sa salle d'IA parisienne à part
+
+`--provider scaleway` applique le PUE (indicateur d'efficacité énergétique) moyen
+de la flotte en 2024, 1,37, tel que Scaleway le publie. L'eau reste ouverte pour
+la flotte : Scaleway donne un indicateur d'efficacité de l'eau par salle, de
+0,00002 L/kWh à 1,64, sans moyenne. `--provider scaleway-par2` désigne DC5,
+dans la zone fr-par-2, où tournent les H100 louées : PUE 1,25 et 0,25 L/kWh,
+parce que cette salle se refroidit en pulvérisant de l'eau dans l'air extérieur.
+
 ### Un Mac dont les compteurs processeur se sont figés est refusé, plus lu à 0 W
 
 Sous macOS 27.2, les totaux d'énergie du gestionnaire d'alimentation ont cessé

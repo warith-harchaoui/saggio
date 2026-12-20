@@ -106,6 +106,35 @@ providers:
     price_usd_per_kwh: null
     source_url: "https://www.digitalocean.com/products/paperspace"
     retrieved_date: "2026-09-12"
+  - key: scaleway
+    name: "Scaleway"
+    operated_by: vendor
+    pue: 1.37
+    wue_l_per_kwh: null
+    price_usd_per_kwh: null
+    source_url: "https://www.scaleway.com/en/environmental-leadership/"
+    retrieved_date: "2026-12-20"
+    notes: >-
+      Fleet-average PUE for 2024 as Scaleway states it. Scaleway publishes water
+      per data centre only, from 0.00002 L/kWh (DC4) to 1.64 L/kWh (AMS1), with
+      no fleet average, so water stays open here: use the row of the hall the
+      machine runs in when you know it, as `scaleway-par2` for DC5.
+  - key: scaleway-par2
+    name: "Scaleway, DC5 (fr-par-2, Saint-Ouen-l'Aumône)"
+    operated_by: vendor
+    pue: 1.25
+    wue_l_per_kwh: 0.25
+    price_usd_per_kwh: null
+    source_url: "https://www.scaleway.com/en/environmental-leadership/"
+    retrieved_date: "2026-12-20"
+    notes: >-
+      DC5's 2024 figures from Scaleway's table "Data centers: key indicators for
+      2024": PUE 1.25, WUE 0.25, direct free cooling with adiabatic cooling,
+      which is why this hall uses water where DC3 and DC4 use almost none. The
+      H100 GPU instances are offered in fr-par-2 (and pl-waw-2), so a rented
+      Paris H100 runs here. Scaleway covers its electricity with guarantees of
+      origin (wind or hydro): that zeroes the market-based figure only; the
+      location-based one still follows the French grid.
   - key: laptop
     name: "Laptop or workstation"
     operated_by: self
