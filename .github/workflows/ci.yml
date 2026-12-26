@@ -72,8 +72,12 @@ on:
     # Monday morning, to ask whether the catalogue numbers still hold.
     - cron: "0 7 * * 1"
 
+# The event is part of the group. Without it, a push on a Monday morning
+# cancelled the scheduled run in progress on the same branch, which is the one
+# run that asks whether the catalogue still holds (two were cancelled on
+# 14 December 2026).
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -155,8 +159,14 @@ jobs:
   freshness:
     name: catalogue freshness
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule'
+    # On demand too, so a change to this job is tested before a Monday tests it.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     timeout-minutes: 10
+    # Write access to issues and nothing else: the last step opens, comments or
+    # closes the one issue that says what is about to expire.
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
@@ -181,7 +191,10 @@ jobs:
       # source re-read, which is the one outcome this whole mechanism exists to
       # prevent. It fails only once a row is actually stale.
       - name: Which numbers has nobody checked lately
-        run: saggio catalog freshness --within 21
+        id: freshness
+        run: |
+          set -o pipefail
+          saggio catalog freshness --within 21 2>&1 | tee freshness.txt
 
       # An alarm with no exit is half a mechanism. When the step above fails,
       # this one says what to run, so the remedy is in the same log as the
@@ -202,3 +215,56 @@ jobs:
           echo "EMBER_API_KEY=... reads Ember's API instead — the same series"
           echo "through its machine interface. Either way, do not substitute"
           echo "OWID: its series is lifecycle, not operating emissions."
+
+      # A scheduled failure notifies only whoever last edited the cron line, and
+      # the expiry notice printed three Mondays ahead sat in green runs nobody
+      # opened: the gate stayed red from 23 November to 14 December 2026 without
+      # anyone seeing it. So the notice becomes an issue, which notifies whoever
+      # watches the repository. One issue for as long as something is expiring
+      # or stale, commented each Monday, closed by the first clean run.
+      - name: Say it where somebody will see it
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.freshness.outcome }}
+        run: |
+          touch freshness.txt
+          {
+            echo "## Catalogue freshness"
+            echo
+            echo '```'
+            cat freshness.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          label="catalogue-freshness"
+          open=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" != "success" ] || grep -qE '^(expiring|stale) ' freshness.txt; then
+            first=$(grep -m1 -E '^(expiring|stale) ' freshness.txt || echo "the freshness step did not finish")
+            echo "::warning::$first"
+            {
+              echo "The Monday check of ${GITHUB_SHA::7} says:"
+              echo
+              echo '```'
+              cat freshness.txt
+              echo '```'
+              echo
+              echo "Re-read the sources, read-only first, then write and commit:"
+              echo
+              echo '```'
+              echo "saggio catalog refresh grid --column all"
+              echo "saggio catalog refresh grid --column all --write saggio/data/grid.yaml"
+              echo '```'
+              echo
+              echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            } > body.md
+            if [ -z "$open" ]; then
+              gh label create "$label" --color FBCA04 \
+                --description "Catalogue numbers expiring or stale" --force
+              gh issue create --title "Catalogue numbers are expiring or stale" \
+                --label "$label" --body-file body.md
+            else
+              gh issue comment "$open" --body-file body.md
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Every catalogue row is back within its refresh window."
+          fi

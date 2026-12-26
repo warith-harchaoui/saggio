@@ -564,6 +564,24 @@ def test_the_scheduled_job_gives_notice_before_a_row_expires() -> None:
     )
 
 
+def test_the_scheduled_job_says_it_where_somebody_will_see_it() -> None:
+    """A warning inside a green run nobody opens is no warning.
+
+    The gate stayed red from 23 November to 14 December 2026, and the notice
+    three Mondays ahead had printed into runs nobody read. The job now opens one
+    issue, which notifies whoever watches the repository, and a push on the
+    same branch can no longer cancel it.
+    """
+    workflow = (
+        _repository_root().joinpath(".github", "workflows", "ci.yml").read_text(encoding="utf-8")
+    )
+    assert "issues: write" in workflow
+    assert "gh issue create" in workflow and "gh issue close" in workflow
+    assert "github.event_name }}-${{ github.ref" in workflow, (
+        "the concurrency group no longer separates a push from the scheduled run"
+    )
+
+
 def test_an_expiring_row_warns_without_failing_and_a_stale_one_fails() -> None:
     """Both halves of that policy, held in place.
 
