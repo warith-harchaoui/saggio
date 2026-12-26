@@ -119,6 +119,7 @@ def _embodied_assumption(machine: MachineProfile, options: AuditOptions) -> Quan
     machine_row = (
         catalog.rows("machines").get(machine.machine_key, {}) if machine.machine_key else {}
     )
+    part: str | None
     if machine.gpu_key is not None:
         part, section, row = machine.gpu_key, "gpu", catalog.rows("gpus").get(machine.gpu_key, {})
     elif isinstance(machine_row.get("embodied_kgco2e"), (int, float)):

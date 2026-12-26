@@ -642,7 +642,7 @@ class SliceResult:
         >>> SliceResult(("x",), 0, 1.0, both, cpu_share=half).attributed_watts() is None
         True
         """
-        if self.cpu_share is None or not self.cpu_share.known():
+        if self.cpu_share is None or self.cpu_share.share is None:
             return None
         share = float(self.cpu_share.share)
         processor = self.power.by_domain.get("cpu")

@@ -88,7 +88,7 @@ def template_text(name: str = DEFAULT_TEMPLATE) -> str:
     if name not in TEMPLATES:
         available = ", ".join(template_names())
         raise ValueError(f"Unknown template {name!r}. Available: {available}.")
-    return resources.files("saggio.data").joinpath("templates", f"{name}.yaml").read_text("utf-8")
+    return (resources.files("saggio.data") / "templates" / f"{name}.yaml").read_text("utf-8")
 
 
 def template_mapping(name: str = DEFAULT_TEMPLATE) -> dict[str, Any]:

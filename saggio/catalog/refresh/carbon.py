@@ -297,12 +297,12 @@ def fetch_grid(
 
     wanted: dict[str, str] = {}
     skipped: dict[str, str] = {}
-    for code in keys:
-        iso3 = ISO3_OF_ISO2.get(code.upper())
+    for requested in keys:
+        iso3 = ISO3_OF_ISO2.get(requested.upper())
         if iso3 is None:
-            skipped[code] = say("refresh.grid.no_iso3")
+            skipped[requested] = say("refresh.grid.no_iso3")
         else:
-            wanted[iso3] = code.upper()
+            wanted[iso3] = requested.upper()
 
     if not wanted:
         # Every key was unmappable. Asking the source about nothing would spend a
@@ -429,12 +429,12 @@ def fetch_grid_public(
 
     wanted: dict[str, str] = {}
     skipped: dict[str, str] = {}
-    for code in keys:
-        iso3 = ISO3_OF_ISO2.get(code.upper())
+    for requested in keys:
+        iso3 = ISO3_OF_ISO2.get(requested.upper())
         if iso3 is None:
-            skipped[code] = say("refresh.grid.no_iso3")
+            skipped[requested] = say("refresh.grid.no_iso3")
         else:
-            wanted[iso3] = code.upper()
+            wanted[iso3] = requested.upper()
 
     if not wanted:
         return GridRefresh(year=year, rows={}, skipped=skipped, source=EMBER_PUBLIC_CSV)

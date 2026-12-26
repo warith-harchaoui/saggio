@@ -146,12 +146,12 @@ def fetch_losses(keys: list[str] | tuple[str, ...], *, timeout: float = 60.0) ->
     """
     wanted: dict[str, str] = {}
     skipped: dict[str, str] = {}
-    for code in keys:
-        iso3 = ISO3_OF_ISO2.get(code.upper())
+    for requested in keys:
+        iso3 = ISO3_OF_ISO2.get(requested.upper())
         if iso3 is None:
-            skipped[code] = say("refresh.grid.no_iso3")
+            skipped[requested] = say("refresh.grid.no_iso3")
         else:
-            wanted[iso3] = code.upper()
+            wanted[iso3] = requested.upper()
     if not wanted:
         return LossRefresh(rows={}, years={}, skipped=skipped, source=LOSSES_CITATION)
 

@@ -506,7 +506,7 @@ def derivation_chain(model: CostModel | dict[str, Any]) -> str:
 
     placed: dict[str, tuple[float, float]] = {}
     for column_index, column in enumerate(columns):
-        x = column_index * (_NODE_WIDTH + _COLUMN_GAP)
+        x: float = column_index * (_NODE_WIDTH + _COLUMN_GAP)
         block = len(column) * _NODE_HEIGHT + (len(column) - 1) * _ROW_GAP
         top = (height - block) / 2
         for row_index, node in enumerate(column):

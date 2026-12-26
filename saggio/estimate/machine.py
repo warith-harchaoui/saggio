@@ -386,7 +386,8 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
     known_gpus = catalog.rows("gpus")
     misses: list[str] = []
 
-    cpu_info = info.get("cpu") if isinstance(info.get("cpu"), dict) else {}
+    raw_cpu = info.get("cpu")
+    cpu_info = raw_cpu if isinstance(raw_cpu, dict) else {}
     cpu_model = cpu_info.get("model") or info.get("apple_chip")
     physical = int(cpu_info.get("physical_cores") or 0) or 1
     logical = int(cpu_info.get("logical_cores") or physical)
@@ -423,7 +424,8 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
                 "catalogue, so no per-core power can be assumed at all"
             )
 
-    detected_gpus = info.get("gpus") if isinstance(info.get("gpus"), list) else []
+    raw_gpus = info.get("gpus")
+    detected_gpus = raw_gpus if isinstance(raw_gpus, list) else []
     gpu_names = tuple(str(entry.get("name")) for entry in detected_gpus if entry.get("name"))
     gpu_key: str | None = None
     accelerator_count = 0

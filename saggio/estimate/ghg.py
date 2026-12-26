@@ -628,7 +628,8 @@ def placed_model(
             raise ValueError(f"No scenario named {scenario!r}. The model has: {named}")
         chosen = found
 
-    costs = chosen.get("costs") if isinstance(chosen.get("costs"), dict) else {}
+    raw_costs = chosen.get("costs")
+    costs = raw_costs if isinstance(raw_costs, dict) else {}
     placed = placements(
         list(costs),
         provider,

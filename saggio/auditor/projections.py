@@ -110,7 +110,11 @@ def _projections(
     block: dict[str, Any] = {}
     notes: list[str] = []
 
-    if slice_result is not None and slice_result.may_project():
+    if (
+        slice_result is not None
+        and slice_result.fraction_completed is not None
+        and slice_result.may_project()
+    ):
         whole: dict[str, Any] = {}
         refusals: list[str] = []
         for key, cost in scenario_costs.items():

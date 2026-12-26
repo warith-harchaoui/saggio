@@ -421,7 +421,7 @@ class DeploymentContext:
         'Japon'
         """
         row = self._country_row()
-        return named_country(self.country, row) if row else None
+        return named_country(self.country, row) if row and self.country else None
 
     def grid_intensity(self) -> Quantity:
         """Return the grid carbon intensity where the code runs.
@@ -541,7 +541,7 @@ class DeploymentContext:
         """
         row = self._country_row()
         rate = None if row is None else row.get("losses_percent_of_output")
-        if rate is None or not 0 <= float(rate) < 100:
+        if row is None or rate is None or not 0 <= float(rate) < 100:
             return Quantity(
                 unit="ratio",
                 status=TODO,
@@ -598,7 +598,7 @@ class DeploymentContext:
                 notes=f"Published by {provider_row.get('name')}.",
             )
         row = self._country_row()
-        if row is None or row.get("price_usd_per_kwh") is None:
+        if self.country is None or row is None or row.get("price_usd_per_kwh") is None:
             return Quantity(
                 unit=f"{CATALOG_CURRENCY}/kWh",
                 currency=CATALOG_CURRENCY,

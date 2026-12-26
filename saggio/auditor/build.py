@@ -259,10 +259,10 @@ def audit(
     if market_factor is not None:
         # Beside the grid average it is the counterpart of, because the two are
         # read together or not at all.
-        ordered = list(assumptions.items())
-        at = [key for key, _ in ordered].index("grid_carbon_intensity") + 1
-        ordered.insert(at, ("market_carbon_intensity", market_factor.to_mapping()))
-        assumptions = dict(ordered)
+        in_order = list(assumptions.items())
+        at = [key for key, _ in in_order].index("grid_carbon_intensity") + 1
+        in_order.insert(at, ("market_carbon_intensity", market_factor.to_mapping()))
+        assumptions = dict(in_order)
 
     data: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,

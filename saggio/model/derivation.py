@@ -203,8 +203,8 @@ def parse_unit(unit: str | None) -> tuple[float, Counter[str]] | None:
         dimensions.subtract(denominator[1])
         return numerator[0] / denominator[0], _tidy(dimensions)
     if name in _UNITS:
-        scale, dimensions = _UNITS[name]
-        return scale, Counter(dimensions)
+        scale, base = _UNITS[name]
+        return scale, Counter(base)
     if _CURRENCY.match(name):
         return 1.0, Counter({name: 1})
     return None
