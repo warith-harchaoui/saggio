@@ -30,7 +30,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-from typing import Final
+from typing import Final, overload
 
 from ..i18n import say
 
@@ -143,6 +143,13 @@ def status_strength(status: object) -> int:
     return _STRENGTH.get(status, _UNKNOWN_STRENGTH)
 
 
+# A call whose arguments are all statuses gets a status back; only a call whose
+# arguments are all ``None`` returns ``None``. The overloads tell the type
+# checker so.
+@overload
+def weakest(*statuses: str) -> str: ...
+@overload
+def weakest(*statuses: str | None) -> str | None: ...
 def weakest(*statuses: str | None) -> str | None:
     """Return the weakest of several statuses, ignoring the missing ones.
 

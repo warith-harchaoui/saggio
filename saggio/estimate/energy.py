@@ -113,7 +113,7 @@ def _negative(*inputs: Quantity) -> bool:
     >>> _negative(Quantity(value=0.0, status="measured"))
     False
     """
-    return any(float(item.value) < 0 for item in inputs)
+    return any(item.number() < 0 for item in inputs)
 
 
 def _unresolved(unit: str, missing: str, *, currency: str | None = None) -> Quantity:
@@ -290,9 +290,9 @@ def it_energy_from_runtime(runtime: Quantity, power: Quantity) -> Quantity:
         return _unresolved("kWh", say("energy.needs.it"))
     if _negative(runtime, power):
         return _unresolved("kWh", say("energy.negative.it"))
-    hours = float(runtime.value) / _SECONDS_PER_HOUR
+    hours = runtime.number() / _SECONDS_PER_HOUR
     return Quantity(
-        value=hours * float(power.value) / _WATTS_PER_KILOWATT,
+        value=hours * power.number() / _WATTS_PER_KILOWATT,
         unit="kWh",
         status=_combine(runtime, power) or ESTIMATED,
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -327,7 +327,7 @@ def facility_energy(it_energy: Quantity, pue: Quantity) -> Quantity:
     if _negative(it_energy, pue):
         return _unresolved("kWh", say("energy.negative.facility"))
     return Quantity(
-        value=float(it_energy.value) * float(pue.value),
+        value=it_energy.number() * pue.number(),
         unit="kWh",
         status=_combine(it_energy, pue) or ESTIMATED,
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -397,7 +397,7 @@ def carbon_from_energy(energy: Quantity, intensity: Quantity) -> Quantity:
     if _negative(energy, intensity):
         return _unresolved("gCO2e", say("energy.negative.carbon"))
     return Quantity(
-        value=float(energy.value) * float(intensity.value),
+        value=energy.number() * intensity.number(),
         unit="gCO2e",
         status=_combine(energy, intensity) or ESTIMATED,
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -444,7 +444,7 @@ def market_carbon_from_energy(energy: Quantity, factor: Quantity) -> Quantity:
     if _negative(energy, factor):
         return _unresolved("gCO2e", say("energy.negative.market"))
     return Quantity(
-        value=float(energy.value) * float(factor.value),
+        value=energy.number() * factor.number(),
         unit="gCO2e",
         status=_combine(energy, factor) or ESTIMATED,
         source_url=GHG_PROTOCOL_SCOPE2,
@@ -482,7 +482,7 @@ def water_from_energy(it_energy: Quantity, effectiveness: Quantity) -> Quantity:
     if _negative(it_energy, effectiveness):
         return _unresolved("L", say("energy.negative.water"))
     return Quantity(
-        value=float(it_energy.value) * float(effectiveness.value),
+        value=it_energy.number() * effectiveness.number(),
         unit="L",
         status=_combine(it_energy, effectiveness) or ESTIMATED,
         notes=say("energy.method.water"),
@@ -524,7 +524,7 @@ def generation_water_from_energy(energy: Quantity, factor: Quantity) -> Quantity
     if _negative(energy, factor):
         return _unresolved("L", say("energy.negative.generation_water"))
     return Quantity(
-        value=float(energy.value) * float(factor.value),
+        value=energy.number() * factor.number(),
         unit="L",
         status=_combine(energy, factor) or ESTIMATED,
         source_url=factor.source_url,
@@ -571,7 +571,7 @@ def loss_carbon_from_energy(energy: Quantity, losses: Quantity, intensity: Quant
     if _negative(energy, losses, intensity):
         return _unresolved("gCO2e", say("energy.negative.grid_losses"))
     return Quantity(
-        value=float(energy.value) * float(losses.value) * float(intensity.value),
+        value=energy.number() * losses.number() * intensity.number(),
         unit="gCO2e",
         status=_combine(energy, losses, intensity) or ESTIMATED,
         source_url=losses.source_url,
@@ -606,7 +606,7 @@ def money_from_energy(energy: Quantity, price: Quantity) -> Quantity:
     if _negative(energy, price):
         return _unresolved("currency", say("energy.negative.money"), currency=price.currency)
     return Quantity(
-        value=float(energy.value) * float(price.value),
+        value=energy.number() * price.number(),
         unit=price.currency or "currency",
         currency=price.currency,
         status=_combine(energy, price) or ESTIMATED,
@@ -663,7 +663,7 @@ def total_money(*amounts: Quantity) -> Quantity:
         listed = ", ".join(sorted(code or "no currency" for code in currencies))
         return _unresolved("currency", say("energy.total.currencies", currencies=listed))
     currency = next(iter(currencies), None)
-    running = sum(float(amount.value) for amount in known)
+    running = sum(amount.number() for amount in known)
 
     missing = len(amounts) - len(known)
     if missing:

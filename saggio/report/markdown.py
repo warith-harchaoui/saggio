@@ -318,7 +318,7 @@ def _equivalence_phrase(named: dict[str, Quantity]) -> str | None:
         # while this file said its English one beside it.
         route = (flight.unit or "").removeprefix("flights ").strip()
         known = route in ROUTE_LABEL
-        fraction = float(flight.value)
+        fraction = flight.number()
         if known and fraction >= 1.0:
             parts.append(f"{format_number(fraction)} {_label(f'equivalence.flights.{route}')}")
         elif known and fraction >= 0.005:
@@ -366,10 +366,10 @@ def felt_size(costs: object) -> tuple[str, dict[str, Quantity]] | None:
     if not looks_like_quantity(raw):
         return None
     carbon = Quantity.from_mapping(raw)
-    if not carbon.is_known() or (carbon.unit or "") != "gCO2e" or float(carbon.value) <= 0.0:
+    if not carbon.is_known() or (carbon.unit or "") != "gCO2e" or carbon.number() <= 0.0:
         return None
 
-    grams = float(carbon.value)
+    grams = carbon.number()
     if grams < _SCALE_THRESHOLD_GCO2E:
         scaled = Quantity(value=grams * _MILLION, unit="gCO2e", status=carbon.status)
         return "million", equivalences(scaled)

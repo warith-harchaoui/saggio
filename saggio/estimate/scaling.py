@@ -209,7 +209,7 @@ class ScalingFit:
         """
         if not self.usable() or self.coefficient is None or size <= 0.0:
             return None
-        return float(self.coefficient) * float(size) ** float(self.exponent.value)
+        return float(self.coefficient) * float(size) ** self.exponent.number()
 
     def to_mapping(self) -> dict[str, Any]:
         """Serialise the fit for a model's measurement block.

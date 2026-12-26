@@ -621,9 +621,9 @@ def _percent_change(before: Quantity, after: Quantity) -> float | None:
     """
     if not (before.is_known() and after.is_known()):
         return None
-    if float(before.value) == 0.0:
+    if before.number() == 0.0:
         return None
-    return (float(after.value) - float(before.value)) / float(before.value) * 100.0
+    return (after.number() - before.number()) / before.number() * 100.0
 
 
 def _is_worse(path: str, model: CostModel, percent: float | None) -> bool:

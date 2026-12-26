@@ -55,7 +55,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import date
-from typing import Any, Final
+from typing import Any, Final, TypeGuard, cast
 
 from ..catalog.registry import COLUMN_STALE_AFTER_DAYS, STALE_AFTER_DAYS
 from ..i18n import say
@@ -363,7 +363,7 @@ def _check_quantity(path: str, raw: dict[str, Any], model: CostModel, report: Re
             path,
             say("validate.quantity.value_not_number", value=repr(value)),
         )
-    elif quantity.carries_number():
+    elif isinstance(value, (int, float)) and quantity.carries_number():
         if not math.isfinite(value):
             report.error(
                 path,
@@ -427,7 +427,7 @@ def _check_quantity(path: str, raw: dict[str, Any], model: CostModel, report: Re
     _check_measured_is_attributable(path, quantity, model, report)
 
 
-def _is_number(value: object) -> bool:
+def _is_number(value: object) -> TypeGuard[int | float]:
     """Return whether a parsed node is a real, finite number.
 
     Examples
@@ -490,7 +490,7 @@ def _check_bracket(path: str, quantity: Quantity, report: Report) -> None:
         )
         return
 
-    low, high = float(quantity.low), float(quantity.high)
+    low, high = float(present["low"]), float(present["high"])
     if high < low:
         report.error(
             path,
@@ -506,7 +506,7 @@ def _check_bracket(path: str, quantity: Quantity, report: Report) -> None:
         return
 
     if quantity.is_known():
-        value = float(quantity.value)
+        value = quantity.number()
         if not low <= value <= high:
             report.error(
                 path,
@@ -623,9 +623,10 @@ def _check_quality(path: str, quantity: Quantity, report: Report) -> None:
         sample_size=scored.get(pedigree.SAMPLE_SIZE),
     )
     deviation = pedigree.spread(scores, basic_uncertainty=float(basic))
-    expected_low, expected_high = pedigree.interval(float(quantity.value), deviation)
+    expected_low, expected_high = pedigree.interval(quantity.number(), deviation)
 
-    if not quantity.is_bracketed():
+    interval = quantity.bracket()
+    if interval is None:
         report.error(
             path,
             say(
@@ -636,7 +637,7 @@ def _check_quality(path: str, quantity: Quantity, report: Report) -> None:
         )
         return
 
-    low, high = quantity.bracket()
+    low, high = interval
     if disagrees(low, expected_low) or disagrees(high, expected_high):
         report.error(
             path,
@@ -877,7 +878,7 @@ def _check_arithmetic(
         )
         return
 
-    stated = float(quantity.value)
+    stated = quantity.number()
     if any(not disagrees(stated, value) for value in possible):
         return
     # Several arrangements can produce the claimed unit when the units cannot say
@@ -909,7 +910,9 @@ def _corners(node: dict[str, Any]) -> tuple[float, ...]:
     low, high, value = node.get("low"), node.get("high"), node.get("value")
     if _is_number(low) and _is_number(high):
         return float(low), float(high)
-    return float(value), float(value)
+    # The caller has already refused any input whose value is not a number.
+    point = float(cast("float", value))
+    return point, point
 
 
 def _check_inherited_bracket(
@@ -962,7 +965,8 @@ def _check_inherited_bracket(
         if not _is_number(node.get("value")):
             return
 
-    if not quantity.is_bracketed():
+    interval = quantity.bracket()
+    if interval is None:
         position = inputs.index(bracketed[0])
         named = (
             quantity.derived_from[position] if position < len(quantity.derived_from) else "an input"
@@ -991,7 +995,7 @@ def _check_inherited_bracket(
         return
 
     expected_low, expected_high = min(reached), max(reached)
-    low, high = quantity.bracket()
+    low, high = interval
     # A wider interval than the inputs force is a modelling choice and not a
     # fault; a narrower one is the claim this check exists to refuse.
     if low > expected_low * (1 + TOLERANCE) or high < expected_high * (1 - TOLERANCE):

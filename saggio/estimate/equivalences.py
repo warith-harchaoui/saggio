@@ -110,12 +110,12 @@ def tree_months(carbon: Quantity) -> Quantity:
     """
     if not carbon.is_known():
         return _open("tree-months", "The carbon figure is still open, so its restatement is too.")
-    if float(carbon.value) < 0:
+    if carbon.number() < 0:
         return _open(
             "tree-months", "A negative carbon figure is a sign error; fix the model first."
         )
     return Quantity(
-        value=float(carbon.value) / TREE_MONTH_GCO2,
+        value=carbon.number() / TREE_MONTH_GCO2,
         unit="tree-months",
         status=_restated(carbon),
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -159,11 +159,11 @@ def car_km(carbon: Quantity, region: str = "EU") -> Quantity:
         raise ValueError(f"No car emission factor for region {region!r}; have {known}.")
     if not carbon.is_known():
         return _open("km", "The carbon figure is still open, so its restatement is too.")
-    if float(carbon.value) < 0:
+    if carbon.number() < 0:
         return _open("km", "A negative carbon figure is a sign error; fix the model first.")
     factor = CAR_GCO2_PER_KM[region]
     return Quantity(
-        value=float(carbon.value) / factor,
+        value=carbon.number() / factor,
         unit="km",
         status=_restated(carbon),
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -212,13 +212,13 @@ def flight_fraction(carbon: Quantity, route: str = "paris-london") -> Quantity:
         return _open(
             f"flights {route}", "The carbon figure is still open, so its restatement is too."
         )
-    if float(carbon.value) < 0:
+    if carbon.number() < 0:
         return _open(
             f"flights {route}", "A negative carbon figure is a sign error; fix the model first."
         )
     total = FLIGHT_GCO2[route]
     return Quantity(
-        value=float(carbon.value) / total,
+        value=carbon.number() / total,
         unit=f"flights {route}",
         status=_restated(carbon),
         source_url=GREEN_ALGORITHMS_SOURCE,
@@ -253,7 +253,7 @@ def equivalences(carbon: Quantity) -> dict[str, Quantity]:
     """
     chosen = "new-york-melbourne"
     for route in ("paris-london", "new-york-san-francisco", "new-york-melbourne"):
-        if not carbon.is_known() or float(carbon.value) / FLIGHT_GCO2[route] <= 10.0:
+        if not carbon.is_known() or carbon.number() / FLIGHT_GCO2[route] <= 10.0:
             chosen = route
             break
     return {

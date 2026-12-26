@@ -483,7 +483,8 @@ def _repeated_runs(data: dict[str, Any], whole: dict[str, Any]) -> dict[str, Any
     for key, mapping in (whole.get("costs") or {}).items():
         if not isinstance(mapping, dict):
             continue
-        result = mapping.get("result") if isinstance(mapping.get("result"), dict) else mapping
+        nested = mapping.get("result")
+        result = nested if isinstance(nested, dict) else mapping
         cost = Quantity.from_mapping(result)
         source_paths = (f"projections.whole_run.costs.{key}.result", _PSF_PATH)
         if not (cost.is_known() and psf.is_known()):
@@ -496,12 +497,12 @@ def _repeated_runs(data: dict[str, Any], whole: dict[str, Any]) -> dict[str, Any
             ).to_mapping()
             continue
         scaled[key] = Quantity(
-            value=float(cost.value) * float(psf.value),
+            value=cost.number() * psf.number(),
             unit=cost.unit,
             currency=cost.currency,
             status=weakest(cost.status, psf.status),
             derived_from=source_paths,
-            notes=say("fold.repeated.scaled", factor=localised(f"{float(psf.value):g}")),
+            notes=say("fold.repeated.scaled", factor=localised(f"{psf.number():g}")),
         ).to_mapping()
     if not scaled:
         return None

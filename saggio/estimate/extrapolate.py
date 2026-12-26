@@ -415,7 +415,7 @@ def project_to_completion(
     if scaling is None:
         return Projection(
             quantity=Quantity(
-                value=float(measured.value) / fraction,
+                value=measured.number() / fraction,
                 unit=measured.unit,
                 currency=measured.currency,
                 status=_cap(measured.status),
@@ -433,7 +433,7 @@ def project_to_completion(
             ),
         )
 
-    exponent = float(scaling.exponent.value)
+    exponent = scaling.exponent.number()
     divisor = fraction**exponent
     measured_range = scaling.size_range()
     limits = [
@@ -454,7 +454,7 @@ def project_to_completion(
         )
     return Projection(
         quantity=Quantity(
-            value=float(measured.value) / divisor,
+            value=measured.number() / divisor,
             unit=measured.unit,
             currency=measured.currency,
             status=weakest(_cap(measured.status), scaling.exponent.status),
@@ -581,8 +581,10 @@ def project_to_machine(
         )
 
     source_row, target_row = rows[source_key], rows[target_key]
-    source_throughput = source_row.get(column)
-    target_throughput = target_row.get(column)
+    # A catalogue cell holds whatever its YAML held, so these stay untyped; the
+    # check below refuses an empty one before either is divided.
+    source_throughput: Any = source_row.get(column)
+    target_throughput: Any = target_row.get(column)
     without = [
         key
         for key, value in ((source_key, source_throughput), (target_key, target_throughput))
@@ -681,7 +683,7 @@ def project_to_machine(
             basis = say("project.machine.basis.slower", basis=slower)
         bounds = (
             Quantity(
-                value=float(runtime.value) / fastest_speedup,
+                value=runtime.number() / fastest_speedup,
                 unit=runtime.unit or "s",
                 status=_cap(weakest(runtime.status, ESTIMATED)),
                 notes=say(
@@ -690,7 +692,7 @@ def project_to_machine(
                 ),
             ),
             Quantity(
-                value=float(runtime.value) / slowest_speedup,
+                value=runtime.number() / slowest_speedup,
                 unit=runtime.unit or "s",
                 status=_cap(weakest(runtime.status, ESTIMATED)),
                 notes=say(
@@ -710,7 +712,7 @@ def project_to_machine(
 
     return Projection(
         quantity=Quantity(
-            value=float(runtime.value) / chosen,
+            value=runtime.number() / chosen,
             unit=runtime.unit or "s",
             status=_cap(weakest(runtime.status, ESTIMATED)),
             source_url=target_row.get("source_url"),
@@ -895,13 +897,13 @@ def project_to_processor(
         fastest, slowest = max(ratios.values()), min(ratios.values())
         bounds = (
             Quantity(
-                value=float(runtime.value) / fastest,
+                value=runtime.number() / fastest,
                 unit=runtime.unit or "s",
                 status=_cap(weakest(runtime.status, ESTIMATED)),
                 notes=say("project.processor.bound.best", ratio=localised(f"{fastest:.2f}")),
             ),
             Quantity(
-                value=float(runtime.value) / slowest,
+                value=runtime.number() / slowest,
                 unit=runtime.unit or "s",
                 status=_cap(weakest(runtime.status, ESTIMATED)),
                 notes=say("project.hardware.bound.worst", ratio=localised(f"{slowest:.2f}")),
@@ -912,7 +914,7 @@ def project_to_processor(
 
     return Projection(
         quantity=Quantity(
-            value=float(runtime.value) / chosen,
+            value=runtime.number() / chosen,
             unit=runtime.unit or "s",
             status=_cap(weakest(runtime.status, ESTIMATED)),
             source_url=target_row.get("source_url"),

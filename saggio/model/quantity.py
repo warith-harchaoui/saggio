@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Final
+from typing import Any, Final, TypeGuard
 
 from .taxonomy import PLACEHOLDER, TODO, is_valid_status
 
@@ -231,6 +231,7 @@ class Quantity:
         raw_derived = mapping.get("derived_from") or ()
         # A single dotted path is a common hand-edit; accept it as a one-element
         # tuple rather than iterating its characters.
+        derived: tuple[str, ...]
         if isinstance(raw_derived, str):
             derived = (raw_derived,)
         else:
@@ -361,7 +362,45 @@ class Quantity:
         >>> Quantity(value=float("nan"), status="measured").is_known()
         False
         """
-        return self.carries_number() and math.isfinite(self.value) and self.expects_a_value()
+        value = self.value
+        return (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+            and self.expects_a_value()
+        )
+
+    def number(self) -> float:
+        """Return the value as a float, for a quantity that :meth:`is_known`.
+
+        The value field also holds the open cases (no number, a smuggled one, a
+        NaN), so code that has already asked :meth:`is_known` reads the number
+        through this rather than converting the field by hand.
+
+        Returns
+        -------
+        float
+            :attr:`value`, as a float.
+
+        Raises
+        ------
+        ValueError
+            When the quantity is not known: asking for its number is a bug in
+            the caller, which should have checked first.
+
+        Examples
+        --------
+        >>> Quantity(value=3, status="measured").number()
+        3.0
+        >>> Quantity(status="TODO").number()
+        Traceback (most recent call last):
+            ...
+        ValueError: unknown quantity (TODO): None
+        """
+        value = self.value
+        if isinstance(value, (int, float)) and self.is_known():
+            return float(value)
+        raise ValueError(f"unknown quantity ({self.status}): {value!r}")
 
     def is_derived(self) -> bool:
         """Return whether this quantity declares inputs it was computed from.
@@ -444,9 +483,10 @@ class Quantity:
         >>> Quantity(value=1.0).bracket() is None
         True
         """
-        if not self.is_bracketed():
+        low, high = self.low, self.high
+        if low is None or high is None or not self.is_bracketed():
             return None
-        return float(self.low), float(self.high)
+        return float(low), float(high)
 
     def spans(self) -> float | None:
         """Return the width of the bracket as a ratio, high over low.
@@ -559,7 +599,7 @@ class Quantity:
         )
 
 
-def looks_like_quantity(node: object) -> bool:
+def looks_like_quantity(node: object) -> TypeGuard[dict[str, Any]]:
     """Return whether a parsed YAML node is a quantity mapping.
 
     The test is deliberately structural rather than positional: anywhere in a

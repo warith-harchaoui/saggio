@@ -118,7 +118,7 @@ def _hours(duration: Quantity) -> float | None:
     """
     if not duration.is_known():
         return None
-    value = float(duration.value)
+    value = duration.number()
     unit = (duration.unit or "").strip().lower()
     if unit in {"s", "sec", "secs", "second", "seconds"}:
         return value / 3600.0
@@ -231,7 +231,7 @@ def embodied_carbon(
                 status=TODO,
                 notes=say("embodied.share_open"),
             )
-        share = float(resource_share.value)
+        share = resource_share.number()
         if not 0.0 < share <= 1.0:
             return Quantity(
                 unit="gCO2e",
@@ -240,7 +240,7 @@ def embodied_carbon(
             )
 
     time_share = run_hours / lifetime_hours
-    grams = float(embodied.value) * GRAMS_PER_KILOGRAM * time_share * share
+    grams = embodied.number() * GRAMS_PER_KILOGRAM * time_share * share
     return Quantity(
         value=grams,
         unit="gCO2e",
@@ -296,7 +296,7 @@ def software_carbon_intensity(*, operational: Quantity, embodied: Quantity) -> Q
             notes=say("embodied.sci.half_open", missing=missing),
         )
     return Quantity(
-        value=float(operational.value) + float(embodied.value),
+        value=operational.number() + embodied.number(),
         unit="gCO2e",
         status=weakest(operational.status, embodied.status),
         notes=say("embodied.sci.method", source=SCI_SOURCE),

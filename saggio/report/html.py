@@ -596,7 +596,7 @@ def _felt_size_paragraph(costs: object, *, per: str = "unit") -> str:
     if flight.is_known():
         route = (flight.unit or "").removeprefix("flights ").strip()
         known = route in ROUTE_LABEL
-        fraction = float(flight.value)
+        fraction = flight.number()
         # `ROUTE_LABEL` decides whether the route is one this package knows, and
         # no longer what it is called: the table says that, under two keys per
         # route, and this built the same two sentences a second time from the
@@ -1383,7 +1383,7 @@ def _page_data(model: CostModel, *, overlay: Any = None) -> str:
     power = Quantity.from_mapping(model.get("assumptions.power_draw") or {})
     payload = {
         "i18n": translations(),
-        "machine_energy_kwh": float(energy.value) if energy.is_known() else None,
+        "machine_energy_kwh": energy.number() if energy.is_known() else None,
         # What the page needs to put a different machine under the same work.
         # Energy is runtime times power, so moving the hardware cursor has to
         # recompute the energy rather than rescale it — and the status has to
@@ -1391,8 +1391,8 @@ def _page_data(model: CostModel, *, overlay: Any = None) -> str:
         # every catalogue row here is a nameplate rating. A panel that showed
         # the second wearing the first's status would be the worst number on
         # the page.
-        "runtime_s": float(runtime.value) if runtime.is_known() else None,
-        "power_w": float(power.value) if power.is_known() else None,
+        "runtime_s": runtime.number() if runtime.is_known() else None,
+        "power_w": power.number() if power.is_known() else None,
         "power_status": power.status,
         "machine": str(model.get("deployment.cpu") or model.get("deployment.gpu") or ""),
         "accelerators": {
