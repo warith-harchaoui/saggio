@@ -66,23 +66,10 @@ from ..model import CostModel, overall_status, validate
 #: factory below, and the test that proves the route stays shut without it.
 CLONE_SWITCH: Final[str] = "SAGGIO_API_ALLOW_CLONE"
 
-#: What the audit route answers when nobody turned cloning on. A sentence saying
-#: what would resolve it, which is the same thing every refusal in this package
-#: owes its reader.
-CLONE_REFUSED: Final[str] = say("api.clone_refused", switch=CLONE_SWITCH)
-
 #: Reading a vendor's document makes the server fetch an address the client
 #: chose, which is the same hazard cloning is, so it is gated the same way and
 #: for the same stated reason.
 FETCH_SWITCH: Final[str] = "SAGGIO_API_ALLOW_FETCH"
-
-#: What the footprint route answers when nobody turned fetching on.
-FETCH_REFUSED: Final[str] = say("api.fetch_refused", switch=FETCH_SWITCH)
-
-#: The formats a report can be returned in here. Word and PDF are deliberately
-#: absent: they shell out to Pandoc, which is a fat dependency to put behind a
-#: public port for an artefact the client can render from the Markdown itself.
-RENDERABLE: Final[tuple[str, ...]] = ("markdown", "html")
 
 
 def _language_field() -> Any:
@@ -231,6 +218,9 @@ class RenderIn(ModelIn):
     'markdown'
     """
 
+    # Word and PDF are deliberately absent: they shell out to Pandoc, a fat
+    # dependency to put behind a public port for an artefact the client can
+    # render from the Markdown itself.
     format: Literal["markdown", "md", "html"] = Field(
         default="markdown",
         description=(

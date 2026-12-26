@@ -82,11 +82,6 @@ ABSENT: Final[str] = "absent"
 #: Every state an interface can be in, so a caller can assert on the set.
 STATES: Final[frozenset[str]] = frozenset({READS, BLOCKED, ROOT_ONLY, ABSENT})
 
-#: Why the kernel closed the processor's counter, and what opening it costs. The
-#: remedy is never printed without it: a reader who opens the counter should know
-#: they are reopening a published side channel on a machine they may share.
-PLATYPUS_NOTE: Final[str] = say("capability.platypus_note")
-
 
 #: How to open the processor counter for one session, and how to keep it open.
 #: Read-only, and only the energy files: the limits beside them stay shut, so
@@ -238,6 +233,8 @@ def _rapl_interface() -> Interface:
         detail=say(
             "capability.rapl.blocked",
             count=len(unreadable) or len(zones),
+            # Why the kernel closed the counter, never left out of the remedy:
+            # opening it reopens a published side channel on a shared machine.
             why=say("capability.platypus_note"),
         ),
         remedy=_rapl_remedy(),

@@ -107,10 +107,6 @@ FACTORS: Final[dict[str, tuple[float | None, ...]]] = {
 #: The scores the matrix defines, best first.
 SCORE_RANGE: Final[tuple[int, ...]] = (1, 2, 3, 4, 5)
 
-#: The share of the distribution the interval covers, by construction of the
-#: published formula. Named rather than written into prose twice.
-CONFIDENCE: Final[int] = 95
-
 
 @dataclass(frozen=True, slots=True)
 class Scores:
