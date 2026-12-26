@@ -139,6 +139,9 @@ def test_both_reports_render(client: TestClient) -> None:
     assert markdown["report"].startswith("# Cost of running")
     page = client.post("/render", json={"cost_model": A_MODEL, "format": "html"}).json()
     assert page["report"].lstrip().startswith("<!")
+    # The command line's spelling works here too.
+    short = client.post("/render", json={"cost_model": A_MODEL, "format": "md"}).json()
+    assert short["report"] == markdown["report"]
 
 
 def test_the_gate_passes_an_unchanged_model_and_fails_a_moved_one(client: TestClient) -> None:

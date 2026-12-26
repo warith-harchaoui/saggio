@@ -231,8 +231,12 @@ class RenderIn(ModelIn):
     'markdown'
     """
 
-    format: Literal["markdown", "html"] = Field(
-        default="markdown", description="Which report to render."
+    format: Literal["markdown", "md", "html"] = Field(
+        default="markdown",
+        description=(
+            "Which report to render. `md` is accepted for `markdown`, the "
+            "spelling the command line's `--format` uses."
+        ),
     )
 
 
@@ -534,7 +538,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
         with language(request.language):
             document = request.document()
             rendered = (
-                render_markdown(document) if request.format == "markdown" else render_html(document)
+                render_html(document) if request.format == "html" else render_markdown(document)
             )
         return {"format": request.format, "report": rendered}
 
