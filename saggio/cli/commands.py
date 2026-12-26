@@ -37,7 +37,8 @@ import sys
 import textwrap
 import time
 from pathlib import Path
-from typing import Any, Final
+from types import SimpleNamespace
+from typing import Any, Final, TypeAlias
 
 import os_helper as osh
 import yaml
@@ -90,6 +91,11 @@ from ..report.markdown import format_number, not_known, render_markdown
 from ..report.office import OFFICE_FORMATS, render_office
 from ..templates import template_text
 from .exit_codes import DECLINED, INVALID, OK, UNAVAILABLE, USAGE
+
+#: What a handler is given. Click builds a :class:`types.SimpleNamespace`; the
+#: doctests and the tests build an :class:`argparse.Namespace`. Either answers
+#: any attribute, which is all a handler asks of it.
+Arguments: TypeAlias = argparse.Namespace | SimpleNamespace
 
 
 def _emit(payload: Any, *, as_json: bool) -> None:
@@ -164,12 +170,12 @@ def _load(path: str) -> CostModel:
     return CostModel.load(path)
 
 
-def initialise(args: argparse.Namespace) -> int:
+def initialise(args: Arguments) -> int:
     """Write a starter cost model.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``template`` and ``output``.
 
     Returns
@@ -196,12 +202,12 @@ def initialise(args: argparse.Namespace) -> int:
     return OK
 
 
-def check(args: argparse.Namespace) -> int:
+def check(args: Arguments) -> int:
     """Validate a cost model against the schema and the honesty rules.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``model`` and ``json``.
 
     Returns
@@ -321,7 +327,7 @@ def _paragraph(text: str, indent: str = "") -> str:
     )
 
 
-def scopes(args: argparse.Namespace) -> int:
+def scopes(args: Arguments) -> int:
     """Say which line of a greenhouse-gas inventory each of a model's costs goes on.
 
     The command this package was missing for the person who has to file the
@@ -337,7 +343,7 @@ def scopes(args: argparse.Namespace) -> int:
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``model``, ``scenario`` and ``json``.
 
     Returns
@@ -427,7 +433,7 @@ def scopes(args: argparse.Namespace) -> int:
     return OK
 
 
-def next_question(args: argparse.Namespace) -> int:
+def next_question(args: Arguments) -> int:
     """Say which open field would close the most numbers, and what it would close.
 
     The verb this package was missing for the person holding a fresh audit. A
@@ -439,7 +445,7 @@ def next_question(args: argparse.Namespace) -> int:
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``model`` and ``json``.
 
     Returns
@@ -501,12 +507,12 @@ def next_question(args: argparse.Namespace) -> int:
     return OK
 
 
-def render(args: argparse.Namespace) -> int:
+def render(args: Arguments) -> int:
     """Render a cost model as a report.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``model``, ``format``, ``output``, and ``reference_doc``.
 
     Returns
@@ -562,12 +568,12 @@ def render(args: argparse.Namespace) -> int:
     return USAGE
 
 
-def dashboard(args: argparse.Namespace) -> int:
+def dashboard(args: Arguments) -> int:
     """Render several cost models as one dashboard page.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``models`` (one path per model) and ``output``.
 
     Returns
@@ -581,7 +587,7 @@ def dashboard(args: argparse.Namespace) -> int:
     >>> dashboard(argparse.Namespace(models=["/nonexistent.yaml"], output=None))
     2
     """
-    loaded = []
+    loaded: list[CostModel | dict[str, Any]] = []
     for path in args.models:
         try:
             loaded.append(_load(path))
@@ -592,12 +598,12 @@ def dashboard(args: argparse.Namespace) -> int:
     return OK
 
 
-def audit_command(args: argparse.Namespace) -> int:
+def audit_command(args: Arguments) -> int:
     """Build a cost model for a repository or a git URL.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``target`` and the audit options.
 
     Returns
@@ -661,12 +667,12 @@ def audit_command(args: argparse.Namespace) -> int:
     return OK if result.report.ok else INVALID
 
 
-def measure(args: argparse.Namespace) -> int:
+def measure(args: Arguments) -> int:
     """Run a command and report what it cost to run.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``command``, ``directory``, ``timeout``, ``fraction``, and ``json``.
 
     Returns
@@ -811,12 +817,12 @@ def measure(args: argparse.Namespace) -> int:
     return OK
 
 
-def _fold_into(args: argparse.Namespace, result: Any, measurement: Any = None) -> int:
+def _fold_into(args: Arguments, result: Any, measurement: Any = None) -> int:
     """Write a measurement into a model, or say why it was not written.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``into``, ``units`` and ``scenario``.
     result : SliceResult
         What the run produced.
@@ -861,12 +867,12 @@ def _fold_into(args: argparse.Namespace, result: Any, measurement: Any = None) -
     return OK
 
 
-def catalog_read_pcf(args: argparse.Namespace) -> int:
+def catalog_read_pcf(args: Arguments) -> int:
     """Read a vendor's product carbon footprint and draft a row from it.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``document`` and ``json``.
 
     Returns
@@ -915,12 +921,12 @@ def catalog_read_pcf(args: argparse.Namespace) -> int:
     return OK
 
 
-def difference(args: argparse.Namespace) -> int:
+def difference(args: Arguments) -> int:
     """Compare two cost models and apply the drift gate.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``before``, ``after``, ``threshold``, and ``json``.
 
     Returns
@@ -969,12 +975,12 @@ def difference(args: argparse.Namespace) -> int:
     return OK if comparison.passes() else INVALID
 
 
-def catalog_list(args: argparse.Namespace) -> int:
+def catalog_list(args: Arguments) -> int:
     """Print a catalogue's rows.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``kind`` and ``json``.
 
     Returns
@@ -1026,12 +1032,12 @@ def catalog_list(args: argparse.Namespace) -> int:
     return OK
 
 
-def catalog_add(args: argparse.Namespace) -> int:
+def catalog_add(args: Arguments) -> int:
     """Add a row to the user's catalogue overlay.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``kind``, ``key``, ``source_url``, ``retrieved_date``, and ``field``.
 
     Returns
@@ -1123,12 +1129,12 @@ def _footprint_keeps_its_own_source(kind: str, row: dict[str, Any]) -> dict[str,
     return row
 
 
-def catalog_freshness(args: argparse.Namespace) -> int:
+def catalog_freshness(args: Arguments) -> int:
     """Report the catalogue rows nobody has checked lately.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``json`` and ``within``.
 
     Returns
@@ -1188,12 +1194,12 @@ def catalog_freshness(args: argparse.Namespace) -> int:
     return INVALID if stale else OK
 
 
-def _refresh_embodied(args: argparse.Namespace) -> int:
+def _refresh_embodied(args: Arguments) -> int:
     """Re-read the processor footprints, and say what was refused and why.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``column``, ``write`` and ``json``.
 
     Returns
@@ -1265,12 +1271,12 @@ def _refresh_embodied(args: argparse.Namespace) -> int:
     return OK
 
 
-def _check_timezones(args: argparse.Namespace, current: dict[str, Any]) -> int:
+def _check_timezones(args: Arguments, current: dict[str, Any]) -> int:
     """Check the timezone names against IANA and stamp the release they match.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``write`` and ``json``.
     current : dict
         The catalogue as it stands.
@@ -1333,12 +1339,12 @@ def _check_timezones(args: argparse.Namespace, current: dict[str, Any]) -> int:
     return OK
 
 
-def _refresh_losses(args: argparse.Namespace, current: dict[str, Any]) -> int:
+def _refresh_losses(args: Arguments, current: dict[str, Any]) -> int:
     """Re-read the grid-loss column and report, or write it.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``write`` and ``json``.
     current : dict
         The catalogue as it stands.
@@ -1402,12 +1408,12 @@ def _refresh_losses(args: argparse.Namespace, current: dict[str, Any]) -> int:
     return OK
 
 
-def _refresh_prices(args: argparse.Namespace, current: dict[str, Any]) -> int:
+def _refresh_prices(args: Arguments, current: dict[str, Any]) -> int:
     """Re-read the tariff column and report, or write it.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``write`` and ``json``.
     current : dict
         The catalogue as it stands.
@@ -1484,7 +1490,7 @@ def _refresh_prices(args: argparse.Namespace, current: dict[str, Any]) -> int:
     return OK
 
 
-def catalog_refresh(args: argparse.Namespace) -> int:
+def catalog_refresh(args: Arguments) -> int:
     """Re-read a catalogue's numbers from the source it cites.
 
     Read-only by default. A command that rewrites thirty-eight sourced figures
@@ -1494,7 +1500,7 @@ def catalog_refresh(args: argparse.Namespace) -> int:
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``catalog``, ``api_key``, ``year``, ``write`` and ``json``.
 
     Returns
@@ -1606,12 +1612,12 @@ def catalog_refresh(args: argparse.Namespace) -> int:
     return OK
 
 
-def machine(args: argparse.Namespace) -> int:
+def machine(args: Arguments) -> int:
     """Print what this machine is and what the catalogue knows about it.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``json``.
 
     Returns
@@ -1667,7 +1673,7 @@ def machine(args: argparse.Namespace) -> int:
     return OK
 
 
-def power(args: argparse.Namespace) -> int:
+def power(args: Arguments) -> int:
     """Print which energy counters this machine will let this user read.
 
     The question this answers is not "can power be measured here" but "what is
@@ -1680,7 +1686,7 @@ def power(args: argparse.Namespace) -> int:
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``json`` and ``seconds``.
 
     Returns
@@ -1784,12 +1790,12 @@ def _measure_idle(seconds: float) -> dict[str, Any]:
     }
 
 
-def consent(args: argparse.Namespace) -> int:
+def consent(args: Arguments) -> int:
     """Grant or revoke permission to run downloaded code.
 
     Parameters
     ----------
-    args : argparse.Namespace
+    args : Arguments
         With ``decision``.
 
     Returns
