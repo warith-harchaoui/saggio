@@ -752,6 +752,37 @@ validate.market.alone: >-
 
 # --- Ce que les verbes impriment (saggio/cli/commands.py)
 
+cli.help.group: "Mesurer ce que coûte l'exécution d'un code : argent, temps, énergie, carbone, eau et toute dimension que vous enregistrez, par unité de travail, chaque nombre disant jusqu'où s'y fier."
+cli.help.verbose: "Journaliser davantage sur la sortie d'erreur. Répéter pour le détail de débogage."
+cli.help.quiet: "N'écrire sur la sortie d'erreur que les erreurs elles-mêmes."
+cli.help.version: "Afficher la version et quitter."
+cli.help.help_option: "Afficher cette aide et quitter."
+cli.help.usage: "Utilisation :"
+cli.help.heading.options: "Options"
+cli.help.heading.positional: "Arguments positionnels"
+cli.help.heading.commands: "Commandes"
+cli.epilog.exit_codes: "Codes de sortie : {codes}"
+cli.exit_code.0: "tout a fonctionné"
+cli.exit_code.1: "le modèle ou le catalogue a enfreint ses propres règles"
+cli.exit_code.2: "la commande a reçu une demande qu'elle ne sait pas traiter"
+cli.exit_code.3: "le consentement a été refusé pour une chose dont la commande avait besoin"
+cli.exit_code.4: "une dépendance extérieure manque ou a échoué"
+templates.description.minimal: "Une ossature où chaque nombre reste ouvert, pour partir de rien."
+templates.description.annotated: "Un exemple travaillé, avec une vraie chaîne de calcul et une note sur chaque champ."
+cli.epilog.validate: "Statuts, du plus solide au plus faible : {statuses}."
+cli.epilog.scopes: "Le scope dépend de qui exploite la machine, ce que le modèle indique déjà. Aucun chiffre de scope 2 selon le marché n'est produit ici, puisqu'il ne se déduit pas d'une moyenne du réseau : ce qu'il faudrait pour l'obtenir est affiché à la place."
+cli.epilog.next: "Les champs ne sont pas indépendants : une durée mesurée ferme six chiffres par la chaîne de dérivation, une efficacité d'usage de l'eau en ferme un. Cette commande lit `derived_from` à rebours et dit à quoi répondre d'abord, avec les mots que le modèle a déjà écrits pour chaque champ."
+cli.epilog.dashboard: "Les coûts de chaque projet se rapportent à sa propre unité de travail. La page compare donc la solidité des modèles, jamais les coûts d'une ligne à l'autre."
+cli.epilog.audit: "Sans --run, rien n'est exécuté et la durée reste ouverte. Avec --run, une tranche bornée du dépôt s'exécute sur votre machine, avec vos droits, une fois votre accord donné."
+cli.epilog.measure: "Placez la commande après --, par exemple : measure -- python train.py --steps 100"
+cli.epilog.diff: "Un statut qui s'affaiblit, ou une quantité qui disparaît, fait échouer le contrôle quoi qu'aient fait les nombres."
+cli.epilog.counters: "Rien ne s'exécute ici sous un autre utilisateur. Quand un compteur exige les droits d'administration, la commande qui l'ouvrirait est affichée sans être lancée, avec la raison de sa fermeture."
+cli.epilog.consent: "Exécuter un dépôt étudié lance du code tiers sur cette machine, avec vos droits. Il n'y a pas de bac à sable."
+cli.epilog.catalog_add: "Aucune ligne n'entre sans une source et une date. C'est la règle qui garde aux catalogues leur crédit."
+cli.epilog.read_pcf: "Elle lit, montre son raisonnement et s'arrête. Rien n'est écrit : une ligne de catalogue est une affirmation, et c'est à qui l'avance de la défendre."
+cli.help.heading_end: " :"
+cli.help.separator: " ; "
+cli.epilog.template: "{name} : {description}"
 model.not_found: >-
   Aucun modèle de coût à {path}, ou le fichier est vide. Écrivez-en un avec
   `saggio init -o {path}`, puis remplissez ses TODO.

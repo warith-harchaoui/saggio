@@ -14,6 +14,15 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### A French help page is French down to its frame
+
+`saggio --language fr … --help` printed French sentences inside an English
+frame: "Usage:", "Options", "Show this message and exit.", the exit codes, the
+template descriptions and a dozen closing notes. Click looks up its own words
+through gettext. saggio ships no translation for them. The frame now comes from
+the message catalogue like everything else, with the French colon and semicolon
+spacing.
+
 ### A first run says what to do next, once, in its own language
 
 `saggio init -o FILE` now prints the command that checks the model it wrote.

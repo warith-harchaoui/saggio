@@ -66,7 +66,7 @@ from ..i18n import DEFAULT_LANGUAGE, language, say
 from ..i18n import languages as LANGUAGES_FROM_FILES
 from ..model.taxonomy import STATUS_ORDER
 from ..report.office import DEFAULT_AUTHOR, OFFICE_FORMATS
-from ..templates import DEFAULT_TEMPLATE, TEMPLATES, template_names
+from ..templates import DEFAULT_TEMPLATE, template_names
 from . import commands
 from .exit_codes import MEANINGS, OK, USAGE
 
@@ -97,9 +97,97 @@ _HANDLERS: Final[dict[str, Callable[[SimpleNamespace], int]]] = {
     "catalog read-pcf": commands.catalog_read_pcf,
 }
 
-_EPILOG: Final[str] = "Exit codes: " + "; ".join(
-    f"{code} {meaning.lower().rstrip('.')}" for code, meaning in MEANINGS.items()
-)
+
+def _exit_codes_epilog() -> str:
+    """Return the exit codes, in the language in force.
+
+    A function rather than a module constant, for the reason :func:`build_cli`
+    is one: a string built at import is a string in English.
+
+    Examples
+    --------
+    >>> _exit_codes_epilog().startswith("Exit codes: 0 ")
+    True
+    """
+    return say(
+        "cli.epilog.exit_codes",
+        codes=say("cli.help.separator").join(
+            f"{code} {say(f'cli.exit_code.{code}')}" for code in MEANINGS
+        ),
+    )
+
+
+#: Click's own headings, keyed by the English it prints, each with the message
+#: that says it in the language in force.
+_HEADINGS: Final[dict[str, str]] = {
+    "Options": "cli.help.heading.options",
+    "Positional arguments": "cli.help.heading.positional",
+    "Commands": "cli.help.heading.commands",
+}
+
+
+class _Formatter(click.HelpFormatter):
+    """Click's help formatter, saying its own words in the language in force.
+
+    Click takes "Usage:", "Options" and its other headings from ``gettext``,
+    which this package does not install, so under ``--language fr`` every
+    sentence of a help page was French except the frame around them.
+
+    Examples
+    --------
+    >>> formatter = _Formatter()
+    >>> formatter.write_usage("saggio", "[OPTIONS]")
+    >>> formatter.getvalue().startswith("Usage: saggio")
+    True
+    """
+
+    def write_usage(self, prog: str, args: str = "", prefix: str | None = None) -> None:
+        """Write the usage line under the translated prefix."""
+        super().write_usage(prog, args, say("cli.help.usage") + " " if prefix is None else prefix)
+
+    def section(self, name: str) -> Any:
+        """Open a section under the translated heading."""
+        return super().section(say(_HEADINGS[name]) if name in _HEADINGS else name)
+
+    def write_heading(self, heading: str) -> None:
+        """Write a heading with the colon the language puts after it."""
+        self.write(f"{'':>{self.current_indent}}{heading}{say('cli.help.heading_end')}\n")
+
+
+class _Context(click.Context):
+    """A context whose help pages use :class:`_Formatter`."""
+
+    formatter_class = _Formatter
+
+
+class _Command(click.Command):
+    """A verb whose help page is framed in the language in force."""
+
+    context_class = _Context
+
+    def get_help_option(self, ctx: click.Context) -> click.Option | None:
+        """Return ``--help`` with its own line translated."""
+        option = super().get_help_option(ctx)
+        if option is not None:
+            option.help = say("cli.help.help_option")
+        return option
+
+
+class _Group(click.Group):
+    """A group of verbs framed like :class:`_Command`, and its subgroups too."""
+
+    context_class = _Context
+    command_class = _Command
+
+    def get_help_option(self, ctx: click.Context) -> click.Option | None:
+        """Return ``--help`` with its own line translated."""
+        option = super().get_help_option(ctx)
+        if option is not None:
+            option.help = say("cli.help.help_option")
+        return option
+
+
+_Group.group_class = _Group
 
 #: Where a deployment states the language once, so a container does not repeat
 #: it on every verb.
@@ -178,7 +266,7 @@ def _verb(name: str) -> Callable[..., int]:
     return callback
 
 
-class VerbGroup(click.Group):
+class VerbGroup(_Group):
     """The root group, listing its verbs in the order they were declared.
 
     One departure from click's defaults, and it is the only one needed. Click
@@ -245,12 +333,8 @@ def build_cli() -> VerbGroup:
     @click.group(
         cls=VerbGroup,
         name=PROGRAM,
-        help=(
-            "Measure what it costs to run code: money, time, energy, carbon, water, "
-            "and any dimension you register, per unit of work, with every number "
-            "saying how far it can be trusted."
-        ),
-        epilog=_EPILOG,
+        help=say("cli.help.group"),
+        epilog=_exit_codes_epilog(),
         # Click prints help and exits 0 for a bare invocation; this surface answers
         # 2, because being asked for nothing is being asked for something it cannot
         # do. `main` prints the help itself for that case.
@@ -265,18 +349,19 @@ def build_cli() -> VerbGroup:
         # with that answer beside it in the module's own docstring, which a contract
         # test checks. Click's default would have said "saggio, version 1.5.0".
         message="%(prog)s %(version)s",
+        help=say("cli.help.version"),
     )
     @click.option(
         "-v",
         "--verbose",
         count=True,
-        help="Log more on standard error. Repeat for debug output.",
+        help=say("cli.help.verbose"),
     )
     @click.option(
         "-q",
         "--quiet",
         is_flag=True,
-        help="Say nothing on standard error but errors themselves.",
+        help=say("cli.help.quiet"),
     )
     @click.option(
         "--language",
@@ -294,7 +379,14 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="init",
         help=say("cli.help.init.summary"),
-        epilog="; ".join(f"{name}: {TEMPLATES[name]}" for name in template_names()),
+        epilog=say("cli.help.separator").join(
+            say(
+                "cli.epilog.template",
+                name=name,
+                description=say(f"templates.description.{name}").rstrip("."),
+            )
+            for name in template_names()
+        ),
     )
     @click.option(
         "--template",
@@ -311,7 +403,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="validate",
         help=say("cli.help.validate.summary"),
-        epilog=f"Statuses, strongest to weakest: {', '.join(STATUS_ORDER)}.",
+        epilog=say("cli.epilog.validate", statuses=", ".join(STATUS_ORDER)),
     )
     @click.argument("model", help=say("cli.help.validate.model"))
     @click.option("--json", "json", is_flag=True, help=say("cli.help.validate.json"))
@@ -322,12 +414,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="scopes",
         help=say("cli.help.scopes.summary"),
-        epilog=(
-            "The scope turns on who operates the machine, which the model already "
-            "states. A market-based scope 2 figure is never produced here: it "
-            "cannot be derived from a grid average, so what it would take is "
-            "printed instead."
-        ),
+        epilog=say("cli.epilog.scopes"),
     )
     @click.argument("model", help=say("cli.help.scopes.model"))
     @click.option("--scenario", default=None, help=say("cli.help.scopes.scenario"))
@@ -339,12 +426,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="next",
         help=say("cli.help.next.summary"),
-        epilog=(
-            "The fields are not independent: a measured runtime closes six figures "
-            "through the derivation chain and a water usage effectiveness closes "
-            "one. This reads `derived_from` backwards and says which to answer "
-            "first, in the words the model already wrote for each field."
-        ),
+        epilog=say("cli.epilog.next"),
     )
     @click.argument("model", help=say("cli.help.next.model"))
     @click.option("--json", "json", is_flag=True, help=say("cli.help.next.json"))
@@ -382,10 +464,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="dashboard",
         help=say("cli.help.dashboard.summary"),
-        epilog=(
-            "Each project's costs are per its own unit of work, so the page "
-            "compares how well founded the models are, never the costs across rows."
-        ),
+        epilog=say("cli.epilog.dashboard"),
     )
     @click.argument("models", nargs=-1, required=True, help=say("cli.help.dashboard.models"))
     @click.option("-o", "--output", default=None, help=say("cli.help.dashboard.o"))
@@ -396,11 +475,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="audit",
         help=say("cli.help.audit.summary"),
-        epilog=(
-            "Without --run, nothing is executed and the runtime stays open. With "
-            "--run, a capped slice of the repository is executed on your machine, "
-            "with your permissions, after you have agreed to it once."
-        ),
+        epilog=say("cli.epilog.audit"),
     )
     @click.argument("target", help=say("cli.help.audit.target"))
     @click.option("-o", "--output", default=None, help=say("cli.help.audit.o"))
@@ -453,7 +528,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="measure",
         help=say("cli.help.measure.summary"),
-        epilog="Put the command after --, for example: measure -- python train.py --steps 100",
+        epilog=say("cli.epilog.measure"),
         # The command being measured carries its own flags, and they are not this
         # one's to interpret: `measure -- python train.py --steps 100` must hand
         # `--steps` to the script. Under argparse this was REMAINDER, which handed
@@ -503,10 +578,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="diff",
         help=say("cli.help.diff.summary"),
-        epilog=(
-            "A status that weakened, or a quantity that disappeared, fails the gate "
-            "whatever the numbers did."
-        ),
+        epilog=say("cli.epilog.diff"),
     )
     @click.argument("before", help=say("cli.help.diff.before"))
     @click.argument("after", help=say("cli.help.diff.after"))
@@ -525,11 +597,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="machine",
         help=say("cli.help.machine.summary"),
-        epilog=(
-            "Nothing here is run as another user. Where a counter needs "
-            "administrator rights, the command that would open it is printed "
-            "and not executed, together with the reason it is shut."
-        ),
+        epilog=say("cli.epilog.counters"),
     )
     @click.option("--json", "json", is_flag=True, help=say("cli.help.machine.json"))
     @_language_option
@@ -539,11 +607,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="power",
         help=say("cli.help.power.summary"),
-        epilog=(
-            "Nothing here is run as another user. Where a counter needs "
-            "administrator rights, the command that would open it is printed "
-            "and not executed, together with the reason it is shut."
-        ),
+        epilog=say("cli.epilog.counters"),
     )
     @click.option("--json", "json", is_flag=True, help=say("cli.help.power.json"))
     @click.option(
@@ -556,10 +620,7 @@ def build_cli() -> VerbGroup:
     @cli.command(
         name="consent",
         help=say("cli.help.consent.summary"),
-        epilog=(
-            "Running a repository under study executes third-party code on this "
-            "machine, with your permissions. There is no sandbox."
-        ),
+        epilog=say("cli.epilog.consent"),
     )
     @click.argument("decision", type=click.Choice(["grant", "revoke"]))
     @click.option("--path", default=None, help=say("cli.help.consent.path"))
@@ -602,10 +663,7 @@ def build_cli() -> VerbGroup:
     @catalog_group.command(
         name="add",
         help=say("cli.help.add.summary"),
-        epilog=(
-            "A row cannot be added without a source and a date. That is the rule "
-            "that keeps the catalogues worth trusting."
-        ),
+        epilog=say("cli.epilog.catalog_add"),
     )
     @click.argument("kind", type=click.Choice(_KINDS))
     @click.argument("key", help=say("cli.help.catalog.add.key"))
@@ -626,11 +684,7 @@ def build_cli() -> VerbGroup:
     @catalog_group.command(
         name="read-pcf",
         help=say("cli.help.read_pcf.summary"),
-        epilog=(
-            "It reads, shows its working, and stops. Nothing is written: a "
-            "catalogue row is a claim somebody makes, and the person making it "
-            "is the person who can defend it."
-        ),
+        epilog=say("cli.epilog.read_pcf"),
     )
     @click.argument("document", help=say("cli.help.catalog.read-pcf.document"))
     @click.option("--json", "json", is_flag=True, help=say("cli.help.catalog.read-pcf.json"))

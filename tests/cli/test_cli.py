@@ -185,6 +185,19 @@ def test_the_help_lists_the_exit_codes(capsys) -> None:
     assert "Exit codes:" in out
 
 
+@pytest.mark.parametrize("verb", [[], ["validate"], ["init"], ["catalog"], ["catalog", "refresh"]])
+def test_a_french_help_page_is_french_down_to_its_frame(verb: list[str], capsys) -> None:
+    # Click says "Usage:", "Options" and "Show this message and exit." through
+    # gettext, which this package does not install, so the frame of every page
+    # stayed English around French sentences.
+    code, out, _ = run(["--language", "fr", *verb, "--help"], capsys)
+    assert code == OK
+    assert out.startswith("Utilisation : saggio")
+    for english in ("Usage:", "Show this message", "Exit codes", "Positional arguments"):
+        assert english not in out, english
+    assert "Options :" in out
+
+
 def test_the_version_is_the_packages(capsys) -> None:
     # `main` returns the code; only `run` exits with it. Under argparse this had
     # to be written as `pytest.raises(SystemExit)`, because argparse's version

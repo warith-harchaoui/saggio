@@ -857,6 +857,8 @@ SAME_IN_BOTH: frozenset[str] = frozenset(
         "figure.domains.total",
         # "source" is the same word in French.
         "report.link.source",
+        # "Options" is the same word in French, as a help page's heading.
+        "cli.help.heading.options",
         # Four of the thirty-eight countries, and only four: Singapore is
         # Singapour and Israel is Israël, so a fifth identical entry here would
         # mean somebody pasted the English column rather than translating it.

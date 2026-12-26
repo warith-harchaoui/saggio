@@ -691,6 +691,37 @@ validate.market.alone: >-
 
 # --- What the verbs print (saggio/cli/commands.py)
 
+cli.help.group: "Measure what it costs to run code: money, time, energy, carbon, water, and any dimension you register, per unit of work, with every number saying how far it can be trusted."
+cli.help.verbose: "Log more on standard error. Repeat for debug output."
+cli.help.quiet: "Say nothing on standard error but errors themselves."
+cli.help.version: "Show the version and exit."
+cli.help.help_option: "Show this message and exit."
+cli.help.usage: "Usage:"
+cli.help.heading.options: "Options"
+cli.help.heading.positional: "Positional arguments"
+cli.help.heading.commands: "Commands"
+cli.epilog.exit_codes: "Exit codes: {codes}"
+cli.exit_code.0: "everything worked"
+cli.exit_code.1: "the model or catalogue failed its own rules"
+cli.exit_code.2: "the command was asked for something it cannot do"
+cli.exit_code.3: "consent was declined for something the command needed"
+cli.exit_code.4: "an external dependency is missing or failed"
+templates.description.minimal: "A scaffold with every number left open, for starting from nothing."
+templates.description.annotated: "A worked example with a real arithmetic chain and notes on every field."
+cli.epilog.validate: "Statuses, strongest to weakest: {statuses}."
+cli.epilog.scopes: "The scope turns on who operates the machine, which the model already states. A market-based scope 2 figure is never produced here: it cannot be derived from a grid average, so what it would take is printed instead."
+cli.epilog.next: "The fields are not independent: a measured runtime closes six figures through the derivation chain and a water usage effectiveness closes one. This reads `derived_from` backwards and says which to answer first, in the words the model already wrote for each field."
+cli.epilog.dashboard: "Each project's costs are per its own unit of work, so the page compares how well founded the models are, never the costs across rows."
+cli.epilog.audit: "Without --run, nothing is executed and the runtime stays open. With --run, a capped slice of the repository is executed on your machine, with your permissions, after you have agreed to it once."
+cli.epilog.diff: "A status that weakened, or a quantity that disappeared, fails the gate whatever the numbers did."
+cli.epilog.counters: "Nothing here is run as another user. Where a counter needs administrator rights, the command that would open it is printed and not executed, together with the reason it is shut."
+cli.epilog.consent: "Running a repository under study executes third-party code on this machine, with your permissions. There is no sandbox."
+cli.epilog.catalog_add: "A row cannot be added without a source and a date. That is the rule that keeps the catalogues worth trusting."
+cli.epilog.read_pcf: "It reads, shows its working, and stops. Nothing is written: a catalogue row is a claim somebody makes, and the person making it is the person who can defend it."
+cli.epilog.measure: "Put the command after --, for example: measure -- python train.py --steps 100"
+cli.help.heading_end: ":"
+cli.help.separator: "; "
+cli.epilog.template: "{name}: {description}"
 model.not_found: >-
   No cost model at {path}, or the file is empty. Write one with
   `saggio init -o {path}`, then fill in its TODOs.

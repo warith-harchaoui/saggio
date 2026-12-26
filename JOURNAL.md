@@ -16,6 +16,15 @@ endroit-là.
 
 ## Non publié
 
+### Une aide en français l'est jusqu'à son cadre
+
+`saggio --language fr … --help` affichait des phrases françaises dans un cadre
+anglais : « Usage: », « Options », « Show this message and exit. », les codes
+de sortie, les descriptions des modèles de départ et une douzaine de notes de
+fin. click cherche ses propres mots dans gettext. saggio ne lui fournit aucune
+traduction. Le cadre vient désormais du catalogue de messages comme tout le
+reste, avec l'espace française avant le deux-points et le point-virgule.
+
 ### Un premier usage dit quoi faire ensuite, une fois, dans sa langue
 
 `saggio init -o FICHIER` affiche désormais la commande qui vérifie le modèle
