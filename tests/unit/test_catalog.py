@@ -508,3 +508,13 @@ def test_a_caller_changing_its_catalogue_does_not_change_the_next_one() -> None:
     first.rows("countries")["FR"]["carbon_gco2e_per_kwh"] = -1.0
     first.data["countries"].clear()
     assert Catalog.bundled("grid").rows("countries")["FR"]["carbon_gco2e_per_kwh"] > 0
+
+
+def test_a_test_never_reads_the_developers_own_overlay() -> None:
+    import platformdirs
+
+    # The autouse fixture in conftest.py: the real per-user directory would
+    # hold whatever the developer once added with `saggio catalog add`.
+    real = Path.home()
+    assert real not in overlay_directory().parents
+    assert not Path(platformdirs.user_config_dir("saggio")).exists()

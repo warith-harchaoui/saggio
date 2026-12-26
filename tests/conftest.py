@@ -18,6 +18,24 @@ import pytest
 from saggio.model import CostModel
 
 
+@pytest.fixture(autouse=True)
+def _no_personal_config(tmp_path_factory: pytest.TempPathFactory, monkeypatch) -> None:
+    """Point the per-user config directory at an empty one, for every test.
+
+    The docstring above promised it and only the tests that asked for
+    ``overlay`` got it: ten calls to ``Catalog.load`` without an overlay read
+    the developer's own ``saggio catalog add`` rows, and a run's consent was
+    looked up in the developer's real file. A test that patches the directory
+    itself still wins, being applied after this.
+    """
+    import platformdirs
+
+    home = tmp_path_factory.mktemp("config")
+    monkeypatch.setattr(
+        platformdirs, "user_config_dir", lambda name=None, *args, **kwargs: str(home / (name or ""))
+    )
+
+
 @pytest.fixture
 def overlay(tmp_path: Path) -> Path:
     """An empty catalogue overlay, so a developer's own rows never change a result."""
