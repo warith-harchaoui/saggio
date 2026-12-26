@@ -376,6 +376,22 @@ def test_a_row_near_the_end_of_its_window_is_named_with_the_days_left() -> None:
     assert all(left == 2 for _, left in report["country"])
 
 
+def test_a_column_good_for_a_year_does_not_shorten_its_row_to_a_month() -> None:
+    from datetime import date
+
+    from saggio.catalog.registry import days_left
+
+    # The grid's water comes from a 2020 paper re-read yearly, its carbon from
+    # Ember monthly. Two months after the water was read, the row has as long
+    # as its carbon has left, not a month less than nothing.
+    row = {
+        "carbon_intensity_g_per_kwh": 50.0,
+        "carbon_retrieved_date": "2027-02-20",
+        "water_retrieved_date": "2026-12-20",
+    }
+    assert days_left(row, "country", today=date(2027, 2, 25)) == 26
+
+
 def test_an_already_stale_row_is_not_also_reported_as_expiring() -> None:
     from datetime import date
 

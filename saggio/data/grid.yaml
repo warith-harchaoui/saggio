@@ -69,7 +69,7 @@ countries:
     name: "Australia"
     carbon_gco2e_per_kwh: 518.0
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 4.73
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -77,18 +77,18 @@ countries:
     water_source_row: "Australia, 1.249 gal/kWh"
     price_usd_per_kwh: 0.259
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Australia/Sydney", "Australia/Melbourne", "Australia/Brisbane", "Australia/Perth", "Australia/Adelaide"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "AT"
     name: "Austria"
     in_european_union: true
     carbon_gco2e_per_kwh: 116.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 5.72
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -96,18 +96,18 @@ countries:
     water_source_row: "Austria, 1.512 gal/kWh"
     price_usd_per_kwh: 0.356
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Vienna"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "BE"
     name: "Belgium"
     in_european_union: true
     carbon_gco2e_per_kwh: 151.3
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 2.62
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -115,17 +115,17 @@ countries:
     water_source_row: "Belgium, 0.692 gal/kWh"
     price_usd_per_kwh: 0.409
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Brussels"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "BR"
     name: "Brazil"
     carbon_gco2e_per_kwh: 109.2
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 18.60
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -133,17 +133,17 @@ countries:
     water_source_row: "Brazil, 4.914 gal/kWh"
     price_usd_per_kwh: 0.166
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["America/Sao_Paulo", "America/Bahia", "America/Manaus"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "CA"
     name: "Canada"
     carbon_gco2e_per_kwh: 191.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 8.17
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -151,17 +151,17 @@ countries:
     water_source_row: "Canada, 2.157 gal/kWh"
     price_usd_per_kwh: 0.123
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["America/Toronto", "America/Vancouver", "America/Montreal", "America/Edmonton", "America/Winnipeg", "America/Halifax"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "CH"
     name: "Switzerland"
     carbon_gco2e_per_kwh: 39.0
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 5.66
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -169,17 +169,17 @@ countries:
     water_source_row: "Switzerland, 1.496 gal/kWh"
     price_usd_per_kwh: 0.367
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Zurich"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "CL"
     name: "Chile"
     carbon_gco2e_per_kwh: 290.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 10.52
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -187,17 +187,17 @@ countries:
     water_source_row: "Chile, 2.780 gal/kWh"
     price_usd_per_kwh: 0.231
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["America/Santiago"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "CN"
     name: "China"
     carbon_gco2e_per_kwh: 528.3
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 6.01
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -205,18 +205,18 @@ countries:
     water_source_row: "China, 1.587 gal/kWh"
     price_usd_per_kwh: 0.076
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Shanghai", "Asia/Chongqing", "Asia/Urumqi"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "CZ"
     name: "Czechia"
     in_european_union: true
     carbon_gco2e_per_kwh: 400.8
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.21
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -224,18 +224,18 @@ countries:
     water_source_row: "Czech Republic, 0.849 gal/kWh"
     price_usd_per_kwh: 0.35
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Prague"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "DE"
     name: "Germany"
     in_european_union: true
     carbon_gco2e_per_kwh: 334.1
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 1.95
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -243,18 +243,18 @@ countries:
     water_source_row: "Germany, 0.514 gal/kWh"
     price_usd_per_kwh: 0.409
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Berlin"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "DK"
     name: "Denmark"
     in_european_union: true
     carbon_gco2e_per_kwh: 112.0
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.19
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -262,32 +262,32 @@ countries:
     water_source_row: "Denmark, 0.844 gal/kWh"
     price_usd_per_kwh: 0.352
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Copenhagen"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "EG"
     name: "Egypt"
     carbon_gco2e_per_kwh: 558.9
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.023
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Africa/Cairo"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "ES"
     name: "Spain"
     in_european_union: true
     carbon_gco2e_per_kwh: 154.1
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 6.21
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -295,18 +295,18 @@ countries:
     water_source_row: "Spain, 1.640 gal/kWh"
     price_usd_per_kwh: 0.259
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Madrid", "Atlantic/Canary"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "FI"
     name: "Finland"
     in_european_union: true
     carbon_gco2e_per_kwh: 58.8
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 4.53
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -314,18 +314,18 @@ countries:
     water_source_row: "Finland, 1.196 gal/kWh"
     price_usd_per_kwh: 0.177
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Helsinki"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "FR"
     name: "France"
     in_european_union: true
     carbon_gco2e_per_kwh: 41.2
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.67
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -333,17 +333,17 @@ countries:
     water_source_row: "France, 0.970 gal/kWh"
     price_usd_per_kwh: 0.276
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Paris"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "GB"
     name: "United Kingdom"
     carbon_gco2e_per_kwh: 218.0
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 2.33
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -351,18 +351,18 @@ countries:
     water_source_row: "Great Britain, 0.615 gal/kWh"
     price_usd_per_kwh: 0.405
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/London"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "IE"
     name: "Ireland"
     in_european_union: true
     carbon_gco2e_per_kwh: 261.4
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 1.48
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -370,31 +370,31 @@ countries:
     water_source_row: "Ireland, 0.390 gal/kWh"
     price_usd_per_kwh: 0.453
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Dublin"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "IL"
     name: "Israel"
     carbon_gco2e_per_kwh: 492.9
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.188
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Jerusalem"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "IN"
     name: "India"
     carbon_gco2e_per_kwh: 665.7
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.44
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -402,18 +402,18 @@ countries:
     water_source_row: "India, 0.908 gal/kWh"
     price_usd_per_kwh: 0.076
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Kolkata", "Asia/Calcutta"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "IT"
     name: "Italy"
     in_european_union: true
     carbon_gco2e_per_kwh: 284.9
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 4.84
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -421,17 +421,17 @@ countries:
     water_source_row: "Italy, 1.278 gal/kWh"
     price_usd_per_kwh: 0.415
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Rome"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "JP"
     name: "Japan"
     carbon_gco2e_per_kwh: 473.7
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 2.31
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -439,17 +439,17 @@ countries:
     water_source_row: "Japan, 0.609 gal/kWh"
     price_usd_per_kwh: 0.227
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Tokyo"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "KR"
     name: "South Korea"
     carbon_gco2e_per_kwh: 417.7
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 1.89
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -457,17 +457,17 @@ countries:
     water_source_row: "South Korea, 0.499 gal/kWh"
     price_usd_per_kwh: 0.126
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Seoul"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "MX"
     name: "Mexico"
     carbon_gco2e_per_kwh: 481.4
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 5.30
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -475,18 +475,18 @@ countries:
     water_source_row: "Mexico, 1.401 gal/kWh"
     price_usd_per_kwh: 0.11
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["America/Mexico_City", "America/Tijuana", "America/Monterrey"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "NL"
     name: "Netherlands"
     in_european_union: true
     carbon_gco2e_per_kwh: 253.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.43
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -494,17 +494,17 @@ countries:
     water_source_row: "Netherlands, 0.907 gal/kWh"
     price_usd_per_kwh: 0.287
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Amsterdam"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "NO"
     name: "Norway"
     carbon_gco2e_per_kwh: 28.1
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 6.66
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -512,18 +512,18 @@ countries:
     water_source_row: "Norway, 1.760 gal/kWh"
     price_usd_per_kwh: 0.169
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Oslo"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "PL"
     name: "Poland"
     in_european_union: true
     carbon_gco2e_per_kwh: 590.8
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 2.51
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -531,18 +531,18 @@ countries:
     water_source_row: "Poland, 0.664 gal/kWh"
     price_usd_per_kwh: 0.236
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Warsaw"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "PT"
     name: "Portugal"
     in_european_union: true
     carbon_gco2e_per_kwh: 127.8
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 9.59
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -550,18 +550,18 @@ countries:
     water_source_row: "Portugal, 2.534 gal/kWh"
     price_usd_per_kwh: 0.24
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Lisbon"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "RO"
     name: "Romania"
     in_european_union: true
     carbon_gco2e_per_kwh: 259.2
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 7.36
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -569,32 +569,32 @@ countries:
     water_source_row: "Romania, 1.943 gal/kWh"
     price_usd_per_kwh: 0.233
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Bucharest"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "SA"
     name: "Saudi Arabia"
     carbon_gco2e_per_kwh: 675.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.052
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Riyadh"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "SE"
     name: "Sweden"
     in_european_union: true
     carbon_gco2e_per_kwh: 35.6
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 6.03
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -602,32 +602,32 @@ countries:
     water_source_row: "Sweden, 1.593 gal/kWh"
     price_usd_per_kwh: 0.247
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Stockholm"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "SG"
     name: "Singapore"
     carbon_gco2e_per_kwh: 497.0
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.236
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Singapore"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "SK"
     name: "Slovakia"
     in_european_union: true
     carbon_gco2e_per_kwh: 95.3
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 5.79
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -635,17 +635,17 @@ countries:
     water_source_row: "Slovakia, 1.531 gal/kWh"
     price_usd_per_kwh: 0.216
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Bratislava"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "TR"
     name: "Turkey"
     carbon_gco2e_per_kwh: 475.8
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 4.92
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -653,17 +653,17 @@ countries:
     water_source_row: "Turkey, 1.300 gal/kWh"
     price_usd_per_kwh: 0.067
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Istanbul"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "UA"
     name: "Ukraine"
     carbon_gco2e_per_kwh: 250.5
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2022
     water_l_per_kwh: 2.13
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -671,31 +671,31 @@ countries:
     water_source_row: "Ukraine, 0.563 gal/kWh"
     price_usd_per_kwh: 0.085
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Kyiv", "Europe/Kiev"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "AE"
     name: "United Arab Emirates"
     carbon_gco2e_per_kwh: 469.7
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.08
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Asia/Dubai"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "US"
     name: "United States"
     carbon_gco2e_per_kwh: 384.4
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.13
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -703,31 +703,31 @@ countries:
     water_source_row: "United States, 0.827 gal/kWh"
     price_usd_per_kwh: 0.19
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Phoenix", "America/Anchorage", "Pacific/Honolulu"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "ZA"
     name: "South Africa"
     carbon_gco2e_per_kwh: 698.9
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     price_usd_per_kwh: 0.215
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Africa/Johannesburg"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"
   - key: "RU"
     name: "Russia"
     carbon_gco2e_per_kwh: 446.9
     carbon_source_url: "https://ember-energy.org/data/yearly-electricity-data/"
-    carbon_retrieved_date: "2026-12-14"
+    carbon_retrieved_date: "2026-12-26"
     carbon_data_year: 2025
     water_l_per_kwh: 3.46
     water_source_url: "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity"
@@ -735,9 +735,9 @@ countries:
     water_source_row: "Russia, 0.914 gal/kWh"
     price_usd_per_kwh: 0.07
     price_source_url: "https://www.globalpetrolprices.com/electricity_prices/"
-    price_retrieved_date: "2026-12-14"
+    price_retrieved_date: "2026-12-26"
     price_collected: "Q3 2026"
     timezones: ["Europe/Moscow", "Asia/Novosibirsk", "Asia/Yekaterinburg"]
     timezones_source_url: "https://data.iana.org/time-zones/tzdb/zone1970.tab"
-    timezones_retrieved_date: "2026-12-14"
+    timezones_retrieved_date: "2026-12-26"
     timezones_tzdb_version: "2026f"

@@ -351,6 +351,52 @@ def is_stale(row: dict[str, Any], kind: str, *, today: date | None = None) -> bo
     return any(age > allowed for age, allowed in dated if age is not None)
 
 
+def days_left(row: dict[str, Any], kind: str, *, today: date | None = None) -> int | None:
+    """Return how many days a catalogue row has before its first column goes stale.
+
+    Each dated column counts against its own window, as in :func:`is_stale`.
+    Taking the oldest date against the row's window announced every grid row as
+    expiring once its water, good for a year, was older than a month, while the
+    gate itself rightly kept the row fresh.
+
+    Parameters
+    ----------
+    row : dict
+        The catalogue row.
+    kind : str
+        A row kind such as ``gpu`` or ``country``.
+    today : datetime.date or None, optional
+        The day to measure from.
+
+    Returns
+    -------
+    int or None
+        Days left, negative once a column is stale; ``None`` when the row has no
+        date or a date that cannot be read or lies in the future.
+
+    Examples
+    --------
+    >>> row = {"carbon_retrieved_date": "2026-12-26", "water_retrieved_date": "2026-11-01"}
+    >>> days_left(row, "country", today=date(2027, 1, 6))
+    20
+    >>> days_left({"tdp_w": 1}, "gpu") is None
+    True
+    """
+    limit = stale_after_days(kind)
+    dated: list[tuple[int | None, int]] = []
+    for name, value in row.items():
+        if name == "retrieved_date":
+            dated.append((days_since(value, today=today), limit))
+        elif name.endswith("_retrieved_date"):
+            column = name[: -len("_retrieved_date")]
+            dated.append(
+                (days_since(value, today=today), COLUMN_STALE_AFTER_DAYS.get(column, limit))
+            )
+    if not dated or any(age is None or age < 0 for age, _ in dated):
+        return None
+    return min(allowed - age for age, allowed in dated if age is not None)
+
+
 def country_name(key: str, row: dict[str, Any] | None = None) -> str:
     """Return what a country is called, in the language in force.
 
@@ -814,23 +860,14 @@ def expiring_report(
     """
     soon: dict[str, list[tuple[str, int]]] = {}
     for kind, (catalog_name, section) in SECTION_OF_KIND.items():
-        limit = STALE_AFTER_DAYS.get(kind, DEFAULT_STALE_AFTER_DAYS)
         catalog = Catalog.load(catalog_name, overlay=overlay)
         rows: list[tuple[str, int]] = []
         for key, row in catalog.rows(section).items():
             if row.get("source_url") == INTERNAL_DEFAULT_SOURCE:
                 continue
-            ages = [
-                days_since(value, today=today)
-                for name, value in row.items()
-                if name == "retrieved_date" or name.endswith("_retrieved_date")
-            ]
-            if not ages or any(value is None or value < 0 for value in ages):
+            left = days_left(row, kind, today=today)
+            if left is None or left < 0:
                 continue
-            age = max(value for value in ages if value is not None)
-            if age > limit:
-                continue
-            left = limit - age
             if left <= within:
                 rows.append((key, left))
         if rows:
