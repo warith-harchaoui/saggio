@@ -35,8 +35,10 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from functools import lru_cache
 from importlib import resources
 from pathlib import Path
 from typing import Any, Final
@@ -172,6 +174,42 @@ def _read_yaml(path: Path) -> dict[str, Any]:
         osh.warning(f"Ignoring unreadable catalogue {path}: {exc}")
         return {}
     return parsed if isinstance(parsed, dict) else {}
+
+
+#: The C parser where PyYAML was built with it, the pure-Python one otherwise.
+#: Same safe subset of YAML either way; the C one reads the catalogues about
+#: fifteen times faster.
+_YAML_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+@lru_cache(maxsize=16)
+def _parsed(text: str) -> Any:
+    """Return a catalogue's text parsed, once per distinct text.
+
+    Keyed by the text rather than the name, so a catalogue rewritten by a
+    refresh is parsed again instead of served from before. Callers get a deep
+    copy from :func:`_bundled_rows`, never this object.
+
+    Examples
+    --------
+    >>> _parsed("countries: []")
+    {'countries': []}
+    """
+    return yaml.load(text, Loader=_YAML_LOADER)  # noqa: S506 - a safe loader.
+
+
+def _bundled_rows(name: str) -> dict[str, Any]:
+    """Return a bundled catalogue parsed, as a copy the caller may change.
+
+    Every freshness report loaded the hardware and grid catalogues afresh, and
+    parsing them in pure Python took most of a second each time.
+
+    Examples
+    --------
+    >>> "countries" in _bundled_rows("grid")
+    True
+    """
+    return copy.deepcopy(_parsed(_bundled_text(name)) or {})
 
 
 def _bundled_text(name: str) -> str:
@@ -553,7 +591,7 @@ class Catalog:
         if name not in BUNDLED_CATALOGS:
             known = ", ".join(BUNDLED_CATALOGS)
             raise ValueError(f"Unknown catalogue {name!r}. Known catalogues: {known}.")
-        bundled = yaml.safe_load(_bundled_text(name)) or {}
+        bundled = _bundled_rows(name)
         folder = overlay if overlay is not None else overlay_directory()
         overlay_file = folder / f"{name}.yaml"
         local = _read_yaml(overlay_file)

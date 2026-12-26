@@ -491,3 +491,20 @@ def test_the_json_shape_separates_the_two(capsys, frozen_freshness) -> None:
     payload = json.loads(capsys.readouterr().out)
     assert set(payload) == {"stale", "expiring"}
     assert all("days_left" in row for rows in payload["expiring"].values() for row in rows)
+
+
+def test_the_fast_parser_reads_every_catalogue_as_the_safe_one_does() -> None:
+    from saggio.catalog.registry import BUNDLED_CATALOGS, _bundled_text, _parsed
+
+    for name in BUNDLED_CATALOGS:
+        text = _bundled_text(name)
+        assert _parsed(text) == yaml.safe_load(text), name
+
+
+def test_a_caller_changing_its_catalogue_does_not_change_the_next_one() -> None:
+    from saggio.catalog import Catalog
+
+    first = Catalog.bundled("grid")
+    first.rows("countries")["FR"]["carbon_gco2e_per_kwh"] = -1.0
+    first.data["countries"].clear()
+    assert Catalog.bundled("grid").rows("countries")["FR"]["carbon_gco2e_per_kwh"] > 0
