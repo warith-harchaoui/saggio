@@ -752,6 +752,9 @@ validate.market.alone: >-
 
 # --- Ce que les verbes impriment (saggio/cli/commands.py)
 
+model.not_found: >-
+  Aucun modèle de coût à {path}, ou le fichier est vide. Écrivez-en un avec
+  `saggio init -o {path}`, puis remplissez ses TODO.
 cli.init.next_step: >-
   Remplissez maintenant les TODO, puis vérifiez avec `saggio validate {path}`.
 cli.validate.weakest: "Chiffre le plus faible du modèle : {status}."

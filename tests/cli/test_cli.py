@@ -199,9 +199,12 @@ def test_the_version_is_the_packages(capsys) -> None:
 
 def test_init_writes_a_template(tmp_path: Path, capsys) -> None:
     target = tmp_path / "cost.yaml"
-    code, _, _ = run(["init", "--template", "annotated", "-o", str(target)], capsys)
+    code, out, _ = run(["init", "--template", "annotated", "-o", str(target)], capsys)
     assert code == OK
     assert yaml.safe_load(target.read_text(encoding="utf-8"))["schema_version"] == SCHEMA_VERSION
+    # The next step is printed, not logged: logged at the info level, it showed
+    # only under -v.
+    assert f"saggio validate {target}" in out
 
 
 def test_init_writes_to_standard_output_when_no_file_is_named(capsys) -> None:

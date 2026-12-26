@@ -200,6 +200,29 @@ def test_stale_provenance_is_a_warning(sound_model: dict[str, Any]) -> None:
     assert "re-read the source" in report.to_text().lower()
 
 
+def test_a_catalogue_row_is_held_to_its_catalogue_window(sound_model: dict[str, Any]) -> None:
+    """A datasheet wattage lasts a year in the catalogue, so it does in a model.
+
+    The single 90-day mark made the first audit of a fresh install ask for a
+    refresh of rows that `saggio catalog freshness` called fresh.
+    """
+    from datetime import date, timedelta
+
+    from saggio.catalog.registry import STALE_AFTER_DAYS
+
+    def aged(days: int) -> str:
+        return (date.today() - timedelta(days=days)).isoformat()
+
+    sound_model["assumptions"]["power_draw"]["retrieved_date"] = aged(200)
+    sound_model["assumptions"]["electricity_price"]["retrieved_date"] = aged(100)
+    text = validate(sound_model).to_text()
+    assert "assumptions.power_draw" not in text
+    assert "assumptions.electricity_price" in text, "a tariff still has the 90-day mark"
+
+    sound_model["assumptions"]["power_draw"]["retrieved_date"] = aged(STALE_AFTER_DAYS["gpu"] + 1)
+    assert "assumptions.power_draw" in validate(sound_model).to_text()
+
+
 def test_an_unknown_top_level_block_is_a_warning_not_an_error(
     sound_model: dict[str, Any],
 ) -> None:

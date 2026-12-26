@@ -16,6 +16,16 @@ endroit-là.
 
 ## Non publié
 
+### Un premier usage dit quoi faire ensuite, une fois, dans sa langue
+
+`saggio init -o FICHIER` affiche désormais la commande qui vérifie le modèle
+écrit. Journalisé au niveau info, ce conseil ne se voyait qu'avec `-v`. Un
+modèle absent est signalé une fois au lieu de deux, dans la langue demandée,
+avec la commande `saggio init` qui en écrit un. Un premier audit ne demande plus
+de rafraîchir la puissance ni le PUE recopiés du catalogue : le validateur
+tient chacun à la fenêtre de son catalogue, un an, quand un tarif garde le
+seuil de 90 jours.
+
 ### Les pertes du réseau sont comptées, à part de l'électricité achetée
 
 saggio compte désormais les émissions de l'électricité perdue dans les lignes

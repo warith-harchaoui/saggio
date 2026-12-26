@@ -189,7 +189,10 @@ def initialise(args: argparse.Namespace) -> int:
         return USAGE
     _write(text, args.output)
     if args.output:
-        osh.info(say("cli.init.next_step", path=args.output))
+        # Printed, not logged: at the info level it showed only under -v, so the
+        # one sentence a newcomer needs after a first command was the one hidden.
+        # Standard output is free here, the model having gone to the file.
+        print(say("cli.init.next_step", path=args.output))
     return OK
 
 

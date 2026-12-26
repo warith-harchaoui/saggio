@@ -124,8 +124,14 @@ def test_saving_without_a_path_is_refused(sound_model: dict[str, Any]) -> None:
 
 
 def test_loading_a_missing_file_says_so(tmp_path: Path) -> None:
-    with pytest.raises(AssertionError, match="not found or empty"):
-        CostModel.load(tmp_path / "nope.yaml")
+    from saggio.i18n import language
+
+    # It names the command that writes a model, in the language in force.
+    missing = tmp_path / "nope.yaml"
+    with pytest.raises(AssertionError, match="saggio init -o"):
+        CostModel.load(missing)
+    with language("fr"), pytest.raises(AssertionError, match="Aucun modèle de coût"):
+        CostModel.load(missing)
 
 
 def test_loading_broken_yaml_says_so(tmp_path: Path) -> None:

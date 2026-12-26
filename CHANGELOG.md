@@ -14,6 +14,16 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### A first run says what to do next, once, in its own language
+
+`saggio init -o FILE` now prints the command that checks the model it wrote.
+Logged at the info level, the hint showed only under `-v`. A missing model is
+reported once instead of twice, in the language asked for, with the
+`saggio init` command that writes one. A first audit no longer asks for a
+refresh of the wattage and the PUE it copied from the catalogue: the validator
+holds each to its catalogue's own window, a year, where a tariff keeps the
+90-day mark.
+
 ### The grid's losses are counted, apart from the electricity bought
 
 saggio now counts the emissions of the electricity lost in the lines and

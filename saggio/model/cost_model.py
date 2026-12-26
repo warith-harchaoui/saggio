@@ -48,6 +48,7 @@ from typing import Any, Final
 import os_helper as osh
 import yaml
 
+from ..i18n import say
 from .dimensions import DimensionRegistry, registry_for
 from .quantity import Quantity, looks_like_quantity
 from .schema import KNOWN_BLOCKS, SCHEMA_VERSION
@@ -348,10 +349,12 @@ class CostModel:
         '2.0'
         """
         target = Path(path)
-        osh.check(
-            osh.file_exists(str(target), check_empty=True),
-            f"Cost model not found or empty: {target}",
-        )
+        # Raised without being logged. ``osh.check`` logged it and then raised,
+        # so every command that reports the error printed it twice; the message
+        # also names the command that writes a model, since a missing file is
+        # most often a first run.
+        if not osh.file_exists(str(target), check_empty=True):
+            raise AssertionError(say("model.not_found", path=target))
         try:
             parsed = yaml.safe_load(target.read_text(encoding="utf-8"))
         except yaml.YAMLError as exc:

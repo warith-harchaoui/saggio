@@ -691,6 +691,9 @@ validate.market.alone: >-
 
 # --- What the verbs print (saggio/cli/commands.py)
 
+model.not_found: >-
+  No cost model at {path}, or the file is empty. Write one with
+  `saggio init -o {path}`, then fill in its TODOs.
 cli.init.next_step: "Now fill in the TODOs, then check it with `saggio validate {path}`."
 cli.validate.weakest: "Weakest number anywhere in the model: {status}."
 cli.scopes.heading: "Per {unit}, on {provider}:"

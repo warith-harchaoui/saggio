@@ -57,6 +57,7 @@ import re
 from datetime import date
 from typing import Any, Final
 
+from ..catalog.registry import COLUMN_STALE_AFTER_DAYS, STALE_AFTER_DAYS
 from ..i18n import say
 from . import pedigree
 from .cost_model import CostModel, walk_bare_numbers
@@ -82,6 +83,19 @@ from .taxonomy import ESTIMATED, MEASURED, is_valid_status, overclaims, weakest
 #: Provenance older than this is warned about: a price or a grid intensity from
 #: last season is not wrong, but nobody should quote it without a fresh look.
 FRESHNESS_WARN_DAYS: Final[int] = 90
+
+#: The assumptions an audit copies from a catalogue whose rows last longer than
+#: that, each held to its catalogue's own window. With the single 90-day mark,
+#: the first audit of a fresh install told the user to refresh a datasheet
+#: wattage and a fleet's PUE that `saggio catalog freshness` called fresh: two
+#: clocks in one package disagreeing about the same row.
+FRESHNESS_DAYS_OF_ASSUMPTION: Final[dict[str, int]] = {
+    "power_draw": STALE_AFTER_DAYS["gpu"],
+    "pue": STALE_AFTER_DAYS["provider"],
+    "hardware_embodied_carbon": STALE_AFTER_DAYS["gpu"],
+    "generation_water_intensity": COLUMN_STALE_AFTER_DAYS["water"],
+    "grid_loss_ratio": COLUMN_STALE_AFTER_DAYS["losses"],
+}
 
 #: The literal a template leaves behind, which must never survive into a model
 #: a reader is asked to trust.
@@ -400,11 +414,12 @@ def _check_quantity(path: str, raw: dict[str, Any], model: CostModel, report: Re
         age = _days_since(str(retrieved))
         if age is None:
             report.error(path, say("validate.quantity.date_not_calendar", date=repr(retrieved)))
-        elif age > FRESHNESS_WARN_DAYS:
-            report.warning(
-                path,
-                say("validate.quantity.stale", age=age, limit=FRESHNESS_WARN_DAYS),
-            )
+        else:
+            limit = FRESHNESS_WARN_DAYS
+            if path.startswith("assumptions."):
+                limit = FRESHNESS_DAYS_OF_ASSUMPTION.get(path.split(".")[1], limit)
+            if age > limit:
+                report.warning(path, say("validate.quantity.stale", age=age, limit=limit))
 
     _check_bracket(path, quantity, report)
     _check_quality(path, quantity, report)
