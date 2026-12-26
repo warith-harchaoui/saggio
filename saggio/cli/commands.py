@@ -55,12 +55,14 @@ from ..catalog.refresh import (
     accelerators_refused,
     apply_embodied,
     apply_grid,
+    apply_losses,
     apply_prices,
     apply_timezone_check,
     check_timezones,
     fetch_embodied,
     fetch_grid,
     fetch_grid_public,
+    fetch_losses,
     fetch_prices,
 )
 from ..catalog.registry import (
@@ -1328,6 +1330,75 @@ def _check_timezones(args: argparse.Namespace, current: dict[str, Any]) -> int:
     return OK
 
 
+def _refresh_losses(args: argparse.Namespace, current: dict[str, Any]) -> int:
+    """Re-read the grid-loss column and report, or write it.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        With ``write`` and ``json``.
+    current : dict
+        The catalogue as it stands.
+
+    Returns
+    -------
+    int
+        An exit code.
+
+    Examples
+    --------
+    >>> import argparse, contextlib, io
+    >>> with contextlib.redirect_stdout(io.StringIO()):
+    ...     verdict = _refresh_losses(argparse.Namespace(write=None, json=False), {})
+    >>> verdict
+    0
+    """
+    try:
+        refresh = fetch_losses(sorted(current))
+    except RuntimeError as exc:
+        osh.error(str(exc))
+        return UNAVAILABLE
+
+    moved = refresh.changed(current)
+    if args.json:
+        _emit(
+            {
+                "source": refresh.source,
+                "data_year_by_country": dict(sorted(refresh.years.items())),
+                "read_on": refresh.retrieved,
+                "changed": {key: {"was": was, "now": now} for key, (was, now) in moved.items()},
+                "unchanged": sorted(set(refresh.rows) - set(moved)),
+                "skipped": refresh.skipped,
+            },
+            as_json=True,
+        )
+    else:
+        print(say("cli.refresh.losses.heading", source=refresh.source, count=len(refresh.rows)))
+        for key, (was, now) in sorted(moved.items()):
+            shown = say("cli.refresh.prices.nothing") if was is None else localised(f"{was:g}")
+            print(
+                "  "
+                + say(
+                    "cli.refresh.losses.row",
+                    key=key,
+                    was=shown,
+                    now=localised(f"{now:g}"),
+                    year=refresh.years.get(key, ""),
+                )
+            )
+        if not moved:
+            print("  " + say("cli.refresh.nothing_moved"))
+        for key, reason in sorted(refresh.skipped.items()):
+            print("  " + say("cli.refresh.left_alone", key=key, reason=reason))
+        if args.write is None:
+            print(say("cli.refresh.read_only"))
+
+    if args.write is not None:
+        written = apply_losses(Path(args.write), refresh)
+        print(say("cli.refresh.losses.wrote", count=written, path=args.write))
+    return OK
+
+
 def _refresh_prices(args: argparse.Namespace, current: dict[str, Any]) -> int:
     """Re-read the tariff column and report, or write it.
 
@@ -1452,6 +1523,10 @@ def catalog_refresh(args: argparse.Namespace) -> int:
     if column in ("timezones", "all"):
         verdict = _check_timezones(args, current)
         if verdict != OK or column == "timezones":
+            return verdict
+    if column in ("losses", "all"):
+        verdict = _refresh_losses(args, current)
+        if verdict != OK or column == "losses":
             return verdict
     if column in ("price", "both", "all"):
         verdict = _refresh_prices(args, current)

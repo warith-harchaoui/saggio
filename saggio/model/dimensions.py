@@ -178,6 +178,17 @@ CARBON_MARKET_BASED: Final[Dimension] = Dimension(
         "it, because no contract changes which electrons the grid delivered."
     ),
 )
+CARBON_GRID_LOSSES: Final[Dimension] = Dimension(
+    key="carbon_grid_losses",
+    label="Carbon (grid losses)",
+    unit="gCO2e",
+    description=(
+        "Emissions of the electricity the grid lost in its lines and transformers "
+        "delivering that energy. The GHG Protocol files them apart from the electricity "
+        "bought, under scope 3 category 3, so they are a figure beside `carbon` rather "
+        "than a few percent added to it."
+    ),
+)
 EMBODIED_CARBON: Final[Dimension] = Dimension(
     key="embodied_carbon",
     label="Embodied carbon",
@@ -212,6 +223,7 @@ CANONICAL_DIMENSIONS: Final[tuple[Dimension, ...]] = (
     ENERGY,
     CARBON,
     CARBON_MARKET_BASED,
+    CARBON_GRID_LOSSES,
     EMBODIED_CARBON,
     WATER,
     WATER_GENERATION,
@@ -241,7 +253,7 @@ class DimensionRegistry:
     >>> "carbon" in registry
     True
     >>> len(registry)
-    8
+    9
     """
 
     def __init__(self, dimensions: Iterable[Dimension] = CANONICAL_DIMENSIONS) -> None:

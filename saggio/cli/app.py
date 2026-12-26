@@ -644,7 +644,7 @@ def build_cli() -> VerbGroup:
     @click.option("--year", type=int, default=None, help=say("cli.help.catalog.refresh.year"))
     @click.option(
         "--column",
-        type=click.Choice(["carbon", "price", "timezones", "embodied", "both", "all"]),
+        type=click.Choice(["carbon", "price", "timezones", "losses", "embodied", "both", "all"]),
         default="carbon",
         show_default=False,
         help=say("cli.help.catalog.refresh.column"),

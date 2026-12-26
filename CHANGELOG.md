@@ -14,6 +14,28 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### The grid's losses are counted, apart from the electricity bought
+
+saggio now counts the emissions of the electricity lost in the lines and
+transformers between the power plant and the meter, as a new dimension,
+`carbon_grid_losses`. They stand beside `carbon` instead of inflating it: the
+GHG Protocol files them under scope 3 category 3, fuel- and energy-related
+activities. The loss rate is the World Bank's indicator EG.ELC.LOSS.ZS, which
+republishes the International Energy Agency's statistics with theft included for
+the 38 catalogue countries. A run's carbon grows by 6.9 % in France. In the
+United States it grows by 5.6 %, in India by 17 %.
+`saggio catalog refresh grid --column losses` re-reads the rate, as
+`--column all` now does. The model shows the ratio as
+`assumptions.grid_loss_ratio`, in kilowatt-hours lost per kilowatt-hour
+delivered.
+
+### The expiry notice counts each column against its own window
+
+`saggio catalog freshness` announced a grid row as expiring in 25 days when
+its carbon had 31 left. The water, good for a year, was older, but the notice
+measured it against a month. The gate that fails the build counted right
+throughout.
+
 ### The power plants' water is counted, beside the data centre's
 
 A new dimension, `water_generation`, counts the water that power plants

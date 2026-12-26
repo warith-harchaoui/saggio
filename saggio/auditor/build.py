@@ -32,6 +32,7 @@ from ..estimate.energy import (
     facility_energy,
     generation_water_from_energy,
     it_energy_from_runtime,
+    loss_carbon_from_energy,
     market_carbon_from_energy,
     money_from_energy,
     water_from_energy,
@@ -60,6 +61,7 @@ from .paths import (
     EMBODIED_PATH,
     ENERGY_PATH,
     GENERATION_WATER_PATH,
+    GRID_LOSSES_PATH,
     GRID_PATH,
     IT_ENERGY_PATH,
     LIFETIME_PATH,
@@ -159,6 +161,7 @@ def audit(
     grid = context.grid_intensity()
     wue = context.water_effectiveness()
     generation_water = context.generation_water()
+    grid_losses = context.grid_losses()
     embodied = _embodied_assumption(machine, settings)
     lifetime = _lifetime_assumption()
     # The market-based half of scope 2 exists only where the organisation buys
@@ -183,6 +186,9 @@ def audit(
         "energy": energy,
         "money": money_from_energy(energy, price).with_derivation(ENERGY_PATH, PRICE_PATH),
         "carbon": carbon_from_energy(energy, grid).with_derivation(ENERGY_PATH, GRID_PATH),
+        "carbon_grid_losses": loss_carbon_from_energy(energy, grid_losses, grid).with_derivation(
+            ENERGY_PATH, GRID_LOSSES_PATH, GRID_PATH
+        ),
         "embodied_carbon": embodied_carbon(
             embodied=embodied, lifetime=lifetime, runtime=runtime
         ).with_derivation(EMBODIED_PATH, LIFETIME_PATH, RUNTIME_PATH),
@@ -219,6 +225,7 @@ def audit(
             "pue": pue,
             "electricity_price": price,
             "grid_carbon_intensity": grid,
+            "grid_loss_ratio": grid_losses,
             "water_usage_effectiveness": wue,
             "generation_water_intensity": generation_water,
             # Only where there is one. A projection onto other hardware keeps
@@ -242,6 +249,7 @@ def audit(
         "pue": pue.to_mapping(),
         "electricity_price": price.to_mapping(),
         "grid_carbon_intensity": grid.to_mapping(),
+        "grid_loss_ratio": grid_losses.to_mapping(),
         "water_usage_effectiveness": wue.to_mapping(),
         "generation_water_intensity": generation_water.to_mapping(),
         "hardware_embodied_carbon": embodied.to_mapping(),

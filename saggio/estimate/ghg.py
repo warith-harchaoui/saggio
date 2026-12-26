@@ -56,6 +56,8 @@ Usage example
 'Scope 3, category 1 — purchased goods and services'
 >>> placement("embodied_carbon", "on-prem").label
 'Scope 3, category 2 — capital goods'
+>>> placement("carbon_grid_losses", "on-prem").label
+'Scope 3, category 3 — fuel- and energy-related activities'
 >>> placement("carbon", "a-provider-nobody-classified").scope is None
 True
 
@@ -78,8 +80,8 @@ from ..model.cost_model import CostModel
 #: emission. Cited by every placement that names a scope at all.
 GHG_PROTOCOL_CORPORATE: Final[str] = "https://ghgprotocol.org/corporate-standard"
 
-#: The standard that defines the fifteen scope 3 categories, including the two
-#: this package can land in: category 1 and category 2.
+#: The standard that defines the fifteen scope 3 categories, including the three
+#: this package can land in: categories 1, 2 and 3.
 GHG_PROTOCOL_SCOPE3: Final[str] = "https://ghgprotocol.org/corporate-value-chain-scope-3-standard"
 
 #: The guidance that requires scope 2 to be reported twice — once location-based,
@@ -104,6 +106,7 @@ _SCOPE_LABELS: Final[dict[str, str]] = {
     "scope2_market": "ghg.label.scope2_market",
     "scope3_cat1": "ghg.label.scope3_cat1",
     "scope3_cat2": "ghg.label.scope3_cat2",
+    "scope3_cat3": "ghg.label.scope3_cat3",
 }
 
 
@@ -252,7 +255,16 @@ class Placement:
 #: registered dimension in grams of something from being filed as carbon. Public
 #: because the two reports pick their inventory rows from it, and a report that
 #: kept its own copy would be a second list to forget to extend.
-GHG_EMISSIONS: Final[tuple[str, ...]] = ("carbon", "carbon_market_based", "embodied_carbon")
+GHG_EMISSIONS: Final[tuple[str, ...]] = (
+    "carbon",
+    "carbon_market_based",
+    "carbon_grid_losses",
+    "embodied_carbon",
+)
+
+#: The dimension that carries the carbon of the electricity lost in the lines.
+#: The standard puts it in scope 3 category 3, apart from the electricity bought.
+GRID_LOSSES_DIMENSION: Final[str] = "carbon_grid_losses"
 
 #: The dimension that carries the market-based half of scope 2. Named once
 #: because three things read it: the placement below, the sentence a
@@ -416,6 +428,16 @@ def placement(
             say(_SCOPE_LABELS["scope3_cat1"]),
             say("ghg.vendor_service")
             + (" " + say("ghg.vendor_service.embodied") if dimension == "embodied_carbon" else ""),
+            GHG_PROTOCOL_SCOPE3,
+        )
+
+    if dimension == GRID_LOSSES_DIMENSION:
+        return Placement(
+            dimension,
+            "3",
+            3,
+            say(_SCOPE_LABELS["scope3_cat3"]),
+            say("ghg.grid_losses"),
             GHG_PROTOCOL_SCOPE3,
         )
 

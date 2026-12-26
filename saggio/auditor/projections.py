@@ -26,6 +26,7 @@ from ..estimate.energy import (
     facility_energy,
     generation_water_from_energy,
     it_energy_from_runtime,
+    loss_carbon_from_energy,
     market_carbon_from_energy,
     money_from_energy,
     water_from_energy,
@@ -43,6 +44,7 @@ from ..model.taxonomy import ESTIMATED
 from .options import AuditOptions
 from .paths import (
     GENERATION_WATER_PATH,
+    GRID_LOSSES_PATH,
     GRID_PATH,
     MARKET_FACTOR_PATH,
     PRICE_PATH,
@@ -271,6 +273,13 @@ def _cost_on_other_hardware(
             .to_mapping(),
             "carbon": carbon_from_energy(energy, site["grid_carbon_intensity"])
             .with_derivation(PROJECTED_ENERGY_PATH, GRID_PATH)
+            .to_mapping(),
+            # The lines lose a share of whatever the building draws, so the
+            # carbon of that share follows the facility energy too.
+            "carbon_grid_losses": loss_carbon_from_energy(
+                energy, site.get("grid_loss_ratio", Quantity()), site["grid_carbon_intensity"]
+            )
+            .with_derivation(PROJECTED_ENERGY_PATH, GRID_LOSSES_PATH, GRID_PATH)
             .to_mapping(),
             # The other half of scope 2, where the deployment has one. Same
             # reason as the water below: a dimension the model watches

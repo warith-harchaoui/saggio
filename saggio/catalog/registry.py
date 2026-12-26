@@ -99,6 +99,9 @@ COLUMN_STALE_AFTER_DAYS: Final[dict[str, int]] = {
     # (World Resources Institute, 2020) that is not reissued monthly. A yearly
     # re-read looks for a new edition; a monthly one would only re-date it.
     "water": 365,
+    # Grid losses are a yearly national statistic, republished by the World
+    # Bank once a year; a monthly re-read would find the same figure.
+    "losses": 365,
 }
 
 #: The ``source_url`` reserved for a figure this package chose itself, such as a

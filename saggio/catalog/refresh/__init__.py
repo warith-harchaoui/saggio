@@ -51,6 +51,7 @@ it is that source rather than a more convenient one.
 :mod:`~saggio.catalog.refresh.carbon`            Ember, operating emissions
 :mod:`~saggio.catalog.refresh.tariffs`           the price, and its cross-check
 :mod:`~saggio.catalog.refresh.timezones`         the IANA database
+:mod:`~saggio.catalog.refresh.losses`            the World Bank, grid losses
 :mod:`~saggio.catalog.refresh.embodied`          processor footprints
 ================================================ ============================
 
@@ -98,6 +99,13 @@ from .embodied import (
     apply_embodied,
     fetch_embodied,
 )
+from .losses import (
+    LOSSES_API,
+    LOSSES_CITATION,
+    LossRefresh,
+    apply_losses,
+    fetch_losses,
+)
 from .tariffs import (
     PRICE_CROSSCHECK,
     PRICE_CROSSCHECK_RATE,
@@ -144,6 +152,9 @@ __all__ = [
     "accelerators_refused",
     "GridRefresh",
     "ISO3_OF_ISO2",
+    "LOSSES_API",
+    "LOSSES_CITATION",
+    "LossRefresh",
     "OPERATING_EMISSIONS",
     "PRICE_CROSSCHECK",
     "PRICE_CROSSCHECK_RATE",
@@ -156,12 +167,14 @@ __all__ = [
     "TimezoneCheck",
     "apply_embodied",
     "apply_grid",
+    "apply_losses",
     "apply_prices",
     "apply_timezone_check",
     "check_timezones",
     "fetch_embodied",
     "fetch_grid",
     "fetch_grid_public",
+    "fetch_losses",
     "fetch_prices",
     "missing_key_message",
     "_asked_for_what_came_back",

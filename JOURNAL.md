@@ -16,6 +16,28 @@ endroit-là.
 
 ## Non publié
 
+### Les pertes du réseau sont comptées, à part de l'électricité achetée
+
+saggio compte désormais les émissions de l'électricité perdue dans les lignes
+et les transformateurs entre la centrale et le compteur, sous une dimension
+neuve, `carbon_grid_losses`. Elles figurent à côté de `carbon` sans le gonfler,
+puisque le GHG Protocol les range en catégorie 3 du scope 3, les activités
+liées aux combustibles et à l'énergie. Le taux de pertes est l'indicateur
+EG.ELC.LOSS.ZS de la Banque mondiale, qui reprend les statistiques de l'Agence
+internationale de l'énergie, vols compris, pour les 38 pays du catalogue. Le
+carbone d'un calcul augmente de 6,9 % en France. Aux États-Unis il augmente de
+5,6 %, en Inde de 17 %. `saggio catalog refresh grid --column losses` relit ce
+taux, comme `--column all` désormais. Le modèle affiche le rapport sous
+`assumptions.grid_loss_ratio`, en kilowattheures perdus par kilowattheure
+livré.
+
+### L'avis d'échéance compte chaque colonne contre sa propre fenêtre
+
+`saggio catalog freshness` annonçait l'échéance d'une ligne du réseau dans 25
+jours quand son carbone en avait encore 31. L'eau, valable un an, était plus
+ancienne, mais l'avis la mesurait contre un mois. Le portail qui fait échouer
+la construction comptait juste.
+
 ### L'eau des centrales est comptée, à côté de celle du centre de données
 
 Une dimension neuve, `water_generation`, compte l'eau que les centrales

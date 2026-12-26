@@ -258,6 +258,7 @@ donnez à sa ligne de catalogue `operated_by: self` ou `operated_by: vendor`.
 - [Base Empreinte de l'ADEME (Agence de la transition écologique)](https://base-empreinte.ademe.fr/) — la base de facteurs d'émission française, pour les chiffres que cet outil ne porte pas.
 - [Données annuelles d'électricité d'Ember](https://ember-energy.org/data/yearly-electricity-data/) — les intensités réseau d'ici, location-based par construction.
 - [World Resources Institute, *Guidance for Calculating Water Use Embedded in Purchased Electricity* (2020)](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity) — l'eau que les centrales consomment par kilowattheure, pays par pays.
+- [Banque mondiale, *Pertes de transport et de distribution d'électricité (% de la production)*, EG.ELC.LOSS.ZS](https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS) — la part de l'électricité produite que le réseau perd avant le compteur, pays par pays, d'après l'Agence internationale de l'énergie.
 - [Le mix résiduel européen de l'AIB](https://www.aib-net.org/facts/european-residual-mix) — le facteur market-based de dernier recours, pour l'électricité qu'aucun instrument ne revendique. Cet outil n'en porte rien : le chiffre est à vous de l'énoncer.
 
 ---

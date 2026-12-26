@@ -30,6 +30,7 @@ ghg.label.scope2_location: "Scope 2 (location-based)"
 ghg.label.scope2_market: "Scope 2 (market-based)"
 ghg.label.scope3_cat1: "Scope 3, category 1 — purchased goods and services"
 ghg.label.scope3_cat2: "Scope 3, category 2 — capital goods"
+ghg.label.scope3_cat3: "Scope 3, category 3 — fuel- and energy-related activities"
 
 ghg.location_based: >-
   location-based: a grid-average emission factor for the country, carrying no
@@ -83,6 +84,11 @@ ghg.capital_goods: >-
   life is longer than a year — which is the distinction the standard draws
   between the two categories, and also the reason this figure is amortised
   rather than counted once.
+ghg.grid_losses: >-
+  The electricity lost in the lines and transformers between the power plant
+  and the meter. The standard counts its emissions under fuel- and
+  energy-related activities, apart from the electricity bought, because the
+  organisation never received it.
 
 ghg.bought_electricity_market: >-
   The organisation operates the machine, so it bought the electricity, and it
@@ -273,6 +279,9 @@ energy.needs.water: "Needs the machine's energy and a published water usage effe
 energy.needs.generation_water: >-
   Needs the energy drawn and the water the grid's power plants consume per
   kilowatt-hour where it runs.
+energy.needs.grid_losses: >-
+  Needs the energy drawn, the share the grid loses delivering it and the grid's
+  carbon intensity where it runs.
 energy.needs.money: "Needs the energy drawn and a price per kilowatt-hour."
 energy.negative.it: "A negative runtime or power draw is a sign error, not a cost."
 energy.negative.facility: "A negative energy or overhead ratio is a sign error, not a cost."
@@ -280,6 +289,7 @@ energy.negative.carbon: "A negative energy or intensity is a sign error, not a c
 energy.negative.market: "A negative energy or factor is a sign error, not a cost."
 energy.negative.water: "A negative energy or effectiveness is a sign error, not a cost."
 energy.negative.generation_water: "A negative energy or water factor is a sign error, not a cost."
+energy.negative.grid_losses: "A negative energy, loss ratio or intensity is a sign error, not a cost."
 energy.negative.money: "A negative energy or price is a sign error, not a cost."
 energy.method.it: "runtime in hours x average power in watts / 1000."
 energy.method.facility: "Machine energy x power usage effectiveness: what the building draws."
@@ -294,6 +304,10 @@ energy.method.generation_water: >-
   Facility energy x the water the grid's power plants consume per kilowatt-hour,
   reservoir evaporation included, fuel extraction excluded; the data centre's
   own cooling water is counted apart, under `water`.
+energy.method.grid_losses: >-
+  Facility energy x the kilowatt-hours the grid loses per kilowatt-hour
+  delivered x the grid's carbon intensity: the emissions of what the lines and
+  transformers lost on the way, counted apart from `carbon`.
 energy.method.money: >-
   Facility energy x price per kilowatt-hour; hardware and staff are not included.
 energy.method.total: "Sum of the money costs of one unit of work."
@@ -411,6 +425,13 @@ context.generation_water.missing: >-
 context.generation_water.published: >-
   Water consumed by the power plants of {country} per kilowatt-hour, World
   Resources Institute (2020), Appendix 2, printed as {printed}.
+context.grid_losses.missing: >-
+  No grid-loss rate catalogued for {country}. Leave this open rather than
+  borrow a neighbour's.
+context.grid_losses.published: >-
+  Transmission and distribution losses of {country}, theft included: {rate} %
+  of output in {year} (World Bank, from the International Energy Agency),
+  divided by what reached the meter.
 context.instance.unnamed: "No instance type named; measure the machine or name its shape."
 context.instance.missing: "Instance {instance} is not in the instances catalogue."
 context.instance.nameplate: >-
@@ -897,7 +918,8 @@ cli.help.catalog.refresh.year: >-
 cli.help.catalog.refresh.column: >-
   Which column to re-read. For `grid`: `carbon` asks Ember, `price` asks the
   tariff page, `timezones` checks the names against the IANA database that
-  defines them, `both` does carbon and price, `all` does the three. For
+  defines them, `losses` asks the World Bank for the share the grid loses,
+  `both` does carbon and price, `all` does the four. For
   `hardware`: `embodied` asks for processor footprints. Each column carries
   its own source and its own date, because they do not come from the same
   place and do not move together.
@@ -1418,6 +1440,11 @@ refresh.grid.columns_gone: >-
   Ember's published dataset no longer has {columns}. The catalogue is untouched:
   a refresh that silently found nothing would print as a refresh that found
   nothing to change.
+refresh.losses.no_answer: "The World Bank did not answer: {error}"
+refresh.losses.unreadable_shape: >-
+  The World Bank answered in a shape this does not read. The catalogue is
+  untouched: an empty refresh would print as one that found nothing to change.
+refresh.losses.no_figure: "the World Bank publishes no loss rate for this country."
 
 refresh.embodied.accelerators_refused: >-
   That source holds one generic GPU archetype, not per-model data: it answers
@@ -1490,6 +1517,9 @@ cli.refresh.prices.row: "{key}: {was} -> {now} USD/kWh"
 cli.refresh.prices.nothing: "nothing"
 cli.refresh.prices.cross_check: "cross-check, not the source: {source}"
 cli.refresh.prices.wrote: "Wrote {count} tariff row(s) to {path}."
+cli.refresh.losses.heading: "{source} — {count} country(ies)"
+cli.refresh.losses.row: "{key}: {was} -> {now} % of output ({year})"
+cli.refresh.losses.wrote: "Wrote {count} loss row(s) to {path}."
 
 cli.refresh.grid.heading: >-
   {source} — {count} country(ies), newest data year {year}

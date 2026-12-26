@@ -18,7 +18,8 @@ def test_the_canonical_dimensions_are_registered_in_report_order() -> None:
     Comparing the registry to the constant it was built from would assert
     nothing. The two carbon figures sit next to each other on purpose: they are
     the pair scope 2 is reported in, and a report that separates them invites
-    one of the two to be read as the answer.
+    one of the two to be read as the answer. The carbon of the grid's losses
+    follows them, because it multiplies the same energy by the same intensity.
     """
     assert DimensionRegistry().keys() == (
         "money",
@@ -26,6 +27,7 @@ def test_the_canonical_dimensions_are_registered_in_report_order() -> None:
         "energy",
         "carbon",
         "carbon_market_based",
+        "carbon_grid_losses",
         "embodied_carbon",
         "water",
         "water_generation",

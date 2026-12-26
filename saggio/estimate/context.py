@@ -518,6 +518,56 @@ class DeploymentContext:
             ),
         )
 
+    def grid_losses(self) -> Quantity:
+        """Return the energy the grid loses per kilowatt-hour it delivers.
+
+        The catalogue carries the published rate, losses as a share of output.
+        The ratio returned divides it by what reached the meter, so that
+        multiplying the facility's energy by it gives the energy lost on the way:
+        6.42 % of output is 0.0686 kWh lost per kilowatt-hour delivered.
+
+        Returns
+        -------
+        Quantity
+            A dimensionless ratio, or a ``TODO`` when the country is unknown or
+            the source does not cover it. Never stronger than the country.
+
+        Examples
+        --------
+        >>> round(DeploymentContext.build(country="FR").grid_losses().value, 4)
+        0.0686
+        >>> DeploymentContext.build(allow_timezone_inference=False).grid_losses().status
+        'TODO'
+        """
+        row = self._country_row()
+        rate = None if row is None else row.get("losses_percent_of_output")
+        if rate is None or not 0 <= float(rate) < 100:
+            return Quantity(
+                unit="ratio",
+                status=TODO,
+                notes=(
+                    self.country_note
+                    if self.country is None
+                    else say("context.grid_losses.missing", country=self.country)
+                ),
+            )
+        share = float(rate) / 100
+        return Quantity(
+            value=share / (1 - share),
+            unit="ratio",
+            status=ESTIMATED,
+            source_url=row.get("losses_source_url"),
+            retrieved_date=row.get("losses_retrieved_date"),
+            notes=self._country_derived_note(
+                say(
+                    "context.grid_losses.published",
+                    country=row.get("name"),
+                    rate=rate,
+                    year=row.get("losses_data_year"),
+                )
+            ),
+        )
+
     def electricity_price(self) -> Quantity:
         """Return the price of a kilowatt-hour where the code runs.
 

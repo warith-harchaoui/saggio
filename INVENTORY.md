@@ -240,6 +240,7 @@ catalogue row `operated_by: self` or `operated_by: vendor`.
 - [Base Empreinte, from the Agence de la transition écologique (ADEME)](https://base-empreinte.ademe.fr/) — the French emission-factor database, for the figures this tool does not carry.
 - [Ember's yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/) — the grid intensities here, location-based by construction.
 - [World Resources Institute, *Guidance for Calculating Water Use Embedded in Purchased Electricity* (2020)](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity) — the water the power plants consume per kilowatt-hour, per country.
+- [World Bank, *Electric power transmission and distribution losses (% of output)*, EG.ELC.LOSS.ZS](https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS) — the share of the electricity produced that the grid loses before the meter, per country, from the International Energy Agency.
 - [The AIB's European Residual Mix](https://www.aib-net.org/facts/european-residual-mix) — the market-based factor of last resort, for electricity no instrument claims. This tool carries none of it: the figure is yours to state.
 
 ---
