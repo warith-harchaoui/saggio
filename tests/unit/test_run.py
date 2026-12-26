@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import sys
 from pathlib import Path
 
@@ -22,9 +23,17 @@ from saggio.analyze.run import (
     has_consent,
     record_consent,
     require_consent,
-    run_slice,
     terms_version,
 )
+from saggio.analyze.run import run_slice as _run_slice
+
+#: Every slice here skips the idle-power baseline unless the test passes one.
+#: Each slice measured the machine at rest for seconds before starting, which
+#: these tests, about what a run records, never read: 48 s of a 63-test module
+#: spent waiting. A test that passes ``baseline_seconds`` itself gets exactly
+#: what it asked for, the keyword in the call winning over this default.
+run_slice = functools.partial(_run_slice, baseline_seconds=0.0)
+
 
 # --- Consent -----------------------------------------------------------------
 
@@ -384,26 +393,50 @@ def test_the_recorded_command_does_not_carry_a_home_directory(
 
 def test_the_timeout_ends_the_whole_process_tree(tmp_path) -> None:
     # A workload that forks workers must not leave them running as the user
-    # after the "slice was stopped" warning claims otherwise.
-    marker = tmp_path / "grandchild-was-here"
+    # after the "slice was stopped" warning claims otherwise. The grandchild
+    # writes its process id as soon as it starts, so the test asks whether that
+    # process is gone rather than waiting out a fixed sleep for a marker it
+    # would have written later.
+    import os
+    import time
+
+    pid_file = tmp_path / "grandchild.pid"
     script = tmp_path / "spawner.py"
     script.write_text(
-        "import subprocess, sys, time\n"
+        "import os, subprocess, sys, time\n"
         "subprocess.Popen([sys.executable, '-c',\n"
-        "                  'import sys, time; time.sleep(3); "
-        'open(sys.argv[1], "w").write("x")\',\n'
+        "                  'import os, sys, time; "
+        'open(sys.argv[1], "w").write(str(os.getpid())); time.sleep(60)\',\n'
         "                  sys.argv[1]])\n"
+        "while not os.path.exists(sys.argv[1]): time.sleep(0.01)\n"
         "time.sleep(60)\n",
         encoding="utf-8",
     )
-    import time
 
     result = run_slice(
-        [sys.executable, str(script), str(marker)], timeout_seconds=1.0, profile=False
+        [sys.executable, str(script), str(pid_file)],
+        timeout_seconds=1.0,
+        profile=False,
+        baseline_seconds=0.0,
     )
     assert result.truncated
-    time.sleep(3.5)
-    assert not marker.exists()
+    assert pid_file.exists(), "the grandchild never started, so nothing was tested"
+    pid = int(pid_file.read_text(encoding="utf-8"))
+
+    def alive() -> bool:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        return True
+
+    # A killed process lingers until whoever inherited it reaps it.
+    deadline = time.monotonic() + 5.0
+    while alive() and time.monotonic() < deadline:
+        time.sleep(0.05)
+    assert not alive(), f"grandchild {pid} outlived the timeout"
 
 
 def test_child_processor_time_is_recorded_where_the_platform_reports_it() -> None:
