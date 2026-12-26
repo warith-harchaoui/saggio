@@ -163,6 +163,11 @@ dev = [
     # httpx2 needs Python 3.11, so 3.10 keeps httpx and its warning.
     "httpx>=0.27; python_version < '3.11'",
     "httpx2>=2.18; python_version >= '3.11'",
+    # Pinned exactly for the reason ruff is: the type check is a gate, and a
+    # newer mypy that learns a new inference turns a clean tree red with no
+    # commit in between.
+    "mypy==2.5.0",
+    "types-PyYAML>=6.0",
 ]
 
 [project.scripts]
@@ -258,6 +263,22 @@ convention = "numpy"
 
 [tool.ruff.lint.isort]
 known-first-party = ["saggio"]
+
+# --- Types ------------------------------------------------------------------
+
+[tool.mypy]
+# The default mode, not strict: it checks that the annotations the package
+# carries agree with each other and with the code, without demanding more.
+python_version = "3.10"
+files = ["saggio"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# Two optional extras the type checker cannot read. Kreuzberg is imported only
+# inside the one verb that reads a vendor's document, and is absent from the
+# development install; fastapi-mcp ships no type information.
+module = ["kreuzberg", "kreuzberg.*", "fastapi_mcp", "fastapi_mcp.*"]
+ignore_missing_imports = true
 
 # --- Tests ------------------------------------------------------------------
 

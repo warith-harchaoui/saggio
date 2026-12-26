@@ -139,6 +139,12 @@ jobs:
       - name: Format
         if: matrix.lint
         run: ruff format --check .
+      # The default mode, as `[tool.mypy]` in pyproject.toml sets it. One cell
+      # for the reason the lint runs once: the verdict belongs to the source,
+      # whatever machine reads it.
+      - name: Types
+        if: matrix.lint
+        run: mypy
       # What this runner will actually let the package read, printed before the
       # suite rather than inferred from it. On a Mac this is the only place
       # IOReport is exercised outside a developer's laptop, and when a counter
