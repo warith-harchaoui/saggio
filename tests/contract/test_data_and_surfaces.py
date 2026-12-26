@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from importlib import resources
 from pathlib import Path
 
@@ -115,7 +115,10 @@ def test_no_provenance_date_is_in_the_future() -> None:
             if (name == "retrieved_date" or name.endswith("_retrieved_date"))
             and isinstance(value, str)
             and ISO_DATE.match(value)
-            and date.fromisoformat(value) > date.today()
+            # A day of slack: a refresh dates in local time and the continuous
+            # integration compares in UTC, so a re-read just after midnight in
+            # Paris is "tomorrow" on the runner for an hour or two.
+            and date.fromisoformat(value) > date.today() + timedelta(days=1)
         ]
         return f"{kind} {key} was read in the future, per {', '.join(ahead)}" if ahead else None
 
@@ -591,16 +594,21 @@ def test_an_expiring_row_warns_without_failing_and_a_stale_one_fails() -> None:
     from datetime import date, timedelta
 
     from saggio.catalog import Catalog
-    from saggio.catalog.registry import expiring_report, stale_after_days, stale_report
+    from saggio.catalog.registry import days_left, expiring_report, stale_report
 
     rows = Catalog.bundled("grid").rows("countries")
-    read = min(
+    # Each column against its own window: the oldest date alone is the water's,
+    # good for a year, and measuring it against a month put the expiry weeks
+    # before any column actually ran out.
+    newest = max(
         date.fromisoformat(value)
         for row in rows.values()
         for name, value in row.items()
         if name.endswith("_retrieved_date")
     )
-    expires = read + timedelta(days=stale_after_days("country"))
+    expires = min(
+        newest + timedelta(days=days_left(row, "country", today=newest)) for row in rows.values()
+    )
 
     # A week before: a warning, and nothing is stale.
     before = expires - timedelta(days=7)

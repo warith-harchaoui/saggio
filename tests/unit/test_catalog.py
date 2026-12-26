@@ -337,14 +337,34 @@ def test_the_price_table_is_fetched_once_per_reader() -> None:
 # --- Saying what is about to expire, before it does --------------------------
 
 
+def _grid_expiry() -> date:
+    """Return the day the first grid column runs out, read from the catalogue.
+
+    Every test below dates itself from this rather than from a typed day. The
+    typed days went quietly vacuous the first time the grid was re-read: a day
+    before every reading gives an empty report, which passed tests that were
+    asserting about an empty report for a different reason.
+    """
+    from datetime import timedelta
+
+    from saggio.catalog import Catalog
+    from saggio.catalog.registry import days_left
+
+    rows = Catalog.bundled("grid").rows("countries").values()
+    newest = newest_provenance_date()
+    return min(newest + timedelta(days=days_left(row, "country", today=newest)) for row in rows)
+
+
 def test_nothing_expiring_is_an_empty_report() -> None:
-    from datetime import date
+    from datetime import timedelta
 
     from saggio.catalog.registry import expiring_report
 
-    # Everything was read recently relative to this date, so nothing is near
-    # the end of its window.
-    assert expiring_report(today=date(2026, 9, 13), within=1) == {}
+    # Ten days before the first column runs out, a one-day horizon sees
+    # nothing, while a fortnight's horizon does: the emptiness is the horizon's.
+    early = _grid_expiry() - timedelta(days=10)
+    assert expiring_report(today=early, within=1) == {}
+    assert "country" in expiring_report(today=early, within=14)
 
 
 def test_a_row_near_the_end_of_its_window_is_named_with_the_days_left() -> None:
@@ -370,10 +390,13 @@ def test_a_row_near_the_end_of_its_window_is_named_with_the_days_left() -> None:
     assert expiries, "no grid row says when it was read"
     soonest = min(expiries)
 
-    # Two days before the first column runs out, every row has two days left.
+    # Two days before the first column runs out, the soonest rows have two
+    # days left. Rows re-read on another day have more, never fewer.
     report = expiring_report(today=soonest - timedelta(days=2), within=7)
     assert "country" in report
-    assert all(left == 2 for _, left in report["country"])
+    lefts = [left for _, left in report["country"]]
+    assert min(lefts) == 2
+    assert all(2 <= left <= 7 for left in lefts)
 
 
 def test_a_column_good_for_a_year_does_not_shorten_its_row_to_a_month() -> None:
@@ -393,34 +416,60 @@ def test_a_column_good_for_a_year_does_not_shorten_its_row_to_a_month() -> None:
 
 
 def test_an_already_stale_row_is_not_also_reported_as_expiring() -> None:
-    from datetime import date
+    from datetime import timedelta
 
     from saggio.catalog.registry import expiring_report, stale_report
 
     # Reporting it twice would make the warning compete with the failure.
-    late = date(2026, 12, 1)
+    late = _grid_expiry() + timedelta(days=1)
     assert "country" in stale_report(today=late)
     assert "country" not in expiring_report(today=late, within=30)
 
 
 def test_the_soonest_rows_come_first() -> None:
-    from datetime import date
+    from datetime import timedelta
 
     from saggio.catalog.registry import expiring_report
 
-    for rows in expiring_report(today=date(2026, 10, 11), within=30).values():
+    report = expiring_report(today=_grid_expiry() - timedelta(days=2), within=400)
+    assert sum(len(rows) for rows in report.values()) > 1, "nothing to order"
+    for rows in report.values():
         assert rows == sorted(rows, key=lambda row: (row[1], row[0]))
 
 
 def test_a_horizon_of_zero_turns_the_warning_off() -> None:
-    from datetime import date
+    from datetime import timedelta
 
     from saggio.catalog.registry import expiring_report
 
-    assert expiring_report(today=date(2026, 10, 12), within=0) == {}
+    # One day left: a horizon of zero says nothing, a horizon of one says it.
+    near = _grid_expiry() - timedelta(days=1)
+    assert expiring_report(today=near, within=0) == {}
+    assert expiring_report(today=near, within=1) != {}
 
 
-def test_the_command_warns_without_failing(capsys) -> None:
+@pytest.fixture
+def frozen_freshness(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Run the freshness command on the day the newest row was read.
+
+    Left on the real clock, the command's tests turned red the first day a grid
+    row passed its window, which is the scheduled job's question and not a
+    pull request's.
+    """
+    import functools
+
+    import saggio.cli.commands as commands
+
+    today = newest_provenance_date()
+    monkeypatch.setattr(
+        commands, "stale_report", functools.partial(commands.stale_report, today=today)
+    )
+    monkeypatch.setattr(
+        commands, "expiring_report", functools.partial(commands.expiring_report, today=today)
+    )
+
+
+def test_the_command_warns_without_failing(capsys, frozen_freshness) -> None:
     import argparse
 
     from saggio.cli.commands import catalog_freshness
@@ -432,7 +481,7 @@ def test_the_command_warns_without_failing(capsys) -> None:
     assert "Re-read the source now" in printed
 
 
-def test_the_json_shape_separates_the_two(capsys) -> None:
+def test_the_json_shape_separates_the_two(capsys, frozen_freshness) -> None:
     import argparse
     import json
 
