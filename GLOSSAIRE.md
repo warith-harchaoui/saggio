@@ -127,3 +127,115 @@ Chacun avec sa raison, pour qu'on ne demande pas à une page d'expliquer un nom 
 | Outils et lieux de publication, dans une citation | `PLATYPUS`, `OSACA`, `OTAWA`, `IACA`, `COSTA`, `SPEED`, `C4B`, `SHAP`, `FSE`, `ICS`, `OSDI`, `PLDI`, `TECS`, `ISSCC`, `SCOPES`, `SCP` | Chacun est accolé à un lien vers l'article ou l'outil, où va le lecteur. L'abréviation d'un lieu de publication dans une citation est un usage savant, non du jargon. |
 | Entreprises nommées dans une liste citée | `CAST`, `UBS`, `NTT`, `DATA`, `AFAS` | Des noms d'entreprises. « NTT DATA » est le nom de l'entreprise. |
 | Unités, codes et identifiants | `GB`, `KB`, `MB`, `CO2`, `CO`, `EUR`, `USD`, `FP16`, `BF16`, `TFLOP`, `XI`, `AA`, `E1`, `F401`, `ID`, `ENERGY`, `PATH`, `ALLOW`, `CLONE`, `TODO`, et tout code de pays à deux lettres | Une unité, un symbole, un chiffre romain, un niveau de conformité, la désignation propre d'une norme, une règle de lint, un morceau de nom de produit, un morceau de nom de variable d'environnement, ou l'un des quatre statuts d'honnêteté de ce paquet — que `NORMES.md` définit. |
+
+## Langage
+
+Les mots que ce dépôt emploie pour ses propres notions, un sens chacun. Le code
+est en anglais, chaque texte existe en français et en anglais américain. À lire
+avant d'écrire une page, un message ou un commentaire. Sous chaque terme,
+_À éviter_ liste les mots qui disent la même chose sans devoir le remplacer.
+
+### Ce qui est mesuré et écrit
+
+**Unité de travail** :
+La chose unique par laquelle un coût est exprimé, nommée par l'équipe : une
+inférence, une époque d'entraînement, une requête.
+_À éviter_ : unité fonctionnelle (sauf pour citer la spécification SCI), tâche, job
+
+**Modèle de coût** :
+Le fichier YAML versionné qui dit ce que coûte une **unité de travail** selon
+chaque **dimension**, avec le **statut** et la source de chaque nombre.
+_À éviter_ : modèle tout court (un modèle d'apprentissage automatique est ce qu'on mesure), fichier de coût, rapport
+
+**Dimension** :
+Un axe selon lequel un **modèle de coût** compte : argent, temps, énergie,
+carbone, eau, ou un axe que l'équipe ajoute.
+_À éviter_ : métrique, axe, catégorie
+
+**Grandeur** :
+Un nombre accompagné de son unité, de son **statut** et de sa provenance.
+_À éviter_ : valeur, chiffre, métrique
+
+**Hypothèse** :
+Une **grandeur** que le **modèle de coût** prend pour acquise au lieu de la
+calculer, comme une puissance appelée, un PUE ou l'intensité carbone d'un réseau.
+_À éviter_ : paramètre, entrée, constante
+
+**Dérivation** :
+Le produit qui tire une **grandeur** d'autres grandeurs, écrit à côté du
+résultat pour que le validateur le recalcule.
+_À éviter_ : formule, calcul
+
+### Jusqu'où un nombre tient
+
+**Statut** :
+La façon dont une **grandeur** a été obtenue, parmi `measured`, `estimated`,
+`placeholder` et `TODO`.
+_À éviter_ : confiance, qualité, fiabilité, pedigree
+
+**Maillon faible** :
+La règle selon laquelle une **dérivation** prend le **statut** le plus faible
+de ses intrants, si bien qu'un nombre calculé ne se dit jamais mieux fondé que
+ce dont il découle.
+_À éviter_ : propagation de la confiance, score de qualité
+
+**Pedigree** :
+La matrice de l'analyse de cycle de vie qui change un jugement qualitatif sur
+une source en intervalle autour de son nombre. Distinct du **statut**.
+_À éviter_ : confiance, qualité des données
+
+### Faire tourner le code
+
+**Tranche** :
+Un passage plafonné du code mesuré, lancé seulement avec l'accord de l'équipe,
+pour en prendre la durée et la puissance.
+_À éviter_ : échantillon, benchmark, essai
+
+**Consommation de repos** : La puissance appelée par une machine
+inactive, mesurée juste avant une **tranche** pour la séparer de ce
+que la tranche appelle elle-même. _À éviter_ : plancher, baseline
+(sauf comme nom de l'option `--baseline`)
+
+**Projection** :
+Un coût porté de ce qui a tourné à ce qui n'a pas tourné, d'une **tranche** au
+passage entier ou de cette machine à un autre accélérateur.
+_À éviter_ : extrapolation, estimation
+
+**Report d'une mesure** :
+Le versement dans un **modèle de coût** existant d'une mesure prise à part,
+suivi du recalcul de chaque **grandeur** qui en découle. Le code l'appelle `fold`.
+_À éviter_ : fusion, import, mise à jour
+
+### Les sources et leur âge
+
+**Catalogue** :
+Les tables datées de matériel, de réseaux et de fournisseurs où se lisent les
+**hypothèses**, chaque ligne avec sa source et le jour de sa lecture. `catalog`
+n'est que le nom de la commande.
+_À éviter_ : base de données, jeu de données
+
+**Relecture** :
+Le retour à la source d'une ligne du **catalogue** pour noter ce qu'elle dit
+aujourd'hui, à la date du jour. Changer la date seule n'est jamais une relecture.
+_À éviter_ : rafraîchissement (sauf comme nom de la commande `refresh`), mise à jour, redatation
+
+**Fraîcheur** :
+Le fait qu'une ligne du **catalogue** a été lue assez récemment pour son genre,
+un mois pour le réseau d'un pays, un an pour le matériel.
+_À éviter_ : âge, score d'obsolescence
+
+**Dérive** : Un écart entre deux versions d'un **modèle de coût**, assez
+grave pour qu'une équipe bloque une intégration : un coût aggravé au-delà
+d'un seuil, ou un **statut** affaibli. _À éviter_ : régression, diff
+
+### Qui fait tourner la machine
+
+**Exploité en propre** :
+Tourne sur des machines que l'organisation exploite elle-même, si bien que leur
+électricité tombe dans son propre scope 2 au sens du GHG Protocol.
+_À éviter_ : sur site, auto-hébergé, matériel à soi
+
+**Exploité par un fournisseur** :
+Tourne sur les machines d'un fournisseur, si bien que leur électricité relève du
+scope 2 du fournisseur et parvient à l'organisation en scope 3, catégorie 1.
+_À éviter_ : cloud (un cloud peut être l'un ou l'autre), hébergé

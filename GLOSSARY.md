@@ -126,3 +126,113 @@ Each with the reason, so that a page is not asked to explain a filename or a pro
 | Research tools and venues, inside a citation | `PLATYPUS`, `OSACA`, `OTAWA`, `IACA`, `COSTA`, `SPEED`, `C4B`, `SHAP`, `FSE`, `ICS`, `OSDI`, `PLDI`, `TECS`, `ISSCC`, `SCOPES`, `SCP` | Every one sits next to a link to the paper or the tool, which is where a reader goes. A venue abbreviation in a citation is scholarly convention, not jargon. |
 | Companies named in a cited list | `CAST`, `UBS`, `NTT`, `DATA`, `AFAS` | Company names. `NTT DATA` is the company's name. |
 | Units, codes and identifiers | `GB`, `KB`, `MB`, `CO2`, `CO`, `EUR`, `USD`, `FP16`, `BF16`, `TFLOP`, `XI`, `AA`, `E1`, `F401`, `ID`, `ENERGY`, `PATH`, `ALLOW`, `CLONE`, `TODO`, and every two-letter country code | A unit, a symbol, a Roman numeral, a conformance level, a standard's own designation, a lint rule, part of a product name, part of an environment variable's name, or one of this package's four honesty statuses — which `STANDARDS.md` defines. |
+
+## Language
+
+The words this repository uses for its own concepts, one meaning each. Read
+them before writing a page, a message or a comment. Code is in English. Every
+text exists in French and in American English. Under each term,
+_Avoid_ lists the words that mean the same thing and must not stand in for it.
+
+### What is measured and written down
+
+**Unit of work**:
+The one thing a cost is stated per, named by the team: an inference, a training
+epoch, a request.
+_Avoid_: functional unit (except when quoting the SCI specification), task, job
+
+**Cost model**:
+The versioned YAML file that states what one **unit of work** costs, along
+every **dimension**, with every number's **status** and source.
+_Avoid_: model on its own (a machine-learning model is what gets measured), cost file, report
+
+**Dimension**:
+One axis a **cost model** counts along: money, time, energy, carbon, water,
+or one the team adds.
+_Avoid_: metric, axis, category
+
+**Quantity**:
+A number together with its unit, its **status** and where it came from.
+_Avoid_: value, figure, metric
+
+**Assumption**:
+A **quantity** the **cost model** takes as given rather than computing, such as
+a power draw, a PUE or a grid's carbon intensity.
+_Avoid_: parameter, input, constant
+
+**Derivation**:
+The product that turns some **quantities** into another one, written next to
+the result so the validator can recompute it.
+_Avoid_: formula, calculation
+
+### How far a number can be trusted
+
+**Status**:
+How a **quantity** was obtained, one of `measured`, `estimated`,
+`placeholder` or `TODO`.
+_Avoid_: confidence, quality, reliability, pedigree
+
+**Weakest link**:
+The rule that a **derivation** takes the weakest **status** among its inputs,
+so a computed number never claims more than what it was computed from.
+_Avoid_: confidence propagation, quality score
+
+**Pedigree**:
+The life-cycle-assessment matrix that turns a qualitative judgement of a source
+into an interval around its number. Separate from **status**.
+_Avoid_: confidence, data quality
+
+### Running the code
+
+**Slice**:
+A capped run of the measured code, made only after the team agrees, to time it
+and read its power.
+_Avoid_: sample, benchmark, trial
+
+**Baseline**:
+The power a machine draws at rest, measured just before a **slice** so that it
+can be set apart from the slice's own draw.
+_Avoid_: floor, idle draw
+
+**Projection**:
+A cost carried from what was run to what was not, either from a **slice** to
+the whole run or from this machine to another accelerator.
+_Avoid_: extrapolation, estimate
+
+**Fold**:
+Putting a measurement taken separately into an existing **cost model**, then
+recomputing every **quantity** derived from it.
+_Avoid_: merge, import, update
+
+### Sources and their age
+
+**Catalog**:
+The dated tables of hardware, grids and providers that **assumptions** are
+read from, each row with its source and the day it was read.
+_Avoid_: catalogue (the British spelling), database, dataset
+
+**Re-read**:
+Going back to a **catalog** row's source and recording what it says today,
+with today's date. Changing the date alone is never a re-read.
+_Avoid_: refresh (except as the command's name), update, re-date
+
+**Freshness**:
+Whether a **catalog** row was read recently enough for its kind, a month for
+a country's grid and a year for hardware.
+_Avoid_: staleness score, age
+
+**Drift**: A change between two versions of a **cost model**, serious enough
+for a team to gate on: a cost that worsened past a threshold, or a **status**
+that weakened. _Avoid_: regression, diff
+
+### Who runs the machine
+
+**Self-operated**:
+Run on machines the organization runs itself, so their electricity lands in its
+own scope 2 under the GHG Protocol.
+_Avoid_: on-premises, self-hosted, own hardware
+
+**Vendor-operated**:
+Run on a provider's machines, so their electricity is the provider's scope 2
+and reaches the organization as scope 3, category 1.
+_Avoid_: cloud (a cloud can be either), hosted
