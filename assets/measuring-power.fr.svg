@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="674" viewBox="0 0 1180 674" role="img" aria-labelledby="pt pd" font-family="Roboto, -apple-system, Helvetica, Arial, sans-serif">
+<title id="pt">Du cerveau aux centres de données, la place d'un GPU</title>
+<desc id="pd">Barres horizontales sur un axe logarithmique de 10 W à 100 GW. Les centres de données du monde ont appelé en moyenne 47 GW en 2024 ; un réacteur du palier 900 MW d'EDF, 900 MW ; un serveur de huit H100, 10,2 kW au plus ; un cheval à l'effort de pointe, 11,1 kW ; un cheval-vapeur métrique, 735 W ; un H100 SXM, 700 W ; un corps humain à 2 000 kcal par jour, 97 W ; un T4, 70 W ; le cerveau humain, 19 W. Un H100 appelle à peu près un cheval-vapeur.</desc>
+<style>.paper{fill:#FFFFFF}.ink{fill:#1A1A1A}.muted{fill:#6B6B6B}.rule{stroke:#E4E4E4}.t{font-size:26px;font-weight:700;letter-spacing:-.01em}.s{font-size:14.5px}.b{font-size:15px}.v{font-size:14px;font-weight:600}.n{font-size:12.5px}@media (prefers-color-scheme: dark){.paper{fill:#141414}.ink{fill:#F2F2F2}.muted{fill:#9A9A9A}.rule{stroke:#2E2E2E}}</style>
+<rect class="paper" width="1180" height="674"/>
+<text class="t ink" x="44" y="56">Du cerveau aux centres de données, la place d'un GPU</text>
+<text class="s muted" x="44" y="84">Puissance appelée, axe logarithmique. Chaque graduation vaut dix fois la précédente.</text>
+<line class="rule" x1="430.0" y1="120" x2="430.0" y2="554" stroke-width="1"/>
+<text class="n muted" x="430.0" y="576" text-anchor="middle">10 W</text>
+<line class="rule" x1="491.6" y1="120" x2="491.6" y2="554" stroke-width="1"/>
+<line class="rule" x1="553.2" y1="120" x2="553.2" y2="554" stroke-width="1"/>
+<line class="rule" x1="614.8" y1="120" x2="614.8" y2="554" stroke-width="1"/>
+<text class="n muted" x="614.8" y="576" text-anchor="middle">10 kW</text>
+<line class="rule" x1="676.4" y1="120" x2="676.4" y2="554" stroke-width="1"/>
+<line class="rule" x1="738.0" y1="120" x2="738.0" y2="554" stroke-width="1"/>
+<line class="rule" x1="799.6" y1="120" x2="799.6" y2="554" stroke-width="1"/>
+<text class="n muted" x="799.6" y="576" text-anchor="middle">10 MW</text>
+<line class="rule" x1="861.2" y1="120" x2="861.2" y2="554" stroke-width="1"/>
+<line class="rule" x1="922.8" y1="120" x2="922.8" y2="554" stroke-width="1"/>
+<line class="rule" x1="984.4" y1="120" x2="984.4" y2="554" stroke-width="1"/>
+<text class="n muted" x="984.4" y="576" text-anchor="middle">10 GW</text>
+<line class="rule" x1="1046.0" y1="120" x2="1046.0" y2="554" stroke-width="1"/>
+<text class="b ink" x="416" y="155" text-anchor="end">Tous les centres de données du monde, 2024</text>
+<rect x="430" y="137" width="595.9" height="26" rx="4" fill="#FF9500" fill-opacity="0.85"/>
+<text class="v ink" x="1035.9" y="155">47,2 GW</text>
+<text class="b ink" x="416" y="201" text-anchor="end">Réacteur nucléaire, palier 900 MW d'EDF</text>
+<rect x="430" y="183" width="490.0" height="26" rx="4" fill="#FF9500" fill-opacity="0.85"/>
+<text class="v ink" x="930.0" y="201">900 MW</text>
+<text class="b ink" x="416" y="247" text-anchor="end">Serveur de 8 H100 (NVIDIA DGX H100), au maximum</text>
+<rect x="430" y="229" width="185.3" height="26" rx="4" fill="#007AFF" fill-opacity="0.85"/>
+<text class="v ink" x="625.3" y="247">10,2 kW</text>
+<text class="b ink" x="416" y="293" text-anchor="end">Cheval, effort de pointe</text>
+<rect x="430" y="275" width="187.6" height="26" rx="4" fill="#28CD41" fill-opacity="0.85"/>
+<text class="v ink" x="627.6" y="293">11,1 kW</text>
+<text class="b ink" x="416" y="339" text-anchor="end">Un cheval-vapeur métrique</text>
+<rect x="430" y="321" width="115.0" height="26" rx="4" fill="#8E8E93" fill-opacity="0.85"/>
+<text class="v ink" x="555.0" y="339">735 W</text>
+<text class="b ink" x="416" y="385" text-anchor="end">NVIDIA H100 SXM, puissance nominale</text>
+<rect x="430" y="367" width="113.7" height="26" rx="4" fill="#007AFF" fill-opacity="0.85"/>
+<text class="v ink" x="553.7" y="385">700 W</text>
+<text class="b ink" x="416" y="431" text-anchor="end">Corps humain, journée à 2 000 kcal</text>
+<rect x="430" y="413" width="60.7" height="26" rx="4" fill="#28CD41" fill-opacity="0.85"/>
+<text class="v ink" x="500.7" y="431">97 W</text>
+<text class="b ink" x="416" y="477" text-anchor="end">NVIDIA T4, puissance nominale</text>
+<rect x="430" y="459" width="52.1" height="26" rx="4" fill="#007AFF" fill-opacity="0.85"/>
+<text class="v ink" x="492.1" y="477">70 W</text>
+<text class="b ink" x="416" y="523" text-anchor="end">Cerveau humain</text>
+<rect x="430" y="505" width="17.7" height="26" rx="4" fill="#28CD41" fill-opacity="0.85"/>
+<text class="v ink" x="457.7" y="523">19 W</text>
+<rect x="44" y="600" width="14" height="14" rx="3" fill="#FF9500"/>
+<text class="s ink" x="66" y="612">Électricité</text>
+<rect x="183" y="600" width="14" height="14" rx="3" fill="#007AFF"/>
+<text class="s ink" x="205" y="612">Calcul</text>
+<rect x="277" y="600" width="14" height="14" rx="3" fill="#28CD41"/>
+<text class="s ink" x="299" y="612">Vivant</text>
+<rect x="371" y="600" width="14" height="14" rx="3" fill="#8E8E93"/>
+<text class="s ink" x="393" y="612">Unité</text>
+<text class="n muted" x="44" y="646">Sources sous la figure dans MESURER.md. Les deux GPU viennent du catalogue matériel de saggio.</text>
+</svg>

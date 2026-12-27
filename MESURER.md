@@ -21,6 +21,7 @@ remèdes différents — et une seule est une question qui revient au lecteur.
 - [La règle sur les privilèges](#la-règle-sur-les-privilèges)
 - [Ce que chaque chiffre laisse de côté](#ce-que-chaque-chiffre-laisse-de-côté)
 - [Le plancher contre lequel une mesure se lit](#le-plancher-contre-lequel-une-mesure-se-lit)
+- [La taille d'un watt](#la-taille-dun-watt)
 - [Du compteur au coût](#du-compteur-au-coût)
 - [De cette machine à une autre](#de-cette-machine-à-une-autre)
 - [Vérifier par vous-même](#vérifier-par-vous-même)
@@ -423,6 +424,26 @@ et la mémoire comme quatre compteurs distincts : le rapport les dessine donc en
 quatre barres distinctes — la seule répartition d'un rapport saggio qui soit
 **mesurée et non modélisée**. Un donut de parts estimées aurait été plus facile à
 dessiner et aurait été l'image d'une hypothèse.
+## La taille d'un watt
+
+Un chiffre en watts ne parle qu'à côté d'une chose connue, d'où la figure
+suivante, sur un axe logarithmique. À sa puissance nominale, un GPU (processeur
+graphique) de la classe H100 appelle à peu près un cheval-vapeur métrique. Huit
+H100 réunis dans un serveur appellent ce que fournit un cheval à l'effort de
+pointe. L'ensemble des centres de données du monde a appelé en moyenne 47 GW en
+2024, soit une cinquantaine de réacteurs du palier 900 MW tournant sans arrêt.
+
+<p align="center">
+  <img src="assets/measuring-power.fr.svg" alt="Barres horizontales sur un axe logarithmique de 10 W à 100 GW. Les centres de données du monde ont appelé en moyenne 47 GW en 2024 ; un réacteur du palier 900 MW d'EDF, 900 MW ; un serveur de huit H100, 10,2 kW au plus ; un cheval à l'effort de pointe, 11,1 kW ; un cheval-vapeur métrique, 735 W ; un H100 SXM, 700 W ; un corps humain à 2 000 kcal par jour, 97 W ; un T4, 70 W ; le cerveau humain, 19 W. Un H100 appelle à peu près un cheval-vapeur." width="900">
+</p>
+
+Chaque barre a sa source, donnée dans [Sources](#sources). Les deux GPU
+viennent de `saggio/data/hardware.yaml`, que lit `assets/make_power_figure.py`
+pour dessiner les deux langues. Le chiffre mondial divise les 415 TWh que
+l'AIE (Agence internationale de l'énergie) compte pour 2024 par les 8 784
+heures de cette année. Le corps humain fait la moyenne d'une journée à
+2 000 kcal, dont le cerveau prend un cinquième.
+
 ## Du compteur au coût
 
 Une puissance moyenne mesurée est le premier maillon d'une chaîne, dont la suite
@@ -556,3 +577,13 @@ le dit. Envoyer les noms de canaux suffit à ajouter la pièce ; voir
 ---
 
 [🇬🇧 MEASURING.md](MEASURING.md) · [LISEZMOI.md](LISEZMOI.md) · [EXEMPLES.md](EXEMPLES.md) · [PAYSAGE.md](PAYSAGE.md)
+
+**Ordres de grandeur, pour la figure de [La taille d'un watt](#la-taille-dun-watt)**
+
+- AIE, [Energy and AI, energy demand from AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) (2025) — environ 415 TWh appelés par les centres de données en 2024.
+- AIEA (Agence internationale de l'énergie atomique), [PRIS, France](https://pris.iaea.org/PRIS/CountryStatistics/CountryDetails.aspx?current=FR) — la base des réacteurs électrogènes, qui recense ceux du palier 900 MW.
+- NVIDIA, [guide de l'utilisateur du DGX H100](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) — puissance du système, 10,2 kW au plus.
+- Stevenson & Wassersug, *Horsepower from a horse*, Nature 364:195 (1993), [doi:10.1038/364195a0](https://doi.org/10.1038/364195a0) — 14,9 chevaux-vapeur à l'effort de pointe.
+- NIST (National Institute of Standards and Technology, l'institut américain des normes), [SP 811, annexe B](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors) — un cheval-vapeur métrique vaut 735,4988 W.
+- FAO (Organisation des Nations unies pour l'alimentation et l'agriculture), OMS (Organisation mondiale de la santé) & UNU (Université des Nations unies), [*Human energy requirements*](https://www.fao.org/4/y5686e/y5686e00.htm) (2004) — l'énergie quotidienne d'un adulte, en kilocalories.
+- Raichle & Gusnard, *Appraising the brain's energy budget*, PNAS 99:10237 (2002), [doi:10.1073/pnas.172399499](https://doi.org/10.1073/pnas.172399499) — le cerveau prend environ un cinquième de l'énergie du corps.

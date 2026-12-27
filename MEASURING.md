@@ -21,6 +21,7 @@ the reader.
 - [The rule about privileges](#the-rule-about-privileges)
 - [What each figure leaves out](#what-each-figure-leaves-out)
 - [The floor a measurement is read against](#the-floor-a-measurement-is-read-against)
+- [The size of a watt](#the-size-of-a-watt)
 - [From a counter to a cost](#from-a-counter-to-a-cost)
 - [From this machine to another](#from-this-machine-to-another)
 - [Checking it yourself](#checking-it-yourself)
@@ -399,6 +400,25 @@ bars — the only split in a saggio report that is **measured rather than
 modelled**. A donut of estimated shares would have been easier to draw and would
 have been a picture of an assumption.
 
+## The size of a watt
+
+A number in watts means little until it stands beside something the reader
+already knows, hence the figure that follows, on a logarithmic axis. At its
+rated power, a GPU (graphics processing unit) of the H100 class draws about
+one metric horsepower. Eight of them in one server draw what a horse produces
+at its peak effort. Every data centre on Earth averaged 47 GW in 2024, about
+fifty reactors of the French 900 MW series running without a pause.
+
+<p align="center">
+  <img src="assets/measuring-power.svg" alt="Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data centre on Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW series, 900 MW; a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric horsepower, 735 W; an H100 SXM, 700 W; a human body on a 2,000 kcal day, 97 W; a T4, 70 W; the human brain, 19 W. An H100 draws about one horsepower." width="900">
+</p>
+
+Each bar has a source, listed under [Sources](#sources). The two GPUs come from
+`saggio/data/hardware.yaml`, read by `assets/make_power_figure.py`, which draws
+both languages. To get the global figure, divide the 415 TWh that the IEA
+(International Energy Agency) counts for 2024 by the 8,784 hours of that year.
+On a 2,000 kcal day, the human body hands a fifth of its energy to the brain.
+
 ## From a counter to a cost
 
 A measured average power is the first link in a chain, whose remainder is [Green
@@ -531,3 +551,13 @@ the channel names is enough to add the part; see
 ---
 
 [🇫🇷 MESURER.md](MESURER.md) · [README.md](README.md) · [EXAMPLES.md](EXAMPLES.md) · [LANDSCAPE.md](LANDSCAPE.md)
+
+**Orders of magnitude, for the figure of [The size of a watt](#the-size-of-a-watt)**
+
+- IEA, [Energy and AI, energy demand from AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) (2025) — about 415 TWh drawn by data centres in 2024.
+- IAEA (International Atomic Energy Agency), [PRIS, France](https://pris.iaea.org/PRIS/CountryStatistics/CountryDetails.aspx?current=FR) — the Power Reactor Information System, which lists the reactors of the 900 MW series.
+- NVIDIA, [DGX H100 user guide](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) — system power usage, 10.2 kW at most.
+- Stevenson & Wassersug, *Horsepower from a horse*, Nature 364:195 (1993), [doi:10.1038/364195a0](https://doi.org/10.1038/364195a0) — 14.9 horsepower at peak effort.
+- NIST (National Institute of Standards and Technology), [SP 811, appendix B](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors) — one metric horsepower is 735.4988 W.
+- FAO (Food and Agriculture Organization), WHO (World Health Organization) & UNU (United Nations University), [*Human energy requirements*](https://www.fao.org/4/y5686e/y5686e00.htm) (2004) — the daily energy of an adult, in kilocalories.
+- Raichle & Gusnard, *Appraising the brain's energy budget*, PNAS 99:10237 (2002), [doi:10.1073/pnas.172399499](https://doi.org/10.1073/pnas.172399499) — the brain takes about a fifth of the body's energy.
