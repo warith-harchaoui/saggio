@@ -12,7 +12,15 @@ appended to and read newest-first, so an initialism's first use is in the oldest
 entry at the bottom — the one place a reader starting here will never reach, which
 is why the vocabulary is one click away instead.
 
-## Unreleased
+## 1.6.0 — 2026-12-27
+
+### Measuring a watt against things a reader knows
+
+MEASURING.md gains a figure on a logarithmic axis. It puts the H100 and the T4
+of the hardware catalogue beside a horse, a human body, a nuclear reactor and
+every data centre on Earth. Each bar names its source. The horse draws 11 kW,
+the peak measured by Stevenson and Wassersug in 1993, where the slide this
+replaces gave it 40 kW.
 
 ### A French help page is French down to its frame
 

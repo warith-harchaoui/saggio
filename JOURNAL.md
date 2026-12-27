@@ -14,7 +14,15 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
-## Non publié
+## 1.6.0 — 2026-12-27
+
+### Un watt mesuré à des choses connues
+
+MESURER.md gagne une figure sur un axe logarithmique. Elle place le H100 et le
+T4 du catalogue matériel à côté d'un cheval, d'un corps humain, d'un réacteur
+nucléaire et de tous les centres de données du monde. Chaque barre nomme sa
+source. Le cheval y appelle 11 kW, la pointe mesurée par Stevenson et
+Wassersug en 1993, là où la diapositive remplacée lui donnait 40 kW.
 
 ### Une aide en français l'est jusqu'à son cadre
 
