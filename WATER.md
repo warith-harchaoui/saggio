@@ -3,7 +3,7 @@
 🇬🇧 English · [🇫🇷 EAU.md](EAU.md)
 
 A package that counts what code costs reports five things, and one of them
-surprises people: litres. This page is why, and it is also the page that
+surprises people: liters. This page is why, and it is also the page that
 concedes the two objections a careful reader raises immediately — that cooling
 water is not destroyed, and that it does not necessarily come back undrinkable.
 Both are correct. The accounting is still worth doing, and the reason is more
@@ -11,10 +11,10 @@ interesting than the slogan.
 
 ## Why a package about compute reports water at all
 
-A datacentre is a building whose job is to turn electricity into heat and then
+A datacenter is a building whose job is to turn electricity into heat and then
 get rid of the heat. There are two ways to move heat out of a room: spend more
 electricity on chillers, or evaporate water. Evaporation is far cheaper,
-because turning a kilogram of water into vapour carries away about six hundred
+because turning a kilogram of water into vapor carries away about six hundred
 times more heat than warming that same kilogram by one degree.
 
 So water is not a side effect of computing. It is one of the two bills a room
@@ -27,7 +27,7 @@ water number read alone will reward exactly the wrong design.
 
 ## What the number is
 
-**WUE — water usage effectiveness** — is litres of water per kilowatt-hour of
+**WUE — water usage effectiveness** — is liters of water per kilowatt-hour of
 energy drawn by the computers themselves. It is a ratio defined on-site, which
 means it counts the water the building moved and **excludes the water used to
 generate the electricity the building bought.** That exclusion is not small:
@@ -36,7 +36,7 @@ reservoirs behind hydroelectric dams evaporate from their surface. A figure
 that includes it is a different quantity, sometimes written WUEsource, and this
 package does not report it.
 
-This repository's figures are per unit of work, so the litres you see are
+This repository's figures are per unit of work, so the liters you see are
 `machine energy × WUE`, divided down to one invocation, one request, one
 training run — whatever you named your unit to be.
 
@@ -48,23 +48,23 @@ Water accounting distinguishes **withdrawal** from **consumption**. Withdrawal
 is what you take out of a river, an aquifer or a municipal main. Consumption is
 the part that does not go back into the body it came from. Evaporative cooling
 consumes most of what it withdraws, and *consumption here does not mean
-destruction.* The water leaves as vapour, joins the atmosphere, and falls again
+destruction.* The water leaves as vapor, joins the atmosphere, and falls again
 as rain somewhere. Nothing is annihilated; the hydrological cycle is closed and
 always was.
 
 What the number measures is therefore not loss but **relocation, in place and
-in time.** The litre is gone from this basin, this summer, for everyone else
+in time.** The liter is gone from this basin, this summer, for everyone else
 who was drawing on it — the farm downstream, the town's reservoir, the river's
-own minimum flow. It comes back as rain over an ocean nine hundred kilometres
+own minimum flow. It comes back as rain over an ocean nine hundred kilometers
 away and four days later, which helps nobody who was queuing for it here.
 
 That is also why a water figure without a place attached is close to
-meaningless. A litre in Ireland and a litre in Arizona are the same litre and
-not remotely the same event. **This package reports litres and the country, and
+meaningless. A liter in Ireland and a liter in Arizona are the same liter and
+not remotely the same event. **This package reports liters and the country, and
 deliberately does not weight them by local scarcity.** Scarcity weightings
-exist and are respectable, but choosing one is choosing a value judgement, and
+exist and are respectable, but choosing one is choosing a value judgment, and
 a weighted figure cannot be un-weighted by whoever reads it later. The
-unweighted litre and the place can always be combined afterwards. The reverse
+unweighted liter and the place can always be combined afterwards. The reverse
 is not true.
 
 ## "And it does not necessarily come back non-potable"
@@ -72,7 +72,7 @@ is not true.
 Also correct, and the chemistry runs the opposite way from most people's
 intuition.
 
-Evaporation is distillation. What leaves a cooling tower is pure water vapour;
+Evaporation is distillation. What leaves a cooling tower is pure water vapor;
 the dissolved salts and minerals stay behind. So the evaporated share is not
 degraded at all — it is the cleanest water in the building. It is simply
 somewhere else.
@@ -89,7 +89,7 @@ So the honest summary is three facts, none of which one number can hold:
 
 | The share | What happens to it | Is it degraded? |
 |---|---|---|
-| Evaporated — the bulk | Leaves the basin as pure vapour | No. Relocated, not ruined. |
+| Evaporated — the bulk | Leaves the basin as pure vapor | No. Relocated, not ruined. |
 | Blowdown — the remainder | Discharged, concentrated, treated | Yes, and it is the small part. |
 
 And a third fact that sits at neither end of that table: **what was drawn in
@@ -98,7 +98,7 @@ the first place.** It is the one that matters most and gets discussed least.
 A great deal of cooling water is **potable water** — treated to drinking
 standard at public expense and then evaporated to cool servers. The alternative
 is reclaimed water or greywater, and operators who use it generally say so. The
-equity question about datacentre water is therefore usually at the intake and
+equity question about datacenter water is therefore usually at the intake and
 not at the outfall: not *"did they ruin it"* but *"did they drink the town's
 supply to do it"*.
 
@@ -108,7 +108,7 @@ number.
 
 ## What this package does, and what it refuses
 
-It reports litres per unit of work, with the country attached, derived from a
+It reports liters per unit of work, with the country attached, derived from a
 published water usage effectiveness and the measured energy.
 
 **It never invents a water usage effectiveness.** Most operators publish none,
@@ -136,10 +136,10 @@ hardware. Four absences, named rather than silently scoped out.
 | Figure | Source |
 |---|---|
 | The definition of water usage effectiveness | The Green Grid, which defined the ratio |
-| `on-prem-eu`, 0.58 L/kWh | [COM(2026) 500 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf), the Commission's first assessment under Article 12 of the recast Energy Efficiency Directive — a Union-wide average over the 458 data centres that reported water above zero, which excludes dry-cooled rooms and therefore overstates the typical one |
+| `on-prem-eu`, 0.58 L/kWh | [COM(2026) 500 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf), the Commission's first assessment under Article 12 of the recast Energy Efficiency Directive — a Union-wide average over the 458 data centers that reported water above zero, which excludes dry-cooled rooms and therefore overstates the typical one |
 | Cloud providers' figures | Each operator's own sustainability page, cited per row in `saggio/data/providers.yaml` |
 
-Every one of them is in the catalogue with its address and the date it was read,
+Every one of them is in the catalog with its address and the date it was read,
 and every one goes stale. `saggio catalog freshness` says which.
 
 See also [STANDARDS.md](STANDARDS.md) for the reporting duty behind the

@@ -5,12 +5,12 @@ Module summary
 A kilowatt-hour read on the building's meter was a little more than a
 kilowatt-hour at the power plant: the lines heat up, the transformers hum, some
 of it is stolen. The GHG Protocol files the emissions of that lost share apart
-from the electricity itself, under scope 3 category 3, so the catalogue carries
+from the electricity itself, under scope 3 category 3, so the catalog carries
 the loss rate as a column of its own.
 
 The source is the World Bank's indicator ``EG.ELC.LOSS.ZS``, transmission and
 distribution losses as a share of output, which republishes the International
-Energy Agency's energy statistics under an open licence for every country at
+Energy Agency's energy statistics under an open license for every country at
 once. RTE's Documentation Technique de Référence, the rules the French
 transmission operator sets for whoever connects to its network, calls these
 losses the largest environmental impact of the transmission network, but it
@@ -88,9 +88,9 @@ class LossRefresh:
         Parameters
         ----------
         current : dict
-            The catalogue as it stands, keyed the same way.
+            The catalog as it stands, keyed the same way.
         tolerance : float, optional
-            Percentage points below which a movement is the catalogue's own
+            Percentage points below which a movement is the catalog's own
             rounding, not news.
 
         Returns
@@ -124,7 +124,7 @@ def fetch_losses(keys: list[str] | tuple[str, ...], *, timeout: float = 60.0) ->
     Parameters
     ----------
     keys : list or tuple of str
-        ISO 3166-1 alpha-2 country codes, as the catalogue keys them.
+        ISO 3166-1 alpha-2 country codes, as the catalog keys them.
     timeout : float, optional
         Seconds to wait on the network.
 
@@ -186,9 +186,9 @@ def fetch_losses(keys: list[str] | tuple[str, ...], *, timeout: float = 60.0) ->
 
 
 def apply_losses(path: Path, refresh: LossRefresh) -> int:
-    r"""Write a loss refresh into a catalogue file, line by line.
+    r"""Write a loss refresh into a catalog file, line by line.
 
-    Edited rather than re-serialised, like the other columns, so the comments
+    Edited rather than re-serialized, like the other columns, so the comments
     that hold the reasons survive. A row with no loss figure yet gets one,
     written just before its price, so the first refresh fills the column and
     every later one replaces it.
@@ -196,7 +196,7 @@ def apply_losses(path: Path, refresh: LossRefresh) -> int:
     Parameters
     ----------
     path : pathlib.Path
-        The catalogue to edit. It must already exist.
+        The catalog to edit. It must already exist.
     refresh : LossRefresh
         What to write.
 

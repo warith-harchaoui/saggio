@@ -17,11 +17,11 @@ saggio scopes cost_of_running.yaml --json
 
 Not the code, not the language, not the workload: **who buys the electricity and
 owns the machine.** The model already states it, as `deployment.provider`, and the
-providers catalogue records it as `operated_by`.
+providers catalog records it as `operated_by`.
 
 | Where it runs | The electricity | The hardware |
 |---|---|---|
-| A machine the organisation owns | Scope 2 | Scope 3, category 2, capital goods |
+| A machine the organization owns | Scope 2 | Scope 3, category 2, capital goods |
 | AWS, GCP, Azure, a GPU cloud | Scope 3, category 1, purchased goods and services | Scope 3, category 1, the same line |
 | A provider nobody classified | no scope, stated as a question | no scope |
 
@@ -30,7 +30,7 @@ Three mistakes this prevents, all of them common:
 - **Cloud compute is not the customer's scope 2.** They bought a service. Filing
   it as scope 2 double-counts it against the provider's own disclosure.
 - **Owned hardware is capital goods, not purchased goods.** Category 2, because
-  the asset lasts more than a year, which is also why its footprint is amortised
+  the asset lasts more than a year, which is also why its footprint is amortized
   rather than charged once.
 - **An unclassified provider gets no scope at all.** Not the nearest guess. The
   two answers differ by which legal entity reports the emission, and a wrong one
@@ -45,12 +45,12 @@ required wherever contractual instruments exist.
 **Never compute a market-based figure from a grid average, and never let the user
 do it either.** It does not follow from one. It comes from the supplier's own
 factor for their contract, from the instruments they hold, or from their market's
-residual mix, and the organisation is the only party that holds any of the three.
+residual mix, and the organization is the only party that holds any of the three.
 
 What to do instead: tell them the dimension exists, `carbon_market_based`, and
 that `audit` ships `assumptions.market_carbon_intensity` open on a machine they
 operate. They state the factor with the document it came from, and the figure is
-computed from the same energy, placed beside the first, and labelled with the
+computed from the same energy, placed beside the first, and labeled with the
 method that produced it.
 
 Two rules that are stricter here than anywhere else in the package, and both are

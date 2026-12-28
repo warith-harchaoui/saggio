@@ -18,7 +18,7 @@ an arithmetic that drifts turns the build red.
 - [Which question to answer first](#which-question-to-answer-first)
 - [Which line of an inventory each cost goes on](#which-line-of-an-inventory-each-cost-goes-on)
 - [Keeping it honest in continuous integration](#keeping-it-honest-in-continuous-integration)
-- [The catalogues](#the-catalogues)
+- [The catalogs](#the-catalogs)
 - [The library](#the-library)
 - [Exit codes](#exit-codes)
 
@@ -282,7 +282,7 @@ machine, not a failure. `root-only` is a counter this package will not reach
 for, on purpose. `reads` needs nothing from anybody. `blocked` is the
 interesting one: the counter is here and closed to *you*, which on Linux since
 5.10 is the default, because sampling it fast enough recovers what other
-processes are computing — the PLATYPUS attack, catalogued in Common
+processes are computing — the PLATYPUS attack, cataloged in Common
 Vulnerabilities and Exposures as CVE-2020-8694. So the remedy is printed rather
 than run, with the reason beside it:
 
@@ -292,7 +292,7 @@ than run, with the reason beside it:
     2 zone(s) are here and closed to you. Linux has kept this counter root-only
     since 5.10 on purpose: sampled fast enough it leaks what other processes are
     computing (CVE-2020-8694, the PLATYPUS attack). Opening it to a group is a
-    judgement about who shares this machine, which is why it is printed here
+    judgment about who shares this machine, which is why it is printed here
     rather than done for you.
     to open it: Until the next reboot:  sudo chmod a+r /sys/class/powercap/*/energy_uj
         Across reboots, a udev rule that touches the energy files and nothing else.
@@ -416,7 +416,7 @@ would be wrong by a factor of seven.
 Whatever answered is named in the report, and so is whatever did not. Both
 counters give a figure that says what it leaves out; the accelerator alone says
 the processor is missing; neither says so, the report says `not measured` and the
-model falls back to an estimate labelled as one. A counter that passed its
+model falls back to an estimate labeled as one. A counter that passed its
 ceiling once during the run is unwrapped by its published range, and the figure
 carries the wattage above which that recovery would have been wrong.
 
@@ -665,7 +665,7 @@ refusal names what would resolve it:
 | Fewer than three sizes ran | Two points fit a straight line exactly, so they rule nothing out | Asks for three, and says why two is not two-thirds of an answer |
 | The sizes span less than a factor of four | Over a narrow range every exponent fits about as well as every other | Names the ratio it got and the one it needs |
 | A size or a duration is not above zero | A power law is fitted on logarithms | Says a run too short for the clock needs a *larger* slice |
-| The fit explains less than 95% of the variation | The slices are not measuring one consistent behaviour | Names the R² and the usual causes — a cache warming, a schedule that changes shape, a busy machine |
+| The fit explains less than 95% of the variation | The slices are not measuring one consistent behavior | Names the R² and the usual causes — a cache warming, a schedule that changes shape, a busy machine |
 
 The last one matters most, because it is the one that changes an answer. When
 the fit is that poor, the finding is that **the slice is not representative of
@@ -681,7 +681,7 @@ measurement:
     exponent:
       status: TODO
       notes: A power law explains only 0.42 of the variation across 3 runs, below
-        the 0.95 required. The slices are not measuring one consistent behaviour …
+        the 0.95 required. The slices are not measuring one consistent behavior …
 ```
 
 Having measured the scaling and failed is not the same as never having looked.
@@ -756,8 +756,8 @@ is not the question. It holds the country, the tariff and the grid constant and
 says so: running the work on another accelerator usually means running it
 somewhere else; where it runs is what sets the price.
 
-The throughput figure comes from the catalogue column for the precision the work
-runs in. Ask for one the catalogue has not been given and it refuses rather than
+The throughput figure comes from the catalog column for the precision the work
+runs in. Ask for one the catalog has not been given and it refuses rather than
 scaling by a figure about different arithmetic:
 
 ```bash
@@ -767,7 +767,7 @@ saggio audit . --run \
 
 ```
 Read before trusting this model:
-  - The catalogue has no peak_fp32_tflops for 'RTX-4090' and 'H100', so there is
+  - The catalog has no peak_fp32_tflops for 'RTX-4090' and 'H100', so there is
     no fp32 ratio to scale by. Add it with `saggio catalog add gpu RTX-4090
     --field peak_fp32_tflops=...` from the vendor datasheet, or measure on the
     target.
@@ -853,14 +853,14 @@ over HTTP (HyperText Transfer Protocol) whenever no `--reference-doc` is given, 
 connection and two renders of one model can differ because the template moved.
 Neither is a defect; neither should be undeclared.
 
-The HTML (HyperText Markup Language) page carries its own stylesheet, script, logo, and catalogue data, so it
+The HTML (HyperText Markup Language) page carries its own stylesheet, script, logo, and catalog data, so it
 opens with no network at all. Its what-if panel recomputes carbon and money for a
 different country or provider in the browser, from the energy the model already
 states. A model with no stated energy gets no panel, because a what-if built on an
 invented baseline would be the worst number on the page.
 
 Wherever a report shows a known carbon figure, a line beneath it restates the
-number in terms a reader can feel — tree-months, kilometres in an average
+number in terms a reader can feel — tree-months, kilometers in an average
 European car, a fraction of a reference flight — using the Green Algorithms
 coefficients. The restatement never gains confidence: an open figure stays open.
 
@@ -936,7 +936,7 @@ figures are — which is the estimation disclosure a filer owes, already written
 The scope turns on one fact the model states, `deployment.provider`: own the
 machine and the electricity is your scope 2 and the hardware your scope 3
 category 2; rent it and both reach you as scope 3 category 1, because you bought
-a service. A provider the catalogue does not classify gets **no scope at all**
+a service. A provider the catalog does not classify gets **no scope at all**
 rather than the nearest guess.
 
 Two answers are refusals. Both matter more than the placements. A **market-
@@ -1007,7 +1007,7 @@ whichever dimension was measured tightly. A workload made twice as slow fails
 the gate on `costs.time` and on the projected time — but its carbon, money and
 energy lines are *excused*, because a 109% power band swallows a 100% move.
 That is the gate being blind exactly where the evidence is blind, which is the
-intended behaviour and still a limitation worth knowing: **a regression that
+intended behavior and still a limitation worth knowing: **a regression that
 raises the power without touching the runtime** — code that starts using the
 accelerator, say — would pass a gate built on a noisy power measurement.
 Measure on a quiet machine if you want the power band tight enough to gate on.
@@ -1044,7 +1044,7 @@ Measure on a quiet machine if you want the power band tight enough to gate on.
 
 
 
-## The catalogues
+## The catalogs
 ### Reading a vendor's product carbon footprint
 
 ```bash
@@ -1066,11 +1066,11 @@ embodied_scope: 'One of the 8 on an HGX H100 GPU baseboard: 1312 kgCO2e
 embodied_source_url: https://images.nvidia.com/…/HGX-H100-PCF-Summary.pdf
 embodied_retrieved_date: '2026-10-19'
 
-The key is yours to supply: a document does not know what this catalogue calls things.
+The key is yours to supply: a document does not know what this catalog calls things.
 ```
 
 **The working is the output.** The figure is on page 3, the divisor is on page 1,
-and the knowledge that a division is needed at all comes from this catalogue's
+and the knowledge that a division is needed at all comes from this catalog's
 schema rather than from the document — so the verb shows both halves and the
 arithmetic between them instead of handing over a number.
 
@@ -1116,7 +1116,7 @@ A miss is a normal outcome, and the tool names what it could not find:
 
 ```
 Read before trusting this model:
-  - GPU 'NVIDIA H300' is not in the catalogue; add it with
+  - GPU 'NVIDIA H300' is not in the catalog; add it with
     `saggio catalog add gpu` once you have a datasheet TDP
 ```
 
@@ -1130,7 +1130,7 @@ saggio catalog add gpu H300 \
 
 The row lands in your own overlay, works immediately, and can be offered upstream
 later. Without a source and a date it is refused, which is the rule that keeps the
-catalogues worth trusting.
+catalogs worth trusting.
 
 Ask which numbers have gone quietly out of date:
 
@@ -1148,7 +1148,7 @@ When something does go stale, there is a way to answer it rather than re-date it
 saggio catalog refresh grid
 ```
 
-Read-only. It prints what the source says today against what the catalogue
+Read-only. It prints what the source says today against what the catalog
 holds, writing nothing. `--write saggio/data/grid.yaml` is the deliberate second
 step. `--column` picks what to re-read — `carbon` by default, `price`, or `both`
 — because the two columns do not come from the same place and do not move
@@ -1166,7 +1166,7 @@ recorded only the first would let a figure from 2019 look like today's.
 
 **And the period is per row, not per file.** Ember does not publish every country
 up to the same year: most reach 2025, Ukraine's series stops at 2022. A single
-data year stamped across the catalogue is how Ukraine's 2022 figure came to ship
+data year stamped across the catalog is how Ukraine's 2022 figure came to ship
 as a 2025 one — an unremarkable number under a stamp that was the only place the
 three-year gap could ever have shown. A refresh now names the countries the
 source has not caught up on.
@@ -1195,7 +1195,7 @@ those names — the one every operating system ships, in the public domain, and
 versioned, so a row records which release it matched (`timezones_tzdb_version:
 "2026e"`) and not merely when somebody looked. The list is not rewritten: the
 database says which zones exist, not which of them a country uses in the way
-this catalogue means it, and the catalogue deliberately carries compatibility
+this catalog means it, and the catalog deliberately carries compatibility
 names like `Europe/Kiev` and `Asia/Calcutta` because those are what a real
 machine reports. A zone the database publishes under no name at all fails the
 command instead of being corrected, since that is a question and not a fix.
@@ -1230,7 +1230,7 @@ interpolated, carried over, or averaged.
 
 **What the first real run found.** Before writing anything, the refreshed
 figures were checked against Ember's full series, year by year, to confirm the
-catalogue was simply a year behind. It was not. The committed values
+catalog was simply a year behind. It was not. The committed values
 best-matched Ember years scattered from 2000 to 2025. Eight countries matched no
 Ember year within 8% — Sweden sat at 13 gCO2e/kWh where the lowest figure Ember
 has ever published for it is 34.91. Every row cited Ember. A `source_url` that
@@ -1238,7 +1238,7 @@ does not contain the number beside it is the exact failure this package exists
 to object to, and it was in the package's own data until `saggio catalog refresh
 grid` replaced the lot with one verifiable 2025 vintage.
 
-Seven tests then failed, every one of them because it had copied a catalogue
+Seven tests then failed, every one of them because it had copied a catalog
 number into an assertion rather than reading it. A package whose argument is that
 it refreshes its own facts cannot have a suite that breaks when it does — the
 refresh read as a regression. They now assert what their names claim.
@@ -1335,7 +1335,7 @@ if not comparison.passes():
 | Code | Meaning |
 |---|---|
 | `0` | Everything worked. |
-| `1` | The model or catalogue failed its own rules. |
+| `1` | The model or catalog failed its own rules. |
 | `2` | The command was asked for something it cannot do. |
 | `3` | Consent was declined for something the command needed. |
 | `4` | An external dependency is missing or failed. |

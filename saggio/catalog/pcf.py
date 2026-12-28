@@ -7,7 +7,7 @@ of prose with one number that matters. NVIDIA's summary for the HGX H100 says,
 in a sentence any parser would find on the first try, that the cradle-to-gate
 footprint of **one baseboard** is 1,312 kgCO2e.
 
-This catalogue's unit is **one accelerator**. The divisor is on a different
+This catalog's unit is **one accelerator**. The divisor is on a different
 page, in a specification table reading *"Form Factor: 8x NVIDIA H100 SXM"*, and
 the knowledge that a division is needed at all comes from the schema rather than
 from the document. A row carrying ``embodied_kgco2e: 1312`` under the key
@@ -21,12 +21,12 @@ who can be asked why to accept or reject. Three refusals make that safe:
 
 1. **A figure must come from a sentence.** The extractor is an OCR engine, so a
    bar chart becomes text like everything else; a number lifted off a chart is
-   the one thing this package will not put in a catalogue. The pattern here
+   the one thing this package will not put in a catalog. The pattern here
    requires the prose that states what the figure *is*.
 2. **A figure without a unit is refused**, not emitted with a guess. Where the
    document says "baseboard" and names no form factor, there is no per-chip
    number to be had and saying so is the answer.
-3. **Nothing is written.** The draft is printed. A catalogue row is a claim
+3. **Nothing is written.** The draft is printed. A catalog row is a claim
    somebody makes, and the person making it is the person who can defend it.
 
 Usage example
@@ -72,7 +72,7 @@ _TIMEOUT: Final[float] = 30.0
 MISSING_PARSER: Final[str] = (
     "Reading a product carbon footprint needs a document parser, which is not "
     "in the default install: `pip install 'saggio[pcf]'`. The three runtime "
-    "dependencies are deliberate, and a reader who never adds a catalogue row "
+    "dependencies are deliberate, and a reader who never adds a catalog row "
     "should not carry one."
 )
 
@@ -86,7 +86,7 @@ _STATED: Final[re.Pattern[str]] = re.compile(
     re.IGNORECASE,
 )
 
-#: How many of the catalogue's unit the document's unit holds. ``8x NVIDIA H100
+#: How many of the catalog's unit the document's unit holds. ``8x NVIDIA H100
 #: SXM`` on a baseboard means the figure above covers eight accelerators.
 _FORM_FACTOR: Final[re.Pattern[str]] = re.compile(
     r"form\s*factor\s*:?\s*(?P<count>\d{1,2})\s*[x×]\s*(?P<part>[A-Za-z][\w .-]{0,28})",
@@ -105,7 +105,7 @@ class Reading:
     Parameters
     ----------
     source_url : str
-        Where the document was read from, which is what a catalogue row would
+        Where the document was read from, which is what a catalog row would
         carry as its citation.
     stated : float or None
         The figure the document states, in kgCO2e, before any division.
@@ -115,7 +115,7 @@ class Reading:
         The sentence it came from, kept so a reader can judge the reading
         rather than take it.
     units : int or None
-        How many of the catalogue's unit the document's unit holds, and where
+        How many of the catalog's unit the document's unit holds, and where
         that was read from. ``1`` when the document already speaks of one.
     form_factor : str or None
         The line the divisor came from, or ``None`` when none was needed.
@@ -138,7 +138,7 @@ class Reading:
 
     @property
     def per_unit(self) -> float | None:
-        """Return the figure for one of the catalogue's units, or ``None``.
+        """Return the figure for one of the catalog's units, or ``None``.
 
         Returns
         -------
@@ -159,7 +159,7 @@ class Reading:
         return self.stated / self.units
 
     def scope(self) -> str | None:
-        """Return the sentence a catalogue row would carry as its scope.
+        """Return the sentence a catalog row would carry as its scope.
 
         The field that says which of the document's numbers this one is. It is
         written here rather than left to a contributor because the division is
@@ -191,7 +191,7 @@ class Reading:
         )
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the reading, working and all.
+        """Serialize the reading, working and all.
 
         Returns
         -------
@@ -218,15 +218,15 @@ class Reading:
         }
 
     def draft_row(self) -> dict[str, Any] | None:
-        """Return the catalogue row this reading would propose.
+        """Return the catalog row this reading would propose.
 
         Returns
         -------
         dict or None
             A row with the fields the footprint contract requires, and no key.
             The key is the one thing only a person can supply: it says which
-            catalogue entry this document is about, and a document does not
-            know what a catalogue calls things.
+            catalog entry this document is about, and a document does not
+            know what a catalog calls things.
 
         Examples
         --------
@@ -296,7 +296,7 @@ def read_text(text: str, *, source_url: str) -> Reading:
             sentence,
             refused=(
                 f"The document states {stated:g} kgCO2e for one {thing}, and "
-                f"this catalogue's unit is one accelerator. Nothing in the "
+                f"this catalog's unit is one accelerator. Nothing in the "
                 f"document says how many it holds, so there is no per-unit "
                 f"figure to be had here — not a figure to be guessed at."
             ),
@@ -354,7 +354,7 @@ def read(where: str) -> Reading:
     Parameters
     ----------
     where : str
-        An ``http(s)`` URL, which is what a catalogue row would cite, or a
+        An ``http(s)`` URL, which is what a catalog row would cite, or a
         local path for a document already downloaded.
 
     Returns

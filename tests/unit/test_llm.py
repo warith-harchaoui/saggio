@@ -114,7 +114,7 @@ def test_a_language_nothing_is_written_in_falls_back_rather_than_failing() -> No
 
 def test_the_closed_set_is_offered_untranslated_in_every_language() -> None:
     # `_coerce` matches these literally, so a translated `training` would be
-    # thrown away as an unrecognised answer: the model would have been asked a
+    # thrown away as an unrecognized answer: the model would have been asked a
     # question whose right answer this package rejects.
     for language in ("en", "fr"):
         prompt = _build_prompt("a repository", language=language)

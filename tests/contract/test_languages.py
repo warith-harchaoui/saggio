@@ -222,7 +222,7 @@ def test_the_share_of_a_report_the_button_switches_is_the_share_the_docs_quote()
 
 #: What a string literal has to look like to be prose an audit would show a
 #: reader and no translation reaches. Each exclusion is a rule rather than a
-#: judgement, so somebody who disagrees with the count can see which rule to
+#: judgment, so somebody who disagrees with the count can see which rule to
 #: argue with.
 _MARKUP: Final[re.Pattern[str]] = re.compile(r"</?[a-zA-Z][^>]*>|^[<>&]|[{}]\s*$|^\s*[-*#|]")
 _KEYISH: Final[re.Pattern[str]] = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+\.?$")
@@ -480,7 +480,7 @@ def test_the_global_spelling_and_the_verb_spelling_agree(monkeypatch) -> None:
     """Either position reaches the verb, and the nearer word wins.
 
     Checked on what the verb is handed rather than on a parsed namespace: under
-    click the two spellings are merged in `_verb`, which is the behaviour a
+    click the two spellings are merged in `_verb`, which is the behavior a
     caller sees, and a test reading a namespace attribute could have passed
     with the merge missing entirely.
     """
@@ -650,7 +650,7 @@ def test_no_language_invents_a_sentence(code: str) -> None:
     assert not extra, f"{code} has {len(extra)} sentences nothing asks for: {extra[:5]}"
 
 
-#: What a key prefix looks like, for recognising the literal a module leaves
+#: What a key prefix looks like, for recognizing the literal a module leaves
 #: behind when it builds a family of keys. Matched rather than counted: the rule
 #: used to ask for two dots, which let `boundary.field.` through and kept
 #: `country.` out — a one-segment family is still a family, and thirty-eight
@@ -700,7 +700,7 @@ def test_every_label_the_button_swaps_says_what_the_server_wrote() -> None:
     The defect this found: the projections table carried
     ``i18n_keys=["column.dimension", "column.value", ...]`` while the server
     wrote ``["", "Value", ...]``. Pressing the language button wrote
-    "Dimension" into a deliberately blank header and relabelled a whole-run
+    "Dimension" into a deliberately blank header and relabeled a whole-run
     figure "Per unit", which is the one thing a column header must not do. The
     page looked right until somebody pressed the button, which nothing tested.
     """
@@ -930,7 +930,7 @@ def test_the_french_spaces_its_punctuation_the_way_french_does() -> None:
     reads; mixing them inside one page is what a reader notices.
 
     The per-cent sign obeys the same rule and is not checked here, because no
-    catalogue entry writes one: a figure reaches a sentence already formatted,
+    catalog entry writes one: a figure reaches a sentence already formatted,
     and :func:`saggio.i18n.number` is where the spacing is applied. The test
     below is the gate for that.
     """
@@ -972,7 +972,7 @@ def test_every_country_on_file_has_a_name_in_every_language(code: str) -> None:
 
 
 def test_the_database_and_the_grid_row_agree_about_a_country_name() -> None:
-    """The catalogue of numbers and the database of names, pinned together.
+    """The catalog of numbers and the database of names, pinned together.
 
     The row's ``name`` could not be translated: thirty-two of the thirty-eight
     are matched to the tariff source by it. So the column keeps its job and the

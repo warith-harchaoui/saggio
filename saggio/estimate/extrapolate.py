@@ -17,7 +17,7 @@ datacenter GPU's is not a matter of swapping wattages: a faster chip finishes
 sooner, so it draws more power for less time. :func:`project_to_machine` scales
 runtime by the ratio of peak throughputs and power by the target's board power,
 which is only sound while the work is compute-bound and the precision matches the
-one the catalogue's throughput figures are quoted at. When either condition is
+one the catalog's throughput figures are quoted at. When either condition is
 not met, it refuses and says which one.
 
 A projection is never stronger than ``estimated``, whatever it was projected
@@ -49,11 +49,11 @@ from ..model.quantity import Quantity
 from ..model.taxonomy import ESTIMATED, TODO, status_strength, weakest
 from .scaling import ScalingFit
 
-#: Which catalogue column quotes peak throughput at which precision. The relative
+#: Which catalog column quotes peak throughput at which precision. The relative
 #: advantage between two chips changes with precision — an H100 pulls much further
 #: ahead of an A100 in BF16 than it does in FP32 — so a projection reads the
 #: column for the precision the work actually runs in, and refuses when the
-#: catalogue has not been given one, rather than scaling by a figure about
+#: catalog has not been given one, rather than scaling by a figure about
 #: different arithmetic.
 THROUGHPUT_COLUMNS: Final[dict[str, str]] = {
     "bf16": "peak_bf16_tflops",
@@ -71,14 +71,14 @@ THROUGHPUT_PRECISIONS: Final[frozenset[str]] = frozenset(THROUGHPUT_COLUMNS)
 
 #: Said when a half-precision workload is scaled by the BF16 column. NVIDIA and
 #: AMD quote one dense tensor-core rate covering both for the parts in this
-#: catalogue; a part where they differ needs its own column before it is added.
+#: catalog; a part where they differ needs its own column before it is added.
 _HALF_PRECISIONS_SHARE_A_COLUMN: Final[str] = "project.machine.assumption.half_precisions"
 
-#: The catalogue column holding peak memory bandwidth, which is the other half of
+#: The catalog column holding peak memory bandwidth, which is the other half of
 #: what limits a workload and the half that a peak-FLOP/s ratio ignores.
 BANDWIDTH_COLUMN: Final[str] = "memory_bandwidth_gbps"
 
-#: The catalogue column holding the board's own memory. A smaller target is not a
+#: The catalog column holding the board's own memory. A smaller target is not a
 #: refusal, because nothing here knows how much memory the run actually used, but
 #: it is the first thing that would stop the projected run from starting and the
 #: reader has to be told before they act on the number.
@@ -130,7 +130,7 @@ class Projection:
     bounds: tuple[Quantity, Quantity] | None = None
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the projection for a model's projections block.
+        """Serialize the projection for a model's projections block.
 
         The projected quantity is nested under ``result`` rather than ``value``,
         because a mapping with a ``value`` key *is* a quantity as far as the rest
@@ -221,7 +221,7 @@ def _refusal(unit: str | None, currency: str | None, reason: str) -> Projection:
 
 
 def _quoted(keys: list[str]) -> str:
-    """Return catalogue keys as one quoted list, for a sentence to name them.
+    """Return catalog keys as one quoted list, for a sentence to name them.
 
     This was a comma for a while, because the conjunction before it was
     ``' and '.join`` — the only translated conjunction in the source, and the
@@ -234,7 +234,7 @@ def _quoted(keys: list[str]) -> str:
     Parameters
     ----------
     keys : list of str
-        Catalogue keys, in the order the caller found them missing.
+        Catalog keys, in the order the caller found them missing.
 
     Returns
     -------
@@ -263,7 +263,7 @@ def _hardware_notes(source_key: str, target_key: str, ratio: float, basis: str) 
     Parameters
     ----------
     source_key, target_key : str
-        Catalogue keys of the part measured and the part projected onto.
+        Catalog keys of the part measured and the part projected onto.
     ratio : float
         The speed-up the runtime was divided by.
     basis : str
@@ -295,7 +295,7 @@ def _hardware_method(source_key: str, target_key: str, ratio: float, basis: str)
     Parameters
     ----------
     source_key, target_key : str
-        Catalogue keys of the part measured and the part projected onto.
+        Catalog keys of the part measured and the part projected onto.
     ratio : float
         The speed-up the runtime was divided by.
     basis : str
@@ -509,18 +509,18 @@ def project_to_machine(
     runtime : Quantity
         Seconds measured on the source accelerator.
     source_key : str
-        Catalogue key of the accelerator the measurement came from.
+        Catalog key of the accelerator the measurement came from.
     target_key : str
-        Catalogue key of the accelerator to project onto.
+        Catalog key of the accelerator to project onto.
     precision : str, optional
-        The numeric precision the workload runs in. The catalogue is read for the
+        The numeric precision the workload runs in. The catalog is read for the
         column quoting throughput at that precision, and the projection is refused
         when no such column has been filled in for either part.
     compute_bound : bool or None, optional
         Whether the workload is limited by arithmetic rather than by memory.
         ``None`` means nobody established it, and the conservative end is used.
     overlay_catalog : Catalog or None, optional
-        A pre-loaded hardware catalogue.
+        A pre-loaded hardware catalog.
 
     Returns
     -------
@@ -581,7 +581,7 @@ def project_to_machine(
         )
 
     source_row, target_row = rows[source_key], rows[target_key]
-    # A catalogue cell holds whatever its YAML held, so these stay untyped; the
+    # A catalog cell holds whatever its YAML held, so these stay untyped; the
     # check below refuses an empty one before either is divided.
     source_throughput: Any = source_row.get(column)
     target_throughput: Any = target_row.get(column)
@@ -653,7 +653,7 @@ def project_to_machine(
     if bandwidth_speedup is None:
         if compute_bound is False:
             # The caller said this workload is bound by memory, and the one
-            # ratio the catalogue can offer is the compute one. Projecting with
+            # ratio the catalog can offer is the compute one. Projecting with
             # it would be the wrong physics dressed as a discount, so this
             # refuses rather than quietly switching models.
             return _refusal(
@@ -726,7 +726,7 @@ def project_to_machine(
     )
 
 
-#: The catalogue column holding a published single-threaded benchmark score, and
+#: The catalog column holding a published single-threaded benchmark score, and
 #: the one holding an all-core throughput score. A processor has two speeds that
 #: matter and they do not move together: a part with many slow cores wins the
 #: second and loses the first. Which of them a workload follows is a property of
@@ -739,7 +739,7 @@ THROUGHPUT_COLUMN: Final[str] = "throughput_score"
 #: else are refused rather than divided.
 BENCHMARK_COLUMN: Final[str] = "benchmark"
 
-#: The catalogue column holding the part's core count, which is what turns a
+#: The catalog column holding the part's core count, which is what turns a
 #: measured parallelism into a statement about how much of the chip was busy.
 CORES_COLUMN: Final[str] = "cores"
 
@@ -784,15 +784,15 @@ def project_to_processor(
     runtime : Quantity
         Seconds measured on the source processor.
     source_key : str
-        Catalogue key of the processor the measurement came from.
+        Catalog key of the processor the measurement came from.
     target_key : str
-        Catalogue key of the processor to project onto.
+        Catalog key of the processor to project onto.
     parallelism : float or None, optional
         Processor-seconds per wall-clock second over the measured run, which
         :class:`~saggio.analyze.run.SliceResult` reports as ``cpu_seconds``
         divided by ``wall_seconds``. ``None`` means nobody measured it.
     overlay_catalog : Catalog or None, optional
-        A pre-loaded hardware catalogue.
+        A pre-loaded hardware catalog.
 
     Returns
     -------
@@ -934,7 +934,7 @@ def _processor_ratios(source_row: dict[str, Any], target_row: dict[str, Any]) ->
     Parameters
     ----------
     source_row, target_row : dict
-        Catalogue rows for the two parts.
+        Catalog rows for the two parts.
 
     Returns
     -------
@@ -973,7 +973,7 @@ def _choose_processor_ratio(
     parallelism : float or None
         Cores kept busy on average over the measured run.
     source_row : dict
-        The source part's catalogue row, read for its core count.
+        The source part's catalog row, read for its core count.
 
     Returns
     -------

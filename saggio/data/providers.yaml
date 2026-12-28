@@ -3,7 +3,7 @@
 # PUE (power usage effectiveness) is the multiplier between the energy a server
 # draws and the energy the building draws to keep it running: 1.0 would be a
 # datacenter with no cooling, lighting, or conversion loss, which does not exist.
-# WUE (water usage effectiveness) is litres of water per kilowatt-hour of IT
+# WUE (water usage effectiveness) is liters of water per kilowatt-hour of IT
 # load, on-site only; it excludes the water used to generate the electricity.
 #
 # `price_usd_per_kwh: null` means the provider does not sell electricity by the
@@ -13,7 +13,7 @@
 #
 # `operated_by` says who runs the machine, and it is the one fact that decides
 # which GHG Protocol scope a cost belongs in. `self` means the reporting
-# organisation buys the kilowatt-hour and owns the hardware: the electricity is
+# organization buys the kilowatt-hour and owns the hardware: the electricity is
 # its **scope 2**, the hardware its **scope 3 category 2** (capital goods).
 # `vendor` means it buys a service and somebody else buys the kilowatt-hour: both
 # are its **scope 3 category 1** (purchased goods and services), and are that
@@ -49,15 +49,15 @@ providers:
       Union-wide averages for 2024, reported under Article 12 of the Energy
       Efficiency Directive and published by the Commission as COM(2026) 500
       final on 2026-09-21. PUE is the energy-weighted average over the 681 data
-      centres whose figure the quality review accepted; WUE is the same over the
+      centers whose figure the quality review accepted; WUE is the same over the
       458 that reported water above zero, which excludes dry-cooled rooms and so
       overstates the average room. Mandatory reporting over a known population
       beats a voluntary global survey for a room inside the Union, which is the
       only reason this row exists beside `on-prem`. Two limits the report states
-      about itself: only about 36% of the data centres in scope reported at all,
+      about itself: only about 36% of the data centers in scope reported at all,
       and 70.1% of what they reported passed the quality review. Facility-level
       figures are not public and cannot be: Article 5(5) of Delegated Regulation
-      (EU) 2024/1364 requires the database to be anonymised.
+      (EU) 2024/1364 requires the database to be anonymized.
   - key: aws
     name: "Amazon Web Services"
     operated_by: vendor
@@ -116,7 +116,7 @@ providers:
     retrieved_date: "2026-12-20"
     notes: >-
       Fleet-average PUE for 2024 as Scaleway states it. Scaleway publishes water
-      per data centre only, from 0.00002 L/kWh (DC4) to 1.64 L/kWh (AMS1), with
+      per data center only, from 0.00002 L/kWh (DC4) to 1.64 L/kWh (AMS1), with
       no fleet average, so water stays open here: use the row of the hall the
       machine runs in when you know it, as `scaleway-par2` for DC5.
   - key: scaleway-par2

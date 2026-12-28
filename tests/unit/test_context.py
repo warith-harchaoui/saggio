@@ -126,9 +126,9 @@ def test_a_stated_zone_the_database_cannot_resolve_gives_none(
 def test_an_unresolvable_zone_gives_no_country_rather_than_the_laptop_s(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """And the catalogue not knowing a name is not a licence to use another.
+    """And the catalog not knowing a name is not a license to use another.
 
-    `Japan` is a compatibility name the database keeps; the catalogue lists
+    `Japan` is a compatibility name the database keeps; the catalog lists
     `Asia/Tokyo`. So the country stays open. That is the right outcome and the
     point of the fix: before it, this resolved to the country the developer
     happened to be sitting in.
@@ -169,7 +169,7 @@ def test_a_country_the_catalogue_does_not_know_is_still_the_users_word() -> None
 
 def test_the_grid_intensity_comes_with_its_source() -> None:
     # The name of this test is the claim: what has to hold is that the figure
-    # arrives with provenance attached, and that it is the catalogue's figure
+    # arrives with provenance attached, and that it is the catalog's figure
     # rather than one invented on the way. Restating the number here made a
     # routine refresh look like a regression.
     from saggio.catalog import Catalog
@@ -182,7 +182,7 @@ def test_the_grid_intensity_comes_with_its_source() -> None:
 
 
 def test_norway_survives_yaml_reading_it_as_a_boolean() -> None:
-    # Unquoted, YAML reads NO as false and Norway vanishes from the catalogue
+    # Unquoted, YAML reads NO as false and Norway vanishes from the catalog
     # with no error anywhere. The keys are quoted; this is the guard for it.
     # What proves it is that Norway resolves at all, not what its grid emits.
     intensity = build(country="NO").grid_intensity()
@@ -239,7 +239,7 @@ def test_the_power_plants_water_is_read_per_country_and_left_open_where_unpublis
     assert france.value == 3.67
     assert "0.970 gal/kWh" in france.notes
     assert build(country="US").generation_water().value == 3.13
-    # Singapore is not in the table: no neighbour's figure is borrowed.
+    # Singapore is not in the table: no neighbor's figure is borrowed.
     assert build(country="SG").generation_water().status == "TODO"
 
 
@@ -255,7 +255,7 @@ def test_a_self_run_room_in_the_union_is_told_where_a_published_figure_is() -> N
 
     `STANDARDS.md` has said since the Commission's first assessment that *"for a
     room inside the Union, that sentence is no longer true"*. For a while the
-    code did not know it: the catalogue carried `on-prem-eu` and nothing ever
+    code did not know it: the catalog carried `on-prem-eu` and nothing ever
     pointed a reader at it, so a French self-run room got the same bare `TODO`
     as a room in a country with no reporting duty at all.
     """

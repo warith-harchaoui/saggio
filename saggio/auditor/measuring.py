@@ -117,7 +117,7 @@ def _run_a_slice(
     if not require_consent(language=options.language):
         notes.append(
             "Running the code was declined, so every number below comes from "
-            "reading it and from the catalogues, never from a measurement."
+            "reading it and from the catalogs, never from a measurement."
         )
         return None, None, notes
     if fallback_note:

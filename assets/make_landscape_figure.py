@@ -83,13 +83,13 @@ LINKS: Final[dict[str, dict[str, object]]] = {
                 "question": "What does that cost?",
                 "needs": "A tariff, a grid intensity, a water figure, a hardware footprint.",
                 "who": "Green Algorithms, Boavizta, Climatiq, Electricity Maps, Cloud Carbon "
-                "Footprint — the sourced catalogues.",
-                "mine": "sourced catalogues, and a held-open field where none publishes",
+                "Footprint — the sourced catalogs.",
+                "mine": "sourced catalogs, and a held-open field where none publishes",
                 "status": "estimated",
             },
             {
                 "question": "Per what, and how well founded?",
-                "needs": "A committed artefact somebody can open in a pull request and disagree "
+                "needs": "A committed artifact somebody can open in a pull request and disagree "
                 "with.",
                 "who": "Almost nobody. A filed Software Carbon Intensity (SCI) figure, and this.",
                 "mine": "every number carries its status and the numbers it came from",
@@ -107,7 +107,7 @@ LINKS: Final[dict[str, dict[str, object]]] = {
         "order: what ran and how much of it, what it drew, what that costs, and per what and how "
         "well founded. Under each link are the tools that answer it best — the repository "
         "and the plan readers for the first, the power meters for the second, the sourced "
-        "catalogues for the third, almost nobody for the fourth — and a pill saying what "
+        "catalogs for the third, almost nobody for the fourth — and a pill saying what "
         "this package's own answer is worth: measured, TODO, estimated, measured. No tool on the "
         "page answers all four links.",
     },
@@ -176,7 +176,7 @@ LINKS: Final[dict[str, dict[str, object]]] = {
 }
 
 #: Horizontal room for the four columns, with a gutter wide enough for an arrow
-#: between neighbours to read as a handover rather than as a join.
+#: between neighbors to read as a handover rather than as a join.
 GUTTER: Final[float] = 24.0
 
 
@@ -206,7 +206,7 @@ def draw(lang: str) -> str:
     -------
     str
         A standalone SVG, drawn in the report's palette, light and dark aware,
-        and labelled for a reader who cannot see it.
+        and labeled for a reader who cannot see it.
 
     Examples
     --------
@@ -224,7 +224,7 @@ def draw(lang: str) -> str:
     body_top = top
 
     # The three bands are laid out as three rows of four, each row sized to its
-    # tallest card, so the arrows between neighbours stay horizontal and the
+    # tallest card, so the arrows between neighbors stay horizontal and the
     # French text -- reliably longer -- never pushes one column out of line.
     bands: list[tuple[str, tuple[dict[str, object], ...], float]] = [
         (

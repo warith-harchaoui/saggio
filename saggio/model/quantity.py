@@ -14,7 +14,7 @@ from energy and price, carbon from energy and grid intensity), so a project that
 tracked a fourth dimension got no enforcement at all. Here the derivation is data:
 a quantity names its inputs, and the validator walks whatever it finds.
 
-A quantity maps one-to-one onto its YAML mapping, so parsing and serialising are
+A quantity maps one-to-one onto its YAML mapping, so parsing and serializing are
 lossless and a hand-edited model round-trips unchanged.
 
 Usage example
@@ -76,7 +76,7 @@ SOURCE_KINDS: Final[tuple[str, ...]] = (STATED, FIRST_PARTY, AGGREGATOR)
 #: weakened. Only the ordering is meaningful; the gaps are not.
 _SOURCE_STRENGTH: Final[dict[str, int]] = {STATED: 3, FIRST_PARTY: 2, AGGREGATOR: 1}
 
-#: Strength of an unrecognised kind: below every real one, so a typo can never
+#: Strength of an unrecognized kind: below every real one, so a typo can never
 #: make a provenance look stronger than it is.
 _UNKNOWN_SOURCE_STRENGTH: Final[int] = -1
 
@@ -94,7 +94,7 @@ def source_strength(kind: object) -> int:
     int
         Higher means closer to whoever actually sets the number. ``0`` when no
         kind is declared, which is neither a promotion nor a demotion; anything
-        unrecognised scores below that.
+        unrecognized scores below that.
 
     Examples
     --------
@@ -256,7 +256,7 @@ class Quantity:
         )
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise back to a YAML mapping, dropping the fields that are unset.
+        """Serialize back to a YAML mapping, dropping the fields that are unset.
 
         Returns
         -------
@@ -299,7 +299,7 @@ class Quantity:
         Returns
         -------
         bool
-            ``True`` when :attr:`status` is a recognised honesty label.
+            ``True`` when :attr:`status` is a recognized honesty label.
 
         Examples
         --------
@@ -313,7 +313,7 @@ class Quantity:
     def carries_number(self) -> bool:
         """Return whether this quantity's value is literally a number.
 
-        This is the raw fact, with no judgement about whether the number is
+        This is the raw fact, with no judgment about whether the number is
         legitimate: the validator needs it to tell "a TODO smuggling a value"
         apart from "a TODO with none", which :meth:`is_known` cannot do because
         it already refuses the smuggled one.

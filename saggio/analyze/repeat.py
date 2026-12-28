@@ -66,7 +66,7 @@ from .run import (
 WIDE_SPREAD: Final[float] = 0.10
 
 #: Why a repeated measurement has no function-level profile, and what a single
-#: run can say about its own repeatability, which is nothing. Both are catalogue
+#: run can say about its own repeatability, which is nothing. Both are catalog
 #: keys: they end up in a model file, and a model written during a French audit
 #: should read as French throughout.
 _PROFILE_SKIPPED_KEY: Final[str] = "repeat.profile_skipped"
@@ -223,7 +223,7 @@ class Spread:
         return relative is not None and relative > WIDE_SPREAD
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the spread for the model's measurement block.
+        """Serialize the spread for the model's measurement block.
 
         Returns
         -------
@@ -440,7 +440,7 @@ class SliceSeries:
         )
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the series as a model's measurement block.
+        """Serialize the series as a model's measurement block.
 
         Returns
         -------
@@ -479,7 +479,7 @@ class SliceSeries:
         return mapping
 
 
-#: The unit each repeated figure carries. What it is *called* is a catalogue
+#: The unit each repeated figure carries. What it is *called* is a catalog
 #: key built from the same name.
 _SPREAD_UNITS: Final[dict[str, str]] = {"runtime_s": "s", "power_w": "W"}
 
@@ -664,7 +664,7 @@ def run_slices(
     command : sequence of str
         What to run. Passed as a list, never through a shell.
     repeats : int, optional
-        How many times. One is the old behaviour exactly.
+        How many times. One is the old behavior exactly.
     working_directory : str or pathlib.Path or None, optional
         Where to run it.
     timeout_seconds : float, optional

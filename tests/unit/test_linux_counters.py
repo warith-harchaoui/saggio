@@ -451,7 +451,7 @@ def test_a_sensor_this_user_cannot_read_is_blocked_rather_than_absent(
 #
 # Nothing here is mocked. A real file is written, a real thread reads it, and
 # the contents change underneath while it runs. Only the sampling interval is
-# shortened -- a tuning constant, not the behaviour under test -- so the test
+# shortened -- a tuning constant, not the behavior under test -- so the test
 # takes a moment rather than several seconds.
 
 

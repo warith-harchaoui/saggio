@@ -3,10 +3,10 @@ The Green Algorithms chain: from watts and seconds to carbon, water, and money.
 
 Module summary
 --------------
-This is the arithmetic at the centre of the package, and it is deliberately
+This is the arithmetic at the center of the package, and it is deliberately
 small. Power multiplied by time is energy; energy multiplied by a grid intensity
 is carbon; energy multiplied by a tariff is money; energy multiplied by a water
-usage effectiveness is the data centre's water; energy multiplied by the grid's
+usage effectiveness is the data center's water; energy multiplied by the grid's
 water factor is the power plants' water; energy multiplied by the grid's loss
 ratio and its intensity is the carbon of what the lines lost. The method and
 the coefficients follow Lannelongue, Grealey, and Inouye, *Green Algorithms:
@@ -162,16 +162,16 @@ def node_power(
     Parameters
     ----------
     cpu_key : str or None
-        Catalogue key of the CPU. ``None`` yields a ``TODO``, because a machine
+        Catalog key of the CPU. ``None`` yields a ``TODO``, because a machine
         whose processor is unknown has no power figure worth stating.
     physical_cores : int
         Physical cores to count.
     memory_gb : float
         Installed memory in gigabytes.
     gpu_key : str or None, optional
-        Catalogue key of the accelerator, when there is one. Leaving it ``None``
+        Catalog key of the accelerator, when there is one. Leaving it ``None``
         while ``accelerator_count`` is positive yields a ``TODO``: an accelerator
-        the catalogue cannot name is an accelerator whose draw cannot be counted,
+        the catalog cannot name is an accelerator whose draw cannot be counted,
         and omitting it silently would understate the machine by most of its power.
     accelerator_count : int, optional
         How many of that accelerator are installed.
@@ -181,16 +181,16 @@ def node_power(
         scales the processor and accelerator terms but not the memory term,
         because memory draws by being populated, not by being busy. ``None``
         keeps the paper's default of 1.0, full rated draw, which is the honest
-        assumption when nothing measured the utilisation.
+        assumption when nothing measured the utilization.
     overlay_catalog : Catalog or None, optional
-        A pre-loaded hardware catalogue; loaded from the default location when
+        A pre-loaded hardware catalog; loaded from the default location when
         not given.
 
     Returns
     -------
     Quantity
         Watts, ``estimated``, with the formula in its notes, or a ``TODO``
-        naming the catalogue row that is missing.
+        naming the catalog row that is missing.
 
     Examples
     --------
@@ -411,7 +411,7 @@ def market_carbon_from_energy(energy: Quantity, factor: Quantity) -> Quantity:
     The same multiplication as :func:`carbon_from_energy` over a different
     factor, and that difference is the whole of it: a grid average describes the
     electricity a country generated, a market-based factor describes the
-    electricity one organisation contracted for. Keeping them in two functions
+    electricity one organization contracted for. Keeping them in two functions
     keeps them in two sentences — the note under each figure says which method
     produced it, which is exactly what a scope 2 disclosure has to say.
 
@@ -464,12 +464,12 @@ def water_from_energy(it_energy: Quantity, effectiveness: Quantity) -> Quantity:
     it_energy : Quantity
         Kilowatt-hours drawn by the machine itself.
     effectiveness : Quantity
-        Litres of on-site water per kilowatt-hour of IT load.
+        Liters of on-site water per kilowatt-hour of IT load.
 
     Returns
     -------
     Quantity
-        Litres, or a ``TODO`` when the provider publishes no figure.
+        Liters, or a ``TODO`` when the provider publishes no figure.
 
     Examples
     --------
@@ -492,7 +492,7 @@ def water_from_energy(it_energy: Quantity, effectiveness: Quantity) -> Quantity:
 def generation_water_from_energy(energy: Quantity, factor: Quantity) -> Quantity:
     """Return the water the power plants consumed to generate an amount of energy.
 
-    The second water. :func:`water_from_energy` counts what the data centre
+    The second water. :func:`water_from_energy` counts what the data center
     evaporates to cool its machines; this counts what the power stations
     evaporate to produce the electricity, often the larger of the two. It takes
     facility energy, like carbon, because the grid generated every kilowatt-hour
@@ -503,12 +503,12 @@ def generation_water_from_energy(energy: Quantity, factor: Quantity) -> Quantity
     energy : Quantity
         Facility kilowatt-hours.
     factor : Quantity
-        Litres consumed per kilowatt-hour of the grid mix.
+        Liters consumed per kilowatt-hour of the grid mix.
 
     Returns
     -------
     Quantity
-        Litres, or a ``TODO`` when the grid has no published factor.
+        Liters, or a ``TODO`` when the grid has no published factor.
 
     Examples
     --------

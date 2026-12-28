@@ -11,7 +11,7 @@ package, so a copy lives at ``saggio/data/report/`` and is what
 the wheel ships.
 
 This script keeps the two in step, in one direction only: ``reporting/`` is the
-original and the package copy is the artefact. ``--check`` reports drift without
+original and the package copy is the artifact. ``--check`` reports drift without
 writing anything, which is what the contract test and continuous integration
 call, so an edit made in the wrong copy fails the build instead of silently
 shipping.

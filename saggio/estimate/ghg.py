@@ -5,20 +5,20 @@ Module summary
 --------------
 A cost model answers *what one unit of work costs*. A greenhouse-gas inventory
 asks a different question about the same number: **whose emission is it, and
-under which scope does the reporting organisation declare it?** The two are not
+under which scope does the reporting organization declare it?** The two are not
 interchangeable, and the gap between them is where a perfectly good figure gets
 filed under the wrong heading — or, more often, gets handed to a sustainability
 team that has no way to place it and quietly leaves it out.
 
-The placement is not a judgement call. The GHG Protocol settles it with one
+The placement is not a judgment call. The GHG Protocol settles it with one
 fact: **who buys the electricity and owns the machine.** Run the code on
-hardware the organisation owns and it bought the kilowatt-hour, so the
+hardware the organization owns and it bought the kilowatt-hour, so the
 electricity is its scope 2 and the hardware its scope 3 category 2. Run it on
 somebody's cloud and it bought a *service*; the same two emissions are that
-vendor's scope 2 and 3.2, and reach the organisation as scope 3 category 1.
+vendor's scope 2 and 3.2, and reach the organization as scope 3 category 1.
 Nothing about the code changes, and the inventory line changes completely.
 
-That fact lives in the providers catalogue as ``operated_by``, so the rule is
+That fact lives in the providers catalog as ``operated_by``, so the rule is
 data rather than code, and a provider somebody registers this morning is placed
 by the same rule as ``aws``. A provider that does not state it gets **no scope**
 rather than a guessed one: the two answers differ by which company reports the
@@ -30,13 +30,13 @@ The grid intensities this package carries are grid averages, which is the
 *location-based* method by definition. The GHG Protocol requires scope 2 to be
 reported both ways wherever contractual instruments exist, and the market-based
 number is a different one: a supplier-specific factor, the instruments the
-organisation holds, or its market's residual mix.
+organization holds, or its market's residual mix.
 
 **None of the three is derivable from a grid average, so this package will never
 compute one from what it knows.** What it does instead is carry the second
 figure as a dimension of its own, ``carbon_market_based``, computed from a
-factor the organisation states — the one fact only it has. State the factor and
-both halves are reported, each labelled with the method that produced it; state
+factor the organization states — the one fact only it has. State the factor and
+both halves are reported, each labeled with the method that produced it; state
 nothing and the placement prints the shopping list rather than a plausible
 number. A market-based figure is a claim about contracts, so the validator asks
 for the document it rests on in a way it does not ask of a grid average: nobody
@@ -94,11 +94,11 @@ GHG_PROTOCOL_SCOPE2: Final[str] = "https://ghgprotocol.org/scope-2-guidance"
 OPERATED_BY_SELF: Final[str] = "self"
 OPERATED_BY_VENDOR: Final[str] = "vendor"
 
-#: The keys of the sentences this module says, in the message catalogue. The
+#: The keys of the sentences this module says, in the message catalog. The
 #: wording lives in `saggio/data/messages/*.yaml`, one file per language, because
 #: a placement is read by a sustainability team rather than by a machine and a
 #: team reads in its own language. These were module constants until the
-#: catalogue existed; a constant holds one language by construction, so what is
+#: catalog existed; a constant holds one language by construction, so what is
 #: named here is the key and `say()` resolves it against the language in force.
 _SCOPE_LABELS: Final[dict[str, str]] = {
     "no_scope": "ghg.label.no_scope",
@@ -289,14 +289,14 @@ def operated_by(provider: str | None, *, overlay: Any = None) -> str | None:
 
     Public because the rule has a second reader: an audit decides whether to
     write a market-based row at all from the same fact, and two copies of a
-    catalogue lookup would be two chances to disagree about a provider.
+    catalog lookup would be two chances to disagree about a provider.
 
     Parameters
     ----------
     provider : str or None
-        A providers-catalogue key.
+        A providers-catalog key.
     overlay : optional
-        A user catalogue overlay, as the rest of the package passes one.
+        A user catalog overlay, as the rest of the package passes one.
 
     Returns
     -------
@@ -340,7 +340,7 @@ def placement(
     provider : str or None
         The deployment's provider, as the model states it.
     overlay : optional
-        A user catalogue overlay.
+        A user catalog overlay.
     market_based_reported : bool, optional
         Whether the model also carries ``carbon_market_based``. It changes what a
         location-based scope 2 placement says about its companion: a shopping
@@ -420,7 +420,7 @@ def placement(
     if runs_on == OPERATED_BY_VENDOR:
         # Everything bought as a service lands in one category, whether it is the
         # electricity the vendor burned or the hardware it built: the
-        # organisation did not buy either of them, it bought compute.
+        # organization did not buy either of them, it bought compute.
         return Placement(
             dimension,
             "3",
@@ -489,7 +489,7 @@ def placements(
     provider : str or None
         The deployment's provider.
     overlay : optional
-        A user catalogue overlay.
+        A user catalog overlay.
     market_based_reported : bool, optional
         Whether the model carries an actual market-based figure, which
         :func:`market_based_figure_exists` answers from the costs. Defaults to
@@ -576,7 +576,7 @@ def placed_model(
     scenario : str or None, optional
         Which scenario's costs to place. The first one when omitted.
     overlay : optional
-        A user catalogue overlay, as the rest of the package passes one.
+        A user catalog overlay, as the rest of the package passes one.
 
     Returns
     -------

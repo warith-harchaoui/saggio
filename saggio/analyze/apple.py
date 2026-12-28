@@ -506,7 +506,7 @@ class SocMeter:
         -------
         SocEnergy or None
             The interval's energy by subsystem, or ``None`` when the chip's
-            channels are not ones this package recognises.
+            channels are not ones this package recognizes.
 
         Examples
         --------

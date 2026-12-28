@@ -103,7 +103,7 @@ def test_the_provider_is_recorded_when_the_source_names_it() -> None:
 
 
 def test_a_key_this_build_has_no_name_for_keeps_the_sources_own_spelling() -> None:
-    # Inventing a normalisation would silently transform somebody else's data.
+    # Inventing a normalization would silently transform somebody else's data.
     assert unit_for("input_cost_per_token_above_200k_tokens") == (
         "input_cost_per_token_above_200k_tokens"
     )

@@ -10,7 +10,7 @@ would silently patch the second.
 
 This is the orchestrator, and the only place in the package where the three ways
 of knowing meet. Reading the code establishes its shape and its size. The
-operating system establishes what machine this is. The catalogues establish what
+operating system establishes what machine this is. The catalogs establish what
 that machine draws and what the local grid emits. Running a bounded slice, when
 the user has agreed to it, replaces the weakest of those guesses with a
 measurement. The result is a cost model where every number says which of those it
@@ -34,7 +34,7 @@ answerable only by reading the whole thing.
 :mod:`~saggio.auditor.options`      what an audit was asked for, and produced
 :mod:`~saggio.auditor.naming`       naming a command and a repository
 :mod:`~saggio.auditor.blocks`       the parts read out of the repository
-:mod:`~saggio.auditor.assumptions`  the numbers taken from the catalogues
+:mod:`~saggio.auditor.assumptions`  the numbers taken from the catalogs
 :mod:`~saggio.auditor.measuring`    running a slice, and what it cost
 :mod:`~saggio.auditor.projections`  from a slice to a run, and to other hardware
 :mod:`~saggio.auditor.build`        the orchestration, and the clone

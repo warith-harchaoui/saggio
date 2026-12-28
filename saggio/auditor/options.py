@@ -57,9 +57,9 @@ class AuditOptions:
         ISO 3166-1 alpha-2 code where the code runs. Stating it is what turns the
         carbon and money figures from ``TODO`` into numbers.
     provider : str or None
-        Provider catalogue key, which sets the datacenter overhead.
+        Provider catalog key, which sets the datacenter overhead.
     instance : str or None
-        Instance catalogue key, used for the power figure when the audit is about
+        Instance catalog key, used for the power figure when the audit is about
         a machine other than this one.
     timeout_seconds : float
         How long a slice may run before it is stopped.
@@ -73,7 +73,7 @@ class AuditOptions:
         Accelerator to project onto.
     precision : str
         Numeric precision the workload runs in, which decides whether the
-        catalogue's throughput figures apply to it at all.
+        catalog's throughput figures apply to it at all.
     baseline_seconds : float
         How long to watch the machine before a slice starts, so that what the
         slice added can be told apart from what the machine was already drawing.
@@ -87,14 +87,14 @@ class AuditOptions:
         assumption. Three or more replaces that assumption with a fitted
         exponent and the goodness of its fit, at about 1.3 times the cost of
         the single slice, and refuses to project at all when the fit says the
-        slices are not measuring one consistent behaviour.
+        slices are not measuring one consistent behavior.
     fetch_prices : bool
         Whether to look up published rates for the models the code names. Off by
         default, because it is the only thing in an audit that reaches the
         network beyond a local model, and an audit without it must produce the
         same model it produces offline, with the prices left open.
     overlay : pathlib.Path or None
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Examples
     --------
@@ -137,7 +137,7 @@ class AuditResult:
         What happened when a slice was run, or ``None`` when none was.
     notes : tuple of str
         Everything the user should read before trusting the model, including
-        every catalogue row that is missing and every projection that was refused.
+        every catalog row that is missing and every projection that was refused.
 
     Examples
     --------

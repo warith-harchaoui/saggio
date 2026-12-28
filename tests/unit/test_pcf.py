@@ -1,7 +1,7 @@
 """Reading a vendor's product carbon footprint, and refusing to guess.
 
 The defect this exists to prevent: NVIDIA's summary states 1,312 kgCO2e for an
-HGX H100 **baseboard**, this catalogue's unit is one accelerator, and the
+HGX H100 **baseboard**, this catalog's unit is one accelerator, and the
 divisor is on a different page. A row carrying 1312 under the key `H100` would
 be wrong by a factor of eight and would look impeccable.
 """
@@ -36,7 +36,7 @@ def test_it_takes_the_divisor_from_the_form_factor_line() -> None:
 
 
 def test_the_arithmetic_is_the_one_a_human_did_a_month_earlier() -> None:
-    # The committed catalogue row says 164.0, written by hand from this
+    # The committed catalog row says 164.0, written by hand from this
     # document. The reader is only worth having if it lands on the same figure.
     assert read_text(H100, source_url="u").per_unit == 164.0
 
@@ -52,8 +52,8 @@ def test_the_draft_scope_states_the_division() -> None:
 
 
 def test_the_draft_carries_no_key() -> None:
-    # A document does not know what this catalogue calls things, and guessing
-    # would be the one judgement nobody could be asked about afterwards.
+    # A document does not know what this catalog calls things, and guessing
+    # would be the one judgment nobody could be asked about afterwards.
     assert "key" not in read_text(H100, source_url="u").draft_row()
 
 

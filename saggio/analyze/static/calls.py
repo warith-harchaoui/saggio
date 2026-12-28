@@ -38,7 +38,7 @@ def detect_services(root: Path, *, overlay: Path | None = None) -> tuple[Service
     root : pathlib.Path
         The repository root.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Returns
     -------

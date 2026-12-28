@@ -372,7 +372,7 @@ def test_a_second_fold_refreshes_the_line_rather_than_leaving_stale_watts() -> N
 
 
 def test_a_model_without_an_idle_claim_is_not_given_one() -> None:
-    # Folding a measurement is not licence to add prose to somebody's document.
+    # Folding a measurement is not license to add prose to somebody's document.
     kept = ["The people. Salaries, offices, and travel are out of scope."]
     folded = fold_measurement(
         model_with(exclusions=list(kept)),

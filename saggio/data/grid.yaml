@@ -14,9 +14,9 @@
 # It is a membership fact rather than a measurement, so it carries no source of
 # its own and no retrieved date; the Union's own list is at
 # https://european-union.europa.eu/principles-countries-history/eu-countries_en.
-# It is here because one figure in the providers catalogue is scoped by it. The
+# It is here because one figure in the providers catalog is scoped by it. The
 # recast Energy Efficiency Directive obliges Member States -- not Europe, not
-# the European Economic Area -- to make large data centres report their energy
+# the European Economic Area -- to make large data centers report their energy
 # and water, and the Union-wide averages the Commission publishes from that duty
 # are the `on-prem-eu` row. So the flag answers exactly one question: may this
 # country's self-run room use that row. The United Kingdom, Norway and
@@ -39,16 +39,16 @@
 # from: without a key that endpoint answers HTTP 403 and no number at all, so
 # thirty-eight rows cited a link that showed whoever followed it an error.
 #
-# water_l_per_kwh : litres of fresh water CONSUMED (evaporated, not returned to
+# water_l_per_kwh : liters of fresh water CONSUMED (evaporated, not returned to
 # the river) by the power plants to generate one kilowatt-hour of the national
-# grid mix. This is the second water: the first cools the data centre and is
+# grid mix. This is the second water: the first cools the data center and is
 # the provider's water usage effectiveness; this one is spent at the power
 # stations, far from it, and is often the larger of the two. It is read from
 # Appendix 2 of Reig, Luo, Christensen and Sinistore, "Guidance for Calculating
 # Water Use Embedded in Purchased Electricity" (World Resources Institute,
-# working paper, 2020), which prints U.S. gallons per kWh; the litres here use
+# working paper, 2020), which prints U.S. gallons per kWh; the liters here use
 # the 3.785 L per gallon the paper recommends, and water_source_row keeps the
-# printed figure. The factors were modelled in GaBi from its 2018 energy
+# printed figure. The factors were modeled in GaBi from its 2018 energy
 # database; the paper does not state the year of the generation mixes behind
 # them, so no water_data_year is written rather than a guessed one.
 #
@@ -58,7 +58,7 @@
 # and Portugal top the list. Fuel extraction upstream of the plant is not
 # counted. Six countries of this file are absent from the paper (AE, EG, IL,
 # SA, SG, ZA) and carry no factor, so their second water stays open instead of
-# borrowing a neighbour's. "Great Britain" is the paper's row for GB.
+# borrowing a neighbor's. "Great Britain" is the paper's row for GB.
 #
 # losses_percent_of_output : electricity lost in transmission and distribution,
 # theft included, as a share of what the country's power plants produced. Read
@@ -76,7 +76,7 @@
 schema_version: "2.1"
 
 # Country keys are quoted on purpose. Unquoted, YAML reads NO as the boolean false
-# and Norway disappears from the catalogue without an error anywhere.
+# and Norway disappears from the catalog without an error anywhere.
 countries:
   - key: "AU"
     name: "Australia"

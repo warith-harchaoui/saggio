@@ -22,17 +22,17 @@ where it appears below.
 | **ESRS** | European Sustainability Reporting Standards | the standards that say what a CSRD filing must contain; E1 is the climate one |
 | **EFRAG** | European Financial Reporting Advisory Group | the body that drafts the ESRS |
 | **SCI** | Software Carbon Intensity | the Green Software Foundation's specification for stating a software system's carbon per unit of work |
-| **PUE** | power usage effectiveness | a data centre's total energy divided by the energy its computers draw: 1.0 would be a building that costs nothing to cool |
-| **WUE** | water usage effectiveness | litres of water per kilowatt-hour of computing energy, counted on-site: it excludes the water used to generate that electricity. [WATER.md](WATER.md) explains what it does and does not say |
+| **PUE** | power usage effectiveness | a data center's total energy divided by the energy its computers draw: 1.0 would be a building that costs nothing to cool |
+| **WUE** | water usage effectiveness | liters of water per kilowatt-hour of computing energy, counted on-site: it excludes the water used to generate that electricity. [WATER.md](WATER.md) explains what it does and does not say |
 | **withdrawal** | — | water taken out of a river, an aquifer or a main. Not the same as consumption |
-| **consumption** | — | the withdrawn water that does not return to the body it came from — mostly evaporated. It is relocated rather than destroyed, which is why the place and the season matter more than the litre |
+| **consumption** | — | the withdrawn water that does not return to the body it came from — mostly evaporated. It is relocated rather than destroyed, which is why the place and the season matter more than the liter |
 | **blowdown** | — | the fraction of a cooling loop bled off because the salts left behind by evaporation have concentrated. The small, genuinely degraded share |
 | **PCF** | product carbon footprint | a manufacturer's published figure for the carbon of making one unit of a product |
 | **LCA** | life-cycle assessment | accounting for a product's impact from raw material to disposal |
 | **AIB** | Association of Issuing Bodies | the European body that publishes the residual electricity mix |
 | **PPA** | power purchase agreement | a contract to buy electricity from a named generator, which is one of the instruments a market-based figure rests on |
 | **ADEME** | Agence de la transition écologique | the French environment agency, which publishes emission factors |
-| **AFNOR** | Association française de normalisation | the French standards body |
+| **AFNOR** | Association française de normalization | the French standards body |
 | **ECB** | European Central Bank | whose published rates this package reads for a currency conversion |
 
 ## Standards bodies and legal citations
@@ -56,7 +56,7 @@ where it appears below.
 | **RAPL** | Running Average Power Limit | Intel's and AMD's on-chip energy counter, which is where a Linux power figure comes from |
 | **NVML** | NVIDIA Management Library | the interface that reports an NVIDIA accelerator's power |
 | **IPMI** | Intelligent Platform Management Interface | a server's out-of-band management channel, which can report whole-chassis power |
-| **DCMI** | Data Center Manageability Interface | an IPMI extension that standardises that power reading |
+| **DCMI** | Data Center Manageability Interface | an IPMI extension that standardizes that power reading |
 | **MSR** | model-specific register | a processor register read directly, rather than through the kernel |
 | **ABI** | application binary interface | the contract between a program and the kernel or a library it calls |
 | **ISA** | instruction set architecture | the set of instructions a processor implements |
@@ -65,7 +65,7 @@ where it appears below.
 | **FLOP** | floating-point operation | one arithmetic operation on a decimal number; TFLOP/s is a trillion of them a second |
 | **ARM** | — | the processor architecture, a company name rather than an initialism today |
 | **POSIX** | Portable Operating System Interface | the standard that makes a command behave the same on Linux and macOS |
-| **CVE** | Common Vulnerabilities and Exposures | the public catalogue of security flaws, each with an identifier |
+| **CVE** | Common Vulnerabilities and Exposures | the public catalog of security flaws, each with an identifier |
 
 ## Software and formats
 
@@ -77,7 +77,7 @@ where it appears below.
 | **HTTP** | HyperText Transfer Protocol | what a web request is made of |
 | **HTML** | HyperText Markup Language | what a web page is written in |
 | **URL** | Uniform Resource Locator | a web address |
-| **YAML** | YAML Ain't Markup Language | the file format this package's models and catalogues are written in |
+| **YAML** | YAML Ain't Markup Language | the file format this package's models and catalogs are written in |
 | **JSON** | JavaScript Object Notation | a machine-readable data format |
 | **CSV** | comma-separated values | a table as plain text |
 | **SVG** | Scalable Vector Graphics | a picture described as shapes rather than pixels |
@@ -85,8 +85,8 @@ where it appears below.
 | **AST** | abstract syntax tree | a parsed program as a tree, which is how this package reads source without running it |
 | **OCR** | optical character recognition | reading text off an image |
 | **CI** | continuous integration | the automated build that runs on every change |
-| **BSD** | Berkeley Software Distribution | the family of permissive licences this package is released under |
-| **CC** | Creative Commons | the licence family; CC BY is its attribution licence |
+| **BSD** | Berkeley Software Distribution | the family of permissive licenses this package is released under |
+| **CC** | Creative Commons | the license family; CC BY is its attribution license |
 | **RFC** | Request for Comments | the document series that defines internet standards |
 | **WCAG** | Web Content Accessibility Guidelines | the accessibility standard; AA is its middle conformance level |
 | **CLDR** | Common Locale Data Repository | the Unicode Consortium's database of how each language writes numbers, dates and names |
@@ -178,7 +178,7 @@ so a computed number never claims more than what it was computed from.
 _Avoid_: confidence propagation, quality score
 
 **Pedigree**:
-The life-cycle-assessment matrix that turns a qualitative judgement of a source
+The life-cycle-assessment matrix that turns a qualitative judgment of a source
 into an interval around its number. Separate from **status**.
 _Avoid_: confidence, data quality
 

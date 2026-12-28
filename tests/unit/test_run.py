@@ -286,7 +286,7 @@ def test_an_empty_profile_file_yields_nothing(tmp_path: Path) -> None:
 
 def test_a_corrupt_profile_file_yields_nothing(tmp_path: Path) -> None:
     corrupt = tmp_path / "corrupt.prof"
-    corrupt.write_bytes(b"not a marshalled profile")
+    corrupt.write_bytes(b"not a marshaled profile")
     assert _read_profile(corrupt) == ()
 
 

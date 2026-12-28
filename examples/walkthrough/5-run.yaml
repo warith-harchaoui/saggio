@@ -68,7 +68,7 @@ assumptions:
     status: TODO
     unit: kgCO2e
     notes: No accelerator was identified, so the carbon of building one is not this model's to carry.
-      A processor's own footprint is not in the catalogue yet; it is excluded rather than assumed to be
+      A processor's own footprint is not in the catalog yet; it is excluded rather than assumed to be
       zero.
   hardware_lifetime:
     value: null
@@ -142,7 +142,7 @@ scenarios:
       - scenarios[0].runtime
       notes: No product carbon footprint is on file for this hardware, so the carbon of building it is
         open. Nobody has read one for this part; that is not the same as it having been free to build.
-        Add an `embodied_kgco2e` to the catalogue row with the footprint's own URL and the date it was
+        Add an `embodied_kgco2e` to the catalog row with the footprint's own URL and the date it was
         read.
     water:
       value: null

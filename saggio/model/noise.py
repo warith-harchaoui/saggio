@@ -9,7 +9,7 @@ minute apart.
 
 ``saggio diff`` then gated a release at ten per cent, against numbers whose own
 measurement said they move by a hundred. The gate fired on every re-measurement
-and could not tell a regression from a noisy neighbour — it had the evidence in
+and could not tell a regression from a noisy neighbor — it had the evidence in
 both files it was comparing, and read neither.
 
 This module turns that evidence into a band. A figure the measurement bounded
@@ -199,7 +199,7 @@ class Band:
         return f"measured range {self.low:.4g} to {self.high:.4g}{named}"
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the band for the JSON surface.
+        """Serialize the band for the JSON surface.
 
         Returns
         -------

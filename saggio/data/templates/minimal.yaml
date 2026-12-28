@@ -33,17 +33,17 @@ assumptions:
     unit: "USD/kWh"
     currency: "USD"
     status: "TODO"
-    notes: "Set the country and this comes from the grid catalogue."
+    notes: "Set the country and this comes from the grid catalog."
   grid_carbon_intensity:
     value: null
     unit: "gCO2e/kWh"
     status: "TODO"
-    notes: "Set the country and this comes from the grid catalogue."
+    notes: "Set the country and this comes from the grid catalog."
   pue:
     value: null
     unit: "ratio"
     status: "TODO"
-    notes: "Datacenter overhead. Set the provider and this comes from the providers catalogue."
+    notes: "Datacenter overhead. Set the provider and this comes from the providers catalog."
 
 scenarios:
   - name: "default"

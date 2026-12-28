@@ -43,7 +43,7 @@ def catalog_rows() -> list[tuple[str, str, dict]]:
 ROWS = catalog_rows()
 
 
-# --- The catalogues ----------------------------------------------------------
+# --- The catalogs ----------------------------------------------------------
 
 
 @pytest.mark.parametrize("name", BUNDLED_CATALOGS)
@@ -59,10 +59,10 @@ def test_every_bundled_catalogue_declares_the_current_schema(name: str) -> None:
 
 
 def offenders(check) -> list[str]:
-    """Return what every catalogue row has to say against one rule.
+    """Return what every catalog row has to say against one rule.
 
     One claim, checked over every row, reporting all of them. These were
-    parametrised per row, which turned three rules into 333 cases that each
+    parametrized per row, which turned three rules into 333 cases that each
     said the same sentence about a different key. Collapsing them loses
     nothing and gains the thing that matters when one actually fails: every
     offending row named at once, rather than whichever pytest stopped at.
@@ -157,7 +157,7 @@ def test_keys_are_unique_within_a_catalogue(kind: str) -> None:
 @pytest.mark.parametrize("kind", sorted(SECTION_OF_KIND))
 def test_every_key_is_a_string(kind: str) -> None:
     # Unquoted, YAML reads NO as the boolean false, and Norway vanishes from the
-    # catalogue with no error anywhere.
+    # catalog with no error anywhere.
     name, section = SECTION_OF_KIND[kind]
     text = resources.files("saggio.data").joinpath(f"{name}.yaml").read_text("utf-8")
     assert all(isinstance(row["key"], str) for row in yaml.safe_load(text)[section])
@@ -390,7 +390,7 @@ def _repository_root() -> Path:
 
 
 def test_each_grid_column_carries_its_own_source() -> None:
-    """The check that would have caught the catalogue's longest-standing untruth.
+    """The check that would have caught the catalog's longest-standing untruth.
 
     Every row of `grid.yaml` cited one URL for the whole row. The carbon
     intensity came from Ember; the tariff beside it did not, and could not —
@@ -405,7 +405,7 @@ def test_each_grid_column_carries_its_own_source() -> None:
     rows = yaml.safe_load((root / "saggio" / "data" / "grid.yaml").read_text(encoding="utf-8"))[
         "countries"
     ]
-    assert rows, "the grid catalogue is empty"
+    assert rows, "the grid catalog is empty"
     for row in rows:
         key = row["key"]
         figure_of = {"carbon": "carbon_gco2e_per_kwh", "price": "price_usd_per_kwh"}
@@ -444,7 +444,7 @@ def test_the_two_grid_columns_do_not_share_a_source() -> None:
 
 
 def test_the_tariff_sources_are_the_ones_the_module_names() -> None:
-    """The catalogue's URLs are the ones the refresh would write, not strays."""
+    """The catalog's URLs are the ones the refresh would write, not strays."""
     import yaml
 
     from saggio.catalog.refresh import EMBER_CITATION, PRICE_SOURCE
@@ -538,7 +538,7 @@ def test_a_column_that_does_not_move_monthly_is_not_asked_to() -> None:
 def test_the_scheduled_job_gives_notice_before_a_row_expires() -> None:
     """The freshness job has to warn in advance, not report after the fact.
 
-    Without `--within`, that step prints "every catalogue row is within its
+    Without `--within`, that step prints "every catalog row is within its
     refresh window" every Monday until the week the rows expire, and only then
     fails. That is notice after the deadline, which is no notice at all for a
     figure somebody is about to quote.
@@ -625,7 +625,7 @@ def test_the_catalogue_keeps_the_generic_rows_the_detection_falls_back_to() -> N
 
     Without them the detection reports no key at all, and every power figure
     downstream becomes a `TODO` — correct, and useless. They are easy to delete
-    by accident while tidying the catalogue, because nothing names them except
+    by accident while tidying the catalog, because nothing names them except
     the fallback that needs them.
     """
     import yaml
@@ -638,18 +638,18 @@ def test_the_catalogue_keeps_the_generic_rows_the_detection_falls_back_to() -> N
     keys = {row["key"] for row in rows}
     for fallback in (_FALLBACK_DESKTOP_CPU, _FALLBACK_SERVER_CPU):
         assert fallback in keys, (
-            f"{fallback} is gone from the catalogue, so a machine whose processor "
-            "is not catalogued now gets no per-core power at all"
+            f"{fallback} is gone from the catalog, so a machine whose processor "
+            "is not cataloged now gets no per-core power at all"
         )
 
 
 def test_no_committed_example_cites_an_endpoint_a_reader_cannot_follow() -> None:
     """The same rule, on the surface where a reader actually meets a citation.
 
-    A cost model copies the catalogue's provenance into itself at audit time, so
-    every example here inherited the catalogue's citations -- and inherited the
+    A cost model copies the catalog's provenance into itself at audit time, so
+    every example here inherited the catalog's citations -- and inherited the
     unfollowable one along with them, in eleven models and the eleven reports
-    rendered from them. The rule had been enforced on the catalogue and nowhere
+    rendered from them. The rule had been enforced on the catalog and nowhere
     downstream of it, which is how a fixed defect reappears in twenty-two files
     nobody thought of as data.
     """
@@ -727,7 +727,7 @@ def test_the_link_checker_finds_the_links_the_repository_asks_you_to_follow() ->
     # The checker itself reaches the network and is therefore a maintenance
     # script, not a test. What *is* testable without the network is that its
     # collector still sees the two places a citation lives — the pages and the
-    # catalogue rows — because a collector that silently stopped finding them
+    # catalog rows — because a collector that silently stopped finding them
     # would report "nothing broken" forever.
     import importlib.util
 
@@ -741,7 +741,7 @@ def test_the_link_checker_finds_the_links_the_repository_asks_you_to_follow() ->
     cited = module.sources()
     assert len(cited) > 100, "the collector stopped seeing most of the links"
     assert any(place.startswith("catalogue:") for places in cited.values() for place in places), (
-        "no catalogue row's source URL is being checked, which is the half that matters"
+        "no catalog row's source URL is being checked, which is the half that matters"
     )
     assert any(place.endswith(".md") for places in cited.values() for place in places)
     # An illustrative link is skipped by rule rather than by a list: a made-up
@@ -750,7 +750,7 @@ def test_the_link_checker_finds_the_links_the_repository_asks_you_to_follow() ->
 
 
 def test_the_eu_row_carries_what_the_report_says_about_itself() -> None:
-    # A catalogue row is read instead of the document it came from, so the
+    # A catalog row is read instead of the document it came from, so the
     # limits the document states about its own figures have to travel with it.
     # This one's are unusually load-bearing: a third of the population reported,
     # and the water average excludes the rooms that use none.
@@ -776,7 +776,7 @@ def test_every_footprint_says_what_one_of_it_is() -> None:
     """A manufacturing footprint is meaningless without the thing it is of.
 
     NVIDIA's PCF summaries state a figure for a *baseboard* — 1,312 kgCO2e for
-    an HGX H100, 2,274 for an HGX B200 — while this catalogue's unit is one
+    an HGX H100, 2,274 for an HGX B200 — while this catalog's unit is one
     accelerator. The divisor is on a different page of the document, in a spec
     table reading "Form Factor: 8x NVIDIA H100 SXM". A row carrying 1312 under
     the key `H100` would be wrong by a factor of eight and would look perfect:

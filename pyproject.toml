@@ -7,7 +7,7 @@
 # Runtime dependencies are deliberately four. os-helper owns every
 # per-operating-system question (what CPU is this, what GPU, how much memory,
 # which platform, where are the temporary files, how do I time a block), PyYAML
-# parses the models and the catalogues, platformdirs finds the per-user config
+# parses the models and the catalogs, platformdirs finds the per-user config
 # directory portably, and Babel owns every question whose answer is a property
 # of a language rather than of this package. Everything else the package does,
 # it does itself.
@@ -61,7 +61,7 @@ dependencies = [
     "platformdirs>=4.0",
     # Babel carries the Common Locale Data Repository (CLDR), the Unicode
     # Consortium's database of how each language writes a number, orders a
-    # list, pluralises a count and names a country. This package had three of
+    # list, pluralizes a count and names a country. This package had three of
     # those written by hand, and the hand got one wrong: the space before a
     # per-cent sign in French is a no-break space and I had written the narrow
     # no-break one. Thirty-eight country names were also hand-written, and
@@ -69,7 +69,7 @@ dependencies = [
     # which this said was Turkey.
     #
     # Taken for locale *data* only. The sentences stay in this repository's own
-    # catalogue, with its own gates: Babel knows how French writes a thousand
+    # catalog, with its own gates: Babel knows how French writes a thousand
     # and nothing about what this package has to say. What it does not carry is
     # collation, which is why sorting a list of country names is still done
     # here, and said so where it is done.
@@ -80,7 +80,7 @@ dependencies = [
     # things argparse made this package work around. A mistyped verb names the
     # nearest one, out of thirteen -- click's own doing, not this package's. The verbs are *public* -- a contract
     # test used to read `parser._subparsers._group_actions`, with a comment
-    # apologising for it. And completion exists, which argparse never offered.
+    # apologizing for it. And completion exists, which argparse never offered.
     #
     # What it is not taken for: anything the library does. click is reached only
     # from `saggio.cli`, and a gate refuses an import of it anywhere else, so
@@ -110,7 +110,7 @@ dependencies = [
 office = ["md2star>=1.0"]
 # Reading a vendor's product carbon footprint. One verb needs it, a handful of
 # times a year, and the runtime dependencies are deliberately three; a reader
-# who never adds a catalogue row should not carry a document parser. The verb
+# who never adds a catalog row should not carry a document parser. The verb
 # says what to install when it is missing, rather than failing on an import.
 #
 # Kreuzberg rather than a bare PDF text layer, because a vendor's summary is as
@@ -118,7 +118,7 @@ office = ["md2star>=1.0"]
 # which before asking has been given a worse tool. It brings OCR with it, and
 # that is precisely why the parsing below refuses anything that is not a
 # sentence: OCR turns a bar chart into text too, and a figure lifted off a
-# chart is the one thing this package will not put in a catalogue.
+# chart is the one thing this package will not put in a catalog.
 pcf = ["kreuzberg>=4.0"]
 # The HTTP and agent surfaces. Nobody who wants a cost model in a pull request
 # should have to install a web framework to get one, so they stay out of the
@@ -183,7 +183,7 @@ where = ["."]
 include = ["saggio*"]
 
 [tool.setuptools.package-data]
-# The catalogues, the templates, and the report's own assets all ship inside the
+# The catalogs, the templates, and the report's own assets all ship inside the
 # wheel and are read through importlib.resources, so a checkout and an installed
 # copy behave identically.
 "saggio.data" = ["*.yaml", "templates/*.yaml", "report/*", "messages/*.yaml"]
@@ -234,7 +234,7 @@ ignore = [
 "tests/*" = [
     "D100",
     "D103",
-    # A test's docstring names what is being checked; "An empty catalogue overlay"
+    # A test's docstring names what is being checked; "An empty catalog overlay"
     # is the right sentence for a fixture and is not an instruction.
     "D401",
     # assert is what a test is made of.
@@ -243,7 +243,7 @@ ignore = [
 
 # This file's whole job is to read the typography a page is written in: the
 # multiplication sign, the true minus sign, and the French no-break spaces are
-# the characters it exists to recognise, so a rule against them has it backwards.
+# the characters it exists to recognize, so a rule against them has it backwards.
 # S105 fires on `token == "("`, which is a parser cursor and not a password.
 "tests/contract/test_arithmetic_in_prose.py" = ["RUF001", "RUF002", "S105"]
 

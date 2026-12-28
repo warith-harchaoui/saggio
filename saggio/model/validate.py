@@ -84,8 +84,8 @@ from .taxonomy import ESTIMATED, MEASURED, is_valid_status, overclaims, weakest
 #: last season is not wrong, but nobody should quote it without a fresh look.
 FRESHNESS_WARN_DAYS: Final[int] = 90
 
-#: The assumptions an audit copies from a catalogue whose rows last longer than
-#: that, each held to its catalogue's own window. With the single 90-day mark,
+#: The assumptions an audit copies from a catalog whose rows last longer than
+#: that, each held to its catalog's own window. With the single 90-day mark,
 #: the first audit of a fresh install told the user to refresh a datasheet
 #: wattage and a fleet's PUE that `saggio catalog freshness` called fresh: two
 #: clocks in one package disagreeing about the same row.
@@ -522,8 +522,8 @@ def _check_bracket(path: str, quantity: Quantity, report: Report) -> None:
 def _check_quality(path: str, quantity: Quantity, report: Report) -> None:
     """Check a pedigree reading, and the interval it is supposed to produce.
 
-    The scoring is a judgement and this cannot check it. What it can check is
-    everything around the judgement: that the indicators are the published
+    The scoring is a judgment and this cannot check it. What it can check is
+    everything around the judgment: that the indicators are the published
     ones, that no score names a cell the matrix leaves blank, that a basic
     uncertainty nobody stated leaves the interval open rather than inventing
     one, and that a stated interval is the one the scores actually give.
@@ -734,7 +734,7 @@ def _a_run_can_observe(unit: str | None) -> bool:
     -------
     bool
         True for durations, energy, power and data, and for any unit this does
-        not recognise — an unknown dimension gets the benefit of the doubt,
+        not recognize — an unknown dimension gets the benefit of the doubt,
         because asserting that somebody's instrument cannot exist would be
         inventing a rule about their field.
 
@@ -832,7 +832,7 @@ def _check_arithmetic(
     said so. A value wrong by four orders of magnitude, carrying a perfectly
     correct derivation, looked better founded than anything else on the page.
 
-    Only relationships recognisable from the units are checked, and silence is
+    Only relationships recognizable from the units are checked, and silence is
     the ordinary answer: a dimension a project registered this morning must not
     become an error because this does not know it.
 
@@ -882,7 +882,7 @@ def _check_arithmetic(
     if any(not disagrees(stated, value) for value in possible):
         return
     # Several arrangements can produce the claimed unit when the units cannot say
-    # whether an input multiplies or divides — amortising over a lifetime is the
+    # whether an input multiplies or divides — amortizing over a lifetime is the
     # case that matters. Matching none of them is still wrong, under every
     # reading of the derivation, which is worth saying without guessing which was
     # meant.
@@ -996,7 +996,7 @@ def _check_inherited_bracket(
 
     expected_low, expected_high = min(reached), max(reached)
     low, high = interval
-    # A wider interval than the inputs force is a modelling choice and not a
+    # A wider interval than the inputs force is a modeling choice and not a
     # fault; a narrower one is the claim this check exists to refuse.
     if low > expected_low * (1 + TOLERANCE) or high < expected_high * (1 - TOLERANCE):
         report.error(
@@ -1272,13 +1272,13 @@ def _check_scope_two_pair(model: CostModel, report: Report) -> None:
     """Hold a market-based figure to the two rules that make it a disclosure.
 
     The market-based method is the one place in this package where a number
-    comes from a contract rather than from a catalogue, and that changes what
+    comes from a contract rather than from a catalog, and that changes what
     can be checked about it. Two things follow, and both are stricter here than
     the generic rules above:
 
     **It needs the document.** A grid average has a source everyone shares and a
     refresh command that re-reads it. A market-based factor has neither: nobody
-    but the organisation holds the contract, and nothing in this package can go
+    but the organization holds the contract, and nothing in this package can go
     and look. A figure with no URL is unverifiable by construction, so this is
     an error where a missing source elsewhere is a warning.
 

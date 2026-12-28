@@ -10,7 +10,7 @@ compute themselves; measure the runtime and six more follow; name the water
 usage effectiveness and exactly one does. A reader working top to bottom
 spends an afternoon on the field that unlocks nothing.
 
-The ordering is not a judgement about importance, and nothing here decides what
+The ordering is not a judgment about importance, and nothing here decides what
 matters to a project. It is arithmetic on the model's own derivation graph,
 read backwards: a quantity names its inputs in ``derived_from``, so the inputs
 name their dependents once the edges are reversed, and closing one is a

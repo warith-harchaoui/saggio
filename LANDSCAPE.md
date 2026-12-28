@@ -6,7 +6,7 @@ Other tools in the "what does running this code cost" space, with the case where
 each of them is the better choice. Ratings are ⭐ (1) to ⭐⭐⭐⭐⭐ (5), scored
 against *this* tool's job: **a committed, reviewable, per-unit-of-work cost
 model across several dimensions, where every number states how far it can be
-trusted**. A tool built for a different job is not penalised for being good at
+trusted**. A tool built for a different job is not penalized for being good at
 that job instead; the score says fit to this niche, nothing more.
 
 A star is relative to the cohort in the table and to the date below it. This
@@ -21,7 +21,7 @@ here is out of date, [say so](CONTRIBUTING.md).
 
 ## At a glance
 
-| | Per-unit model | Provenance on every number | Multi-dimension | Committed artefact | Measures power | Workload, not machine | Estimates without running | Drift gate | Reports for people | Offline |
+| | Per-unit model | Provenance on every number | Multi-dimension | Committed artifact | Measures power | Workload, not machine | Estimates without running | Drift gate | Reports for people | Offline |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **saggio** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
 | CodeCarbon | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐ | ⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
@@ -57,7 +57,7 @@ answers all four, and that this package is weakest at exactly the link the
 measurement tools exist for.
 
 <p align="center">
-  <img src="assets/landscape-links.svg" alt="The question “what does running this code cost” drawn as four links in order: what ran and how much of it, what it drew, what that costs, and per what and how well founded. Under each link are the tools that answer it best — the repository and the plan readers for the first, the power meters for the second, the sourced catalogues for the third, almost nobody for the fourth — and a pill saying what this package's own answer is worth: measured, TODO, estimated, measured. No tool on the page answers all four links." width="900">
+  <img src="assets/landscape-links.svg" alt="The question “what does running this code cost” drawn as four links in order: what ran and how much of it, what it drew, what that costs, and per what and how well founded. Under each link are the tools that answer it best — the repository and the plan readers for the first, the power meters for the second, the sourced catalogs for the third, almost nobody for the fourth — and a pill saying what this package's own answer is worth: measured, TODO, estimated, measured. No tool on the page answers all four links." width="900">
 </p>
 
 ## The map
@@ -144,7 +144,7 @@ regression standing in for it.
 
 That was listed here as refused, with a reason that turned out to be the wrong
 reason. It conflated two things: *supporting* an interval, which costs nothing
-to maintain, and *shipping a catalogue* of provider-specific regressions, which
+to maintain, and *shipping a catalog* of provider-specific regressions, which
 is a standing commitment. Only the second one was ever the problem.
 
 So the first one is built. A quantity may carry `low` and `high` beside its
@@ -153,7 +153,7 @@ had: **a derived value may not out-resolve the numbers it came from.** A carbon
 figure computed from an intensity known within a fifth is not a single number,
 and the validator now refuses it as an error, having walked the corners of every
 input's interval through the same arrangements it already uses to recompute the
-value. Wider than the inputs force is a modelling judgement and allowed;
+value. Wider than the inputs force is a modeling judgment and allowed;
 narrower is a claim nobody earned.
 
 [`examples/uncertainty.yaml`](examples/uncertainty.yaml) is a shipped model
@@ -197,9 +197,9 @@ this package's own doctrine, met in somebody else's paper.
 
 The [ML.ENERGY benchmark](https://ml.energy/leaderboard/) compares each model at
 its own minimum-energy configuration, and says why in one line: to keep model
-and task differences from being confounded by hardware utilisation. Its 2026
+and task differences from being confounded by hardware utilization. Its 2026
 companion paper measures what that confounder is worth — accelerator
-utilisation alone moves inference energy by three to five times
+utilization alone moves inference energy by three to five times
 ([arXiv:2601.22076](https://arxiv.org/abs/2601.22076)). A projection on this
 page is a ratio between two datasheets, and the limits printed with it now name
 what is being held still rather than leaving a reader to assume nothing is.
@@ -226,7 +226,7 @@ regional grid intensity, then writes a CSV (comma-separated values).
 
 Where it differs: CodeCarbon measures an *episode*. It answers "what did this
 run emit", not "what does one request cost", and its output is a log rather than
-a reviewed artefact. Its sampling is coarse by design, at a measured price: a
+a reviewed artifact. Its sampling is coarse by design, at a measured price: a
 2026 study of RAPL-based tools polling at 1 kHz put CodeCarbon's own time
 overhead between 5.4% and 46.8%, which is the argument for its default interval
 rather than against the tool. It emits a number whether or not the inputs
@@ -301,7 +301,7 @@ to be measured.
 Where it differs: it is a platform's instrument, installed once by whoever runs
 the cluster, answering for every job on it. This is a repository's instrument,
 installed by whoever wrote the code, answering for one unit of work. **Use CEEMS
-when you operate the machines.** The two meet the day a computing centre wants
+when you operate the machines.** The two meet the day a computing center wants
 to tell a user what one run of their code cost, which is a sentence this package
 writes and CEEMS does not.
 
@@ -332,7 +332,7 @@ it. It is set out above, under
 [what this page took from the others](#taken-and-built-a-bracket-instead-of-a-point),
 with the reason it is recorded rather than built.
 
-Where it differs: no unit of work beyond the call, no committed artefact, no
+Where it differs: no unit of work beyond the call, no committed artifact, no
 drift gate, and the figure stops at the provider's door. **Use EcoLogits when
 the generative interface is the cost. Use this when it is one line of a model
 that also has to account for the machine the calling code runs on.**
@@ -341,7 +341,7 @@ that also has to account for the machine the calling code runs on.**
 
 Wraps any command and logs power, frequency, temperature, processor and graphics
 use, and memory to a comma-separated-values file. Intel, AMD and M-series
-processors; Linux, macOS **and Windows**. MIT licence.
+processors; Linux, macOS **and Windows**. MIT license.
 
 It is worth naming here precisely because it reaches the platform this package
 refuses. It gets there by shipping a kernel-mode driver on Windows —
@@ -358,7 +358,7 @@ measured into a model here when the trace has to mean something to a reader.**
 
 ### [Green Metrics Tool](https://github.com/green-coding-solutions/green-metrics-tool) and [Eco-CI](https://github.com/green-coding-solutions/eco-ci-energy-estimation)
 
-The nearest neighbour in the table above, and the one that spent this page's
+The nearest neighbor in the table above, and the one that spent this page's
 first draft in the wrong half of it. Green Metrics Tool measures the energy and
 carbon of a software run described as configuration in a file, then *publishes*
 what it measured. Eco-CI is the half that lives inside a pipeline, and it
@@ -366,7 +366,7 @@ answers with an estimate exactly where this package answers with a refusal: on a
 hosted runner where no energy counter can be read, it estimates from processor
 use against a fitted power curve, and labels the result an estimate.
 
-Where it differs: the artefact is a published run rather than a committed model.
+Where it differs: the artifact is a published run rather than a committed model.
 It will tell you what this build drew, with its own caveat printed beside it,
 and it will not tell you what one request of the resulting service costs, nor
 hold a figure open where an input is missing. **Use Green Metrics Tool when the
@@ -383,7 +383,7 @@ dashboard and a published, defensible methodology.
 Where it differs: it starts from the bill, so it can only describe what you have
 already spent, at account granularity. It cannot tell you what one inference
 costs, nor anything at all before you have run the thing. **Use it for
-organisational reporting on cloud spend. Use this for engineering decisions
+organizational reporting on cloud spend. Use this for engineering decisions
 about a codebase.**
 
 ### [Infracost](https://www.infracost.io/)
@@ -401,7 +401,7 @@ sit happily side by side.**
 
 ### [Carbonifer](https://github.com/carboniferio/carbonifer)
 
-Infracost's carbon sibling, and a demonstration that the shape generalises:
+Infracost's carbon sibling, and a demonstration that the shape generalizes:
 `carbonifer plan` reads the same Terraform files and estimates the emissions of
 infrastructure that does not exist yet, so a region or an instance size can be
 argued about before anything is provisioned.
@@ -415,13 +415,13 @@ original idea: it is their idea, pointed at a repository instead of a plan.
 ### [FOCUS](https://focus.finops.org/) and unit economics
 
 Not a tool, and not scored: a schema and a vocabulary. The FinOps Open Cost and
-Usage Specification normalises billing data across providers — version 1.4 was
+Usage Specification normalizes billing data across providers — version 1.4 was
 ratified in June 2026 — and the FinOps Foundation's framework names, from the
 money side, the primitive this package is built on: a unit cost is an attributed
 cost divided by a business metric, a cost per customer, per transaction, per
 successful output.
 
-Where it differs: it standardises the numerator, which is the bill, and leaves
+Where it differs: it standardizes the numerator, which is the bill, and leaves
 the denominator to you. The denominator is this package's whole difficulty —
 what one unit of work *is*, and how many of them a run performed — and it is the
 part nobody else can hand you. **Read FOCUS when several bills have to be
@@ -454,7 +454,7 @@ answer.
 [Normative](https://normative.io/), [Greenly](https://greenly.earth/),
 [Sweep](https://www.sweep.net/), [Persefoni](https://www.persefoni.com/) and
 [Watershed](https://watershed.com/) are the system of record for a whole
-organisation's inventory: every scope, every category, the double-materiality
+organization's inventory: every scope, every category, the double-materiality
 workflow, in several cases the tagged filing itself.
 
 Where they differ: none of them reads your code. The figure for a piece of
@@ -484,7 +484,7 @@ to a gallery any of these tools has.
 
 **[The ML.ENERGY Leaderboard](https://ml.energy/leaderboard/)** — machine learning (ML) energy —
 by the ML.ENERGY Initiative at Michigan ([arXiv:2505.06371](https://arxiv.org/abs/2505.06371)).
-Inference energy for generative models, measured rather than modelled: version
+Inference energy for generative models, measured rather than modeled: version
 3.0 reports 46 models across 7 tasks, 1,858 configurations on NVIDIA H100 and
 B200. What makes its rows comparable is what it holds constant — it compares
 each model's *minimum-energy configuration*, which it says is to focus on model
@@ -494,7 +494,7 @@ differences". A result worth carrying away from it: reasoning tasks cost about
 which is a far larger term than anything a code-reading tool can see.
 
 Its 2026 companion paper, [*Where Do the Joules Go?*](https://arxiv.org/abs/2601.22076),
-measures the confounder the leaderboard holds still: accelerator utilisation
+measures the confounder the leaderboard holds still: accelerator utilization
 alone moves inference energy by three to five times across the same 1,858
 configurations, and a video is sometimes more than a hundred times an image.
 Two of those three terms are invisible to any tool that reads a repository.
@@ -512,9 +512,9 @@ comparative scale while the field keeps moving under it.
 
 **[The Green Software Foundation's Software Carbon Intensity (SCI) case studies](https://sci-guide.greensoftware.foundation/CaseStudies/)**.
 Eleven published, from CAST, UBS, NTT DATA, Microsoft, AFAS and others, each a
-filed SCI figure for a real application. The index carries the organisation, a
+filed SCI figure for a real application. The index carries the organization, a
 sentence and a link; the figure, the functional unit and the boundary are inside
-the linked document. It is the reference catalogue for *what a filed number
+the linked document. It is the reference catalog for *what a filed number
 looks like*, which is a different question from which tool produced it.
 
 ### The standards moved twice while this was being written
@@ -526,7 +526,7 @@ in December 2025.** It extends the Software Carbon Intensity methodology —
 already an International Organization for Standardization (ISO) and
 International Electrotechnical Commission (IEC) standard, ISO/IEC 21031:2024 —
 over the lifecycle of an artificial-intelligence system: location-specific grid
-intensity, embodied hardware emissions, a standardised functional unit so two
+intensity, embodied hardware emissions, a standardized functional unit so two
 systems can be compared, and no offsets. Those are the four terms this package
 computes; [`STANDARDS.md`](STANDARDS.md) says where it conforms and where it
 deliberately does not.
@@ -550,7 +550,7 @@ That withdrawal is the most useful thing on this page for anyone building a tool
 like this one. A vendor took a product off the market because it could not
 defend the number, which is the same move this package makes when it writes
 `TODO` instead of a plausible figure, at a very much smaller scale. The
-catalogue here carries average intensities and says which they are.
+catalog here carries average intensities and says which they are.
 
 ### [Carbonlog](https://www.cnaught.com/blog/how-to-actually-measure-the-carbon-footprint-of-ai-code)
 
@@ -575,7 +575,7 @@ alone — primary energy and abiotic resource depletion beside the global warmin
 potential.
 
 This package already depends on them: the four processor footprints in the
-catalogue are computed by `BoaviztAPI`, whose GPU half is **refused by name**
+catalog are computed by `BoaviztAPI`, whose GPU half is **refused by name**
 because it answers with one archetype for every card. Both the use and the
 refusal are set out in [`STANDARDS.md`](STANDARDS.md).
 
@@ -591,7 +591,7 @@ observable metrics into environmental impacts, which makes it the vehicle the
 SCI specification is usually implemented through.
 
 Where it differs: it is a computation graph you configure, not a committed
-artefact carrying a provenance contract. A manifest says how a figure was
+artifact carrying a provenance contract. A manifest says how a figure was
 computed; it does not refuse to produce one when the inputs do not justify it.
 **Use IF to compose a pipeline across several tools. Use this when the output has
 to be defended.**
@@ -640,16 +640,16 @@ Being honest about the gaps, since that is the whole premise of the tool.
   varying per node. Every figure here is the scope it names, never the machine.
 - **No continuous monitoring.** One bounded slice, once. If you want a time series,
   this is the wrong shape of tool.
-- **Embodied carbon is implemented and barely catalogued.** The arithmetic is
+- **Embodied carbon is implemented and barely cataloged.** The arithmetic is
   there — the four terms of the International Organization for Standardization
   and International Electrotechnical Commission's joint standard, ISO/IEC 21031,
-  amortised over calendar time — and so
+  amortized over calendar time — and so
   are nine part footprints, five accelerators out of 25 rows and four processors
   out of 12, and 48 whole machines. Everything else reports `TODO`. The lifetime is still yours to state,
   because how long a card stays in service is a fact about a fleet rather than
   about a part. See [`STANDARDS.md`](STANDARDS.md) for the table and the eight
   refusals.
-- **The catalogues are small.** They cover the common accelerators and the larger
+- **The catalogs are small.** They cover the common accelerators and the larger
   grids. Beyond that you will meet a miss, and the tool will tell you which row to
   add.
 - **Projection between machines is a datasheet ratio.** Peak throughput is not a
@@ -668,5 +668,5 @@ be invented.
 It is also the only tool in this table that will *measure how the cost grows
 with the size of the job*: three slices of different sizes, a fitted exponent, a
 goodness of fit, a refusal to project at all when the fit says the slices are
-not measuring one consistent behaviour. Every other tool here projects by the
+not measuring one consistent behavior. Every other tool here projects by the
 ratio of sizes, or does not project.

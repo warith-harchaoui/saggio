@@ -1,5 +1,5 @@
 """
-The catalogues: sourced facts about hardware, grids, providers, and services.
+The catalogs: sourced facts about hardware, grids, providers, and services.
 
 Module summary
 --------------
@@ -9,14 +9,14 @@ given API publishes its prices: these are facts about the world, they go out of
 date, and none of them should be a literal buried in a renderer. They live here
 instead, in provenance-carrying YAML.
 
-Two copies of every catalogue exist. The **bundled** one ships inside the
+Two copies of every catalog exist. The **bundled** one ships inside the
 package and is the same for everyone. The **overlay** lives in the user's config
 directory and holds rows they or an agent added locally, which take precedence by
 key. A row added to the overlay works immediately and can later be offered to the
-public catalogue as a pull request; :func:`add_row` is what writes it, and
+public catalog as a pull request; :func:`add_row` is what writes it, and
 ``saggio catalog add`` is the same thing from a terminal.
 
-Two rules keep the catalogues worth trusting. A row cannot be added without a
+Two rules keep the catalogs worth trusting. A row cannot be added without a
 ``source_url`` and a ``retrieved_date``, so nothing enters as folklore. And every
 row goes stale on a schedule that matches how fast the world moves: a datasheet
 power figure holds for a year, an electricity price for a month.
@@ -47,7 +47,7 @@ import os_helper as osh
 import platformdirs
 import yaml
 
-#: The catalogue files that ship with the package, by name.
+#: The catalog files that ship with the package, by name.
 BUNDLED_CATALOGS: Final[tuple[str, ...]] = (
     "hardware",
     "grid",
@@ -56,7 +56,7 @@ BUNDLED_CATALOGS: Final[tuple[str, ...]] = (
     "services",
 )
 
-#: Which section of which catalogue each row kind lives in. The kind is what a
+#: Which section of which catalog each row kind lives in. The kind is what a
 #: user names on the command line, so it is short and singular.
 SECTION_OF_KIND: Final[dict[str, tuple[str, str]]] = {
     "gpu": ("hardware", "gpus"),
@@ -116,7 +116,7 @@ _APP_NAME: Final[str] = "saggio"
 
 
 def overlay_directory() -> Path:
-    """Return the per-user directory holding local catalogue additions.
+    """Return the per-user directory holding local catalog additions.
 
     **This only names the directory; it does not create it.** It used to create
     it, on the reasoning that a caller about to write there should not have to
@@ -125,13 +125,13 @@ def overlay_directory() -> Path:
     which asks for this path only to look for a file that is usually absent.
     So the one writer never needed the convenience and the reader was made to
     write to be allowed to read -- on a read-only filesystem, a minimal
-    container among them, every command that consults a catalogue died with a
+    container among them, every command that consults a catalog died with a
     permission error raised from inside a path lookup. ``saggio machine``,
     which only reports what this machine is, was one of them.
 
     Naming a location is not the same act as making one. A missing overlay is
     already not a problem anywhere downstream: :func:`_read_yaml` answers with
-    an empty mapping, and the bundled catalogue stands alone.
+    an empty mapping, and the bundled catalog stands alone.
 
     Returns
     -------
@@ -171,22 +171,22 @@ def _read_yaml(path: Path) -> dict[str, Any]:
     try:
         parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:
-        osh.warning(f"Ignoring unreadable catalogue {path}: {exc}")
+        osh.warning(f"Ignoring unreadable catalog {path}: {exc}")
         return {}
     return parsed if isinstance(parsed, dict) else {}
 
 
 #: The C parser where PyYAML was built with it, the pure-Python one otherwise.
-#: Same safe subset of YAML either way; the C one reads the catalogues about
+#: Same safe subset of YAML either way; the C one reads the catalogs about
 #: fifteen times faster.
 _YAML_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 @lru_cache(maxsize=16)
 def _parsed(text: str) -> Any:
-    """Return a catalogue's text parsed, once per distinct text.
+    """Return a catalog's text parsed, once per distinct text.
 
-    Keyed by the text rather than the name, so a catalogue rewritten by a
+    Keyed by the text rather than the name, so a catalog rewritten by a
     refresh is parsed again instead of served from before. Callers get a deep
     copy from :func:`_bundled_rows`, never this object.
 
@@ -199,9 +199,9 @@ def _parsed(text: str) -> Any:
 
 
 def _bundled_rows(name: str) -> dict[str, Any]:
-    """Return a bundled catalogue parsed, as a copy the caller may change.
+    """Return a bundled catalog parsed, as a copy the caller may change.
 
-    Every freshness report loaded the hardware and grid catalogues afresh, and
+    Every freshness report loaded the hardware and grid catalogs afresh, and
     parsing them in pure Python took most of a second each time.
 
     Examples
@@ -213,12 +213,12 @@ def _bundled_rows(name: str) -> dict[str, Any]:
 
 
 def _bundled_text(name: str) -> str:
-    """Return the text of a bundled catalogue file.
+    """Return the text of a bundled catalog file.
 
     Parameters
     ----------
     name : str
-        A catalogue name from :data:`BUNDLED_CATALOGS`.
+        A catalog name from :data:`BUNDLED_CATALOGS`.
 
     Returns
     -------
@@ -228,7 +228,7 @@ def _bundled_text(name: str) -> str:
     Raises
     ------
     FileNotFoundError
-        If the package was built without the catalogue, which means the wheel is
+        If the package was built without the catalog, which means the wheel is
         broken rather than the user's setup.
 
     Examples
@@ -306,7 +306,7 @@ def stale_after_days(kind: str) -> int:
 
 
 def carries_numbers(row: dict[str, Any]) -> bool:
-    """Return whether a catalogue row asserts any number of its own.
+    """Return whether a catalog row asserts any number of its own.
 
     The distinction matters for staleness. A hardware row asserts a wattage and
     can therefore be out of date. A service row asserts nothing numeric: it says
@@ -317,7 +317,7 @@ def carries_numbers(row: dict[str, Any]) -> bool:
     Parameters
     ----------
     row : dict
-        The catalogue row.
+        The catalog row.
 
     Returns
     -------
@@ -337,7 +337,7 @@ def carries_numbers(row: dict[str, Any]) -> bool:
 
 
 def is_stale(row: dict[str, Any], kind: str, *, today: date | None = None) -> bool:
-    """Return whether a catalogue row is past its refresh date.
+    """Return whether a catalog row is past its refresh date.
 
     Parameters
     ----------
@@ -393,7 +393,7 @@ def is_stale(row: dict[str, Any], kind: str, *, today: date | None = None) -> bo
 
 
 def days_left(row: dict[str, Any], kind: str, *, today: date | None = None) -> int | None:
-    """Return how many days a catalogue row has before its first column goes stale.
+    """Return how many days a catalog row has before its first column goes stale.
 
     Each dated column counts against its own window, as in :func:`is_stale`.
     Taking the oldest date against the row's window announced every grid row as
@@ -403,7 +403,7 @@ def days_left(row: dict[str, Any], kind: str, *, today: date | None = None) -> i
     Parameters
     ----------
     row : dict
-        The catalogue row.
+        The catalog row.
     kind : str
         A row kind such as ``gpu`` or ``country``.
     today : datetime.date or None, optional
@@ -448,7 +448,7 @@ def country_name(key: str, row: dict[str, Any] | None = None) -> str:
     the refresh, so the column keeps its job and the words a reader sees come
     from somewhere else.
 
-    That somewhere was thirty-eight hand-written catalogue keys, and it is now
+    That somewhere was thirty-eight hand-written catalog keys, and it is now
     the Common Locale Data Repository — the Unicode Consortium's database, which
     holds every country's name in every language it covers. Thirty-seven of the
     thirty-eight hand-written names agreed with it. The thirty-eighth was
@@ -460,7 +460,7 @@ def country_name(key: str, row: dict[str, Any] | None = None) -> str:
     ----------
     key : str
         A code from the International Organization for Standardization's
-        ISO 3166-1 alpha-2 list, as the grid catalogue keys its rows.
+        ISO 3166-1 alpha-2 list, as the grid catalog keys its rows.
     row : dict or None, optional
         The row, read only as a fallback. A country an overlay added may have a
         row and be outside the database, and its own name is better than its
@@ -496,7 +496,7 @@ def country_name(key: str, row: dict[str, Any] | None = None) -> str:
 
 
 def require_provenance(row: dict[str, Any]) -> None:
-    """Refuse a catalogue row that does not say where its numbers came from.
+    """Refuse a catalog row that does not say where its numbers came from.
 
     Parameters
     ----------
@@ -521,33 +521,31 @@ def require_provenance(row: dict[str, Any]) -> None:
     >>> require_provenance({"key": "X", "tdp_w": 400})
     Traceback (most recent call last):
         ...
-    ValueError: A catalogue row needs a source_url saying where its numbers came from.
+    ValueError: A catalog row needs a source_url saying where its numbers came from.
     """
     if not str(row.get("key") or "").strip():
-        raise ValueError("A catalogue row needs a key.")
+        raise ValueError("A catalog row needs a key.")
     if not carries_numbers(row):
         return
     if not str(row.get("source_url") or "").strip():
-        raise ValueError("A catalogue row needs a source_url saying where its numbers came from.")
+        raise ValueError("A catalog row needs a source_url saying where its numbers came from.")
     retrieved = row.get("retrieved_date")
     if days_since(retrieved) is None:
-        raise ValueError(
-            f"A catalogue row needs a retrieved_date as YYYY-MM-DD, got {retrieved!r}."
-        )
+        raise ValueError(f"A catalog row needs a retrieved_date as YYYY-MM-DD, got {retrieved!r}.")
 
 
 @dataclass(slots=True)
 class Catalog:
-    """One catalogue: its bundled rows, overlaid with the user's own.
+    """One catalog: its bundled rows, overlaid with the user's own.
 
     Parameters
     ----------
     name : str
-        The catalogue name, one of :data:`BUNDLED_CATALOGS`.
+        The catalog name, one of :data:`BUNDLED_CATALOGS`.
     data : dict
         The merged mapping of section name to list of rows.
     overlay_path : pathlib.Path or None
-        Where local additions are written, or ``None`` for a catalogue loaded
+        Where local additions are written, or ``None`` for a catalog loaded
         without an overlay.
 
     Examples
@@ -562,12 +560,12 @@ class Catalog:
 
     @classmethod
     def load(cls, name: str, *, overlay: Path | None = None) -> Catalog:
-        """Load a catalogue, merging the user's overlay over the bundled rows.
+        """Load a catalog, merging the user's overlay over the bundled rows.
 
         Parameters
         ----------
         name : str
-            The catalogue name.
+            The catalog name.
         overlay : pathlib.Path or None, optional
             Directory holding the overlay files. Defaults to
             :func:`overlay_directory`. Pass an explicit directory in tests so a
@@ -576,12 +574,12 @@ class Catalog:
         Returns
         -------
         Catalog
-            The merged catalogue.
+            The merged catalog.
 
         Raises
         ------
         ValueError
-            If ``name`` is not a bundled catalogue.
+            If ``name`` is not a bundled catalog.
 
         Examples
         --------
@@ -590,7 +588,7 @@ class Catalog:
         """
         if name not in BUNDLED_CATALOGS:
             known = ", ".join(BUNDLED_CATALOGS)
-            raise ValueError(f"Unknown catalogue {name!r}. Known catalogues: {known}.")
+            raise ValueError(f"Unknown catalog {name!r}. Known catalogs: {known}.")
         bundled = _bundled_rows(name)
         folder = overlay if overlay is not None else overlay_directory()
         overlay_file = folder / f"{name}.yaml"
@@ -611,7 +609,7 @@ class Catalog:
 
     @classmethod
     def bundled(cls, name: str) -> Catalog:
-        """Return a catalogue exactly as shipped, ignoring any overlay.
+        """Return a catalog exactly as shipped, ignoring any overlay.
 
         The doctests in this module run on developer machines, where a local
         ``saggio catalog add`` may have overlaid the very row a doctest asserts
@@ -622,7 +620,7 @@ class Catalog:
         Parameters
         ----------
         name : str
-            The catalogue name.
+            The catalog name.
 
         Returns
         -------
@@ -639,7 +637,7 @@ class Catalog:
         return catalog
 
     def sections(self) -> tuple[str, ...]:
-        """Return the row sections this catalogue holds.
+        """Return the row sections this catalog holds.
 
         Returns
         -------
@@ -685,7 +683,7 @@ class Catalog:
         }
 
     def row(self, section: str, key: str) -> dict[str, Any] | None:
-        """Return one row, or ``None`` when the catalogue does not know it.
+        """Return one row, or ``None`` when the catalog does not know it.
 
         Parameters
         ----------
@@ -710,7 +708,7 @@ class Catalog:
         return self.rows(section).get(key)
 
     def keys(self, section: str) -> tuple[str, ...]:
-        """Return the keys in a section, in catalogue order.
+        """Return the keys in a section, in catalog order.
 
         Parameters
         ----------
@@ -831,7 +829,7 @@ def add_row(kind: str, row: dict[str, Any], *, overlay: Path | None = None) -> P
     """
     if kind not in SECTION_OF_KIND:
         known = ", ".join(sorted(SECTION_OF_KIND))
-        raise ValueError(f"Unknown catalogue kind {kind!r}. Known kinds: {known}.")
+        raise ValueError(f"Unknown catalog kind {kind!r}. Known kinds: {known}.")
     require_provenance(row)
     catalog_name, section = SECTION_OF_KIND[kind]
     folder = overlay if overlay is not None else overlay_directory()
@@ -917,7 +915,7 @@ def expiring_report(
 
 
 def stale_report(*, overlay: Path | None = None, today: date | None = None) -> dict[str, list[str]]:
-    """Return the keys of every catalogue row that is past its refresh date.
+    """Return the keys of every catalog row that is past its refresh date.
 
     Used as a continuous-integration gate: a build that ships numbers nobody has
     looked at for a year is shipping folklore.

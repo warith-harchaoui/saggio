@@ -8,7 +8,7 @@ to move around inside one. It offers three services the rest of the package
 builds on.
 
 *Walking.* :func:`walk_quantities` yields every quantity in the model with its
-dotted path. Because a quantity is recognised structurally (any mapping with a
+dotted path. Because a quantity is recognized structurally (any mapping with a
 ``value`` key), nothing can hide a number in a block the walker does not know
 about. That closes the loophole where a rich extra block carried numbers past
 the honesty rules.
@@ -78,7 +78,7 @@ _BLOCK_ORDER: Final[tuple[str, ...]] = (
 def walk_quantities(node: Any, path: str = "") -> Iterator[tuple[str, dict[str, Any]]]:
     """Yield every quantity mapping in a model, with its dotted path.
 
-    A quantity is recognised by shape, not by position: any mapping carrying a
+    A quantity is recognized by shape, not by position: any mapping carrying a
     ``value`` key is one. Walking structurally means a block this build has never
     heard of still has its numbers checked.
 
@@ -544,7 +544,7 @@ class CostModel:
         return status_at(self.data, path)
 
     def unknown_blocks(self) -> tuple[str, ...]:
-        """Return the top-level keys this build does not recognise.
+        """Return the top-level keys this build does not recognize.
 
         Returns
         -------
@@ -561,7 +561,7 @@ class CostModel:
         return tuple(sorted(key for key in self.data if key not in known))
 
     def to_yaml(self) -> str:
-        r"""Serialise the model to YAML with the block order a reader expects.
+        r"""Serialize the model to YAML with the block order a reader expects.
 
         Returns
         -------

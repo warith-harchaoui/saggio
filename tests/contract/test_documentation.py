@@ -100,14 +100,14 @@ ALL_COMMANDS: list[tuple[str, int, str]] = [
 
 def test_the_documents_actually_show_commands() -> None:
     # A guard on the extraction itself: if the regex stopped matching, every
-    # parametrised check below would pass by finding nothing to check.
+    # parametrized check below would pass by finding nothing to check.
     assert len(ALL_COMMANDS) > 25
 
 
 def test_every_documented_command_parses() -> None:
     """Every invocation the documentation shows is one the command line accepts.
 
-    One claim over all of them. It was parametrised, which meant one case per
+    One claim over all of them. It was parametrized, which meant one case per
     line saying the same sentence about a different one, and a run that stopped
     at whichever pytest reached first. Collapsed, a failure lists every command
     that does not parse, which is what somebody fixing the docs needs.
@@ -147,7 +147,7 @@ def test_no_document_shows_a_flag_that_was_renamed(document: str) -> None:
 
 @pytest.mark.parametrize("catalogue", ["hardware", "grid", "providers", "instances", "services"])
 def test_no_bundled_catalogue_names_a_command_that_does_not_exist(catalogue: str) -> None:
-    # The catalogue headers tell a contributor how to add a row, and two of them
+    # The catalog headers tell a contributor how to add a row, and two of them
     # went on naming `cost-running <verb>` long after the verb and the name were
     # both gone. A wrong instruction in a data file is read as often as one in a
     # document and is checked by nothing else.
@@ -157,7 +157,7 @@ def test_no_bundled_catalogue_names_a_command_that_does_not_exist(catalogue: str
 
 
 #: How many of a thing the documents spell out in words, in both languages. Only
-#: as far as the catalogue could plausibly reach; a count past this is a count
+#: as far as the catalog could plausibly reach; a count past this is a count
 #: somebody should have written in digits.
 _SPELLED_OUT = {
     # English. "six" is spelled the same in French and is not repeated below.
@@ -189,7 +189,7 @@ _SPELLED_OUT = {
     "douze": 12,
 }
 
-#: The sentence six pages make about the embodied catalogue, in either language.
+#: The sentence six pages make about the embodied catalog, in either language.
 #: Whitespace is collapsed before matching because every one of them wraps the
 #: claim across a line break, in a different place.
 _FOOTPRINT_CLAIM = re.compile(
@@ -200,7 +200,7 @@ _FOOTPRINT_CLAIM = re.compile(
 
 
 def test_the_embodied_counts_the_documents_quote_are_the_catalogue_s_own() -> None:
-    """Six pages state how much of the catalogue carries a footprint. Nothing checked.
+    """Six pages state how much of the catalog carries a footprint. Nothing checked.
 
     "Three accelerators out of 25 rows and four processors out of 12" is a claim
     about a data file, written out in prose in two languages across six
@@ -244,17 +244,16 @@ def test_the_embodied_counts_the_documents_quote_are_the_catalogue_s_own() -> No
             where = page.name
             assert _SPELLED_OUT.get(said_gpu.lower()) == with_gpu, (
                 f"{where} says {said_gpu} accelerators carry a footprint; "
-                f"the catalogue has {with_gpu}"
+                f"the catalog has {with_gpu}"
             )
             assert int(said_gpus) == gpus, (
-                f"{where} says {said_gpus} accelerator rows; the catalogue has {gpus}"
+                f"{where} says {said_gpus} accelerator rows; the catalog has {gpus}"
             )
             assert _SPELLED_OUT.get(said_cpu.lower()) == with_cpu, (
-                f"{where} says {said_cpu} processors carry a footprint; "
-                f"the catalogue has {with_cpu}"
+                f"{where} says {said_cpu} processors carry a footprint; the catalog has {with_cpu}"
             )
             assert int(said_cpus) == cpus, (
-                f"{where} says {said_cpus} processor rows; the catalogue has {cpus}"
+                f"{where} says {said_cpus} processor rows; the catalog has {cpus}"
             )
             # And the total the same sentence leads with, where it leads with one.
             total = _SPELLED_OUT.get(
@@ -486,7 +485,7 @@ def test_no_link_target_is_broken_across_a_line(page: str) -> None:
 #: indistinguishable from an oversight.
 READS_AS_WRITTEN: dict[str, str] = {
     "quoi que ce soit soit": (
-        "'anything be analysed' in French. The subjunctive of etre follows the "
+        "'anything be analyzed' in French. The subjunctive of etre follows the "
         "pronoun that ends 'quoi que ce soit', so the repetition is the "
         "sentence working rather than a verb left behind."
     ),
@@ -659,7 +658,7 @@ MONOLINGUAL_ON_PURPOSE: dict[str, str] = {
 def _command_shape(command: str) -> tuple[str, tuple[str, ...]]:
     """Reduce an invocation to the verbs and flags it uses.
 
-    The two languages localise the words around a command, its file names, and
+    The two languages localize the words around a command, its file names, and
     the comment at the end of the line, and none of that is a difference in what
     the reader is being taught. What has to match is which verb is being shown
     and which flags it is being shown with.
@@ -724,7 +723,7 @@ _THOUSANDS: dict[str, re.Pattern[str]] = {
 
 
 def _bold_figures(page: str, code: str) -> Counter[str]:
-    """Return every measurement a bold run on a page claims, normalised.
+    """Return every measurement a bold run on a page claims, normalized.
 
     A number inside a code span is not one of them. The entry about the decimal
     separator reads **`17.4 W` in English, `17,4 W` in French** in both halves,
@@ -1096,7 +1095,7 @@ def test_every_verb_is_shown_in_both_cookbooks() -> None:
     against the parser that defines them.
     """
     # Read off the group, which publishes them. This used to walk
-    # `parser._subparsers._group_actions`, with a comment apologising that
+    # `parser._subparsers._group_actions`, with a comment apologizing that
     # argparse offered no public reader and that the alternative was a second
     # hand-maintained list of verbs -- the thing this test exists to stop
     # existing. Click publishes `Group.commands`, so the apology is gone.
@@ -1122,7 +1121,7 @@ def test_no_document_quotes_a_version_the_package_is_not() -> None:
     offenders: list[str] = []
     # The package itself, not a wheel build left in the tree: `build/lib/` holds
     # a copy of every module from whenever somebody last built, and failing on
-    # a stale artefact teaches people to delete the test rather than the copy.
+    # a stale artifact teaches people to delete the test rather than the copy.
     for path in [
         *ROOT.glob("*.md"),
         *(ROOT / "docs").glob("*.md"),

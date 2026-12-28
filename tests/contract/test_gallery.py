@@ -3,7 +3,7 @@
 A worked example is a claim about what this package does, committed where a
 stranger will read it. The way that claim rots is that the code changes, nobody
 regenerates the files, and the gallery goes on showing an answer the tool no
-longer gives. These tests cannot stop the files ageing, but they can stop them
+longer gives. These tests cannot stop the files aging, but they can stop them
 being wrong about their own rules: every model validates, every model has its
 report beside it, and the page that introduces them names them all.
 """
@@ -264,7 +264,7 @@ def test_the_two_comparison_figures_have_the_same_shape() -> None:
     english, french = figure.ROWS["en"], figure.ROWS["fr"]
     assert len(english) == len(french)
     for (_, colour_en, *_), (_, colour_fr, *_) in zip(english, french, strict=True):
-        assert colour_en == colour_fr, "a family changed colour between languages"
+        assert colour_en == colour_fr, "a family changed color between languages"
     assert sorted(figure.TEXT["en"]) == sorted(figure.TEXT["fr"]), (
         "one language's figure says something the other does not"
     )
@@ -293,7 +293,7 @@ def test_the_idle_line_is_the_one_the_package_would_write_today(model: str) -> N
     # Stronger than the rule above, and the reason the rule has a single home:
     # the line is regenerated from the model's own power figure and its own
     # measurement block, so a hand-edit that drifts from what `audit --run` and
-    # `measure --into` produce fails here rather than ageing quietly in a file
+    # `measure --into` produce fails here rather than aging quietly in a file
     # nobody re-renders.
     data = yaml.safe_load((ROOT / model).read_text(encoding="utf-8"))
     power = (data.get("assumptions") or {}).get("power_draw") or {}
@@ -341,7 +341,7 @@ def test_the_report_shows_every_field_of_the_measurement_block(model: str) -> No
         return
     rendered = render_markdown(CostModel.from_mapping(data))
     rows = measurement_rows(measurement)
-    # Every field the block carries becomes a labelled row, and every labelled
+    # Every field the block carries becomes a labeled row, and every labeled
     # row reaches the page. A field added to to_mapping() that no surface shows
     # fails here rather than sitting unread in every committed model.
     unlabelled = [key for key in measurement if key not in {"command", "hot_path", "warnings"}]

@@ -68,7 +68,7 @@ reporting extra-financier".
 **Keeping it honest.** "Has our cost per request drifted", "fail the build if this
 gets more expensive", "track the carbon cost in CI (continuous integration)", "is this number still true".
 
-## Files and artefacts that should fire
+## Files and artifacts that should fire
 
 - `cost_of_running.yaml` anywhere in a repository.
 - A request to write, review, or update one.
@@ -82,20 +82,20 @@ gets more expensive", "track the carbon cost in CI (continuous integration)", "i
   principles; it does not read invoices.
 - **Live observability.** "Which endpoint is slow right now" is a question for
   tracing and metrics. This tool measures a bounded slice, once.
-- **A whole organisational inventory.** Buildings, commuting, business travel,
+- **A whole organizational inventory.** Buildings, commuting, business travel,
   procurement, the purchased laptops. That is a carbon accounting platform's job,
   and a cost model for one unit of work is one input to it rather than a
   substitute for it. The adjacent question that *does* fire is narrower and worth
   separating out: **where the software's own figure belongs** in that inventory,
   which `scopes` answers and [`INVENTORY.md`](INVENTORY.md) explains.
-- **Whether an organisation falls inside a reporting obligation.** The directive
+- **Whether an organization falls inside a reporting obligation.** The directive
   and their advisers answer that. This tool produces a number and says how far it
   can be trusted.
-- **Code optimisation on its own.** "Make this function faster" is a profiling
+- **Code optimization on its own.** "Make this function faster" is a profiling
   question. This tool profiles a slice to attribute cost, but it does not rewrite
   your code.
 - **Hardware purchasing.** "Which GPU (graphics processing unit) should we buy"
-  needs embodied carbon, a lifetime and a utilisation rate, none of which this
+  needs embodied carbon, a lifetime and a utilization rate, none of which this
   tool models.
 
 ## What it will refuse, out loud
@@ -103,10 +103,10 @@ gets more expensive", "track the carbon cost in CI (continuous integration)", "i
 It refuses rather than guessing, and each refusal names what would resolve it.
 
 - **No country stated.** Carbon and money stay open. It never reads a country off
-  a locale. A timezone inference is offered and labelled as an inference.
+  a locale. A timezone inference is offered and labeled as an inference.
 - **No water figure published.** Water stays open. It will not invent a water
   usage effectiveness.
-- **A precision the catalogue does not quote.** A machine-to-machine projection is
+- **A precision the catalog does not quote.** A machine-to-machine projection is
   refused, naming the precision, because two chips do not keep the same ratio
   across precisions.
 - **A slice that failed or was cut short.** Nothing is projected from it, and the

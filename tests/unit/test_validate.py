@@ -201,7 +201,7 @@ def test_stale_provenance_is_a_warning(sound_model: dict[str, Any]) -> None:
 
 
 def test_a_catalogue_row_is_held_to_its_catalogue_window(sound_model: dict[str, Any]) -> None:
-    """A datasheet wattage lasts a year in the catalogue, so it does in a model.
+    """A datasheet wattage lasts a year in the catalog, so it does in a model.
 
     The single 90-day mark made the first audit of a fresh install ask for a
     refresh of rows that `saggio catalog freshness` called fresh.

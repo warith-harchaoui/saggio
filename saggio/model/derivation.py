@@ -17,12 +17,12 @@ better founded than anything else on the page.
 How this works
 --------------
 Every unit is parsed into a scale and a set of base dimensions — joules, seconds,
-grams of CO2 equivalent, litres, bytes, and whatever currency a model names.
+grams of CO2 equivalent, liters, bytes, and whatever currency a model names.
 ``W`` is ``J/s``; ``kWh`` is 3.6 million joules; ``gCO2e/kWh`` is grams over
 joules with the scale folded in.
 
 Then the inputs are combined. Not only multiplied: a derivation may divide, which
-is how the embodied-carbon formula amortises a footprint over a lifetime. So
+is how the embodied-carbon formula amortizes a footprint over a lifetime. So
 every assignment of each input to numerator or denominator is tried, and the
 answer depends on how many of them land on the stated unit:
 
@@ -69,9 +69,9 @@ TOLERANCE: Final[float] = 0.01
 DIMENSIONLESS: Final[frozenset[str]] = frozenset({"ratio", "", "1", "x", "factor", "percent"})
 
 #: Every unit this module claims to understand, as a scale onto base dimensions.
-#: The bases are joules, seconds, grams of CO2 equivalent, litres and bytes;
+#: The bases are joules, seconds, grams of CO2 equivalent, liters and bytes;
 #: anything else a model writes is treated as an atom of its own and makes the
-#: whole comparison fall silent, which is the intended behaviour for a dimension
+#: whole comparison fall silent, which is the intended behavior for a dimension
 #: this package has never heard of.
 _UNITS: Final[dict[str, tuple[float, dict[str, int]]]] = {
     # Time.
@@ -91,7 +91,7 @@ _UNITS: Final[dict[str, tuple[float, dict[str, int]]]] = {
     "d": (86_400.0, {"s": 1}),
     "day": (86_400.0, {"s": 1}),
     "days": (86_400.0, {"s": 1}),
-    # A year here is the Julian year the rest of the package amortises over.
+    # A year here is the Julian year the rest of the package amortizes over.
     "y": (31_557_600.0, {"s": 1}),
     "yr": (31_557_600.0, {"s": 1}),
     "year": (31_557_600.0, {"s": 1}),
@@ -149,7 +149,7 @@ def _tidy(dimensions: Counter[str]) -> Counter[str]:
     Returns
     -------
     collections.Counter
-        The same, without the exponents that cancelled to zero.
+        The same, without the exponents that canceled to zero.
 
     Examples
     --------
@@ -216,7 +216,7 @@ def _arrangements(
     """Return the value each way of combining the inputs would give.
 
     Each input is tried as a multiplier and as a divisor, because a derivation
-    may divide — amortising a footprint over a lifetime is a division, and the
+    may divide — amortizing a footprint over a lifetime is a division, and the
     model names the lifetime among its inputs just the same.
 
     Parameters
@@ -307,7 +307,7 @@ def candidates(inputs: list[tuple[float, str | None]], unit: str | None) -> list
     >>> candidates([(3600.0, "s"), (400.0, "W")], "kWh")
     [0.4]
 
-    Amortising a footprint over a lifetime: the units cannot say whether the
+    Amortizing a footprint over a lifetime: the units cannot say whether the
     lifetime multiplies or divides, so both readings come back. Neither is
     anywhere near a number that is wrong by five orders of magnitude.
 
@@ -367,7 +367,7 @@ def combine(inputs: list[tuple[float, str | None]], unit: str | None) -> float |
     >>> round(combine([(0.48, "kWh"), (0.24, "USD/kWh")], "USD"), 4)
     0.1152
 
-    A division, which is how an embodied footprint is amortised, is where the
+    A division, which is how an embodied footprint is amortized, is where the
     units stop being able to tell: an hour out of a four-year life divides, but
     nothing in ``years`` says so rather than multiplying. This says nothing, and
     :func:`candidates` is the one that still catches a wrong number there.

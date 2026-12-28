@@ -42,7 +42,7 @@ def test_a_single_input_restated_in_its_own_unit_is_the_identity() -> None:
 
 def test_an_intensity_that_cancels_but_gives_the_wrong_numerator_is_refused() -> None:
     # kWh times USD/kWh is USD, never grams. Returning the product here would
-    # have let a price be labelled as carbon.
+    # have let a price be labeled as carbon.
     assert combine([(0.48, "kWh"), (0.24, "USD/kWh")], "gCO2e") is None
 
 

@@ -53,7 +53,7 @@ def test_a_stream_that_cannot_encode_the_prose_still_gets_the_report(
     assert code == OK
     assert raw.getvalue(), "the report did not arrive"
     # Decodable as what the stream claimed to be, which is the point: the
-    # declared encoding is honoured rather than quietly replaced by UTF-8.
+    # declared encoding is honored rather than quietly replaced by UTF-8.
     raw.getvalue().decode(encoding)
 
 
@@ -85,7 +85,7 @@ def test_a_mistyped_verb_names_the_nearest_one(capsys) -> None:
 
     **Click does this, and this package does not.** An override that added the
     suggestion was written here and deleted once it turned out to be restating
-    click 8.4 word for word. So this is a gate on a library's behaviour rather
+    click 8.4 word for word. So this is a gate on a library's behavior rather
     than on ours -- the kind this repository keeps, because the promise is made
     to a reader at a terminal either way, and the day an upgrade drops it is a
     day somebody should be told rather than find out.
@@ -99,7 +99,7 @@ def test_a_mistyped_verb_names_the_nearest_one(capsys) -> None:
 def test_a_verb_near_nothing_is_not_given_an_invented_suggestion(capsys) -> None:
     # A suggestion that is not near is worse than none: it sends somebody to
     # read the help for a verb that was never going to be the one. Click's
-    # cutoff, pinned here because it is the half of the behaviour above that
+    # cutoff, pinned here because it is the half of the behavior above that
     # would be easy to lose without noticing.
     code, _, err = run(["xyzzy"], capsys)
     assert code == USAGE
@@ -157,7 +157,7 @@ def test_the_help_explains_the_positional_arguments(
     floor moved to 8.5 and the shim is gone.
 
     Two gates hold this from both sides. The one refusing wording nothing
-    reaches caught the loss when the twelve catalogue keys went dead; this is
+    reaches caught the loss when the twelve catalog keys went dead; this is
     the same promise from the reader's side, and it is the one that would
     notice a click release dropping the feature again.
     """
@@ -368,7 +368,7 @@ def test_audit_writes_a_model_and_its_notes_to_different_streams(
     assert yaml.safe_load(target.read_text(encoding="utf-8"))["schema_version"] == SCHEMA_VERSION
     # Standard error holds notes and validation warnings, whatever their number,
     # never the model itself. Pinning it to "no warning" made the test fail the
-    # day a catalogue row it reads passed the validator's 90-day mark.
+    # day a catalog row it reads passed the validator's 90-day mark.
     assert "schema_version" not in err
 
 
@@ -444,7 +444,7 @@ def test_a_row_whose_value_is_a_sentence_is_not_joined_by_commas(capsys) -> None
 
     lines = out.split("\n")
     scope = [line for line in lines if "embodied_scope=" in line]
-    assert scope, "no row in this catalogue carries a prose field any more"
+    assert scope, "no row in this catalog carries a prose field any more"
     for line in scope:
         assert ", embodied_source_url=" not in line, (
             "a field that is a sentence is still being comma-joined to the "
@@ -464,7 +464,7 @@ def test_no_catalogue_line_breaks_a_url(capsys) -> None:
     code, out, _ = run(["catalog", "list", "gpu"], capsys)
     assert code == OK
 
-    # Against the catalogue rather than against the output's own shape. The
+    # Against the catalog rather than against the output's own shape. The
     # first version of this searched the printed text for `https?://\S+` and
     # asserted the match held no newline -- which `\S` cannot match, so the
     # assertion could not fail and a split URL sailed through it.
@@ -483,7 +483,7 @@ def test_no_catalogue_line_breaks_a_url(capsys) -> None:
     assert urls, "no GPU row carries a source URL any more"
     for url in urls:
         assert any(url in line for line in lines), (
-            f"{url} is in the catalogue and on no single line of the listing, "
+            f"{url} is in the catalog and on no single line of the listing, "
             "so wrapping has split it and a reader cannot copy it"
         )
 
@@ -534,7 +534,7 @@ def test_freshness_is_a_gate(capsys) -> None:
 def test_machine_describes_this_one(capsys) -> None:
     code, out, _ = run(["machine"], capsys)
     assert code == OK
-    assert "catalogue key" in out
+    assert "catalog key" in out
 
 
 def test_machine_emits_json_on_request(capsys) -> None:

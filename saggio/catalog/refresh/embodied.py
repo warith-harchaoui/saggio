@@ -47,7 +47,7 @@ EMBODIED_CPU_API: Final[str] = "https://api.boavizta.org/v1/component/cpu"
 EMBODIED_METHOD_URL: Final[str] = "https://doc.api.boavizta.org/Explanations/components/cpu/"
 
 
-#: The vendor name each catalogue key is known by there. The key is this
+#: The vendor name each catalog key is known by there. The key is this
 #: package's own shorthand and would not match anything.
 EMBODIED_NAME_OF_KEY: Final[dict[str, str]] = {
     "xeon-platinum-8175": "intel xeon platinum 8175m",
@@ -103,9 +103,9 @@ class EmbodiedRefresh:
     Parameters
     ----------
     rows : dict
-        Catalogue key to ``(kgCO2e, the chip the source matched, the die it used)``.
+        Catalog key to ``(kgCO2e, the chip the source matched, the die it used)``.
     refused : dict
-        Catalogue key to why its answer was not usable.
+        Catalog key to why its answer was not usable.
     source : str
         The URL that answered.
     retrieved : str
@@ -130,7 +130,7 @@ def _asked_for_what_came_back(asked: str, matched: str) -> bool:
     It matches names fuzzily and never says it has substituted one. Asked for an
     Apple M4 Max it answers about an Apple M1 Max -- four generations earlier --
     with no warning anywhere in the reply. Comparing the two names is the only
-    thing standing between that and a catalogue row.
+    thing standing between that and a catalog row.
 
     Parameters
     ----------
@@ -168,12 +168,12 @@ def fetch_embodied(keys: list[str] | tuple[str, ...], *, timeout: int = 30) -> E
     So a row is only accepted when the name that came back is the name that went
     out, and when the die size it was computed from is this chip's rather than a
     default or a regression. Everything else is refused by name and left for a
-    human, which is the behaviour this package has everywhere else.
+    human, which is the behavior this package has everywhere else.
 
     Parameters
     ----------
     keys : list of str
-        Catalogue keys to look up. Keys with no vendor name on file are refused.
+        Catalog keys to look up. Keys with no vendor name on file are refused.
     timeout : int, optional
         Seconds to allow each request.
 
@@ -227,12 +227,12 @@ def fetch_embodied(keys: list[str] | tuple[str, ...], *, timeout: int = 30) -> E
 
 
 def apply_embodied(path: Path, refresh: EmbodiedRefresh, *, section: str = "cpus") -> int:
-    r"""Write processor footprints into a catalogue file, line by line.
+    r"""Write processor footprints into a catalog file, line by line.
 
     Parameters
     ----------
     path : pathlib.Path
-        The catalogue to edit. It must already exist.
+        The catalog to edit. It must already exist.
     refresh : EmbodiedRefresh
         What to write.
     section : str, optional
@@ -289,10 +289,10 @@ def apply_embodied(path: Path, refresh: EmbodiedRefresh, *, section: str = "cpus
             indent = " " * (len(line) - len(line.lstrip()) + 2)
             value, matched, die = refresh.rows[current]
             # English, deliberately, and the one sentence in this module that
-            # is: it is written into a catalogue file, where its reader is
+            # is: it is written into a catalog file, where its reader is
             # whoever opens the file rather than whoever ran the refresh. A
             # data file in the language of whoever last refreshed it would be
-            # a worse artefact than an English one.
+            # a worse artifact than an English one.
             scope = (
                 f"One {matched} package, cradle-to-gate, computed from its die of "
                 f"{die} mm2 by {EMBODIED_CPU_API}. Excludes the use phase and, per "

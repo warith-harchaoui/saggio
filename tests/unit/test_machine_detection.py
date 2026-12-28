@@ -3,8 +3,8 @@
 Why this file exists
 --------------------
 `detect_machine` turns what the operating system says about the hardware into
-catalogue keys, and almost all of its branches are the ones that do *not* match:
-a processor nobody has catalogued, two different accelerators in one box, an
+catalog keys, and almost all of its branches are the ones that do *not* match:
+a processor nobody has cataloged, two different accelerators in one box, an
 overlay that has removed the generic rows. None of those happen on a developer's
 laptop, and continuous integration runs on one cloud runner shape, so the paths
 that matter most to somebody with unusual hardware were the least exercised.
@@ -116,7 +116,7 @@ def test_an_overlay_cannot_remove_a_row_it_only_merges_over_one(
     """The premise a comment in the detection rested on, and it was false.
 
     An overlay that names no generic rows does not take them away:
-    :meth:`Catalog.load` merges the overlay *over* the bundled catalogue, so
+    :meth:`Catalog.load` merges the overlay *over* the bundled catalog, so
     the generic rows survive and the fallback still resolves. Worth a test of
     its own, because the opposite belief was written down in the code and
     would have been believed by the next person to read it.
@@ -132,23 +132,23 @@ def test_an_overlay_cannot_remove_a_row_it_only_merges_over_one(
 def test_a_catalogue_missing_even_its_generic_rows_yields_no_key(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Handing out a key the catalogue cannot honour would surface much later.
+    """Handing out a key the catalog cannot honor would surface much later.
 
     It would arrive as a TODO telling the user to add the *fallback* row, which
     is a baffling thing to be told. Saying now that even the generic figure is
     unavailable is the honest shape of the same answer.
 
     Reachable only by the bundled rows going missing, which is an editing
-    mistake rather than anything a user can do. The catalogue is stubbed here,
+    mistake rather than anything a user can do. The catalog is stubbed here,
     and a contract test keeps the real rows in place.
     """
     import saggio.estimate.machine as module
 
     class OneCpu:
-        """A catalogue holding a real processor and no generic fallback."""
+        """A catalog holding a real processor and no generic fallback."""
 
         def rows(self, section: str) -> dict[str, Any]:
-            """Return the rows of a section, as the real catalogue does."""
+            """Return the rows of a section, as the real catalog does."""
             return {"epyc-7742": {"w_per_core": 3.5}} if section == "cpus" else {}
 
     machine_saying(

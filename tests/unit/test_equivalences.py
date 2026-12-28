@@ -1,4 +1,4 @@
-"""Carbon restated as trees, kilometres, and flights, without gaining confidence."""
+"""Carbon restated as trees, kilometers, and flights, without gaining confidence."""
 
 from __future__ import annotations
 

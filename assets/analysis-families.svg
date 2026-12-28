@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 692"
   width="1000" height="692" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Two families of analysis, and what each may produce</title>
-  <desc id="fig-desc">On the left, static analysis reads the code: counting, symbolic bounds, instruction-level energy models, complexity metrics, rule catalogues. On the right, dynamic analysis runs it: energy counters, profiles, empirical complexity, worst-case search. Both feed one outcome, a number that says how far it can be trusted. Complexity metrics on their own are refused as a predictor of energy.</desc>
+  <desc id="fig-desc">On the left, static analysis reads the code: counting, symbolic bounds, instruction-level energy models, complexity metrics, rule catalogs. On the right, dynamic analysis runs it: energy counters, profiles, empirical complexity, worst-case search. Both feed one outcome, a number that says how far it can be trusted. Complexity metrics on their own are refused as a predictor of energy.</desc>
   <style>
   text { font-family: Roboto, system-ui, -apple-system, Helvetica, Arial, sans-serif; }
   .panel { fill: #F6FAFD; stroke: #A9CFE4; }
@@ -95,7 +95,7 @@
   <text class="item-name" x="64" y="312">Metrics</text>
   <text class="item-note" x="64" y="330">cyclomatic · Halstead · cognitive</text>
   <rect class="read" x="48" y="350" width="394" height="46" rx="10" stroke-width="1.2"/>
-  <text class="item-name" x="64" y="370">Rule catalogues</text>
+  <text class="item-name" x="64" y="370">Rule catalogs</text>
   <text class="item-note" x="64" y="388">creedengo · EcoSonar</text>
 
   <rect class="panel-run" x="540" y="60" width="430" height="302" rx="16" stroke-width="1.4"/>

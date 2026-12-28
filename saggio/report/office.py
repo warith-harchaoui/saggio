@@ -109,7 +109,7 @@ def _lift_prose_columns(markdown: str) -> str:
     Returns
     -------
     str
-        The same report, with any prose column emitted as labelled lines under
+        The same report, with any prose column emitted as labeled lines under
         its table rather than inside it.
 
     Examples

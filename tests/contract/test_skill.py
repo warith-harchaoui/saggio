@@ -130,7 +130,7 @@ def test_the_description_has_room_left_for_the_next_trigger() -> None:
 
     At 1024 characters the description is not shortened, it is refused, and this
     one sits close enough that the budget is the real constraint on the trigger
-    list rather than anybody's judgement about wording. When the French gap was
+    list rather than anybody's judgment about wording. When the French gap was
     closed it went from 966 to 1009, which leaves fifteen characters.
 
     So this is not a limit test -- the one above already refuses 1025. It is a
@@ -152,7 +152,7 @@ def evals() -> dict:
 
 
 def test_the_evals_say_when_the_skill_should_load_and_when_it_should_not() -> None:
-    # Behaviour cases test a skill that has already loaded. Whether it loads at
+    # Behavior cases test a skill that has already loaded. Whether it loads at
     # all is the first thing that can fail and the only one no case here covers.
     triggering = evals()["triggering"]
     assert len(triggering["should_fire"]) >= 8
@@ -170,7 +170,7 @@ def test_the_triggers_cover_both_wordings_of_the_same_question() -> None:
 def test_the_triggers_cover_both_ends_in_both_languages() -> None:
     """Four quadrants, and one of them was empty.
 
-    The two ends of the organisation times the two languages. The French
+    The two ends of the organization times the two languages. The French
     existed only on the sustainability end -- *empreinte carbone*, *bilan
     carbone*, *CSRD* -- so a French engineer asking the first question on the
     firing list reached nothing. The same hole as the description's, in the file

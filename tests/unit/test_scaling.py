@@ -129,7 +129,7 @@ def test_a_number_that_is_not_finite_is_refused(bad: float) -> None:
 
 def test_a_poor_fit_is_refused_rather_than_reported() -> None:
     # The useful output here is the finding: these slices are not measuring one
-    # consistent behaviour, so no exponent from them describes the run.
+    # consistent behavior, so no exponent from them describes the run.
     scattered = [
         Observation(size=10.0, seconds=5.0),
         Observation(size=100.0, seconds=0.5),
@@ -173,7 +173,7 @@ def test_a_sublinear_reading_blames_fixed_overhead_rather_than_the_algorithm() -
     assert "overstate" in reading
 
 
-# --- Serialisation ----------------------------------------------------------
+# --- Serialization ----------------------------------------------------------
 
 
 def test_the_fit_serialises_its_evidence_not_just_its_answer() -> None:
@@ -215,7 +215,7 @@ def test_without_a_fit_the_projection_now_says_the_assumption_is_unchecked() -> 
 
 
 def test_a_measured_linear_exponent_reproduces_the_old_arithmetic() -> None:
-    # The generalisation has to reduce to the special case, or it is a different
+    # The generalization has to reduce to the special case, or it is a different
     # feature wearing the same name.
     fit = fit_power_law(series(1.0))
     projection = project_to_completion(

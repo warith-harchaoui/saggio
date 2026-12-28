@@ -236,7 +236,7 @@ def test_the_markdown_handed_over_has_had_its_prose_columns_lifted(
                             "status": "estimated",
                             "notes": "Facility energy times the price per kilowatt-hour. "
                             "Hardware and staff are not included in this figure. "
-                            "The tariff is the one the catalogue holds for the country.",
+                            "The tariff is the one the catalog holds for the country.",
                         }
                     },
                 }

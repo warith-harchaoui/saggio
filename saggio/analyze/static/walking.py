@@ -184,7 +184,7 @@ def _is_prose_line(line: str) -> bool:
     Service detection reads source files line by line, and a line that merely
     talks about a service is not a line that calls one. Skipping comments and
     documentation markers is what stops this package's own description of the
-    services catalogue from being reported as a repository full of paid APIs.
+    services catalog from being reported as a repository full of paid APIs.
 
     Parameters
     ----------

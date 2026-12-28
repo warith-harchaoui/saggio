@@ -15,7 +15,7 @@ a human has to supply it. A derived value names the numbers it came from and may
 never claim to be better founded than the weakest of them, and the validator
 enforces that by walking the file rather than by trusting it.
 
-The package is organised in four layers with a strict direction of dependency.
+The package is organized in four layers with a strict direction of dependency.
 :mod:`~saggio.model` is the pure vocabulary and the rules.
 :mod:`~saggio.catalog` holds sourced facts about the world.
 :mod:`~saggio.estimate` and

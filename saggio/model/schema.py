@@ -60,7 +60,7 @@ OPTIONAL_BLOCKS: Final[tuple[str, ...]] = (
     "provenance_rules",
 )
 
-#: Every top-level block this build recognises. An unknown top-level key is a
+#: Every top-level block this build recognizes. An unknown top-level key is a
 #: warning, not an error: a model may be richer than the tool reading it.
 KNOWN_BLOCKS: Final[tuple[str, ...]] = REQUIRED_BLOCKS + OPTIONAL_BLOCKS
 

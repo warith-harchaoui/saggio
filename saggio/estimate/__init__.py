@@ -8,9 +8,9 @@ it was arrived at. :mod:`machine` asks the operating system what hardware this
 is; :mod:`context` resolves where the code runs and what that place charges and
 emits; :mod:`energy` applies the Green Algorithms chain from power and time to
 energy, carbon, water, and money; :mod:`equivalences` restates a carbon figure
-in tree-months, car kilometres, and reference flights so a reader can feel its
+in tree-months, car kilometers, and reference flights so a reader can feel its
 size; :mod:`scaling` measures how the cost grows with the size of the job;
-:mod:`embodied` amortises the carbon of building the hardware onto one unit of
+:mod:`embodied` amortizes the carbon of building the hardware onto one unit of
 work and assembles the SCI score; :mod:`ghg` says which line of a corporate
 greenhouse-gas inventory each of those costs belongs on, and when nothing in the
 model settles it;

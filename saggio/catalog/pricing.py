@@ -89,7 +89,7 @@ FETCH_TIMEOUT_SECONDS: Final[float] = 30.0
 AGGREGATOR_CURRENCY: Final[str] = "USD"
 
 #: Readable units for the handful of rate keys a reader meets most often. A key
-#: that is not here keeps its own spelling, because inventing a normalisation
+#: that is not here keeps its own spelling, because inventing a normalization
 #: across seventy-odd keys would be a silent transformation of somebody else's
 #: data, which is the habit this package exists to break.
 _UNIT_BY_KEY: Final[dict[str, str]] = {
@@ -220,12 +220,12 @@ class RateTable:
         return not self.rates
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the table for a model's external-services block.
+        """Serialize the table for a model's external-services block.
 
         Returns
         -------
         dict
-            A mapping of rate key to serialised quantity. The provenance travels
+            A mapping of rate key to serialized quantity. The provenance travels
             on each quantity rather than once on the table, because a later hand
             edit may replace one rate with a stated figure and leave the rest.
 

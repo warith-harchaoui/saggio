@@ -11,8 +11,8 @@ for deciding quickly.
 | "I need accurate continuous power measurement." | Scaphandre, PowerAPI, or pyJoules. They measure far better than this package does. |
 | "Which pods on my cluster are drawing power?" | Kepler, or OpenCost for the money side. |
 | "What will this Terraform cost per month?" | Infracost. Same idea as the drift gate here, applied to declared infrastructure. |
-| "Organisational carbon reporting, all scopes." | A carbon accounting platform. Different standard, different scope. |
-| "Which GPU should we buy?" | Needs embodied carbon, lifetime, and utilisation, none of which this models. |
+| "Organizational carbon reporting, all scopes." | A carbon accounting platform. Different standard, different scope. |
+| "Which GPU should we buy?" | Needs embodied carbon, lifetime, and utilization, none of which this models. |
 | "A quick one-off estimate, no setup." | The Green Algorithms web calculator, which is the method this package implements. |
 
 ## When this one is the right answer

@@ -3,7 +3,7 @@ The data that ships with the package.
 
 Module summary
 --------------
-Two kinds of file live here. The **catalogues** hold facts about the world that a
+Two kinds of file live here. The **catalogs** hold facts about the world that a
 cost model needs and cannot measure: what hardware draws, what grids emit, what
 datacenters add, where services publish their prices. The **templates** hold
 starter cost models.

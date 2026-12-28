@@ -123,7 +123,7 @@ def test_a_narrower_interval_than_the_inputs_force_is_refused() -> None:
 
 
 def test_a_wider_interval_is_a_choice_and_not_a_fault() -> None:
-    """Widening is modelling judgement. Narrowing is a claim nobody earned."""
+    """Widening is modeling judgment. Narrowing is a claim nobody earned."""
     energy = Quantity(
         value=1440000.0,
         unit="J",

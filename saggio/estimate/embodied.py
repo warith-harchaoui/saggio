@@ -31,12 +31,12 @@ other way and a reader has to know which way it went.
 **The time share is calendar time, not busy time.** ``TS`` is the run's duration
 over the hardware's expected lifespan, exactly as the specification writes it.
 A card that sits idle for half its life therefore charges that half to nobody.
-The common alternative — amortising over busy hours only, so the work that
+The common alternative — amortizing over busy hours only, so the work that
 happens carries all of the embodied carbon — gives a larger number and is not
 what the standard says. This package follows the standard and says so in the
 note it attaches.
 
-**The lifespan is not in the catalogue.** Every vendor product carbon footprint
+**The lifespan is not in the catalog.** Every vendor product carbon footprint
 here is explicitly cradle-to-gate and excludes the use phase, which means the
 vendor has told us the numerator and deliberately not told us the denominator.
 How long a card stays in service is a fact about a fleet, not about a part, so
@@ -44,7 +44,7 @@ it is an assumption the model states and this module refuses without. Published
 figures cluster between three and six years, and that range alone moves the
 answer by a factor of two.
 
-**An unpriced part gives a TODO, not a zero.** A catalogue row with no embodied
+**An unpriced part gives a TODO, not a zero.** A catalog row with no embodied
 figure means nobody has read a product carbon footprint for that part, not that
 building it was free.
 
@@ -153,7 +153,7 @@ def embodied_carbon(
         whatever the figure covers — one card, or one baseboard, as long as the
         resource share is expressed against the same thing.
     lifetime : Quantity
-        How long the hardware is expected to stay in service. Not a catalogue
+        How long the hardware is expected to stay in service. Not a catalog
         value: every vendor footprint here excludes the use phase on purpose, so
         the vendor has given the numerator and withheld the denominator.
     runtime : Quantity
@@ -268,7 +268,7 @@ def software_carbon_intensity(*, operational: Quantity, embodied: Quantity) -> Q
     operational : Quantity
         Grid emissions for the energy the run drew, in ``gCO2e``.
     embodied : Quantity
-        Manufacturing emissions amortised onto the run, in ``gCO2e``.
+        Manufacturing emissions amortized onto the run, in ``gCO2e``.
 
     Returns
     -------

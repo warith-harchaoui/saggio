@@ -1,4 +1,4 @@
-"""The catalogues: provenance, overlays, and staleness that matches the fact."""
+"""The catalogs: provenance, overlays, and staleness that matches the fact."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def test_every_bundled_catalogue_loads_and_has_rows(name: str, overlay: Path) ->
 
 
 def test_an_unknown_catalogue_is_refused_by_name() -> None:
-    with pytest.raises(ValueError, match="Unknown catalogue"):
+    with pytest.raises(ValueError, match="Unknown catalog"):
         Catalog.load("vibes")
 
 
@@ -112,7 +112,7 @@ def test_naming_the_overlay_directory_does_not_create_it(
 ) -> None:
     """Asking where the overlay lives must not be a write.
 
-    It used to create the directory, which made every catalogue read a write
+    It used to create the directory, which made every catalog read a write
     and crashed the read-only case below.
     """
     folder = tmp_path / "unwritten"
@@ -129,7 +129,7 @@ def test_a_catalogue_loads_where_the_overlay_cannot_be_created(
 ) -> None:
     """A read must not need a writable filesystem.
 
-    The bundled catalogue is complete on its own and a missing overlay reads as
+    The bundled catalog is complete on its own and a missing overlay reads as
     empty, so a container with a read-only root must still be able to ask what
     a graphics processing unit draws. This failed with a permission error
     raised from inside a path lookup.
@@ -242,7 +242,7 @@ def newest_provenance_date() -> date:
     calendar bomb that fires the morning the grid expires, which is the
     scheduled job's business, not this one's.
 
-    So: the day the freshest row was read. On that day nothing in the catalogue
+    So: the day the freshest row was read. On that day nothing in the catalog
     should already have been stale, whenever that day happens to be.
     """
     from saggio.catalog.registry import BUNDLED_CATALOGS, Catalog
@@ -338,7 +338,7 @@ def test_the_price_table_is_fetched_once_per_reader() -> None:
 
 
 def _grid_expiry() -> date:
-    """Return the day the first grid column runs out, read from the catalogue.
+    """Return the day the first grid column runs out, read from the catalog.
 
     Every test below dates itself from this rather than from a typed day. The
     typed days went quietly vacuous the first time the grid was re-read: a day
@@ -373,8 +373,8 @@ def test_a_row_near_the_end_of_its_window_is_named_with_the_days_left() -> None:
     from saggio.catalog import Catalog
     from saggio.catalog.registry import COLUMN_STALE_AFTER_DAYS, expiring_report, stale_after_days
 
-    # Worked out from the catalogue rather than from a date typed into the test.
-    # Naming a day here meant the test failed the first time the catalogue was
+    # Worked out from the catalog rather than from a date typed into the test.
+    # Naming a day here meant the test failed the first time the catalog was
     # refreshed, which is the one thing this package is built to do.
     rows = Catalog.bundled("grid").rows("countries")
     default = stale_after_days("country")

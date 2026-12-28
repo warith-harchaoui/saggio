@@ -171,7 +171,7 @@ scenarios:
         notes: "Measure the response size, or leave it open."
 
 exclusions:
-  - "Making the hardware. Manufacturing carbon is real and large, and is not counted here; a model that amortised it would need a lifetime and a utilisation figure, both of which are guesses."
+  - "Making the hardware. Manufacturing carbon is real and large, and is not counted here; a model that amortized it would need a lifetime and a utilization figure, both of which are guesses."
   - "The people. Salaries, offices, and travel dwarf the electricity and belong in a different model."
   - "Storage at rest, and the network beyond the egress dimension above."
   - "Idle capacity. This is the cost of one unit of work, not the cost of being ready to do it."

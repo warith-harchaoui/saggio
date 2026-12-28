@@ -12,7 +12,7 @@
 #     asks for is here. Dead wording and missing wording are both defects.
 #   * A sentence names its arguments in braces — `{pue}`, `{country}` — and each
 #     language names exactly the same ones. Your language may put them in
-#     whatever order reads best; that is the point of a catalogue rather than a
+#     whatever order reads best; that is the point of a catalog rather than a
 #     concatenation.
 #
 # Two rules only a reader can keep:
@@ -20,7 +20,7 @@
 #   * Translate for sense, not word by word. These are sentences somebody reads
 #     next to a number, and the number is the point.
 #   * Never write a measured quantity into the wording. Every figure arrives as
-#     an argument, from a measurement or from a catalogue. ("Scope 2" is a name,
+#     an argument, from a measurement or from a catalog. ("Scope 2" is a name,
 #     not a figure.)
 
 # --- Where a cost lands in a greenhouse-gas inventory (saggio/estimate/ghg.py)
@@ -36,7 +36,7 @@ ghg.location_based: >-
   location-based: a grid-average emission factor for the country, carrying no
   adjustment for any contractual instrument
 ghg.market_based: >-
-  market-based: the emission factor of the electricity this organisation
+  market-based: the emission factor of the electricity this organization
   contracted for, rather than the average of the grid it drew from
 
 ghg.not_an_emission.money: "Money is a cost, not an emission. No scope applies."
@@ -57,7 +57,7 @@ ghg.unregistered_dimension: >-
 ghg.operator_unknown.named_provider: >-
   The provider does not say who operates the machine, and that is the fact the
   scope turns on: the same emission is scope 2 on hardware you own and scope 3
-  category 1 on hardware you rent. Set `operated_by` on the provider's catalogue
+  category 1 on hardware you rent. Set `operated_by` on the provider's catalog
   row — `self` or `vendor` — rather than letting this be inferred.
 ghg.operator_unknown.no_provider: >-
   The model states no provider, and the scope turns on who operates the machine.
@@ -71,32 +71,32 @@ ghg.vendor_market_based: >-
   such pair — so a market-based figure on rented hardware is not a more precise
   answer, it is an answer to somebody else's question.
 ghg.vendor_service: >-
-  The machine is operated by a vendor, so the organisation bought a service
+  The machine is operated by a vendor, so the organization bought a service
   rather than electricity or hardware. This is the vendor's own scope 2 and
-  scope 3 category 2; it reaches the organisation as the purchased service.
+  scope 3 category 2; it reaches the organization as the purchased service.
 ghg.vendor_service.embodied: >-
   Most providers publish no per-customer figure for the hardware share, so a
   vendor invoice will rarely contain this number: it is the one the model beside
   it computes.
 ghg.capital_goods: >-
-  The organisation operates the machine, so it bought the hardware. Capital
+  The organization operates the machine, so it bought the hardware. Capital
   goods rather than purchased goods and services, because the asset's useful
   life is longer than a year — which is the distinction the standard draws
-  between the two categories, and also the reason this figure is amortised
+  between the two categories, and also the reason this figure is amortized
   rather than counted once.
 ghg.grid_losses: >-
   The electricity lost in the lines and transformers between the power plant
   and the meter. The standard counts its emissions under fuel- and
   energy-related activities, apart from the electricity bought, because the
-  organisation never received it.
+  organization never received it.
 
 ghg.bought_electricity_market: >-
-  The organisation operates the machine, so it bought the electricity, and it
+  The organization operates the machine, so it bought the electricity, and it
   bought it under a contract. The figure here is {method}. It rests on a factor
   you stated, which is the one fact about this number nobody else holds — this
   package neither derived it nor can refresh it.
 ghg.bought_electricity_location: >-
-  The organisation operates the machine, so it bought the electricity. The
+  The organization operates the machine, so it bought the electricity. The
   figure here is {method}.
 
 ghg.market_based_companion: >-
@@ -114,7 +114,7 @@ ghg.market_based_missing: >-
   neither a market-based figure nor a zero. Record the factor as
   `assumptions.market_carbon_intensity` and the figure is computed and placed
   beside this one. Where contractual instruments exist in your market, the GHG
-  Protocol requires both numbers, each labelled with the method that produced it.
+  Protocol requires both numbers, each labeled with the method that produced it.
 ghg.market_based_present: >-
   The market-based figure required beside this one is in the model, as
   `carbon_market_based`. Both are disclosed: the market-based number does not
@@ -258,7 +258,7 @@ report.generated: "Generated by [saggio](https://github.com/warith-harchaoui/sag
 
 # --- The dashboard's own sentences (report/dashboard.py)
 
-# Pluralised through saggio.i18n.plural, because "project" + "s" is an English
+# Pluralized through saggio.i18n.plural, because "project" + "s" is an English
 # rule the code was holding, and the zero case differs between the two
 # languages anyway.
 dashboard.title: "Cost of running {projects}"
@@ -302,7 +302,7 @@ energy.method.water: >-
   the electricity is counted apart, under `water_generation`.
 energy.method.generation_water: >-
   Facility energy x the water the grid's power plants consume per kilowatt-hour,
-  reservoir evaporation included, fuel extraction excluded; the data centre's
+  reservoir evaporation included, fuel extraction excluded; the data center's
   own cooling water is counted apart, under `water`.
 energy.method.grid_losses: >-
   Facility energy x the kilowatt-hours the grid loses per kilowatt-hour
@@ -313,11 +313,11 @@ energy.method.money: >-
 energy.method.total: "Sum of the money costs of one unit of work."
 energy.power.no_cpu: "The CPU is not identified, so its power cannot be looked up."
 energy.power.unknown_part: >-
-  {part} is not in the hardware catalogue; add it with its datasheet TDP before a
+  {part} is not in the hardware catalog; add it with its datasheet TDP before a
   power figure can be given.
 energy.power.unknown_accelerators: >-
-  This machine has {count} accelerator(s) that the hardware catalogue does not
-  recognise, and their board power is most of what it draws. Add the row with
+  This machine has {count} accelerator(s) that the hardware catalog does not
+  recognize, and their board power is most of what it draws. Add the row with
   `saggio catalog add gpu` and its datasheet TDP, or name the machine shape with
   --instance.
 energy.power.nameplate: "Nameplate sum, Green Algorithms method: {parts}"
@@ -372,7 +372,7 @@ assumption.lifetime: >-
   choosing within that range moves the embodied carbon by a factor of two, which
   is why this is asked rather than assumed.
 assumption.market_factor: >-
-  The emission factor of the electricity you contracted for, which no catalogue
+  The emission factor of the electricity you contracted for, which no catalog
   can hold: it is a property of your contract, not of your country. {sources}
   Record it with the supplier document or certificate that states it and the
   date you read it — this is the one figure in the model nobody else can check
@@ -384,56 +384,56 @@ assumption.runtime.not_measured: >-
   No run was measured. Measure the real command with `saggio measure`, or audit
   again with --run.
 
-# --- Where the code runs, and what the catalogues know about it
+# --- Where the code runs, and what the catalogs know about it
 #     (estimate/context.py)
 
 context.country.stated: "Stated by the caller."
-context.country.stated_uncatalogued: "Stated by the caller; not in the grid catalogue."
+context.country.stated_uncatalogued: "Stated by the caller; not in the grid catalog."
 context.country.from_environment: "Read from ${variable}."
 context.country.inferred: >-
   Inferred from the machine timezone {timezone}; confirm it before quoting the
   carbon number.
 context.country.unresolved: "Not resolved; state the country the code runs in."
 context.country.not_catalogued: >-
-  Country {code} is not in the grid catalogue; add it before its carbon
+  Country {code} is not in the grid catalog; add it before its carbon
   intensity can be used.
-context.grid.missing: "No grid intensity catalogued for {country}."
-context.tariff.missing: "No electricity tariff catalogued for {country}."
+context.grid.missing: "No grid intensity cataloged for {country}."
+context.tariff.missing: "No electricity tariff cataloged for {country}."
 context.tariff.indicative: "Indicative tariff for {country}."
 context.tariff.machine_hours: >-
   {provider} sells machine-hours rather than kilowatt-hours, so the local tariff
   stands in for the electricity inside that price.
 context.tariff.unknown_provider: >-
-  The provider {provider} is not in the catalogue, so the local tariff stands
+  The provider {provider} is not in the catalog, so the local tariff stands
   in; add the provider row to price it properly.
-context.provider.missing: "Provider {provider} is not in the providers catalogue."
+context.provider.missing: "Provider {provider} is not in the providers catalog."
 context.pue.published: "Power usage effectiveness published by {provider}."
 context.wue.missing: >-
   {provider} publishes no water usage effectiveness. Leave this open rather than
   inventing a figure.
 context.wue.eu_available: >-
-  This room is in a European Union Member State, where large data centres
+  This room is in a European Union Member State, where large data centers
   must report their water: the `on-prem-eu` provider carries the Union-wide
   average published from that duty. Name it only if this room resembles it.
 context.wue.published: >-
   On-site water usage effectiveness published by {provider}; it excludes the
   water used to generate the electricity, which `water_generation` counts.
 context.generation_water.missing: >-
-  No water factor catalogued for the power plants of {country}: the World
+  No water factor cataloged for the power plants of {country}: the World
   Resources Institute's 2020 table does not cover it. Leave this open rather
-  than borrow a neighbour's.
+  than borrow a neighbor's.
 context.generation_water.published: >-
   Water consumed by the power plants of {country} per kilowatt-hour, World
   Resources Institute (2020), Appendix 2, printed as {printed}.
 context.grid_losses.missing: >-
-  No grid-loss rate catalogued for {country}. Leave this open rather than
-  borrow a neighbour's.
+  No grid-loss rate cataloged for {country}. Leave this open rather than
+  borrow a neighbor's.
 context.grid_losses.published: >-
   Transmission and distribution losses of {country}, theft included: {rate} %
   of output in {year} (World Bank, from the International Energy Agency),
   divided by what reached the meter.
 context.instance.unnamed: "No instance type named; measure the machine or name its shape."
-context.instance.missing: "Instance {instance} is not in the instances catalogue."
+context.instance.missing: "Instance {instance} is not in the instances catalog."
 context.instance.nameplate: >-
   Nameplate-derived sustained draw for {instance}; measure the machine to
   replace this with a recorded figure.
@@ -441,8 +441,8 @@ context.instance.nameplate: >-
 # --- The embodied half, and the SCI score (estimate/embodied.py)
 
 embodied.calendar_note: >-
-  Amortised over calendar life, as the SCI specification defines the time share:
-  idle time is charged to nobody. Amortising over busy hours instead would give
+  Amortized over calendar life, as the SCI specification defines the time share:
+  idle time is charged to nobody. Amortizing over busy hours instead would give
   a larger figure and is not what the standard says.
 embodied.no_footprint: >-
   No product carbon footprint is on file for this hardware, so the carbon of
@@ -451,7 +451,7 @@ embodied.no_footprint: >-
   `assumptions.hardware_embodied_carbon` says how to close it.
 embodied.no_lifetime: >-
   The hardware's expected lifespan is not stated, so there is nothing to
-  amortise over. Every vendor footprint here is cradle-to-gate and excludes the
+  amortize over. Every vendor footprint here is cradle-to-gate and excludes the
   use phase on purpose: the vendor gave the numerator and withheld the
   denominator. State `assumptions.hardware_lifetime`; published figures cluster
   between three and six years, and that range alone moves this number by a
@@ -702,7 +702,7 @@ cli.help.heading.positional: "Positional arguments"
 cli.help.heading.commands: "Commands"
 cli.epilog.exit_codes: "Exit codes: {codes}"
 cli.exit_code.0: "everything worked"
-cli.exit_code.1: "the model or catalogue failed its own rules"
+cli.exit_code.1: "the model or catalog failed its own rules"
 cli.exit_code.2: "the command was asked for something it cannot do"
 cli.exit_code.3: "consent was declined for something the command needed"
 cli.exit_code.4: "an external dependency is missing or failed"
@@ -716,8 +716,8 @@ cli.epilog.audit: "Without --run, nothing is executed and the runtime stays open
 cli.epilog.diff: "A status that weakened, or a quantity that disappeared, fails the gate whatever the numbers did."
 cli.epilog.counters: "Nothing here is run as another user. Where a counter needs administrator rights, the command that would open it is printed and not executed, together with the reason it is shut."
 cli.epilog.consent: "Running a repository under study executes third-party code on this machine, with your permissions. There is no sandbox."
-cli.epilog.catalog_add: "A row cannot be added without a source and a date. That is the rule that keeps the catalogues worth trusting."
-cli.epilog.read_pcf: "It reads, shows its working, and stops. Nothing is written: a catalogue row is a claim somebody makes, and the person making it is the person who can defend it."
+cli.epilog.catalog_add: "A row cannot be added without a source and a date. That is the rule that keeps the catalogs worth trusting."
+cli.epilog.read_pcf: "It reads, shows its working, and stops. Nothing is written: a catalog row is a claim somebody makes, and the person making it is the person who can defend it."
 cli.epilog.measure: "Put the command after --, for example: measure -- python train.py --steps 100"
 cli.help.heading_end: ":"
 cli.help.separator: "; "
@@ -905,7 +905,7 @@ cli.help.diff.threshold: >-
   Percentage a cost may worsen by. Default {default}.
 cli.help.diff.json: "Print the comparison as JSON."
 cli.help.machine.summary: >-
-  Show what this machine is and whether the catalogue knows it.
+  Show what this machine is and whether the catalog knows it.
 cli.help.machine.json: "Print it as JSON."
 cli.help.power.summary: >-
   Show which energy counters this machine will let you read.
@@ -918,9 +918,9 @@ cli.help.consent.summary: >-
 cli.help.consent.path: >-
   Record the decision in this file instead of the per-user one.
 cli.help.catalog.summary: >-
-  Read and extend the catalogues of hardware, grids, providers, and
+  Read and extend the catalogs of hardware, grids, providers, and
   services.
-cli.help.list.summary: "Print a catalogue's rows."
+cli.help.list.summary: "Print a catalog's rows."
 cli.help.catalog.list.json: "Print them as JSON."
 cli.help.add.summary: "Add a row locally, provenance required."
 cli.help.catalog.add.key: "The row key, for example H200 or FR."
@@ -935,10 +935,10 @@ cli.help.catalog.read-pcf.document: >-
   downloaded.
 cli.help.catalog.read-pcf.json: "Print the reading as JSON."
 cli.help.refresh.summary: >-
-  Re-read a catalogue's numbers from the source it cites. Read-only unless
+  Re-read a catalog's numbers from the source it cites. Read-only unless
   --write is given.
 cli.help.catalog.refresh.catalog: >-
-  Which catalogue: `grid` or `hardware`.
+  Which catalog: `grid` or `hardware`.
 cli.help.catalog.refresh.api_key: >-
   Ember API key, optional. Falls back to EMBER_API_KEY. Without one the
   carbon column is read from Ember's published yearly dataset, which is the
@@ -958,7 +958,7 @@ cli.help.catalog.refresh.column: >-
   its own source and its own date, because they do not come from the same
   place and do not move together.
 cli.help.catalog.refresh.write: >-
-  Apply the result to this catalogue file. Without it, nothing is written.
+  Apply the result to this catalog file. Without it, nothing is written.
 cli.help.catalog.refresh.json: "Print the result as JSON."
 cli.help.freshness.summary: >-
   List the rows nobody has checked lately. Exits 1 when any are stale.
@@ -1024,16 +1024,16 @@ project.machine.unknown_precision: >-
   {precision} is not a precision this package knows how to look up. Known:
   {known}.
 project.machine.unknown_accelerator: >-
-  Not in the hardware catalogue: {missing}. Known accelerators: {known}. Add the
+  Not in the hardware catalog: {missing}. Known accelerators: {known}. Add the
   missing one with `saggio catalog add gpu`.
 project.machine.no_throughput: >-
-  The catalogue has no {column} for {missing}, so there is no {precision} ratio
+  The catalog has no {column} for {missing}, so there is no {precision} ratio
   to scale by. Two chips do not keep the same ratio across precisions, so
   scaling this by another precision's figure would be a different claim than the
   one asked for. Add it with `saggio catalog add gpu {first} --field
   {column}=...` from the vendor datasheet, or measure on the target.
 project.machine.declared_memory_bound: >-
-  The workload was declared memory-bound and the catalogue has no {column} for
+  The workload was declared memory-bound and the catalog has no {column} for
   one of these parts. Add the bandwidth rows before projecting a memory-bound
   run.
 
@@ -1051,12 +1051,12 @@ project.machine.basis.slower: >-
   arithmetic and memory limits this workload
 
 project.machine.assumption.half_precisions: >-
-  FP16 and BF16 are scaled by the same catalogue column, because the vendors
+  FP16 and BF16 are scaled by the same catalog column, because the vendors
   quote one dense tensor-core rate covering both for these parts.
 project.machine.assumption.same_share: >-
   Both accelerators reach a similar share of their own peak on this workload.
 project.machine.assumption.enough_memory: >-
-  The target has enough memory to hold the same working set, which the catalogue
+  The target has enough memory to hold the same working set, which the catalog
   can contradict but cannot confirm.
 project.machine.assumption.one_accelerator: >-
   One accelerator, and the same batch size and parallelism as were measured.
@@ -1077,16 +1077,16 @@ project.machine.limit.not_accelerator_bound: >-
   not gain from either ratio, and may gain nothing at all.
 project.machine.limit.multi_accelerator: >-
   Multi-accelerator scaling, interconnect, and communication overhead are not
-  modelled here.
+  modeled here.
 project.machine.limit.no_bracket: >-
-  The catalogue has no {column} for one of these parts, so nothing brackets this
+  The catalog has no {column} for one of these parts, so nothing brackets this
   from below. It is the compute-bound end of the range: an upper bound on the
   speed-up, and therefore a lower bound on what the run costs.
 
 project.machine.bound.best: "Best case: every part of the run gains the full {ratio}x."
 
 project.processor.unknown_processor: >-
-  Not in the hardware catalogue: {missing}. Known processors: {known}. Add the
+  Not in the hardware catalog: {missing}. Known processors: {known}. Add the
   missing one with `saggio catalog add cpu`.
 project.processor.different_benchmarks: >-
   {source} is scored against {source_benchmark} and {target} against
@@ -1094,7 +1094,7 @@ project.processor.different_benchmarks: >-
   same benchmark, run the same way; re-score one of them against the other's
   before projecting.
 project.processor.no_scores: >-
-  The catalogue has no {single} and no {throughput} for both {source} and
+  The catalog has no {single} and no {throughput} for both {source} and
   {target}, so there is no ratio to scale by. Unlike an accelerator, a processor
   publishes no peak figure worth scaling by — clock speed and core count do not
   give one, because the work done per cycle differs between parts. A published
@@ -1104,9 +1104,9 @@ project.processor.no_scores: >-
   divided by a score of something else.
 
 project.processor.basis.only_single: >-
-  the single-threaded score ratio, the only one the catalogue can support
+  the single-threaded score ratio, the only one the catalog can support
 project.processor.basis.only_throughput: >-
-  the all-core throughput score ratio, the only one the catalogue can support
+  the all-core throughput score ratio, the only one the catalog can support
 project.processor.basis.single: >-
   the single-threaded score ratio, the run having kept {parallelism} cores busy
   on average
@@ -1143,7 +1143,7 @@ project.processor.limit.not_processor_bound: >-
   A workload bound by storage, by the network, or by a lock will not follow
   either ratio and may gain nothing at all.
 project.processor.limit.no_bracket: >-
-  Only one of the two scores is in the catalogue for these parts, so nothing
+  Only one of the two scores is in the catalog for these parts, so nothing
   brackets this. Add the other before quoting it as a range.
 
 project.processor.bound.best: "Best case: the run gains the full {ratio}x."
@@ -1160,7 +1160,7 @@ audit.no_country: >-
   No country was resolved, so the carbon and money figures are open. Pass
   --country with an ISO code, for example --country FR.
 audit.country_not_catalogued: >-
-  The grid catalogue has no row for {country}, so its carbon intensity and
+  The grid catalog has no row for {country}, so its carbon intensity and
   tariff stay open. Add it with `saggio catalog add country`.
 audit.no_local_model: "No local model was reachable; the read is static only."
 audit.machine_provenance: >-
@@ -1226,7 +1226,7 @@ fold.repeated.description: >-
 capability.platypus_note: >-
   Linux has kept this counter root-only since 5.10 on purpose: sampled fast
   enough it leaks what other processes are computing (CVE-2020-8694, the
-  PLATYPUS attack). Opening it to a group is a judgement about who shares this
+  PLATYPUS attack). Opening it to a group is a judgment about who shares this
   machine, which is why it is printed here rather than done for you.
 capability.rapl.remedy.until_reboot: "Until the next reboot:"
 capability.rapl.remedy.across_reboots: >-
@@ -1307,7 +1307,7 @@ capability.summary.covers: "covers: {covers}"
 capability.summary.remedy: "to open it: {remedy}"
 capability.nothing_measures_detail: >-
   Nothing here measures power, so energy will be estimated from the hardware
-  catalogue and every figure derived from it will say `estimated` rather than
+  catalog and every figure derived from it will say `estimated` rather than
   `measured`. That is a weaker number, not a wrong one.
 
 # --- What a power counter covers, and what it misses (analyze/power/tables.py)
@@ -1395,7 +1395,7 @@ scaling.refuse.negative: >-
 scaling.refuse.bad_fit: >-
   A power law explains only {explained} of the variation across {count} runs,
   below the {required} required. The slices are not measuring one consistent
-  behaviour — a cache warming up, a schedule that changes shape, or a machine
+  behavior — a cache warming up, a schedule that changes shape, or a machine
   doing something else at the time — so no exponent from them would describe the
   run.
 scaling.notes: "Fitted over {count} runs of sizes {smallest} to {largest}, R² = {r_squared}."
@@ -1419,7 +1419,7 @@ cli.pcf.divided: "so one of {units}: {stated} / {units} = {per_unit} kgCO2e"
 cli.pcf.already_one: "which is already one unit: {per_unit} kgCO2e"
 cli.pcf.draft: "A row you may accept, reject, or correct — nothing has been written:"
 cli.pcf.key_is_yours: >-
-  The key is yours to supply: a document does not know what this catalogue calls
+  The key is yours to supply: a document does not know what this catalog calls
   things.
 cli.diff.nothing_changed: "Nothing changed."
 cli.diff.summary: "{count} change(s), {breaches} past the {threshold} gate.{tail}"
@@ -1427,25 +1427,25 @@ cli.diff.excused: " {count} inside the noise the models measured."
 cli.freshness.stale: "stale {kind}: {keys}"
 cli.freshness.re_read: >-
   Re-read the sources and add the rows again with a fresh retrieved_date.
-cli.freshness.all_fresh: "Every catalogue row is within its refresh window."
+cli.freshness.all_fresh: "Every catalog row is within its refresh window."
 cli.freshness.expiring: >-
   expiring {kind}: {count} row(s) go stale in {days} day(s) — {keys}{more}.
   Re-read the source now rather than re-dating it later.
 cli.freshness.and_more: " and {count} more"
 cli.machine.memory: "Memory: {amount}"
-cli.machine.cpu_key: "CPU catalogue key: {key}"
-cli.machine.gpu_key: "GPU catalogue key: {key}"
-cli.machine.machine_key: "Machine: {model}, catalogue key: {key}"
+cli.machine.cpu_key: "CPU catalog key: {key}"
+cli.machine.gpu_key: "GPU catalog key: {key}"
+cli.machine.machine_key: "Machine: {model}, catalog key: {key}"
 cli.machine.generic_fallback: " (generic fallback)"
 cli.machine.none: "none"
 cli.power.reads: "reads: {path}"
 cli.power.nothing_measured: "Over {seconds}: nothing measured. {scope}"
 cli.power.drew: "Over {seconds} this machine drew {watts} ({joules}) through {sources}."
 
-# --- What re-reading a catalogue from its source reports (catalog/refresh/*.py)
+# --- What re-reading a catalog from its source reports (catalog/refresh/*.py)
 
 refresh.not_a_file: >-
-  {path} is not there. This edits a catalogue; it does not create one.
+  {path} is not there. This edits a catalog; it does not create one.
 
 refresh.grid.no_key: >-
   No Ember API key. Set {variable}, or pass --api-key. Ember issues one free at
@@ -1462,7 +1462,7 @@ refresh.grid.no_iso3: >-
   about it. Add one to ISO3_OF_ISO2.
 refresh.grid.no_answer: "Ember did not answer: {error}"
 refresh.grid.unreadable_shape: >-
-  Ember answered in a shape this does not recognise. The catalogue is untouched;
+  Ember answered in a shape this does not recognize. The catalog is untouched;
   nothing here will guess at a response it cannot read.
 refresh.grid.no_figure: "the source returned no figure for this country."
 refresh.grid.dataset_unreadable: "Ember's published dataset did not read: {error}"
@@ -1471,12 +1471,12 @@ refresh.grid.dataset_no_country: >-
 refresh.grid.dataset_no_country_year: >-
   the published dataset carries no intensity for this country in {year}.
 refresh.grid.columns_gone: >-
-  Ember's published dataset no longer has {columns}. The catalogue is untouched:
+  Ember's published dataset no longer has {columns}. The catalog is untouched:
   a refresh that silently found nothing would print as a refresh that found
   nothing to change.
 refresh.losses.no_answer: "The World Bank did not answer: {error}"
 refresh.losses.unreadable_shape: >-
-  The World Bank answered in a shape this does not read. The catalogue is
+  The World Bank answered in a shape this does not read. The catalog is
   untouched: an empty refresh would print as one that found nothing to change.
 refresh.losses.no_figure: "the World Bank publishes no loss rate for this country."
 
@@ -1510,22 +1510,22 @@ refresh.timezones.unknown_zones: >-
   list as checked when it did not check out would be, in miniature, the very mistake
   this package objects to.
 
-# --- What the catalogue verbs print (cli/commands.py, the refresh half)
+# --- What the catalog verbs print (cli/commands.py, the refresh half)
 
 cli.catalog.bad_field: "--field expects name=value, got {pair}."
 cli.catalog.added: "Added {key} to {path}. It is usable straight away."
 
 cli.refresh.one_column: >-
-  The hardware catalogue has one refreshable column: `--column embodied`.
+  The hardware catalog has one refreshable column: `--column embodied`.
   Everything else there is a datasheet figure a person reads.
 cli.refresh.no_source: >-
-  There is no refresh for the {catalog} catalogue. Only `grid` and `hardware`
+  There is no refresh for the {catalog} catalog. Only `grid` and `hardware`
   cite a source that answers a machine; the others are datasheets and published
   rates that a person reads.
-cli.refresh.nothing_moved: "nothing moved by more than the catalogue's own precision."
+cli.refresh.nothing_moved: "nothing moved by more than the catalog's own precision."
 cli.refresh.left_alone: "{key}: left alone — {reason}"
 cli.refresh.refused: "{key}: refused — {reason}"
-cli.refresh.read_only: "Read-only. Pass --write PATH to apply this to a catalogue file."
+cli.refresh.read_only: "Read-only. Pass --write PATH to apply this to a catalog file."
 
 cli.refresh.embodied.heading: "{source} — {found} of {total} processor(s)"
 cli.refresh.embodied.row: "{key}: {value} kgCO2e — {matched}, die {die} mm2"
@@ -1574,7 +1574,7 @@ cli.refresh.grid.wrote: "Wrote {count} row(s) to {path}."
 
 # A figure's tooltip, which is a name and a value. The separator is a key
 # because French puts a space before a colon and this one is composed in
-# Python, where the catalogue's typography check cannot see it.
+# Python, where the catalog's typography check cannot see it.
 figure.tooltip: "{name}: {value}"
 
 figure.chain.no_status: "no status"
@@ -1603,7 +1603,7 @@ apple.intel_mac: >-
   library call.
 apple.unknown_layout: >-
   This Apple chip publishes energy channels under names this package does not
-  recognise, so nothing was measured rather than something guessed. Reporting the
+  recognize, so nothing was measured rather than something guessed. Reporting the
   channel names in an issue is enough to add the part.
 apple.silent_counters: >-
   This Mac's reporting library loads, but no processor-core channel in its energy
@@ -1616,8 +1616,8 @@ soc.figure_covers: "The figure covers {scope}, read from the {channels} counters
 soc.figure_covers_both: >-
   The figure covers {scope} and {memory}, read from the {channels} counters.
 report.whatif.here_measured: "this machine, as measured"
-report.whatif.here_estimated: "this machine, as the catalogue estimates it"
+report.whatif.here_estimated: "this machine, as the catalog estimates it"
 report.chain_caption: >-
-  Each box is coloured by how well founded that number is. A weak colour
+  Each box is colored by how well founded that number is. A weak color
   upstream caps everything downstream of it: that is the weakest-link rule,
   drawn.

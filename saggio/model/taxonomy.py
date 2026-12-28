@@ -57,7 +57,7 @@ _STRENGTH: Final[dict[str, int]] = {
     TODO: 0,
 }
 
-#: Strength given to an unrecognised label: below every real status, so a typo
+#: Strength given to an unrecognized label: below every real status, so a typo
 #: can never accidentally *raise* a derived value's claimed trust.
 _UNKNOWN_STRENGTH: Final[int] = -1
 
@@ -123,7 +123,7 @@ def status_strength(status: object) -> int:
     Parameters
     ----------
     status : object
-        A status label. Anything unrecognised, including a non-string, scores
+        A status label. Anything unrecognized, including a non-string, scores
         below ``TODO``.
 
     Returns

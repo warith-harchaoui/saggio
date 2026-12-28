@@ -81,7 +81,7 @@ class Dimension:
     is_money: bool = False
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise to the YAML mapping a model uses to declare a dimension.
+        """Serialize to the YAML mapping a model uses to declare a dimension.
 
         Returns
         -------
@@ -194,7 +194,7 @@ EMBODIED_CARBON: Final[Dimension] = Dimension(
     label="Embodied carbon",
     unit="gCO2e",
     description=(
-        "Manufacturing the hardware, amortised over the share of its life this unit "
+        "Manufacturing the hardware, amortized over the share of its life this unit "
         "of work reserved. Cradle-to-gate: use phase is the carbon dimension beside "
         "it, and end of life is excluded because the published footprints exclude it."
     ),
@@ -211,7 +211,7 @@ WATER_GENERATION: Final[Dimension] = Dimension(
     unit="L",
     description=(
         "Water the power plants consumed to generate the facility's energy, at the "
-        "grid's published factor: the second water, spent far from the data centre "
+        "grid's published factor: the second water, spent far from the data center "
         "and often larger than the cooling water beside it."
     ),
 )

@@ -3,7 +3,7 @@
 Style rules that a linter can check are in `pyproject.toml` and are not repeated
 here. This file is about the ones it cannot.
 
-## Every project is a teaching artefact
+## Every project is a teaching artifact
 
 The code is read far more often than it is written, and someone reading it is
 usually trying to decide whether to trust a number it produced. So examples,
@@ -86,11 +86,11 @@ def test_an_unknown_label_ranks_below_todo() -> None:
     assert status_strength("typoed") < status_strength(TODO)
 ```
 
-**A test that asserts a behaviour nobody chose is worse than no test.** Pin what
+**A test that asserts a behavior nobody chose is worse than no test.** Pin what
 the code is for, not what it happens to do.
 
 **A test must never touch the machine it runs on.** Anything that would write to
-the user's config directory, their catalogue overlay, or their consent record
+the user's config directory, their catalog overlay, or their consent record
 takes an injectable path, and every test passes a temporary one. A test that
 changed what the person running it had agreed to would be a test that broke their
 machine to check a package.
@@ -103,7 +103,7 @@ voice, and they follow the same rules.
 **Say what to do about it.** An error message that names the problem and stops is
 half an error message:
 
-> `GPU 'NVIDIA H300' is not in the catalogue; add it with
+> `GPU 'NVIDIA H300' is not in the catalog; add it with
 > `saggio catalog add gpu` once you have a datasheet TDP`
 
 **No jargon where a word will do.** "Power usage effectiveness" the first time,
@@ -120,6 +120,6 @@ are held to, applied to the prose.
 
 ## The rule that outranks the others
 
-**Never invent a number.** Not in the code, not in a template, not in a catalogue,
+**Never invent a number.** Not in the code, not in a template, not in a catalog,
 not in an example. If it cannot be established, it is a `TODO` with a sentence
 saying what would resolve it. Every other rule here is in service of that one.

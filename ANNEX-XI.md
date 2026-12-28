@@ -17,7 +17,7 @@ explicitly permits an estimate **from the compute used**.
 
 That permission is the whole of this package's method, written into law: power
 multiplied by time is energy; where the power was never metered a sourced figure
-stands in, labelled as an estimate rather than as a reading.
+stands in, labeled as an estimate rather than as a reading.
 
 **The dates, because they are the reason to care now.** The documentation duty
 has applied to models placed on the market since 2 August 2025. The Commission
@@ -29,11 +29,11 @@ placed on the market before 2 August 2025 have until **2 August 2027**.
 
 The methodology is not settled. The Commission ran a targeted consultation
 between April and June 2026 on **measuring the energy consumption and emissions
-of AI models and systems**, aimed at the organisations that build and deploy
+of AI models and systems**, aimed at the organizations that build and deploy
 them. The AI Office is to publish an aggregated summary, and the Act empowers
 the Commission to adopt delegated acts detailing measurement and calculation
 methods **"with a view to allowing for comparable and verifiable
-documentation"** — with an energy and emissions labelling scheme named as a
+documentation"** — with an energy and emissions labeling scheme named as a
 possible outcome.
 
 Two words in that phrase are the whole design brief of this package.
@@ -64,7 +64,7 @@ is.
 
 - **It is not a filing, nor is it advice.** Whether a given model is in scope,
   and what else Annex XI asks of it, is for the regulation and your advisers.
-  This package produces one artefact that one line of it needs.
+  This package produces one artifact that one line of it needs.
 - **It covers one unit of work on one machine.** A training run on a cluster is
   only covered if the measurement happened on that cluster; otherwise the
   figures describe the machine that did the reading, which the model says in

@@ -2,7 +2,7 @@
 
 Module summary
 --------------
-The orchestration: read the repository, take what the catalogues know, measure a
+The orchestration: read the repository, take what the catalogs know, measure a
 slice when asked, project from it, and write a model whose every number says how
 far it can be trusted. Also the clone, for a repository given as a URL.
 
@@ -131,7 +131,7 @@ def audit(
         notes.append(say("audit.no_country"))
     elif settings.country and context.grid_intensity().status == TODO:
         # The user named a country and it is kept as stated, but the grid
-        # catalogue has no row for it — a miss that belongs in the notes, next
+        # catalog has no row for it — a miss that belongs in the notes, next
         # to the machine's, not only in a log line that scrolls away.
         notes.append(say("audit.country_not_catalogued", country=repr(context.country)))
 
@@ -164,11 +164,11 @@ def audit(
     grid_losses = context.grid_losses()
     embodied = _embodied_assumption(machine, settings)
     lifetime = _lifetime_assumption()
-    # The market-based half of scope 2 exists only where the organisation buys
+    # The market-based half of scope 2 exists only where the organization buys
     # the electricity. On a vendor's machine it is not a more precise answer, it
     # is an answer to the vendor's question, so no row is written and nobody is
     # left with a `TODO` that will never be true. The fact is the same one the
-    # scope turns on, read from the same catalogue row.
+    # scope turns on, read from the same catalog row.
     self_operated = operated_by(context.provider, overlay=settings.overlay) == OPERATED_BY_SELF
     market_factor = _market_factor_assumption() if self_operated else None
 

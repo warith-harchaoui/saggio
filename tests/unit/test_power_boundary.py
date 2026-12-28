@@ -59,7 +59,7 @@ def test_a_measured_figure_says_idle_is_in_not_out() -> None:
 
 def test_the_measured_line_admits_the_costs_do_not_use_the_attribution() -> None:
     # The attribution is recorded and not spent. Saying so is the difference
-    # between a caveat and a claim the numbers do not honour.
+    # between a caveat and a claim the numbers do not honor.
     line = idle_exclusion(BUSY, measured=True, watts=23.7)
     assert "the costs below do not use it" in line
 

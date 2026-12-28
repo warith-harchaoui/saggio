@@ -7,7 +7,7 @@ The long form, with the evidence, is [`ANALYSIS.md`](../../../ANALYSIS.md) and
 [`ANALYSE.md`](../../../ANALYSE.md). This page is the rule an agent applies
 without re-reading the literature.
 
-## The division of labour
+## The division of labor
 
 **Static analysis owns the counting.** Languages, archetype, frameworks, the
 declared size of a full run, which paid services are called and on which line.
@@ -36,7 +36,7 @@ energy model for the target processor, which no laptop, server, or graphics proc
 | Analysis | Why not |
 |---|---|
 | Cyclomatic, cognitive, or Halstead complexity | R² ≈ 0.005 against measured energy on its own. It would look like a checked figure. |
-| Rule-catalogue findings scored or totalled | A rule count is not a quantity and does not compare between repositories. Quote the file and the line instead. |
+| Rule-catalog findings scored or totaled | A rule count is not a quantity and does not compare between repositories. Quote the file and the line instead. |
 | Complexity predicted by a language model | A number nobody can check. The same rule as every other figure a model produces. |
 | A datasheet wattage presented as a reading | It is what the part can draw, not what this machine drew. `estimated`, and the note says nameplate. |
 | Node power inferred from a counter by adding an offset | The gap between a counter and the wall is not constant: measured regression slopes of 1.17 and 1.18, varying per node. |

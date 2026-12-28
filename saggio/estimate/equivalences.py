@@ -5,9 +5,9 @@ Module summary
 --------------
 A figure in grams of CO2 equivalent is exact and means nothing to most readers.
 The Green Algorithms paper (Lannelongue, Grealey, and Inouye, Advanced Science,
-2021) contextualises it three ways, and this module implements all three with the
+2021) contextualizes it three ways, and this module implements all three with the
 paper's own coefficients: months of carbon sequestration by a mature tree,
-kilometres driven in an average passenger car, and the fraction of a reference
+kilometers driven in an average passenger car, and the fraction of a reference
 flight, per passenger, in economy.
 
 An equivalence is a restatement, not a new measurement, so it obeys the same
@@ -48,13 +48,13 @@ from .energy import GREEN_ALGORITHMS_SOURCE
 #: lot; it is an order-of-magnitude anchor, not a forestry model.
 TREE_MONTH_GCO2: Final[float] = 11_000.0 / 12.0
 
-#: Grams of CO2 equivalent per kilometre for an average passenger car, by
+#: Grams of CO2 equivalent per kilometer for an average passenger car, by
 #: region: 175 gCO2e/km in Europe, 251 gCO2e/km in the United States.
 CAR_GCO2_PER_KM: Final[dict[str, float]] = {"EU": 175.0, "US": 251.0}
 
 #: Reference flights from the paper, per passenger in economy class:
 #: total gCO2e for the trip. Jet aircraft emit 139-244 gCO2e per passenger
-#: kilometre depending on the length of the flight, which these totals bake in.
+#: kilometer depending on the length of the flight, which these totals bake in.
 FLIGHT_GCO2: Final[dict[str, float]] = {
     "paris-london": 50_000.0,
     "new-york-san-francisco": 570_000.0,
@@ -125,7 +125,7 @@ def tree_months(carbon: Quantity) -> Quantity:
 
 
 def car_km(carbon: Quantity, region: str = "EU") -> Quantity:
-    """Restate a carbon figure as kilometres driven in an average passenger car.
+    """Restate a carbon figure as kilometers driven in an average passenger car.
 
     Parameters
     ----------
@@ -138,7 +138,7 @@ def car_km(carbon: Quantity, region: str = "EU") -> Quantity:
     Returns
     -------
     Quantity
-        Kilometres, ``estimated`` at best, or a ``TODO`` when the carbon figure
+        Kilometers, ``estimated`` at best, or a ``TODO`` when the carbon figure
         is still open.
 
     Raises

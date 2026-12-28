@@ -227,7 +227,7 @@ def render_dashboard(models: list[CostModel | dict[str, Any]]) -> str:
     )
 
     count = len(wrapped)
-    # `+ "s"` was an English pluralisation rule living in the renderer, and the
+    # `+ "s"` was an English pluralization rule living in the renderer, and the
     # two languages do not even agree about zero.
     # `plural` returns the count with the form it chose, so the sentence takes
     # one argument and not two.
@@ -264,7 +264,7 @@ def render_dashboard(models: list[CostModel | dict[str, Any]]) -> str:
     # two renderers fill one template, and only one of them had been changed.
     languages = ",".join(language_codes())
     # The script expects the page's data blob; the dashboard has no what-if
-    # panel, so the machine energy is honestly absent and the catalogues empty.
+    # panel, so the machine energy is honestly absent and the catalogs empty.
     payload = {
         "i18n": translations(),
         "machine_energy_kwh": None,

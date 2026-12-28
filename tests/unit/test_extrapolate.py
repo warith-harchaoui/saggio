@@ -182,7 +182,7 @@ def test_an_unknown_accelerator_is_refused_and_named() -> None:
 
 
 def test_an_accelerator_with_no_throughput_figure_is_refused() -> None:
-    # T4 is in the catalogue with a wattage but no peak throughput, so there is
+    # T4 is in the catalog with a wattage but no peak throughput, so there is
     # no ratio to scale by and saying so beats inventing one.
     projection = project_to_machine(runtime=measured(1.0, "s"), source_key="T4", target_key="H100")
     assert projection.refused
@@ -214,7 +214,7 @@ def test_the_method_can_be_redone_by_hand() -> None:
     assert "/" in method
 
 
-# --- Serialisation -----------------------------------------------------------
+# --- Serialization -----------------------------------------------------------
 
 
 def test_a_projection_nests_its_quantity_under_result_not_value() -> None:
@@ -266,7 +266,7 @@ _BENCHMARK = "SPEC CPU 2017 rate base, per socket"
 
 
 def _cpus(**overrides: object) -> Catalog:
-    """A two-row processor catalogue: few fast cores against many slow ones."""
+    """A two-row processor catalog: few fast cores against many slow ones."""
     rows = {
         "cpus": [
             {

@@ -116,7 +116,7 @@ def _overview_legend(svg: str) -> list[str]:
 
 
 def test_the_overview_legend_names_only_what_it_draws() -> None:
-    """A swatch for a status no bar uses sends a reader hunting for a colour.
+    """A swatch for a status no bar uses sends a reader hunting for a color.
 
     The single-model bar has always skipped an empty status; the overview drew
     all four unconditionally, so every dashboard carried a `placeholder` key
@@ -368,12 +368,12 @@ def _scenario_with_both_scope_two_figures() -> dict[str, Any]:
 
 
 def test_the_restatement_says_which_scope_2_figure_it_restated() -> None:
-    """Two carbon figures on a page, one set of kilometres, no label.
+    """Two carbon figures on a page, one set of kilometers, no label.
 
     The equivalences have always restated ``carbon``, which is correct and was
     unambiguous while it was the only carbon in the table. Beside a market-based
     figure it is not: the two can differ by a factor of ten, so a reader seeing
-    one number of kilometres has no way to know which one it came from — and the
+    one number of kilometers has no way to know which one it came from — and the
     restatement is the line in the report a non-specialist actually reads.
     """
     both = render_markdown(_scenario_with_both_scope_two_figures())
@@ -417,7 +417,7 @@ def test_every_language_translates_the_equivalence_labels() -> None:
 
 
 def _grid_rows(count: int = 12) -> dict[str, dict[str, Any]]:
-    """A synthetic grid catalogue spanning clean to dirty."""
+    """A synthetic grid catalog spanning clean to dirty."""
     return {
         f"C{index}": {"name": f"Country {index}", "carbon_gco2e_per_kwh": 30 + 60 * index}
         for index in range(count)
@@ -436,7 +436,7 @@ def test_the_location_panel_spans_the_range_and_keeps_the_readers_country() -> N
 
     svg = location_impact(_grid_rows(), current="C5")
     # The cleanest and dirtiest grids anchor the scale, and the reader's own
-    # country is always drawn, in the accent colour.
+    # country is always drawn, in the accent color.
     assert "Country 0" in svg and "Country 11" in svg
     assert "Country 5" in svg
     assert "var(--accent)" in svg
@@ -643,7 +643,7 @@ def test_both_reports_spell_a_projected_duration_the_same_way() -> None:
 
 
 def _contrast(foreground: str, background: str) -> float:
-    """Return the WCAG 2.x contrast ratio between two hex colours."""
+    """Return the WCAG 2.x contrast ratio between two hex colors."""
 
     def channel(value: float) -> float:
         value /= 255
@@ -661,10 +661,10 @@ def _contrast(foreground: str, background: str) -> float:
 def test_the_muted_text_a_reader_most_needs_is_readable() -> None:
     """`--ink-faint` carries the uncertainty, and used to be the least legible.
 
-    It colours `th`, `td.unknown`, `.muted` and the what-if labels — every
+    It colors `th`, `td.unknown`, `.muted` and the what-if labels — every
     place the report says a figure is weak or missing. At #86867c it was
     3.55:1 against the page, below the 4.5:1 WCAG AA needs for text that size.
-    The colour marking a number you should trust less was the hardest to read.
+    The color marking a number you should trust less was the hardest to read.
     """
     import importlib.resources
 

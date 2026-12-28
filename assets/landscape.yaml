@@ -10,7 +10,7 @@ meta:
   - Per-unit model
   - Provenance on every number
   - Multi-dimension
-  - Committed artefact
+  - Committed artifact
   - Measures power
   - Workload, not machine
   - Estimates without running
@@ -28,7 +28,7 @@ axes:
       Per-unit model: 0.2246
       Provenance on every number: 0.3923
       Multi-dimension: 0.2682
-      Committed artefact: 0.233
+      Committed artifact: 0.233
       Measures power: -0.3588
       Workload, not machine: -0.3004
       Estimates without running: 0.3591
@@ -43,7 +43,7 @@ axes:
       Per-unit model: 0.3878
       Provenance on every number: 0.0584
       Multi-dimension: 0.2459
-      Committed artefact: 0.4728
+      Committed artifact: 0.4728
       Measures power: 0.4307
       Workload, not machine: 0.1833
       Estimates without running: -0.0364
@@ -61,7 +61,7 @@ approaches:
     Per-unit model: 5.0
     Provenance on every number: 5.0
     Multi-dimension: 5.0
-    Committed artefact: 5.0
+    Committed artifact: 5.0
     Measures power: 4.0
     Workload, not machine: 2.0
     Estimates without running: 4.0
@@ -79,7 +79,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 2.0
-    Committed artefact: 2.0
+    Committed artifact: 2.0
     Measures power: 4.0
     Workload, not machine: 3.0
     Estimates without running: 1.0
@@ -97,7 +97,7 @@ approaches:
     Per-unit model: 3.0
     Provenance on every number: 4.0
     Multi-dimension: 3.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 1.0
     Workload, not machine: 2.0
     Estimates without running: 5.0
@@ -115,7 +115,7 @@ approaches:
     Per-unit model: 1.0
     Provenance on every number: 2.0
     Multi-dimension: 1.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 5.0
     Workload, not machine: 5.0
     Estimates without running: 1.0
@@ -133,7 +133,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 1.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 5.0
     Workload, not machine: 4.0
     Estimates without running: 1.0
@@ -151,7 +151,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 1.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 5.0
     Workload, not machine: 5.0
     Estimates without running: 1.0
@@ -169,7 +169,7 @@ approaches:
     Per-unit model: 1.0
     Provenance on every number: 2.0
     Multi-dimension: 2.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 4.0
     Workload, not machine: 4.0
     Estimates without running: 2.0
@@ -187,7 +187,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 2.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 5.0
     Workload, not machine: 5.0
     Estimates without running: 1.0
@@ -205,7 +205,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 2.0
-    Committed artefact: 2.0
+    Committed artifact: 2.0
     Measures power: 3.0
     Workload, not machine: 3.0
     Estimates without running: 1.0
@@ -223,7 +223,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 2.0
     Multi-dimension: 2.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 4.0
     Workload, not machine: 3.0
     Estimates without running: 3.0
@@ -241,7 +241,7 @@ approaches:
     Per-unit model: 4.0
     Provenance on every number: 3.0
     Multi-dimension: 2.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 1.0
     Workload, not machine: 4.0
     Estimates without running: 2.0
@@ -259,7 +259,7 @@ approaches:
     Per-unit model: 1.0
     Provenance on every number: 2.0
     Multi-dimension: 1.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 5.0
     Workload, not machine: 2.0
     Estimates without running: 1.0
@@ -277,7 +277,7 @@ approaches:
     Per-unit model: 3.0
     Provenance on every number: 3.0
     Multi-dimension: 2.0
-    Committed artefact: 3.0
+    Committed artifact: 3.0
     Measures power: 4.0
     Workload, not machine: 4.0
     Estimates without running: 2.0
@@ -295,7 +295,7 @@ approaches:
     Per-unit model: 1.0
     Provenance on every number: 3.0
     Multi-dimension: 3.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 1.0
     Workload, not machine: 2.0
     Estimates without running: 3.0
@@ -313,7 +313,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 3.0
     Multi-dimension: 2.0
-    Committed artefact: 2.0
+    Committed artifact: 2.0
     Measures power: 1.0
     Workload, not machine: 3.0
     Estimates without running: 5.0
@@ -331,7 +331,7 @@ approaches:
     Per-unit model: 3.0
     Provenance on every number: 3.0
     Multi-dimension: 1.0
-    Committed artefact: 3.0
+    Committed artifact: 3.0
     Measures power: 1.0
     Workload, not machine: 3.0
     Estimates without running: 5.0
@@ -349,7 +349,7 @@ approaches:
     Per-unit model: 2.0
     Provenance on every number: 3.0
     Multi-dimension: 2.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 1.0
     Workload, not machine: 4.0
     Estimates without running: 2.0
@@ -367,7 +367,7 @@ approaches:
     Per-unit model: 1.0
     Provenance on every number: 4.0
     Multi-dimension: 1.0
-    Committed artefact: 1.0
+    Committed artifact: 1.0
     Measures power: 1.0
     Workload, not machine: 2.0
     Estimates without running: 1.0

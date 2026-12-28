@@ -3,7 +3,7 @@
 Module summary
 --------------
 The gallery compares five families of cost and carbon tool on three things: the
-artefact each produces, the unit its answer is per, and what it does when an
+artifact each produces, the unit its answer is per, and what it does when an
 input is missing. That last column is the one the page asks you to read first,
 because it decides whether a figure survives being quoted.
 
@@ -12,7 +12,7 @@ hand-edited SVGs would drift the first time a row changed, and a figure that
 disagrees with its translation is worse than one language's reader going
 without: neither of them can tell which is right.
 
-Nothing here is a verdict. A live metrics stream is the right artefact for a
+Nothing here is a verdict. A live metrics stream is the right artifact for a
 daemon and the wrong one for a figure in a report, and the reverse holds too.
 The tools behind each family, and what separates them, are in ``LANDSCAPE.md``.
 
@@ -43,7 +43,7 @@ HEIGHT: Final[int] = 560
 #: meaning beyond telling the rows apart: the figure is not a ranking.
 BLUE, GREEN, ORANGE, PURPLE, GREY = "#007AFF", "#28CD41", "#FF9500", "#AF52DE", "#808080"
 
-#: One entry per family: name, colour, artefact, unit, behaviour when a number
+#: One entry per family: name, color, artifact, unit, behavior when a number
 #: is missing, and whether it is this package (which is set in bold, and is the
 #: only thing on the figure that distinguishes it).
 ROWS: Final[dict[str, list[tuple[str, str, str, str, str, bool]]]] = {
@@ -140,15 +140,15 @@ TEXT: Final[dict[str, dict[str, str]]] = {
         "subtitle": "And what it does when an input is missing — the column that decides "
         "whether a figure can be quoted.",
         "family": "Tool family",
-        "artefact": "The artefact it produces",
+        "artefact": "The artifact it produces",
         "unit": "Its answer is per",
         "missing": "When a number is missing",
         "foot1": "Families, not products: the named tools behind each row, with what "
         "separates them, are in LANDSCAPE.md. None of these rows is a verdict "
         "on quality —",
-        "foot2": "a live metrics stream is the right artefact for a daemon and the wrong "
+        "foot2": "a live metrics stream is the right artifact for a daemon and the wrong "
         "one for a figure in a report, and the reverse holds too.",
-        "alt": "Five families of cost and carbon tool compared on the artefact they "
+        "alt": "Five families of cost and carbon tool compared on the artifact they "
         "produce, the unit their answer is per, and what each does when an input "
         "is missing.",
     },
@@ -199,7 +199,7 @@ def draw(lang: str) -> str:
     -------
     str
         A standalone SVG: Roboto, light and dark aware through an embedded
-        ``prefers-color-scheme`` block, and labelled for a reader who cannot
+        ``prefers-color-scheme`` block, and labeled for a reader who cannot
         see it.
 
     Examples

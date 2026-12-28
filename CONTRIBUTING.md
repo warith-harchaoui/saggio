@@ -7,13 +7,13 @@ and specific. Three of them need no Python at all.
 
 ## The three easiest contributions, and the most valuable
 
-### A catalogue row
+### A catalog row
 
 The package cannot know every accelerator, every national grid, or every paid API (application programming interface).
 When it meets one it does not know, it says so by name:
 
 ```
-GPU 'NVIDIA H300' is not in the catalogue; add it with
+GPU 'NVIDIA H300' is not in the catalog; add it with
 `saggio catalog add gpu` once you have a datasheet TDP
 ```
 
@@ -32,7 +32,7 @@ upstream, copy the row into the matching file under
 `saggio/data/` and open a pull request.
 
 **A row without a source and a date will not be merged.** Not because of
-process, but because a catalogue of unsourced numbers is folklore, which this
+process, but because a catalog of unsourced numbers is folklore, which this
 package exists to be the opposite of. Link the vendor datasheet, the regulator's
 page, the provider's own sustainability report. "Everyone knows an A100 is 400
 watts" is not a source.
@@ -41,7 +41,7 @@ watts" is not a source.
 is the field people expect a tool to fill in for them, and the one a tool
 cannot. NVIDIA's PCF (product carbon footprint) summaries state, in prose a
 parser would find on the first try, that the cradle-to-gate footprint of an HGX
-H100 baseboard is 1,312 kgCO2e — 2,274 for an HGX B200. This catalogue's unit is
+H100 baseboard is 1,312 kgCO2e — 2,274 for an HGX B200. This catalog's unit is
 **one accelerator**. The divisor is on a different page, in a spec table reading
 *"Form Factor: 8x NVIDIA H100 SXM"*, and the knowledge that it is needed at all
 comes from the schema rather than from the document.
@@ -103,7 +103,7 @@ of writing them.
 ### What a change needs
 
 **A test that fails without it.** For a bug, a test that reproduces it. For a
-feature, a test that pins the behaviour you want. A pull request with no test is a
+feature, a test that pins the behavior you want. A pull request with no test is a
 claim that nobody can check later.
 
 **Docstrings in the style of the file you are editing.** Every function, private
@@ -173,7 +173,7 @@ python docs/check_links.py
 ```
 
 It follows every link the repository asks a reader to follow — in the pages and
-in the catalogue rows beside the numbers they vouch for — then sorts the answers
+in the catalog rows beside the numbers they vouch for — then sorts the answers
 rather than reducing them to pass or fail. A 403 from Legifrance or ResearchGate
 is a robot filter, not a dead document, and calling it dead would be the worse
 lie. Only a server stating that it holds no such document fails the run.

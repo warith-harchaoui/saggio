@@ -43,9 +43,9 @@ from ...i18n import DEFAULT_LANGUAGE, current_language, languages, phrase, say
 from ...i18n import number as localised
 
 #: The phrase that marks an exclusion line as saying idle capacity is *in* the
-#: figures, and the words such a line starts with. Both are catalogue keys now:
-#: a line written during a French audit has to be recognised by the fold just
-#: as an English one is, so the recognisers below check every language rather
+#: figures, and the words such a line starts with. Both are catalog keys now:
+#: a line written during a French audit has to be recognized by the fold just
+#: as an English one is, so the recognizers below check every language rather
 #: than one. A list of known-bad strings would have the opposite failure mode —
 #: it goes stale in the direction that hides the fault.
 _MARKER_KEY: Final[str] = "boundary.included_marker"
@@ -63,7 +63,7 @@ def included_marker(code: str = DEFAULT_LANGUAGE) -> str:
     Returns
     -------
     str
-        The phrase, lowercase, as the recognisers compare it.
+        The phrase, lowercase, as the recognizers compare it.
 
     Examples
     --------
@@ -291,7 +291,7 @@ def idle_exclusion(
     idle = _number(measurement.get("idle_watts")) if isinstance(measurement, Mapping) else None
     attributed, share = _attribution(measurement)
     # The marker is passed in rather than written into the sentence, so the
-    # phrase the fold recognises and the phrase a reader sees cannot drift apart.
+    # phrase the fold recognizes and the phrase a reader sees cannot drift apart.
     line = say(
         "boundary.idle_included",
         prefix=phrase(_PREFIX_KEY, language=current_language(), table="message"),
@@ -351,7 +351,7 @@ def is_idle_claim(line: str) -> bool:
     """
     # Every language, not the one in force: a model written during a French
     # audit is rendered and folded by whatever language the next command runs
-    # in, and a line it no longer recognises is a line it silently leaves stale
+    # in, and a line it no longer recognizes is a line it silently leaves stale
     # — which is the defect the fold was taught to avoid in the first place.
     start = line.strip().lower()
     return any(start.startswith(idle_prefix(code)) for code in languages())
@@ -383,11 +383,11 @@ def states_idle_is_excluded(line: str) -> bool:
     return not any(included_marker(code) in lowered for code in languages())
 
 
-#: How each field of a measurement block is labelled and what unit it carries.
+#: How each field of a measurement block is labeled and what unit it carries.
 #: A block is written once and read on four surfaces; a bare ``2.65`` under the
 #: heading "attributed watts" is a number a reader has to guess the meaning of,
 #: and the guess they make is that it is the figure the costs used.
-#: Field to the unit it carries. The label itself is a catalogue key built from
+#: Field to the unit it carries. The label itself is a catalog key built from
 #: the field's own name, so adding a field means adding one sentence and not
 #: touching this.
 _FIELD_UNITS: Final[dict[str, str]] = {
@@ -409,7 +409,7 @@ _FIELD_UNITS: Final[dict[str, str]] = {
 #: as its own table, the warnings as a list.
 _RENDERED_ELSEWHERE: Final[frozenset[str]] = frozenset({"command", "hot_path", "warnings"})
 
-#: Counters whose name has a wording of its own in the catalogue. A counter not
+#: Counters whose name has a wording of its own in the catalog. A counter not
 #: listed here is shown under its own key, which is better than a label somebody
 #: invented for it.
 _NAMED_DOMAINS: Final[tuple[str, ...]] = ("cpu", "gpu", "ane", "memory")
@@ -418,14 +418,14 @@ _NAMED_DOMAINS: Final[tuple[str, ...]] = ("cpu", "gpu", "ane", "memory")
 def measurement_rows(
     measurement: Mapping[str, Any] | None, *, skip: tuple[str, ...] = ()
 ) -> list[tuple[str, str]]:
-    """Return a measurement block as labelled rows, in the order it was written.
+    """Return a measurement block as labeled rows, in the order it was written.
 
     Both reports used to render this block with one comprehension that printed
     every scalar and skipped anything nested. Three fields are nested, and all
     three are the ones a reader needs: ``cpu_share`` — the share that is the
     entire justification for the attributed figure printed above it —
     ``power_sources``, and ``power_by_domain``, the only split in a report that
-    is measured rather than modelled. The Markdown report, which is what the
+    is measured rather than modeled. The Markdown report, which is what the
     gallery commits beside every model, showed none of them.
 
     Parameters
@@ -492,7 +492,7 @@ def measurement_rows(
 
 
 def _share_row(value: Any) -> tuple[str, str] | None:
-    """Return the processor-work share as one labelled row, or ``None``."""
+    """Return the processor-work share as one labeled row, or ``None``."""
     if not isinstance(value, Mapping):
         return None
     share = _number(value.get("share"))
@@ -513,7 +513,7 @@ def _share_row(value: Any) -> tuple[str, str] | None:
 
 
 def _domain_row(value: Any) -> tuple[str, str] | None:
-    """Return the per-subsystem split as one labelled row, or ``None``."""
+    """Return the per-subsystem split as one labeled row, or ``None``."""
     if not isinstance(value, Mapping) or not value:
         return None
     parts = [
@@ -526,7 +526,7 @@ def _domain_row(value: Any) -> tuple[str, str] | None:
 
 
 def _spread_row(value: Any) -> tuple[str, str] | None:
-    """Return how far the repeated figures moved, as one labelled row.
+    """Return how far the repeated figures moved, as one labeled row.
 
     The whole point of repeating a measurement is this row. A block that
     recorded the spread and rendered it as ``spread | {'runtime_s': ...}`` —
@@ -580,7 +580,7 @@ def _spread_row(value: Any) -> tuple[str, str] | None:
 
 
 def _sources_row(value: Any) -> tuple[str, str] | None:
-    """Return which counters answered as one labelled row, or ``None``."""
+    """Return which counters answered as one labeled row, or ``None``."""
     if not isinstance(value, (list, tuple)) or not value:
         return None
     return (say("boundary.row.sources"), ", ".join(str(item) for item in value))

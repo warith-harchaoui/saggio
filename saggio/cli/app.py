@@ -19,7 +19,7 @@ being work:
   to be restating click, and deleted.
 * **The verbs are public.** A contract test used to reach into
   ``parser._subparsers._group_actions`` to find out what this surface offers,
-  with a comment apologising for it; click publishes :attr:`click.Group.commands`.
+  with a comment apologizing for it; click publishes :attr:`click.Group.commands`.
 * **Completion works**, because click generates it. Nothing here had it before.
 * **Positional arguments explain themselves**, which argparse did and click
   learned in 8.5. A shim that carried the help was written here for 8.4 and
@@ -214,8 +214,8 @@ def _language_option(command: Callable[..., Any]) -> Callable[..., Any]:
     indistinguishable from a caller asking for English and would overwrite the
     group's. Under argparse the same problem was solved with
     ``default=SUPPRESS``, and a contract test asserted that constant --
-    a test about a library's internals rather than about the behaviour. The
-    behaviour is what is pinned now.
+    a test about a library's internals rather than about the behavior. The
+    behavior is what is pinned now.
     """
     return click.option(
         "--language",
@@ -298,7 +298,7 @@ def build_cli() -> VerbGroup:
     """Build the command group, in the language in force right now.
 
     **Built per call, and that is the whole reason this is a function.**
-    Every help string comes from the message catalogue through
+    Every help string comes from the message catalog through
     :func:`~saggio.i18n.say`, and a decorator evaluates its arguments when
     the module is imported -- so declaring these at module level froze all
     of them in the language the package was written in, and
@@ -639,7 +639,7 @@ def build_cli() -> VerbGroup:
     )
     @click.pass_context
     def catalog_group(context: click.Context) -> None:
-        """Hold the catalogue actions. Naming none of them is a usage error."""
+        """Hold the catalog actions. Naming none of them is a usage error."""
         if context.invoked_subcommand is None:
             # Not `context.get_help()` and exit 0: a usage error that reads as
             # success is the defect this replaced. Under argparse the equivalent was
@@ -952,7 +952,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # Before anything writes, including the help text.
     _let_the_streams_degrade_rather_than_die()
     arguments = list(sys.argv[1:] if argv is None else argv)
-    # Before the help is rendered, because the help is built from the catalogue
+    # Before the help is rendered, because the help is built from the catalog
     # and a `--help` in the wrong language would be the one piece of this
     # surface nobody could ask to change.
     with language(requested_language(arguments)):

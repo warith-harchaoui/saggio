@@ -1,4 +1,4 @@
-"""Re-reading a catalogue from the source it cites, and refusing the shortcut."""
+"""Re-reading a catalog from the source it cites, and refusing the shortcut."""
 
 from __future__ import annotations
 
@@ -207,7 +207,7 @@ def test_a_country_the_source_has_not_caught_up_on_keeps_its_own_year(
 
     Ember publishes Ukraine only to 2022 and everybody else to 2025. The old
     code took the newest year across all countries and stamped it on every row,
-    so the catalogue shipped Ukraine's 2022 reading of 250.5 gCO2e/kWh under
+    so the catalog shipped Ukraine's 2022 reading of 250.5 gCO2e/kWh under
     `carbon_data_year: 2025`. Nothing about the number itself could show that:
     250.5 is an unremarkable intensity, and the stamp was the only place the
     three-year gap was ever going to appear.
@@ -274,9 +274,9 @@ def test_it_edits_a_catalogue_and_never_creates_one(tmp_path: pathlib.Path) -> N
 def test_the_json_report_says_what_changed_and_what_did_not(
     tmp_path: pathlib.Path, capsys, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # Deliberately far from anything the catalogue could hold, so that FR lands
+    # Deliberately far from anything the catalog could hold, so that FR lands
     # in `changed` whatever this week's refresh put there. Picking a plausible
-    # number here made the test pass only until the catalogue caught up with it.
+    # number here made the test pass only until the catalog caught up with it.
     invented = 999.5
     answer_both_carbon_paths(
         monkeypatch,
@@ -310,7 +310,7 @@ def test_the_json_report_says_what_changed_and_what_did_not(
 
 
 #: The shape of Ember's published file, trimmed. The real spellings are kept --
-#: including the parenthesised unit in the column name -- because the spellings
+#: including the parenthesized unit in the column name -- because the spellings
 #: are what the reader matches on. Ukraine stops in 2022 here as it does there.
 PUBLIC_CSV = (
     "Area,ISO 3 code,Year,Area type,Electricity source,"
@@ -389,8 +389,8 @@ def test_a_renamed_column_is_an_error_rather_than_an_empty_refresh(
     """Finding nothing and reporting nothing moved are the same output.
 
     If the publisher renames the intensity column, every lookup misses and the
-    command prints "nothing moved by more than the catalogue's own precision" --
-    which is exactly what it prints when the catalogue is perfectly up to date.
+    command prints "nothing moved by more than the catalog's own precision" --
+    which is exactly what it prints when the catalog is perfectly up to date.
     The failure has to be loud at the point it happens.
     """
     answer_with_file(monkeypatch, PUBLIC_CSV.replace(EMBER_INTENSITY_COLUMN, "Intensity"))
@@ -445,7 +445,7 @@ def test_the_tariff_table_is_read_by_the_name_each_country_is_listed_under(
         names={"FR": "France", "DE": "Germany", "US": "United States", "GB": "United Kingdom"},
     )
     # US and GB are listed as USA and UK, which is what PRICE_NAME_OF_KEY is for.
-    # Without it they would be skipped and the catalogue would quietly keep two
+    # Without it they would be skipped and the catalog would quietly keep two
     # stale tariffs while reporting a successful refresh.
     assert refresh.rows == {"FR": 0.276, "DE": 0.409, "US": 0.190, "GB": 0.405}
     assert refresh.skipped == {}
@@ -477,7 +477,7 @@ def test_the_percentage_rows_are_not_mistaken_for_tariffs(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # The same table carries a continent summary whose cells are percentages.
-    # Reading "1.05%" as a price would put Africa in the catalogue at a dollar
+    # Reading "1.05%" as a price would put Africa in the catalog at a dollar
     # a kilowatt-hour, and nothing downstream would question it.
     from saggio.catalog.refresh import tariffs as module
 
@@ -518,8 +518,8 @@ BACKWARD = (
 def test_a_compatibility_name_is_as_real_as_a_canonical_one(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # The catalogue carries Europe/Kiev and Asia/Calcutta on purpose: those are
-    # what a real machine reports, and a country this package cannot recognise
+    # The catalog carries Europe/Kiev and Asia/Calcutta on purpose: those are
+    # what a real machine reports, and a country this package cannot recognize
     # from its own machine's timezone is a country the user has to type by hand.
     # Checking against the canonical table alone would condemn both.
     from saggio.catalog.refresh import timezones as module
@@ -627,7 +627,7 @@ def answer_with(monkeypatch: pytest.MonkeyPatch, payload: str) -> None:
 def test_the_most_recent_year_wins_per_country(monkeypatch: pytest.MonkeyPatch) -> None:
     # The real call returns every year since 2000 for every country at once, in
     # no guaranteed order. Taking the last record seen, or the first, would pin
-    # the catalogue to whichever year the API happened to list last.
+    # the catalog to whichever year the API happened to list last.
     answer_with(
         monkeypatch,
         json.dumps(
@@ -672,7 +672,7 @@ def test_a_country_the_answer_omits_is_left_alone_and_named(
 
 def test_a_record_with_no_figure_is_not_a_figure(monkeypatch: pytest.MonkeyPatch) -> None:
     # The API returns null for a country-year it has no number for. Reading null
-    # as zero would put a carbon-free grid in the catalogue.
+    # as zero would put a carbon-free grid in the catalog.
     answer_with(
         monkeypatch,
         json.dumps(
@@ -701,7 +701,7 @@ def test_an_answer_in_a_shape_it_does_not_recognise_touches_nothing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     answer_with(monkeypatch, json.dumps({"error": "rate limited"}))
-    with pytest.raises(RuntimeError, match="shape this does not recognise"):
+    with pytest.raises(RuntimeError, match="shape this does not recognize"):
         fetch_grid(["FR"], api_key="irrelevant")
 
 
@@ -787,7 +787,7 @@ def test_a_chip_the_source_substituted_is_refused_by_name(
 ) -> None:
     # Asked for an Apple M4 Max, that source answers about an Apple M1 Max --
     # four generations earlier -- and says so nowhere in the reply. Without this
-    # guard the catalogue would carry an M1 Max footprint under three different
+    # guard the catalog would carry an M1 Max footprint under three different
     # Apple rows, each looking exactly as well-founded as the vendor figures.
     from saggio.catalog.refresh import fetch_embodied
 
@@ -920,7 +920,7 @@ def test_the_carbon_refresh_prints_what_moved_and_offers_the_write(
     assert "FR" in out and "999.5" in out
     assert "ZZ" in out and "no code" in out
     # A read-only run has to say it was read-only, or a reader may believe the
-    # catalogue already moved.
+    # catalog already moved.
     assert "Read-only" in out
 
 
@@ -946,7 +946,7 @@ def test_a_source_that_does_not_answer_fails_the_command(
     monkeypatch.setattr(commands, "fetch_grid", refuse)
     monkeypatch.setattr(commands, "fetch_grid_public", refuse)
     # 4 is the exit code for an external dependency that failed, which is not
-    # the same as the catalogue being wrong.
+    # the same as the catalog being wrong.
     assert catalog_refresh(grid_args()) == 4
 
 
@@ -977,7 +977,7 @@ def test_the_timezone_check_refuses_to_stamp_a_list_that_did_not_check_out(
     """The one case where this command fails rather than reports.
 
     Stamping a list as verified when it did not verify would be the package's
-    own mistake in miniature, so the exit code says the catalogue is wrong.
+    own mistake in miniature, so the exit code says the catalog is wrong.
     """
     import saggio.cli.commands as commands
     from saggio.catalog.refresh import TimezoneCheck

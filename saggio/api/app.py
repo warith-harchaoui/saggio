@@ -3,7 +3,7 @@
 Module summary
 --------------
 Everything here is an adapter. Each route parses a request, calls one public
-function of the library, and serialises what comes back; the shapes it returns
+function of the library, and serializes what comes back; the shapes it returns
 are the ones the command line prints with ``--json``, because two surfaces that
 answer the same question differently are two tools. If a route needed logic of
 its own, that logic would belong in the library instead, where every surface can
@@ -109,7 +109,7 @@ class FootprintIn(BaseModel):
     ----------
     document : str
         An ``https`` link to the summary. A link rather than an upload because
-        the link is what a catalogue row has to carry afterwards: a reader
+        the link is what a catalog row has to carry afterwards: a reader
         checks the figure by following it, and a file that arrived in a request
         body leaves nothing to follow.
 
@@ -126,7 +126,7 @@ class FootprintIn(BaseModel):
     document: str = Field(
         description=(
             "An `https` link to the vendor's product carbon footprint summary. A "
-            "link rather than an upload: the link is what the catalogue row has "
+            "link rather than an upload: the link is what the catalog row has "
             "to carry afterwards, so that a reader can check the figure by "
             "following it."
         )
@@ -219,7 +219,7 @@ class RenderIn(ModelIn):
     """
 
     # Word and PDF are deliberately absent: they shell out to Pandoc, a fat
-    # dependency to put behind a public port for an artefact the client can
+    # dependency to put behind a public port for an artifact the client can
     # render from the Markdown itself.
     format: Literal["markdown", "md", "html"] = Field(
         default="markdown",
@@ -462,7 +462,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
         """Place a model's costs in a corporate greenhouse-gas inventory.
 
         The scope turns on one fact the model already states, who operates the
-        machine. Owned hardware means the organisation bought the electricity, so
+        machine. Owned hardware means the organization bought the electricity, so
         it is its scope 2 and the hardware its scope 3 category 2; a vendor's
         cloud means it bought a service, and both reach it as scope 3 category 1.
         A provider nobody classified gets no scope rather than a guessed one.
@@ -563,10 +563,10 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
     @application.get(
         "/catalog",
         operation_id="list_catalogues",
-        summary="Which catalogues of facts this deployment carries",
+        summary="Which catalogs of facts this deployment carries",
     )
     def catalogues() -> dict[str, Any]:
-        """Name the bundled catalogues.
+        """Name the bundled catalogs.
 
         Returns
         -------
@@ -583,13 +583,13 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
     @application.post(
         "/catalog/read-pcf",
         operation_id="read_product_carbon_footprint",
-        summary="Read a vendor's footprint document and draft a catalogue row from it",
+        summary="Read a vendor's footprint document and draft a catalog row from it",
     )
     def read_pcf_route(request: FootprintIn) -> dict[str, Any]:
         """Return what a vendor's footprint document says, and a draft row.
 
         It reads and stops. Nothing is written here and nothing could be: a
-        catalogue row is a claim somebody makes, and over a network there is
+        catalog row is a claim somebody makes, and over a network there is
         nobody to ask why. What comes back is the sentence the figure was taken
         from, the line the divisor was taken from, and the arithmetic between
         them, so the caller judges the reading rather than taking it.
@@ -625,33 +625,33 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
     @application.get(
         "/catalog/{name}",
         operation_id="read_catalogue",
-        summary="Read a catalogue's rows, each with the source it was read from",
+        summary="Read a catalog's rows, each with the source it was read from",
     )
     def catalogue(
         name: str = Path(
-            # Built from the tuple rather than typed out, so a catalogue
+            # Built from the tuple rather than typed out, so a catalog
             # added to the package cannot leave this sentence behind. Not an
             # enum: that would make a wrong name a 422 from the framework
             # instead of the 404 below, which names the ones that do exist.
-            description="A bundled catalogue: " + ", ".join(BUNDLED_CATALOGS) + ".",
+            description="A bundled catalog: " + ", ".join(BUNDLED_CATALOGS) + ".",
         ),
     ) -> dict[str, Any]:
-        """Return one catalogue, every row carrying its source URL and the date.
+        """Return one catalog, every row carrying its source URL and the date.
 
         Parameters
         ----------
         name : str
-            A bundled catalogue name.
+            A bundled catalog name.
 
         Returns
         -------
         dict
-            The catalogue's sections and their rows.
+            The catalog's sections and their rows.
 
         Raises
         ------
         HTTPException
-            404 naming the catalogues that do exist.
+            404 naming the catalogs that do exist.
 
         Examples
         --------
@@ -660,7 +660,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
         """
         if name not in BUNDLED_CATALOGS:
             raise HTTPException(
-                404, f"No catalogue named {name!r}. There is: " + ", ".join(BUNDLED_CATALOGS)
+                404, f"No catalog named {name!r}. There is: " + ", ".join(BUNDLED_CATALOGS)
             )
         loaded = Catalog.load(name)
         return {
@@ -671,7 +671,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
     @application.get(
         "/freshness",
         operation_id="catalogue_freshness",
-        summary="Which catalogue figures are stale or about to be",
+        summary="Which catalog figures are stale or about to be",
     )
     def freshness() -> dict[str, Any]:
         """Report the rows nobody has re-read inside their own freshness window.
@@ -684,7 +684,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
         Returns
         -------
         dict
-            Stale and expiring rows, by catalogue.
+            Stale and expiring rows, by catalog.
 
         Examples
         --------
@@ -714,7 +714,7 @@ def create_app(*, allow_clone: bool | None = None, allow_fetch: bool | None = No
         -------
         dict
             The model, its verdict, and the notes the audit made, which name
-            every catalogue row that was missing and every projection refused.
+            every catalog row that was missing and every projection refused.
 
         Raises
         ------

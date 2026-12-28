@@ -43,7 +43,7 @@ def test_hardware_you_own_is_capital_goods_rather_than_purchased_goods() -> None
     """Category 2, and the reason is the useful life rather than the kind of thing.
 
     The standard splits category 1 from category 2 on whether the asset lasts
-    more than a year. A server does, which is also why this package amortises
+    more than a year. A server does, which is also why this package amortizes
     the footprint instead of charging it once — the same fact, twice over.
     """
     where = placement("embodied_carbon", "on-prem")
@@ -54,7 +54,7 @@ def test_hardware_you_own_is_capital_goods_rather_than_purchased_goods() -> None
 def test_the_same_two_costs_on_a_vendor_s_machine_are_one_purchased_service() -> None:
     """The code did not change; the inventory line changed completely.
 
-    On rented hardware the organisation bought neither the electricity nor the
+    On rented hardware the organization bought neither the electricity nor the
     machine. Both emissions are the vendor's own scope 2 and 3.2, and reach the
     customer as a purchased service — one category, not two.
     """
@@ -65,7 +65,7 @@ def test_the_same_two_costs_on_a_vendor_s_machine_are_one_purchased_service() ->
 
 
 def test_a_laptop_is_your_own_machine_and_a_gpu_cloud_is_not() -> None:
-    # Both ends of the catalogue, because the rule is read from a row rather
+    # Both ends of the catalog, because the rule is read from a row rather
     # than from whether a name sounds like a datacenter.
     assert placement("carbon", "laptop").scope == "2"
     assert placement("carbon", "lambda").category == 1
@@ -90,7 +90,7 @@ def test_the_catalogue_only_says_self_or_vendor() -> None:
         assert said in (OPERATED_BY_SELF, OPERATED_BY_VENDOR), (
             f"{key} says operated_by={said!r}, which is neither of the two values the rule reads"
         )
-    assert yaml  # the import exists to fail loudly if the catalogue stops parsing
+    assert yaml  # the import exists to fail loudly if the catalog stops parsing
 
 
 # --- The refusals -------------------------------------------------------------
@@ -227,7 +227,7 @@ def test_the_market_based_half_names_the_location_based_one_as_its_companion() -
 
 
 def test_the_command_places_both_halves_and_says_the_pair_is_whole(tmp_path: Path, capsys) -> None:
-    """End to end, on a model that states a factor: two scope 2 lines, labelled.
+    """End to end, on a model that states a factor: two scope 2 lines, labeled.
 
     Built from the walkthrough model rather than from a fixture, so the
     arithmetic under the second figure is the same arithmetic the validator

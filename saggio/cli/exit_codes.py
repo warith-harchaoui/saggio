@@ -27,7 +27,7 @@ from typing import Final
 #: Everything worked.
 OK: Final[int] = 0
 
-#: The model, the catalogue, or the comparison failed its own rules. The command
+#: The model, the catalog, or the comparison failed its own rules. The command
 #: ran correctly; the thing it looked at is not sound.
 INVALID: Final[int] = 1
 
@@ -45,7 +45,7 @@ UNAVAILABLE: Final[int] = 4
 #: What each code means, for the help text and for anyone reading a CI log.
 MEANINGS: Final[dict[int, str]] = {
     OK: "Everything worked.",
-    INVALID: "The model or catalogue failed its own rules.",
+    INVALID: "The model or catalog failed its own rules.",
     USAGE: "The command was asked for something it cannot do.",
     DECLINED: "Consent was declined for something the command needed.",
     UNAVAILABLE: "An external dependency is missing or failed.",

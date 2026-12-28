@@ -163,7 +163,7 @@ def detect_frameworks(root: Path) -> tuple[tuple[str, ...], tuple[str, ...]]:
     -------
     tuple of (tuple of str, tuple of str)
         Frameworks the workload imports, then frameworks that appear only in the
-        code that tests it. Both in catalogue order.
+        code that tests it. Both in catalog order.
 
     Examples
     --------

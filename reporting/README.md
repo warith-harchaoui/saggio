@@ -7,7 +7,7 @@ inside Python: a shell, a stylesheet, a script, a translation table and a logo.
 
 ```
 report.html   the document shell, with the tokens the renderer fills
-report.css    the whole look: palette, layout, print rules, both colour schemes
+report.css    the whole look: palette, layout, print rules, both color schemes
 report.js     the theme toggle, the language picker, the what-if recomputation
 i18n.yaml     every string the page shows, one block per language
 logo.png      inlined as a data: URI, so the page needs no network
@@ -19,7 +19,7 @@ sync.py       copies these into the package that ships them
 The renderer reads its assets through `importlib.resources`, which can only
 reach inside the package, so a copy sits at
 `saggio/data/report/` and that copy is what the wheel ships.
-This directory is the original; the copy is the artefact.
+This directory is the original; the copy is the artifact.
 
 Edit here, then:
 
@@ -67,9 +67,9 @@ printable, light and dark, translated.
 What to change first:
 
 - **The palette** is the custom properties at the top of `report.css`. The
-  status colours (`--measured`, `--estimated`, `--placeholder`, `--todo`) carry
-  meaning, so keep them distinguishable for a colourblind reader, and keep the
-  written status beside the colour as the page already does.
+  status colors (`--measured`, `--estimated`, `--placeholder`, `--todo`) carry
+  meaning, so keep them distinguishable for a colorblind reader, and keep the
+  written status beside the color as the page already does.
 - **The strings** are `i18n.yaml`, keyed to the `data-i18n` attributes in the
   markup. A new top-level language code adds a language; the picker is built
   from whatever the file contains.

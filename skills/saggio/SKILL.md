@@ -13,7 +13,7 @@ description: >-
   numérique", "scope 2 market-based", "un chiffre pour la CSRD ou ESRS E1",
   "what would this cost on an H100", "combien sur un H100", "how much would we
   save running it in Sweden", or wants that cost watched in CI. Do not use for cloud-billing breakdowns,
-  live-service observability, a whole organisational carbon inventory, or hardware
+  live-service observability, a whole organizational carbon inventory, or hardware
   purchasing decisions.
 license: BSD-3-Clause
 compatibility: >-
@@ -52,7 +52,7 @@ spend", "the auditor wants the source of this number". The model this skill buil
 is the evidence behind those lines, and `saggio scopes` is what places it.
 
 **Do not fire** for a cloud-billing breakdown, for live-service observability, for
-a whole organisational inventory, or for "which GPU should we buy". Those are
+a whole organizational inventory, or for "which GPU should we buy". Those are
 different questions with better tools, listed in
 [`references/landscape.md`](references/landscape.md).
 
@@ -73,10 +73,10 @@ zero, not a figure you know is roughly right. If it cannot be established, it is
 This applies to you more than to the package, because you are the component most
 likely to break it. You know that an A100 draws about 400 watts and that French
 electricity is around 56 gCO2e/kWh. Writing either from memory, rather than from
-the catalogue, produces a model that looks identical and is worthless, because
+the catalog, produces a model that looks identical and is worthless, because
 nobody can tell which numbers were checked.
 
-That second figure is the demonstration. 56 was the catalogue's own number until
+That second figure is the demonstration. 56 was the catalog's own number until
 a refresh replaced it with Ember's 2025 figure, which is **41.2**. A model
 carrying 56 today is wrong by a third, reads exactly like a correct one, and has
 no field anywhere that would tell a reader which it is. Look it up:
@@ -140,7 +140,7 @@ Canada, Senegal and a dozen other grids, and reading `--country FR` out of it
 would put a number in the model that nobody established — the one rule above all
 others. Ask for the country; infer the language.
 
-Read the notes the audit prints to standard error. They name every catalogue row
+Read the notes the audit prints to standard error. They name every catalog row
 that is missing and every projection that was refused, each with what would resolve
 it.
 
@@ -175,9 +175,9 @@ Work through the `TODO`s with the user, one at a time:
 - **The water figure**, only if their provider publishes one. Most do not. Leave it
   open rather than inventing it.
 
-### 5. Fix a catalogue miss rather than working around it
+### 5. Fix a catalog miss rather than working around it
 
-When the audit says a device is not in the catalogue, find the vendor datasheet,
+When the audit says a device is not in the catalog, find the vendor datasheet,
 then:
 
 ```bash
@@ -204,7 +204,7 @@ is wrong or the derivation is.
 ### 7. Place each figure in the inventory
 
 If anyone downstream has to report these numbers, the next question is not what
-they are but **whose emission they are**, and under which scope the organisation
+they are but **whose emission they are**, and under which scope the organization
 declares them:
 
 ```bash
@@ -212,7 +212,7 @@ saggio scopes cost_of_running.yaml
 ```
 
 The answer turns on one fact the model already states, who operates the machine.
-Code on hardware the organisation owns means it bought the kilowatt-hour, so the
+Code on hardware the organization owns means it bought the kilowatt-hour, so the
 electricity is its scope 2 and the hardware its scope 3 category 2. Code on
 somebody's cloud means it bought a service, and the same two emissions reach it as
 scope 3 category 1. A provider whose operator nobody has recorded gets no scope at
@@ -220,7 +220,7 @@ all rather than a guessed one.
 
 Two things to carry into your reply rather than smooth over. **A market-based
 scope 2 figure is never computed here**: it rests on contracts, and no grid average
-implies one, so what prints is the list of what the organisation would have to
+implies one, so what prints is the list of what the organization would have to
 state. And **water has no scope**, because it is not a greenhouse gas; it is
 reported elsewhere.
 

@@ -1,5 +1,5 @@
 """
-The catalogues: facts about the world that a cost model needs and cannot measure.
+The catalogs: facts about the world that a cost model needs and cannot measure.
 
 Module summary
 --------------

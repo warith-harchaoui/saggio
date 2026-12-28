@@ -91,7 +91,7 @@ without them the chain is the same chain, one status weaker throughout.
 And the derivation is **checked, not just declared**. The validator parses every
 unit down to its base dimensions — a watt *is* a joule per second — and
 recomputes the value from its named inputs, multiplying them and, where that
-cannot reach the stated unit, dividing: amortising an embodied footprint over a
+cannot reach the stated unit, dividing: amortizing an embodied footprint over a
 lifetime is a division, so the model names the lifetime among its inputs just
 the same. A value more than a percent from what its inputs give is an error.
 Where several readings reach the unit and the units cannot say which was meant,
@@ -118,7 +118,7 @@ design:
 ## What it does
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-pipeline.svg" alt="Three sources of fact — reading the repository, running a capped slice once you have agreed, and sourced catalogues — write one committed YAML model. The validator checks it, and the Markdown report, the self-contained web page, the Word and PDF documents, the team dashboard and the drift gate are all rendered from that one file." width="900">
+  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-pipeline.svg" alt="Three sources of fact — reading the repository, running a capped slice once you have agreed, and sourced catalogs — write one committed YAML model. The validator checks it, and the Markdown report, the self-contained web page, the Word and PDF documents, the team dashboard and the drift gate are all rendered from that one file." width="900">
 </p>
 
 Read it from the middle out: everything on the left writes that one file, and
@@ -141,7 +141,7 @@ whole run is arithmetic rather than a guess.
 
 **Looks things up rather than assuming them.** What a GPU (graphics processing unit) draws, what a kilowatt
 hour emits in Poland, what overhead a datacenter adds, where an API (application programming interface) publishes its
-prices: sourced YAML catalogues, each row carrying the URL (Uniform Resource Locator) it came from and the
+prices: sourced YAML catalogs, each row carrying the URL (Uniform Resource Locator) it came from and the
 date somebody read it, each one going stale on a schedule that matches how fast
 that kind of fact actually moves.
 
@@ -151,23 +151,23 @@ to money and carbon rather than stopping at a duration. The first projection
 rests on the work being uniform. `--scaling-steps 3` replaces that assumption
 with a number: three slices of different sizes, a fitted exponent, and a refusal
 to project at all when the fit says the slices are not measuring one consistent
-behaviour. That second projection is a bracket, not a number: work is limited by
+behavior. That second projection is a bracket, not a number: work is limited by
 arithmetic throughput or by memory bandwidth, the two ratios differ by more than
 a factor of two between an A100 and an H100, and reporting the compute ratio
 alone would understate the bill by a third. It refuses outright when the
-catalogue has no throughput figure for the precision the work runs in.
+catalog has no throughput figure for the precision the work runs in.
 
 **Counts the hardware, not only the electricity.** Manufacturing one HGX H100
 baseboard emits 1,312 kgCO2e before it computes anything. A model that reports
 only the energy is claiming that figure is zero. The `embodied_carbon` dimension
-amortises a published product carbon footprint over the share of the hardware's
+amortizes a published product carbon footprint over the share of the hardware's
 life one unit of work reserved — which completes the four terms of the Software
 Carbon Intensity standard, published jointly by the International Organization
 for Standardization and the International Electrotechnical Commission as
 [ISO/IEC 21031:2024](https://greensoftware.foundation/standards/sci/), and whose
 shape this package already had.
 
-The arithmetic is complete; **the catalogue is not, nor does it pretend to be.**
+The arithmetic is complete; **the catalog is not, nor does it pretend to be.**
 Nine part footprints ship, five accelerators out of 25 rows and four processors
 out of 12, and so do 48 whole machines: 33 Apple Silicon Macs and 15 Dell
 servers and workstations, each matched on the exact identifier its firmware
@@ -189,7 +189,7 @@ carbon elsewhere. Word and PDF through `md2star` when a document is what
 somebody wants, their title block naming what produced them and the date they
 were produced — which is not the date the model last changed, and says so. Every
 known carbon figure is also restated in terms a reader can feel — tree-months of
-sequestration, kilometres in an average car, a fraction of a Paris–London flight
+sequestration, kilometers in an average car, a fraction of a Paris–London flight
 — with the [Green Algorithms](https://doi.org/10.1002/advs.202100707)
 coefficients, and without gaining any confidence in the restating: an open
 figure stays open, and a measured one reads `estimated`, because the tree is an
@@ -220,7 +220,7 @@ only ever estimate, so `import saggio` there raises rather than half-working.
 
 Five runtime dependencies, on purpose. [`os-helper`](https://pypi.org/project/os-helper/)
 answers every question about the machine and the operating system on both of
-them. PyYAML parses the models and the catalogues.
+them. PyYAML parses the models and the catalogs.
 `platformdirs` finds the per-user config directory. Babel carries the Unicode
 Consortium's database of how each language writes a number, orders a list and
 names a country, so those are read rather than guessed. click declares the
@@ -242,7 +242,7 @@ conda activate env-for-saggio
 ### Completion
 
 The command line completes its verbs, its sub-verbs and the values of every
-choice — the four report formats, the two languages, the six catalogue kinds.
+choice — the four report formats, the two languages, the six catalog kinds.
 It comes from click rather than from anything written here, and it is off until
 a shell is told where to get it:
 
@@ -274,7 +274,7 @@ saggio audit . --country FR --run \
 # Measure one command of your own.
 saggio measure -- python train.py --steps 100
 
-# What is this machine, and does the catalogue know its parts?
+# What is this machine, and does the catalog know its parts?
 saggio machine
 
 # Turn the model into something a person reads.
@@ -301,7 +301,7 @@ FastAPI and Airflow with the files committed beside it,
 [`docs/api.md`](https://github.com/warith-harchaoui/saggio/blob/master/docs/api.md) is every name `import saggio` gives you, and
 [`docs/`](https://github.com/warith-harchaoui/saggio/blob/master/docs/README.md) is the map of the rest.
 
-[`ANALYSIS.md`](https://github.com/warith-harchaoui/saggio/blob/master/ANALYSIS.md) is the investigation behind the division of labour
+[`ANALYSIS.md`](https://github.com/warith-harchaoui/saggio/blob/master/ANALYSIS.md) is the investigation behind the division of labor
 above: what static and dynamic analysis have actually been shown to deliver for
 complexity and for consumption, which of it belongs here, and which of it is
 refused and why.
@@ -335,7 +335,7 @@ saying why.
 ## What it never does
 
 It never puts a number in a file that nobody chose. The country is stated by a
-person or inferred from the machine's timezone and labelled as an inference; it is
+person or inferred from the machine's timezone and labeled as an inference; it is
 never read off a locale and written down as fact.
 
 It never parses a pricing page, nor asks a model what one says. With `--fetch-
@@ -349,7 +349,7 @@ the current number lives.
 
 It never lets a language model supply a number. A local model, when you have one
 running, is asked what shape of work your repository does and nothing else. Its
-answer is labelled with the model's name and marked low confidence. Every number
+answer is labeled with the model's name and marked low confidence. Every number
 comes from a file you can open or a counter you can read.
 
 It speaks your language; it also says where that stops. `--language fr` is on
@@ -365,8 +365,8 @@ written with, so a model audited in English renders in English however you ask
 for it — **51% of a static report's text** comes from the file itself. And the
 language button on an HTML page switches the page's furniture, **6.8%** of it,
 because the rest is prose the renderer composed server-side; ask for the report
-in a language instead and **29.9%** of it comes out French, a share that grows as
-the catalogue does. All three are recomputed by contract tests from the report
+in a language instead and **30.0%** of it comes out French, a share that grows as
+the catalog does. All three are recomputed by contract tests from the report
 they describe, because a number in a sentence goes stale without lying.
 
 And it never counts what it cannot count. Making the hardware, the people, the
@@ -397,7 +397,7 @@ document, shows the sentence it took the number from and the line it took the
 divisor from, prints a draft row — and stops. It writes nothing. Where the
 document gives a figure for a baseboard and never says how many accelerators the
 board holds, it **refuses** rather than dividing by a number nobody wrote down.
-A catalogue row is a claim somebody makes, and the person making it is the
+A catalog row is a claim somebody makes, and the person making it is the
 person who can be asked why.
 
 It never reads your cloud invoice. A bill states money for an account over a
@@ -405,7 +405,7 @@ month; splitting it across units of work needs a key nobody publishes, which an
 importer would have to invent. What you may do is read the figure yourself and
 record it: a quantity carries `source_kind: stated` for exactly that. A figure a
 human took off the vendor's own invoice has **better** provenance than the
-`aggregator` tariff the catalogue would otherwise use.
+`aggregator` tariff the catalog would otherwise use.
 
 ## Where the numbers come from
 
@@ -433,7 +433,7 @@ saggio catalog freshness   # exits 1 when a number has gone stale
 ```
 
 A row cannot be added without a source and a date. That rule is what keeps the
-catalogues worth trusting.
+catalogs worth trusting.
 
 ## How it is put together
 
@@ -497,7 +497,7 @@ none of them may do, and how to add a sixth.
 ## Contributing
 
 [`CONTRIBUTING.md`](https://github.com/warith-harchaoui/saggio/blob/master/CONTRIBUTING.md) has the details. The short version: add a
-catalogue row with its source and its date, or a test that pins a behaviour you
+catalog row with its source and its date, or a test that pins a behavior you
 care about. [`CODING.md`](https://github.com/warith-harchaoui/saggio/blob/master/CODING.md) is the style this repository is written in.
 
 ```bash

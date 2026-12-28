@@ -27,7 +27,7 @@ SCI = (E × I + M) per R
 | Term | What it is | Where it comes from here |
 |---|---|---|
 | **E** | Energy the run drew | Measured from the machine's own counters where it will give them, estimated from a sourced power figure otherwise. See [`MEASURING.md`](MEASURING.md). |
-| **I** | Carbon intensity of that electricity | `assumptions.grid_carbon_intensity`, from the bundled grid catalogue, by country, location-based. |
+| **I** | Carbon intensity of that electricity | `assumptions.grid_carbon_intensity`, from the bundled grid catalog, by country, location-based. |
 | **M** | Carbon emitted making the hardware | `scenarios[].costs.embodied_carbon`. New, and the subject of this page. |
 | **R** | The functional unit | `unit_of_work`. The first thing an audit asks and the thing every other number is divided by. |
 
@@ -55,7 +55,7 @@ H100 over a four-year life, that is 164 kg × 1 h / 35 064 h × 1 ≈ **4.7 gCO2
 — small next to the ~400 W-hour the same run draws, and not nothing, and
 emphatically not zero.
 
-Nine footprints ship in the catalogue — **five accelerators out of 25 rows,
+Nine footprints ship in the catalog — **five accelerators out of 25 rows,
 four processors out of 12** — each read from its own primary source and carrying
 the boundary in words beside the number:
 
@@ -65,7 +65,7 @@ the boundary in words beside the number:
 | H100 | 164.0 | One of eight on an HGX H100 baseboard: 1,312 kg ÷ 8, ISO 14067, third-party reviewed | [NVIDIA product carbon footprint (PCF) summary](https://images.nvidia.com/aem-dam/Solutions/documents/HGX-H100-PCF-Summary.pdf) |
 | H100 SXM | 164.0 | The same summary and the same division: its specification table reads "8x NVIDIA H100 SXM", 80 GB each, which is this row's part by name | [NVIDIA PCF summary](https://images.nvidia.com/aem-dam/Solutions/documents/HGX-H100-PCF-Summary.pdf) |
 | B200 | 284.25 | One of eight on an HGX B200 baseboard: 2,274 kg ÷ 8, same method | [NVIDIA PCF summary](https://images.nvidia.com/aem-dam/Solutions/documents/HGX-B200-PCF-Summary.pdf) |
-| TPU v4 | 366.0 | One chip with its high-bandwidth memory (HBM), cradle-to-gate, ISO 14040/14044, modelled by the designer from its own node, die and yield | [arXiv:2502.01671](https://arxiv.org/abs/2502.01671) |
+| TPU v4 | 366.0 | One chip with its high-bandwidth memory (HBM), cradle-to-gate, ISO 14040/14044, modeled by the designer from its own node, die and yield | [arXiv:2502.01671](https://arxiv.org/abs/2502.01671) |
 | EPYC 7742 | 40.66 | Cradle-to-gate, from a 1,600 mm² die | [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/) |
 | EPYC 9654 | 33.98 | Cradle-to-gate, from a 1,261 mm² die | [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/) |
 | Core i9-13900K | 14.2 | Cradle-to-gate, from a 257 mm² die | [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/) |
@@ -79,13 +79,13 @@ from Dell's product carbon footprints. Each row in the `machines` section of
 arithmetic, usually the vendor's total times the vendor's production share, and
 is matched only on the exact identifier the firmware gives. Four were read and
 left out: three Macs whose report ties the production share to its phase only
-by the colour of a chart, and the PowerEdge R750, for which two Dell sheets
+by the color of a chart, and the PowerEdge R750, for which two Dell sheets
 disagree on the total by a factor of two. The Max and Ultra Macs, Apple's
 largest, stay `TODO`: their reports give a total and no phase split.
 
 The two kinds of row are not the same strength of claim, so the table keeps them
 apart rather than averaging them into one word. The accelerators are
-vendor-published, torn down and weighed, or modelled by the part's own designer
+vendor-published, torn down and weighed, or modeled by the part's own designer
 from parameters nobody outside has. The processors are **computed from the
 chip's die size by a published model** — a weaker thing, and the reason the
 method is linked rather than only the figure.
@@ -112,7 +112,7 @@ refused, each for a reason that would otherwise be a substitution:
   teardown is of the SXM module, and detection sends a PCIe (Peripheral
   Component Interconnect Express) A100 40 GB to that row too — a different
   board, at a different power, under the same key.
-- **`A100-80GB`, `H200`, `B100`, `MI325X`** are each the nearest neighbour of a
+- **`A100-80GB`, `H200`, `B100`, `MI325X`** are each the nearest neighbor of a
   part that has a footprint, never the part itself: more memory, or another
   package around a related die.
 - **AMD publishes no footprint for any Instinct accelerator**, and nothing
@@ -121,7 +121,7 @@ refused, each for a reason that would otherwise be a substitution:
   as customer letters marked confidential, behind a login; a reader cannot
   check them, which is what a `source_url` is for.
 - **Apple's environmental reports are for a whole Mac**, screen and battery
-  included. The catalogue has no row for a machine, and putting a laptop's
+  included. The catalog has no row for a machine, and putting a laptop's
   figure under the chip's key would be the error of a baseboard filed under a
   card, made the other way round.
 
@@ -170,7 +170,7 @@ reader should know a credible independent estimate puts it a fifth higher.
 
 The dataset is a **check, not a source**, for the same reason Eurostat is a
 check on the tariffs: it is a parametric model, and a model is a weaker claim
-than a teardown or a verified vendor disclosure. Nothing in the catalogue comes
+than a teardown or a verified vendor disclosure. Nothing in the catalog comes
 from it.
 
 
@@ -180,7 +180,7 @@ because that source answers about a chip it was not asked about: asked for an
 Apple M4 Max it returns an Apple M1 Max, four generations earlier, with no
 warning anywhere in the reply. Two are refused because the die size it computed
 from is a family average rather than this chip's, which makes the footprint a
-family average wearing the chip's name. Two are generic catalogue defaults,
+family average wearing the chip's name. Two are generic catalog defaults,
 whose footprint would be a default too.
 
 Accelerators cannot be filled this way at all. The same source, asked for any
@@ -211,14 +211,14 @@ at the factory gate. Recycling and disposal are real and are not in these
 numbers, which the report says rather than letting the omission pass as a zero.
 
 **The board, the memory, the network and the storage are not counted.** They all
-had to be made too. None of them is in the catalogue, so none of them is in the
+had to be made too. None of them is in the catalog, so none of them is in the
 figure, which says which part it covers. The processor is counted now where one
 is on file, and only then: a machine with an accelerator reports the
 accelerator, a machine without one reports its processor if that chip is known,
 and otherwise reports `TODO`. Nothing is added across parts, because no source
 here covers two of them under one boundary.
 
-**The amortisation is calendar time, not busy time.** The specification defines
+**The amortization is calendar time, not busy time.** The specification defines
 the time share as duration over expected lifespan, so a card idle for half its
 life charges that half to nobody. The common alternative — loading all of the
 embodied carbon onto the hours that did work — gives a larger number and is not
@@ -253,34 +253,34 @@ The Green Software Foundation has mapped one onto the other in
 ### And one regulation that publishes numbers back
 
 The recast Energy Efficiency Directive goes the other way: under Article 12,
-Member States must make operators of data centres above 500 kW report their
+Member States must make operators of data centers above 500 kW report their
 energy and water performance, which the Commission then publishes. [COM(2026)
 500
 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf),
 of 21 September 2026, is the first such assessment.
 
 For 2024 it gives a Union-wide **PUE (power usage effectiveness) of 1.36**,
-energy-weighted over the 681 data centres whose figure passed the quality
-review, with a **WUE (water usage effectiveness) of 0.58** litres per
+energy-weighted over the 681 data centers whose figure passed the quality
+review, with a **WUE (water usage effectiveness) of 0.58** liters per
 kilowatt-hour over the 458 that reported water above zero. Both are in the
-catalogue as the `on-prem-eu` provider, and the second one matters more than it
+catalog as the `on-prem-eu` provider, and the second one matters more than it
 looks: water was a `TODO` on every self-run model this package wrote, because
 *"On-premises publishes no water usage effectiveness"*. For a room inside the
 Union, that sentence is no longer true.
 
 **What the report says about itself**, carried in the row rather than left for a
-reader to find: only about 36% of the data centres in scope reported at all,
+reader to find: only about 36% of the data centers in scope reported at all,
 70.1% of what they reported passed the quality review, and the WUE average
 excludes dry-cooled rooms and therefore overstates the typical one.
 
-**And what cannot be put in a catalogue.** National averages are in the report —
+**And what cannot be put in a catalog.** National averages are in the report —
 they range from 1.15 to 1.66 — but only as labels on a bar chart; and the four
 Member States with fewer than three reporting facilities are flagged by the
 Commission itself as possibly unrepresentative. Transcribing a figure off a
 chart is how a number stops being able to say where it came from, so none of
 them is here. Facility-level figures are not available at all, and will not be:
 Article 5(5) of Delegated Regulation (EU (European Union)) 2024/1364 requires
-the database to be anonymised.
+the database to be anonymized.
 
 ## How precisely, which is not how well founded
 
@@ -307,13 +307,13 @@ either. The carbon figure computed from that intensity and a measured energy
 cannot be a single number, because one of its inputs is not. The validator
 walks the corners of every input's interval through the same arrangements it
 already uses to recompute the value, and refuses an interval narrower than the
-one the inputs force. Wider is allowed — widening is judgement. Narrower is a
+one the inputs force. Wider is allowed — widening is judgment. Narrower is a
 claim nobody earned.
 
 [`examples/uncertainty.yaml`](examples/uncertainty.yaml) is that one model,
 end to end, and taking the interval off its carbon figure makes it fail.
 
-### Where the interval comes from, when it comes from a judgement
+### Where the interval comes from, when it comes from a judgment
 
 Stating an interval by hand is legitimate and often right. For the commoner
 case — a figure whose uncertainty is a reading of *where it came from* — this
@@ -366,7 +366,7 @@ page repeats rather than buries: that the quantity is lognormally distributed.
 saggio audit . --country FR --run -o cost_of_running.yaml
 ```
 
-The audit writes `assumptions.hardware_embodied_carbon` from the catalogue and
+The audit writes `assumptions.hardware_embodied_carbon` from the catalog and
 `assumptions.hardware_lifetime` as an open figure. Fill the lifetime in, and
 `embodied_carbon` resolves along with everything derived from it:
 

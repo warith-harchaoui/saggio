@@ -104,7 +104,7 @@ def _emit(payload: Any, *, as_json: bool) -> None:
     Parameters
     ----------
     payload : Any
-        Something serialisable.
+        Something serializable.
     as_json : bool
         Whether the caller asked for JSON.
 
@@ -264,7 +264,7 @@ def _hanging(label: str, text: str) -> str:
           word...
     """
     # The label's own leading spaces go through ``initial_indent`` rather than
-    # into the text: textwrap normalises whitespace it finds in the string, so
+    # into the text: textwrap normalizes whitespace it finds in the string, so
     # a label written as "  field=" lost its indent on any value long enough to
     # take a line of its own.
     lead = label[: len(label) - len(label.lstrip())]
@@ -976,7 +976,7 @@ def difference(args: Arguments) -> int:
 
 
 def catalog_list(args: Arguments) -> int:
-    """Print a catalogue's rows.
+    """Print a catalog's rows.
 
     Parameters
     ----------
@@ -1033,7 +1033,7 @@ def catalog_list(args: Arguments) -> int:
 
 
 def catalog_add(args: Arguments) -> int:
-    """Add a row to the user's catalogue overlay.
+    """Add a row to the user's catalog overlay.
 
     Parameters
     ----------
@@ -1090,7 +1090,7 @@ def _footprint_keeps_its_own_source(kind: str, row: dict[str, Any]) -> dict[str,
     quietly re-attribute the wattage to a document that never stated it. When
     every field given is an ``embodied_*`` column, the link and the date go to
     ``embodied_source_url`` and ``embodied_retrieved_date``, and the row keeps
-    the source it had. A row the catalogue does not have yet takes both: there
+    the source it had. A row the catalog does not have yet takes both: there
     is no other source to keep.
 
     Parameters
@@ -1130,7 +1130,7 @@ def _footprint_keeps_its_own_source(kind: str, row: dict[str, Any]) -> dict[str,
 
 
 def catalog_freshness(args: Arguments) -> int:
-    """Report the catalogue rows nobody has checked lately.
+    """Report the catalog rows nobody has checked lately.
 
     Parameters
     ----------
@@ -1213,7 +1213,7 @@ def _refresh_embodied(args: Arguments) -> int:
     >>> args = argparse.Namespace(column="carbon", write=None, json=False)
     >>> with contextlib.redirect_stdout(io.StringIO()):
     ...     verdict = _refresh_embodied(args)
-    >>> verdict  # the hardware catalogue has only one column to refresh
+    >>> verdict  # the hardware catalog has only one column to refresh
     2
     """
     if getattr(args, "column", "carbon") not in ("embodied", "all"):
@@ -1279,13 +1279,13 @@ def _check_timezones(args: Arguments, current: dict[str, Any]) -> int:
     args : Arguments
         With ``write`` and ``json``.
     current : dict
-        The catalogue as it stands.
+        The catalog as it stands.
 
     Returns
     -------
     int
         An exit code. A zone the database does not publish fails the command
-        rather than being written over: the catalogue lists compatibility names
+        rather than being written over: the catalog lists compatibility names
         on purpose, so a mismatch is a question, not a correction to apply.
 
     Examples
@@ -1347,7 +1347,7 @@ def _refresh_losses(args: Arguments, current: dict[str, Any]) -> int:
     args : Arguments
         With ``write`` and ``json``.
     current : dict
-        The catalogue as it stands.
+        The catalog as it stands.
 
     Returns
     -------
@@ -1416,7 +1416,7 @@ def _refresh_prices(args: Arguments, current: dict[str, Any]) -> int:
     args : Arguments
         With ``write`` and ``json``.
     current : dict
-        The catalogue as it stands.
+        The catalog as it stands.
 
     Returns
     -------
@@ -1491,7 +1491,7 @@ def _refresh_prices(args: Arguments, current: dict[str, Any]) -> int:
 
 
 def catalog_refresh(args: Arguments) -> int:
-    """Re-read a catalogue's numbers from the source it cites.
+    """Re-read a catalog's numbers from the source it cites.
 
     Read-only by default. A command that rewrites thirty-eight sourced figures
     on a bare invocation is a command somebody runs by accident, and the diff it
@@ -1506,7 +1506,7 @@ def catalog_refresh(args: Arguments) -> int:
     Returns
     -------
     int
-        :data:`~saggio.cli.exit_codes.USAGE` for a catalogue this cannot
+        :data:`~saggio.cli.exit_codes.USAGE` for a catalog this cannot
         refresh, :data:`~saggio.cli.exit_codes.UNAVAILABLE` when the source
         could not be reached or needs a key, otherwise
         :data:`~saggio.cli.exit_codes.OK`.
@@ -1518,7 +1518,7 @@ def catalog_refresh(args: Arguments) -> int:
     ...                           write=None, json=False)
     >>> with contextlib.redirect_stdout(io.StringIO()):
     ...     verdict = catalog_refresh(args)
-    >>> verdict  # a catalogue with no machine-readable source is a usage error
+    >>> verdict  # a catalog with no machine-readable source is a usage error
     2
     """
     if args.catalog == "hardware":
@@ -1613,7 +1613,7 @@ def catalog_refresh(args: Arguments) -> int:
 
 
 def machine(args: Arguments) -> int:
-    """Print what this machine is and what the catalogue knows about it.
+    """Print what this machine is and what the catalog knows about it.
 
     Parameters
     ----------

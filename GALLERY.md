@@ -164,7 +164,7 @@ that could have embarrassed it.
 **It also broke two things, both since fixed.** The suite-detection rule was
 Python- and JavaScript-shaped: `tests/`, `test_*.py`, `*.test.ts`. Rust puts its
 tests in a *file* called `tests.rs`, so ten model identifiers named `test-model`
-and `mock-model` arrived with no caveat at all. The rule now recognises a suite
+and `mock-model` arrived with no caveat at all. The rule now recognizes a suite
 in whatever language it is written, and refuses `latest.rs` and `contest.py`,
 which a looser first attempt swept up.
 
@@ -194,7 +194,7 @@ with the country stated.
 grid intensity there is scored on the pedigree matrix — how reliable the
 source, how complete, how recent, how close in place and in technology — and
 those scores give it an interval instead of a point. The carbon figure then
-*has* to carry an interval, and the one it carries is not a judgement: it is
+*has* to carry an interval, and the one it carries is not a judgment: it is
 what the arithmetic leaves once an input stops being a single number. Take the
 interval off and the model fails, which is the whole of the idea.
 
@@ -240,7 +240,7 @@ in its own notes rather than leaving the silence to read as stability.
 established and three are still open: that is the end state rather than an
 unfinished one. Water stays open because no water usage effectiveness is
 published for a laptop. The market-based half of scope 2 stays open because it
-rests on an electricity contract, which is a fact about an organisation and not
+rests on an electricity contract, which is a fact about an organization and not
 about this code. Embodied carbon stays open because the hardware's lifetime is a
 fact about a fleet. **None of the three can be closed by measuring harder** —
 each needs somebody to state something, and each says so in its own notes.
@@ -329,7 +329,7 @@ them is not accuracy but **what they produce and what they do when they cannot
 answer.**
 
 <p align="center">
-  <img src="assets/gallery-families.svg" alt="Five families of cost and carbon tool compared on the artefact they produce, the unit their answer is per, and what each does when an input is missing: saggio writes TODO, episode trackers emit a number anyway, power daemons leave a gap in the series, calculators refuse the form, and spend tools have no line for it" width="900">
+  <img src="assets/gallery-families.svg" alt="Five families of cost and carbon tool compared on the artifact they produce, the unit their answer is per, and what each does when an input is missing: saggio writes TODO, episode trackers emit a number anyway, power daemons leave a gap in the series, calculators refuse the form, and spend tools have no line for it" width="900">
 </p>
 
 Read the last column first. It is the one that decides whether a figure survives
@@ -345,7 +345,7 @@ the place to judge it rather than this one:
 | Calculators | [Green Algorithms](https://www.green-algorithms.org/) |
 | Spend tools | [Infracost](https://www.infracost.io/), [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/), [OpenCost](https://www.opencost.io/) |
 
-**None of those last-column behaviours is a flaw.** A daemon that stopped the
+**None of those last-column behaviors is a flaw.** A daemon that stopped the
 world to ask you a question would be a bad daemon; a gap in a time series is the
 honest shape of a missing sample. A calculator with a required field is doing
 exactly its job. The column is not a scoreboard — it is the reason these tools
@@ -367,7 +367,7 @@ to use something else.
 ## What a gallery is, in this field, and what this one borrows
 
 Before claiming anything for the eight files above, it is worth saying what the
-neighbouring projects publish as *their* evidence, because that is what a reader
+neighboring projects publish as *their* evidence, because that is what a reader
 arrives expecting. The reading is in
 [`LANDSCAPE.md`](LANDSCAPE.md#where-the-field-publishes-its-measurements), read
 on 2026-10-18; this is what it changed here.
@@ -394,12 +394,12 @@ that *read* a repository is not the machine the code runs on. A figure that does
 not say which machine it describes is a figure somebody will file against the
 wrong one.
 
-**A case-study catalogue.** The Green Software Foundation publishes
+**A case-study catalog.** The Green Software Foundation publishes
 [eleven Software Carbon Intensity (SCI) case studies](https://sci-guide.greensoftware.foundation/CaseStudies/)
 — CAST, UBS, NTT DATA, Microsoft, AFAS and others — each a filed figure for a
-real application. The index carries the organisation, a sentence and a link; the
+real application. The index carries the organization, a sentence and a link; the
 figure, the functional unit and the boundary live inside the linked document.
-**Inverted here on purpose:** the artefact *is* the index. Every row above links
+**Inverted here on purpose:** the artifact *is* the index. Every row above links
 the model file itself, and the unit of work is its first field rather than a
 detail three clicks away.
 
@@ -513,7 +513,7 @@ now does it, and the script is gone.
   cloned and read on one machine, whose `power_draw` this is. The models say so
   in `deployment.machine_provenance`, and every energy figure under it means
   nothing until somebody states where the code actually runs.
-- **Every catalogue number here is a seed.** The wattages, the tariff and the
+- **Every catalog number here is a seed.** The wattages, the tariff and the
   grid intensity carry a `source_url` and a `retrieved_date`, none of them
   verified against the page it names.
 
@@ -535,5 +535,5 @@ saggio render examples/airflow.yaml -f md -o examples/airflow.md
 ```
 
 The numbers will not come back identical. These repositories change, as does the
-catalogue they are read against. That is the point of committing a model next to
+catalog they are read against. That is the point of committing a model next to
 the code it describes: when it moves, `diff` says so.

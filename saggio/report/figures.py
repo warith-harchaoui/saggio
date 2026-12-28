@@ -12,11 +12,11 @@ much estimated, how much still open. That is one stacked bar, and it is the sing
 most useful thing a reader can see in a second.
 
 The second is the derivation chain: which number was computed from which, with
-each node coloured by its status. Drawn this way, the weakest-link rule stops
+each node colored by its status. Drawn this way, the weakest-link rule stops
 being a paragraph in a specification and becomes visible, because the weakest
-colour in the chain is sitting upstream of everything it poisoned.
+color in the chain is sitting upstream of everything it poisoned.
 
-Both are emitted as inline SVG that references the page's own colour tokens, so a
+Both are emitted as inline SVG that references the page's own color tokens, so a
 figure follows the reader's theme without a second copy of the palette.
 
 Usage example
@@ -52,7 +52,7 @@ _WIDTH: Final[int] = 720
 _BAR_HEIGHT: Final[int] = 34
 _LEGEND_HEIGHT: Final[int] = 54
 
-#: The colour token each status is drawn in. They are the same tokens the badges
+#: The color token each status is drawn in. They are the same tokens the badges
 #: use, so a figure and a table never disagree about what estimated looks like.
 _FILL: Final[dict[str, str]] = {
     "measured": "var(--measured)",
@@ -150,7 +150,7 @@ def _caption(key: str) -> str:
     Examples
     --------
     >>> _caption("figure.domains.caption")
-    '<tspan data-i18n="figure.domains.caption">Measured, not modelled: each row is\
+    '<tspan data-i18n="figure.domains.caption">Measured, not modeled: each row is\
  its own counter.</tspan>'
     """
     return f'<tspan data-i18n="{key}">{_escape(_label(key))}</tspan>'
@@ -159,9 +159,9 @@ def _caption(key: str) -> str:
 def _tooltip(name: object, value: object) -> str:
     """Return a figure's hover text: a name, a separator, a value.
 
-    The separator is a catalogue key rather than a literal ``": "`` because
+    The separator is a catalog key rather than a literal ``": "`` because
     French puts a space before a colon and English does not. Composed in Python
-    it was invisible to the check that reads the catalogue for exactly this,
+    it was invisible to the check that reads the catalog for exactly this,
     and three figures said `Cœurs processeur: 18,50 W` in French until the two
     languages were printed side by side.
 
@@ -186,9 +186,9 @@ def _tooltip(name: object, value: object) -> str:
 
 
 def _domain_name(key: str) -> str:
-    """Return what a subsystem is called, capitalised for a row label.
+    """Return what a subsystem is called, capitalized for a row label.
 
-    The name itself lives once, in the message catalogue, where the measurement
+    The name itself lives once, in the message catalog, where the measurement
     table already reads it. Only the capital is added here: the table uses the
     name mid-sentence and a figure uses it as a label, which is a presentation
     difference and not a second wording.
@@ -471,7 +471,7 @@ def _layers(edges: dict[str, tuple[str, ...]]) -> list[list[str]]:
 
 
 def derivation_chain(model: CostModel | dict[str, Any]) -> str:
-    """Draw the model's own derivation graph, each node coloured by its status.
+    """Draw the model's own derivation graph, each node colored by its status.
 
     Parameters
     ----------
@@ -668,19 +668,19 @@ def location_impact(countries: dict[str, dict[str, Any]], current: str | None = 
 
     The Green Algorithms calculator's flagship panel, redrawn in this report's
     own idiom: one bar per country, the model's own country picked out in the
-    accent colour. The bars show the catalogue's grid carbon intensity rather
+    accent color. The bars show the catalog's grid carbon intensity rather
     than this model's multiplied figure, because the multiplication is linear
     and the intensities are the sourced fact; the caption says as much.
 
-    The panel is a sample, not the catalogue: the countries are picked evenly
+    The panel is a sample, not the catalog: the countries are picked evenly
     across the sorted range so the cleanest and dirtiest grids always appear,
-    and the model's own country replaces its nearest neighbour when it was not
+    and the model's own country replaces its nearest neighbor when it was not
     already in the sample.
 
     Parameters
     ----------
     countries : dict
-        The grid catalogue's ``countries`` table: key to row, each row carrying
+        The grid catalog's ``countries`` table: key to row, each row carrying
         ``name`` and ``carbon_gco2e_per_kwh``.
     current : str or None, optional
         ISO code of the country the model runs in, when it is resolved.
@@ -826,7 +826,7 @@ def honesty_overview(entries: list[tuple[str, dict[str, int]]]) -> str:
     bar_area = _WIDTH - _LABEL_WIDTH - 12
     height = len(counted) * _ROW_HEIGHT + _OVERVIEW_LEGEND_HEIGHT
     # Unescaped on purpose: the whole description is escaped once, below. The
-    # separator comes from the catalogue for the same reason the tooltips' does
+    # separator comes from the catalog for the same reason the tooltips' does
     # — it was a literal ": " and read `demo: 4 measured` in French.
     described = "; ".join(
         say(
@@ -870,7 +870,7 @@ def honesty_overview(entries: list[tuple[str, dict[str, int]]]) -> str:
     legend_x = _LABEL_WIDTH
     legend_y = len(counted) * _ROW_HEIGHT + 24
     # Only the statuses some row actually draws. A swatch for a status no bar
-    # uses sends the reader hunting the chart for a colour that is not on it,
+    # uses sends the reader hunting the chart for a color that is not on it,
     # and "placeholder" is usually that status: most models have none. The
     # single-model bar has always skipped empty statuses; this is the same rule
     # reaching the overview.
@@ -896,8 +896,8 @@ def honesty_overview(entries: list[tuple[str, dict[str, int]]]) -> str:
 #: The order the subsystems read best in: the processor first because it is
 #: usually the largest, memory last because it is the one a reader is least
 #: expecting to see. The *names* are not here — they are `boundary.domain.*` in
-#: the message catalogue, which the measurement table already reads. This held a
-#: second copy of all four, differing only in capitalisation, which is how a
+#: the message catalog, which the measurement table already reads. This held a
+#: second copy of all four, differing only in capitalization, which is how a
 #: duplicate survives: both copies were English and both were right.
 _DOMAIN_ORDER: Final[tuple[str, ...]] = ("cpu", "gpu", "ane", "memory")
 
@@ -912,7 +912,7 @@ def power_by_domain(watts: dict[str, float]) -> str:
     The one figure in this package drawn entirely from counters. Every other
     chart here shows statuses or derivations; this shows watts, each one read
     off a channel the chip publishes separately, so the split is measured rather
-    than modelled. A donut of estimated shares would have been easier to draw
+    than modeled. A donut of estimated shares would have been easier to draw
     and would have been a picture of an assumption.
 
     Parameters

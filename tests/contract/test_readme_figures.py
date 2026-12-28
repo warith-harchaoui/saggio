@@ -2,7 +2,7 @@
 
 A figure is a claim, drawn large, on the page a stranger reads first. The way it
 rots is quieter than prose: the template changes a number, the stylesheet changes
-a colour, a public function is renamed, and the drawing goes on saying the old
+a color, a public function is renamed, and the drawing goes on saying the old
 thing with no words in it for a reviewer to catch. These tests hold the figures
 to the files they are drawn from -- the starter model, the report's stylesheet,
 the package's own exports -- and to each other, so that the French figure and the
@@ -122,7 +122,7 @@ def test_the_figures_are_drawn_in_the_report_s_own_colours(name: str, lang: str)
     """The palette is the report's, read from its stylesheet.
 
     A figure and the report it introduces may not disagree about what
-    ``estimated`` looks like: the reader meets the same colour twice and would
+    ``estimated`` looks like: the reader meets the same color twice and would
     have to work out which one means what.
     """
     palette = figures.tokens()
@@ -130,7 +130,7 @@ def test_the_figures_are_drawn_in_the_report_s_own_colours(name: str, lang: str)
     for scheme in ("light", "dark"):
         for status in figures.STATUSES:
             colour = palette[scheme][status.lower()]
-            assert colour in body, f"{name} ({lang}) does not use the report's {status} colour"
+            assert colour in body, f"{name} ({lang}) does not use the report's {status} color"
 
 
 @pytest.mark.parametrize("name", sorted(WORDS))

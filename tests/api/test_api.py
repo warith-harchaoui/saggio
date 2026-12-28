@@ -165,7 +165,7 @@ def test_a_catalogue_nobody_has_is_a_404_that_names_the_ones_there(client: TestC
 
 
 def test_a_catalogue_row_still_carries_where_it_came_from(client: TestClient) -> None:
-    # The provenance is the product. A surface that dropped it while serialising
+    # The provenance is the product. A surface that dropped it while serializing
     # would hand a reader a number with nothing behind it.
     countries = client.get("/catalog/grid").json()["sections"]["countries"]
     france = countries["FR"]
@@ -202,7 +202,7 @@ def test_cloning_is_refused_by_default_and_the_refusal_says_what_to_do(
 def test_a_refusal_is_read_in_the_language_the_caller_asked_for(client: TestClient) -> None:
     """The sentence a caller reads most often from this surface.
 
-    Written because I converted this refusal to the catalogue and produced
+    Written because I converted this refusal to the catalog and produced
     `raise HTTPException(...) if request.language == DEFAULT_LANGUAGE else None`
     on the way — which raises nothing at all for a French caller. I caught it by
     rereading the line; nothing here would have.

@@ -3,7 +3,7 @@ Finding out what a repository is and what it costs to run.
 
 Module summary
 --------------
-Three ways of knowing, in descending order of trust, and each one labelled so the
+Three ways of knowing, in descending order of trust, and each one labeled so the
 difference survives into the report. :mod:`static` reads the code and owns every
 number that comes from reading. :mod:`run` and :mod:`power` execute a bounded
 slice, with the user's explicit consent, and own every number that comes from

@@ -59,11 +59,11 @@ from typing import Final
 #: Where Linux keeps the machine-wide processor totals.
 PROC_STAT: Final[Path] = Path("/proc/stat")
 
-#: ``PROCESSOR_CPU_LOAD_INFO``, the flavour of :c:func:`host_processor_info`
+#: ``PROCESSOR_CPU_LOAD_INFO``, the flavor of :c:func:`host_processor_info`
 #: that returns per-processor tick counts.
 _PROCESSOR_CPU_LOAD_INFO: Final[int] = 2
 
-#: How many states that flavour returns per processor: user, system, idle, nice.
+#: How many states that flavor returns per processor: user, system, idle, nice.
 _CPU_STATES: Final[int] = 4
 
 #: macOS reports those ticks at a hundred to the second, independently of
@@ -259,7 +259,7 @@ class CpuShare:
         return self.share is not None
 
     def to_mapping(self) -> dict[str, object]:
-        """Serialise the share for the model's measurement block.
+        """Serialize the share for the model's measurement block.
 
         Returns
         -------

@@ -14,7 +14,7 @@ disagrees with its translation leaves nobody able to tell which one is right.
 
 Two things are read rather than restated, because a figure that contradicts the
 package is worse than no figure. The palette comes from ``reporting/report.css``,
-so the colour this draws ``estimated`` in is the colour the reader will meet
+so the color this draws ``estimated`` in is the color the reader will meet
 again in their own report. The numbers in the second figure come from the model
 ``saggio init --template annotated`` writes, so the chain cannot quietly stop
 matching the template it claims to be drawing.
@@ -60,7 +60,7 @@ WIDTH: Final[int] = 1180
 MARGIN: Final[int] = 44
 
 #: The report's own font stacks, so a figure sitting above a report looks like
-#: the same document rather than a neighbour.
+#: the same document rather than a neighbor.
 SANS: Final[str] = (
     "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 )
@@ -262,7 +262,7 @@ def style() -> str:
 
     One block, built from the report's tokens, with only the tokens that differ
     redefined for dark. A figure sitting in a README is read in whichever theme
-    the reader set, and an SVG loaded as an image still honours the media query.
+    the reader set, and an SVG loaded as an image still honors the media query.
 
     Returns
     -------
@@ -378,7 +378,7 @@ def text(
     x, y : float
         Anchor point. ``y`` is the baseline, as SVG counts it.
     classes : str
-        Space-separated class names, which carry the size and the colour.
+        Space-separated class names, which carry the size and the color.
     content : str
         The line, escaped here rather than by the caller.
     mono : bool, optional
@@ -425,7 +425,7 @@ def chip(x: float, y: float, label: str, status: str | None) -> tuple[str, float
     label : str
         The text inside, usually the status itself.
     status : str or None
-        Which palette entry to colour it with. ``None`` draws it in the faint
+        Which palette entry to color it with. ``None`` draws it in the faint
         ink, for a pill that is not a status.
 
     Returns
@@ -504,7 +504,7 @@ def card(
     pills : tuple, optional
         ``(label, status)`` pairs for the bottom row.
     accent : str, optional
-        Class for a coloured bar down the left edge.
+        Class for a colored bar down the left edge.
     surface : str, optional
         Which surface class to fill the card with.
     pad : float, optional
@@ -610,11 +610,11 @@ def connector(
     x2, y2 : float
         Where it arrives, tip included.
     status : str, optional
-        Colour it by a status, so the weakest colour in a chain is visible
+        Color it by a status, so the weakest color in a chain is visible
         sitting upstream of everything it weakened.
     curved : bool, optional
         A cubic between columns that are far apart; a straight line between
-        neighbours, which is what the report's own chain figure draws.
+        neighbors, which is what the report's own chain figure draws.
 
     Returns
     -------
@@ -798,7 +798,7 @@ PIPELINE: Final[dict[str, dict[str, object]]] = {
                 "accent": "measured",
             },
             {
-                "heading": "Sourced catalogues",
+                "heading": "Sourced catalogs",
                 "line": "Wattages, grid carbon intensities, tariffs, the building's overhead, "
                 "published manufacturing footprints.",
                 "note": "Every row carries the page it came from and the date somebody read it. "
@@ -854,7 +854,7 @@ PIPELINE: Final[dict[str, dict[str, object]]] = {
             "stays TODO the whole way through — never a zero, never a plausible number.",
         ),
         "alt": "Three sources of fact — reading the repository, running a capped slice once you "
-        "have agreed, and sourced catalogues — write one committed YAML model. The validator "
+        "have agreed, and sourced catalogs — write one committed YAML model. The validator "
         "checks it, and the Markdown report, the self-contained web page, the Word and PDF "
         "documents, the team dashboard and the drift gate are all rendered from that one file.",
     },
@@ -1069,7 +1069,7 @@ def _arrow_status(source: dict[str, object]) -> str | None:
     """Return the status an arrow out of a source card should be drawn in.
 
     A source that can only ever hand over an estimate is drawn in the estimated
-    colour, so the reader sees what each path is worth before reading a word.
+    color, so the reader sees what each path is worth before reading a word.
 
     Examples
     --------
@@ -1158,7 +1158,7 @@ def reading(path: str, lang: str) -> str:
 #: status it carries in this figure's scenario, and where its number is read
 #: from in the template. The columns follow the rule the report's own chain
 #: figure uses -- an input sits one column left of whichever value needs it --
-#: which is what keeps every arrow here between neighbours and uncrossed.
+#: which is what keeps every arrow here between neighbors and uncrossed.
 CHAIN: Final[tuple[tuple[str, int, str, str], ...]] = (
     ("runtime", 0, "measured", "scenarios[0].runtime"),
     ("power", 0, "measured", "assumptions.power_draw"),
@@ -1189,14 +1189,14 @@ WEAKEST: Final[dict[str, dict[str, object]]] = {
     "en": {
         "title": "Where one figure comes from, and why it cannot outrank its inputs",
         "subtitle": "One inference on a median-sized request, with the numbers from the starter "
-        "model this package ships. Follow the colour down the left edge of each box: a computed "
+        "model this package ships. Follow the color down the left edge of each box: a computed "
         "value can be no better founded than the weakest box upstream of it.",
         "boxes": {
             "runtime": ("runtime", "off the clock, over the slice that ran"),
             "power": ("power draw", "off this machine's own counters"),
             "effectiveness": (
                 "power usage effectiveness",
-                "a catalogue row, with its source and its date",
+                "a catalog row, with its source and its date",
             ),
             "machine_energy": ("the machine's energy", "runtime × power draw"),
             "water_effectiveness": (
@@ -1204,13 +1204,13 @@ WEAKEST: Final[dict[str, dict[str, object]]] = {
                 "no row: a self-run room publishes none",
             ),
             "energy": ("the building's energy", "the machine's energy × the overhead above"),
-            "grid": ("grid carbon intensity", "a catalogue row for the country you stated"),
+            "grid": ("grid carbon intensity", "a catalog row for the country you stated"),
             "water": ("water", "the machine's energy × an effectiveness nobody has"),
             "carbon": ("carbon", "the building's energy × the intensity above"),
         },
         "foot": (
             "Take the counters away and the two measured boxes read estimated — a wattage from "
-            "the catalogue instead of a reading — and every box downstream of them follows. "
+            "the catalog instead of a reading — and every box downstream of them follows. "
             "Nothing else in the file changes, and nothing has to be edited for it to happen.",
             "The water branch is the rule at its least convenient and its most useful. A "
             "self-run room publishes no water usage effectiveness, so the figure stays TODO: an "
@@ -1275,7 +1275,7 @@ _ROW_GAP: Final[float] = 20.0
 
 
 def weakest_link(lang: str) -> str:
-    """Draw the second figure: one derivation chain, coloured by status.
+    """Draw the second figure: one derivation chain, colored by status.
 
     Parameters
     ----------
@@ -1588,7 +1588,7 @@ def draw(figure: str, lang: str) -> str:
     -------
     str
         A standalone SVG: the report's palette, light and dark aware through an
-        embedded ``prefers-color-scheme`` block, and labelled for a reader who
+        embedded ``prefers-color-scheme`` block, and labeled for a reader who
         cannot see it.
 
     Examples

@@ -56,14 +56,14 @@ assumptions:
     unit: L/kWh
     notes: >-
       On-premises publishes no water usage effectiveness. Leave this open rather than inventing a
-      figure. This room is in a European Union Member State, where large data centres must report
+      figure. This room is in a European Union Member State, where large data centers must report
       their water: the `on-prem-eu` provider carries the Union-wide average published from that
       duty. Name it only if this room resembles it.
   hardware_embodied_carbon:
     value: null
     status: TODO
     unit: kgCO2e
-    notes: No product carbon footprint is on file for apple-m2-max. Add `embodied_kgco2e` to its catalogue
+    notes: No product carbon footprint is on file for apple-m2-max. Add `embodied_kgco2e` to its catalog
       row with the footprint's own URL and the date it was read; `saggio catalog add cpu` does the rest.
   hardware_lifetime:
     value: null
@@ -507,7 +507,7 @@ scenarios:
       - scenarios[0].runtime
       notes: No product carbon footprint is on file for this hardware, so the carbon of building it is
         open. Nobody has read one for this part; that is not the same as it having been free to build.
-        Add an `embodied_kgco2e` to the catalogue row with the footprint's own URL and the date it was
+        Add an `embodied_kgco2e` to the catalog row with the footprint's own URL and the date it was
         read.
     water:
       value: null

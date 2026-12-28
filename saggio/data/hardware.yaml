@@ -6,7 +6,7 @@
 # throughput; peak theoretical memory bandwidth for the default memory
 # configuration). The seed source_url values point at the vendor product pages
 # and should be verified and deep-linked through the `saggio catalog add gpu`
-# and `saggio catalog add cpu` flow as the catalogue grows.
+# and `saggio catalog add cpu` flow as the catalog grows.
 #
 # memory_gb is the board's own memory, and it is what says whether a projection
 # is worth making at all. Projecting a run measured on an 80 GB board onto a 24 GB
@@ -202,7 +202,7 @@ gpus:
     memory_gb: 32
     peak_bf16_tflops: 275
     embodied_kgco2e: 366.0
-    embodied_scope: "One TPU v4 chip, cradle-to-gate: manufacturing and transportation of the accelerator and the HBM stacks on it, modelled by the part's own designer from its tech node, die size and yield under ISO 14040/14044. Excludes the use phase. Also excludes, and the same table reports separately, the share of the host server's processor (210 kgCO2e per chip) and of datacenter construction (117) — so this is the part, on the same boundary as the NVIDIA rows above, not the machine it sits in."
+    embodied_scope: "One TPU v4 chip, cradle-to-gate: manufacturing and transportation of the accelerator and the HBM stacks on it, modeled by the part's own designer from its tech node, die size and yield under ISO 14040/14044. Excludes the use phase. Also excludes, and the same table reports separately, the share of the host server's processor (210 kgCO2e per chip) and of datacenter construction (117) — so this is the part, on the same boundary as the NVIDIA rows above, not the machine it sits in."
     embodied_source_url: "https://arxiv.org/abs/2502.01671"
     embodied_retrieved_date: "2026-10-14"
     source_url: "https://cloud.google.com/tpu/docs/v4"
@@ -214,7 +214,7 @@ gpus:
 
   # --- Consumer and workstation accelerators ---
   # Developer machines are where a cost model is usually written, so the cards
-  # people actually own have to be in the catalogue. Without them, extrapolating
+  # people actually own have to be in the catalog. Without them, extrapolating
   # from a laptop to a datacenter GPU is impossible for most users.
   - key: A10G
     tdp_w: 150
@@ -318,12 +318,12 @@ cpus:
     w_per_core: 12.0
     source_url: "internal-default"
     retrieved_date: "2026-07-27"
-    notes: "Generic fallback when the CPU is unrecognised."
+    notes: "Generic fallback when the CPU is unrecognized."
   - key: default-desktop-cpu
     w_per_core: 15.0
     source_url: "internal-default"
     retrieved_date: "2026-07-27"
-    notes: "Generic fallback for an unrecognised desktop or laptop CPU."
+    notes: "Generic fallback for an unrecognized desktop or laptop CPU."
   - key: apple-m2-max
     w_per_core: 4.0
     cores: 12

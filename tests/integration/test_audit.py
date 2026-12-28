@@ -57,7 +57,7 @@ def test_an_unresolved_country_is_said_out_loud(tmp_path: Path) -> None:
 
 
 def test_a_stated_country_fills_in_the_grid_and_the_tariff(training_repository: Path) -> None:
-    # Against the catalogue rather than against a number copied out of it. A
+    # Against the catalog rather than against a number copied out of it. A
     # package built to refresh its own data cannot have tests that break every
     # time it does: restating 56 here made the refresh look like a regression.
     from saggio.catalog import Catalog
@@ -390,7 +390,7 @@ def test_the_exponent_changes_the_whole_run_projection_it_feeds(
 def test_a_linear_series_leaves_the_projection_where_it_was(
     training_repository: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # The generalisation has to reduce to the special case end to end, not just
+    # The generalization has to reduce to the special case end to end, not just
     # in the arithmetic.
     monkeypatch.setattr(
         "saggio.auditor.measuring.require_consent",
@@ -441,7 +441,7 @@ def test_a_series_that_cannot_be_fitted_refuses_to_project_and_says_why(
     )
 
     assert result.model.get("projections.whole_run") is None
-    assert any("not measuring one consistent behaviour" in note for note in result.notes)
+    assert any("not measuring one consistent behavior" in note for note in result.notes)
     assert result.model.get("measurement.scaling")["refused"] is True
     assert validate(result.model).ok
 
@@ -603,7 +603,7 @@ def test_a_projection_keeps_whichever_scope_2_methods_the_scenario_carries(
     """The pair must not become a half two tables further down the page.
 
     The scenario above an ``on_other_hardware`` block reports scope 2 both ways
-    on a machine the organisation operates. A projection that carried only the
+    on a machine the organization operates. A projection that carried only the
     location-based figure would publish, under the same heading, exactly the
     half-disclosure the Scope 2 Guidance forbids — and it would look like an
     answer rather than an omission, because every other dimension is there.

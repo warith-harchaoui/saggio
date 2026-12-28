@@ -1,9 +1,9 @@
-"""The pedigree matrix: a qualitative judgement turned into an interval.
+"""The pedigree matrix: a qualitative judgment turned into an interval.
 
 Module summary
 --------------
 Four statuses say how well founded a number is. They are coarse on purpose, and
-the coarseness has a cost: two figures both labelled ``estimated`` can be an
+the coarseness has a cost: two figures both labeled ``estimated`` can be an
 order of magnitude apart in how much they deserve to be believed, and the label
 cannot tell them apart.
 
@@ -11,7 +11,7 @@ Life-cycle assessment solved this before this package existed. The **pedigree
 matrix** scores a datum on named axes -- how reliable the source, how complete,
 how recent, how close geographically, how close technologically -- then turns
 those scores into an uncertainty factor, so the figure carries a spread rather
-than a label. The scoring is a judgement; the conversion is arithmetic, and the
+than a label. The scoring is a judgment; the conversion is arithmetic, and the
 arithmetic is published.
 
 This module implements that conversion and nothing else. It does not score
@@ -82,7 +82,7 @@ INDICATORS: Final[tuple[str, ...]] = (
 
 #: The sixth indicator, scored in ecoinvent 2 and removed in 3. Accepted when a
 #: model states it, never required: a model that does not mention it gets the
-#: version 3 behaviour, which is the current one.
+#: version 3 behavior, which is the current one.
 SAMPLE_SIZE: Final[str] = "sample_size"
 
 #: Every indicator a ``quality`` block may score.
@@ -120,14 +120,14 @@ class Scores:
     completeness : int
         How much of the relevant population the datum covers.
     temporal : int
-        How close the datum's period is to the period being modelled.
+        How close the datum's period is to the period being modeled.
     geographical : int
-        How close its place is to the place being modelled.
+        How close its place is to the place being modeled.
     technological : int
         How close its technology, process and materials are.
     sample_size : int or None
         Scored in ecoinvent 2 and dropped in 3. ``None`` -- the default -- is
-        the current behaviour; state it only to reproduce an older figure.
+        the current behavior; state it only to reproduce an older figure.
 
     Examples
     --------

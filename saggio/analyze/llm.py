@@ -253,7 +253,7 @@ class Classification:
     language: str = DEFAULT_LANGUAGE
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the classification for the model's analysis block.
+        """Serialize the classification for the model's analysis block.
 
         Returns
         -------
@@ -358,7 +358,7 @@ def _coerce(
         closed set, which means the model did not answer the question asked. The
         closed set is never translated, so a model that answered the categorical
         field in the language of the prose fails here, loudly, rather than
-        entering a file as an unrecognised archetype.
+        entering a file as an unrecognized archetype.
 
     Examples
     --------

@@ -1,7 +1,7 @@
 """Shared fixtures.
 
 Every fixture that touches state outside the test process points it at a
-temporary directory. A test that wrote to the real catalogue overlay, or changed
+temporary directory. A test that wrote to the real catalog overlay, or changed
 what the person running it had consented to, would be a test that broke their
 machine to check a package.
 """
@@ -38,7 +38,7 @@ def _no_personal_config(tmp_path_factory: pytest.TempPathFactory, monkeypatch) -
 
 @pytest.fixture
 def overlay(tmp_path: Path) -> Path:
-    """An empty catalogue overlay, so a developer's own rows never change a result."""
+    """An empty catalog overlay, so a developer's own rows never change a result."""
     folder = tmp_path / "overlay"
     folder.mkdir()
     return folder

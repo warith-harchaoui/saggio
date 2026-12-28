@@ -26,7 +26,7 @@ Carbon and money follow the **facility** figure, because that is what the grid
 supplies and the meter counts.
 
 Water follows the **machine** figure. **Water usage effectiveness** is defined as
-litres of on-site water per kilowatt-hour of information technology load, so it already accounts for
+liters of on-site water per kilowatt-hour of information technology load, so it already accounts for
 the cooling. Multiplying it by facility energy would count the cooling overhead
 twice.
 
@@ -42,14 +42,14 @@ The 0.3725 W per gigabyte is from the paper, derived from manufacturer figures f
 DDR4. It applies to the memory **available** to the job, not the memory used:
 populated slots idle in a power-hungry state whether or not the algorithm touches
 them. The per-core figures and the board wattages come from the hardware
-catalogue, each row carrying the datasheet it was read from.
+catalog, each row carrying the datasheet it was read from.
 
 The result is always `estimated`. A datasheet is not a wattmeter.
 
 **The usage factor.** The paper's full formula scales the compute terms by a core
 usage factor `u_c` in `(0, 1]`: the fraction of rated power actually drawn while
 the code runs. `node_power(usage_factor=...)` accepts it, applied to processors
-and accelerators but never to memory. When nothing measured the utilisation the
+and accelerators but never to memory. When nothing measured the utilization the
 default stays 1.0, the paper's own assumption — full rated draw is the honest
 upper figure, not a hedge. Note the TDP itself can *understate* real draw when
 hyperthreading is on (up to 2x in pathological cases), which is one more reason a
@@ -73,7 +73,7 @@ multiplication the reader can see, not a hidden assumption.
 ## Restating carbon so a reader can feel it
 
 Grams of CO2 equivalent are exact and mean nothing to most readers. The paper
-contextualises them three ways, implemented in `saggio.estimate.equivalences`
+contextualizes them three ways, implemented in `saggio.estimate.equivalences`
 with the paper's coefficients:
 
 ```
@@ -100,7 +100,7 @@ average car, and an open carbon figure gives an open equivalence.
   a lower bound on the benefit of moving.
 - The Greenhouse Gas (GHG) basket behind "CO2e" is CO2, CH4, and N2O under GWP100 (IPCC), which
   together cover 97.9% of global GHG emissions.
-- Parallelising has an optimum: past it, adding cores cuts runtime slower than it
+- Parallelizing has an optimum: past it, adding cores cuts runtime slower than it
   adds power, and the footprint climbs (the paper doubles emissions going from 15
   to 60 cores for a halved runtime).
 
@@ -125,7 +125,7 @@ This holds only while the work is **compute-bound**. A workload waiting on memor
 bandwidth, on storage, or on a data loader will not gain the ratio and may gain
 none of it.
 
-It also holds only at the precision the catalogue quotes, which is BF16. Two chips
+It also holds only at the precision the catalog quotes, which is BF16. Two chips
 do not keep the same ratio across precisions: an H100 pulls much further ahead of
 an A100 in BF16 than it does in FP32. Asking for a projection in another precision
 is refused rather than approximated.
@@ -134,8 +134,8 @@ Peak throughput is a datasheet figure, not a benchmark. Real speedups are smalle
 
 ## What is not counted, and why
 
-**Making the hardware.** Embodied carbon is real and large. Amortising it over one
-unit of work needs a lifetime and a utilisation figure, both of which would be
+**Making the hardware.** Embodied carbon is real and large. Amortizing it over one
+unit of work needs a lifetime and a utilization figure, both of which would be
 guesses, so it is excluded and said to be excluded in every report. A footprint
 that quietly leaves out the largest term is worse than no footprint.
 

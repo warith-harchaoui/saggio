@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="674" viewBox="0 0 1180 674" role="img" aria-labelledby="pt pd" font-family="Roboto, -apple-system, Helvetica, Arial, sans-serif">
-<title id="pt">From a brain to every data centre, where a GPU stands</title>
-<desc id="pd">Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data centre on Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW series, 900 MW; a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric horsepower, 735 W; an H100 SXM, 700 W; a human body on a 2,000 kcal day, 97 W; a T4, 70 W; the human brain, 19 W. An H100 draws about one horsepower.</desc>
+<title id="pt">From a brain to every data center, where a GPU stands</title>
+<desc id="pd">Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data center on Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW series, 900 MW; a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric horsepower, 735 W; an H100 SXM, 700 W; a human body on a 2,000 kcal day, 97 W; a T4, 70 W; the human brain, 19 W. An H100 draws about one horsepower.</desc>
 <style>.paper{fill:#FFFFFF}.ink{fill:#1A1A1A}.muted{fill:#6B6B6B}.rule{stroke:#E4E4E4}.t{font-size:26px;font-weight:700;letter-spacing:-.01em}.s{font-size:14.5px}.b{font-size:15px}.v{font-size:14px;font-weight:600}.n{font-size:12.5px}@media (prefers-color-scheme: dark){.paper{fill:#141414}.ink{fill:#F2F2F2}.muted{fill:#9A9A9A}.rule{stroke:#2E2E2E}}</style>
 <rect class="paper" width="1180" height="674"/>
-<text class="t ink" x="44" y="56">From a brain to every data centre, where a GPU stands</text>
+<text class="t ink" x="44" y="56">From a brain to every data center, where a GPU stands</text>
 <text class="s muted" x="44" y="84">Power drawn, logarithmic axis. Each gridline is ten times the one before.</text>
 <line class="rule" x1="430.0" y1="120" x2="430.0" y2="554" stroke-width="1"/>
 <text class="n muted" x="430.0" y="576" text-anchor="middle">10 W</text>
@@ -20,7 +20,7 @@
 <line class="rule" x1="984.4" y1="120" x2="984.4" y2="554" stroke-width="1"/>
 <text class="n muted" x="984.4" y="576" text-anchor="middle">10 GW</text>
 <line class="rule" x1="1046.0" y1="120" x2="1046.0" y2="554" stroke-width="1"/>
-<text class="b ink" x="416" y="155" text-anchor="end">Every data centre on Earth, 2024</text>
+<text class="b ink" x="416" y="155" text-anchor="end">Every data center on Earth, 2024</text>
 <rect x="430" y="137" width="595.9" height="26" rx="4" fill="#FF9500" fill-opacity="0.85"/>
 <text class="v ink" x="1035.9" y="155">47.2 GW</text>
 <text class="b ink" x="416" y="201" text-anchor="end">Nuclear reactor, EDF 900 MW series</text>
@@ -55,5 +55,5 @@
 <text class="s ink" x="326" y="612">Living things</text>
 <rect x="461" y="600" width="14" height="14" rx="3" fill="#8E8E93"/>
 <text class="s ink" x="483" y="612">Unit</text>
-<text class="n muted" x="44" y="646">Sources under the figure in MEASURING.md. The two GPUs come from saggio's hardware catalogue.</text>
+<text class="n muted" x="44" y="646">Sources under the figure in MEASURING.md. The two GPUs come from saggio's hardware catalog.</text>
 </svg>

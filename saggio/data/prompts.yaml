@@ -35,7 +35,7 @@
 # Two things the sentence must keep saying, and the reason is enforced in code:
 # the JSON field names are matched literally by `saggio.analyze.llm._coerce`, and
 # the value of `workload_kind` is matched against a closed set. A translated key
-# or a translated kind is thrown away as an unrecognised answer, so the sentence
+# or a translated kind is thrown away as an unrecognized answer, so the sentence
 # has to tell the model that those two stay as given while the prose moves.
 
 en:

@@ -18,7 +18,7 @@ for **consumption**, with the numbers and the papers, then what of it belongs in
 the refusal is argued rather than asserted.
 
 <p align="center">
-  <img src="assets/analysis-families.svg" alt="On the left, static analysis reads the code: counting, symbolic bounds, instruction-level energy models, complexity metrics, rule catalogues. On the right, dynamic analysis runs it: energy counters, profiles, empirical complexity, worst-case search. Both feed one outcome, a number that says how far it can be trusted. Complexity metrics on their own are refused as a predictor of energy." width="900">
+  <img src="assets/analysis-families.svg" alt="On the left, static analysis reads the code: counting, symbolic bounds, instruction-level energy models, complexity metrics, rule catalogs. On the right, dynamic analysis runs it: energy counters, profiles, empirical complexity, worst-case search. Both feed one outcome, a number that says how far it can be trusted. Complexity metrics on their own are refused as a predictor of energy." width="900">
 </p>
 
 ## 1. What static analysis can and cannot be asked
@@ -48,13 +48,13 @@ from source, and it is worth knowing precisely what it needs.
 | Family | Tools | Input it accepts | What it returns |
 |---|---|---|---|
 | Recurrence extraction | [COSTA](https://www.researchgate.net/publication/221047639_COSTA_Design_and_Implementation_of_a_Cost_and_Termination_Analyzer_for_Java_Bytecode), SPEED, [CoFloCo](https://arxiv.org/pdf/2202.01769), [KoAT](https://arxiv.org/pdf/2606.28542), Loopus | Java bytecode, or pointer-free C lowered to integer transition systems | Closed-form upper bound on a cost measure |
-| Amortised typing | [RaML](https://www.raml.co/publications/) (Resource Aware ML), C4B | First-order functional programs, OCaml | Concrete, *non-asymptotic* polynomial bounds, inferred by linear programming |
+| Amortized typing | [RaML](https://www.raml.co/publications/) (Resource Aware ML), C4B | First-order functional programs, OCaml | Concrete, *non-asymptotic* polynomial bounds, inferred by linear programming |
 
 Both families work. Both are narrow by construction. The recurrence family is
 [explicitly unable to infer tight bounds for programs that are non-linearly
-recursive, amortised, non-monotonic or
+recursive, amortized, non-monotonic or
 multiphase](https://arxiv.org/pdf/2202.01769) — even when a simple closed form
-exists. The amortised family wants a typed functional language. Neither accepts
+exists. The amortized family wants a typed functional language. Neither accepts
 a repository whose cost is dominated by NumPy, a CUDA kernel, a database, and a
 network call.
 
@@ -66,7 +66,7 @@ steps, allocations, ticks — not about joules.
 
 Static **energy** analysis is not a hypothetical. [Grech, Georgiou, Pallister,
 Kerrison and Eder](https://arxiv.org/abs/1405.4565) built energy models by
-characterising the energy of each instruction in a processor's instruction set,
+characterizing the energy of each instruction in a processor's instruction set,
 then lifted the analysis to LLVM IR (intermediate representation) so that a high-level program structure could
 be related to a low-level energy model. The follow-up work extends this to
 [worst-case energy consumption with data-dependent
@@ -134,18 +134,18 @@ maintainability score and a disqualifying one for a cost proxy.
 cost model, in any status.** It would look exactly like a checked figure while
 carrying an R² near zero against the thing this package exists to report.
 
-### 1.5 The rule catalogues
+### 1.5 The rule catalogs
 
 [creedengo, formerly ecoCode](https://github.com/green-code-initiative/ecoCode),
-is a collective effort publishing static analysers that flag code structures
+is a collective effort publishing static analyzers that flag code structures
 with a plausible ecological cost, packaged as SonarQube rules across Java,
 JavaScript, PHP, Python, C#, Android and iOS;
 [EcoSonar](https://github.com/green-code-initiative/EcoSonar) is the audit tool
 around it. The Android rule set is [grounded in a published code-smell
-catalogue](https://dl.acm.org/doi/fullHtml/10.1145/3551349.3559518).
+catalog](https://dl.acm.org/doi/fullHtml/10.1145/3551349.3559518).
 
 This is useful work and the direction of travel is right. Two things have to be
-said about it anyway. The rules encode *good practice catalogues*, not measured
+said about it anyway. The rules encode *good practice catalogs*, not measured
 deltas — the repository itself carries the warning that the project is at a very
 early stage — and a rule count is not a quantity. "Seventeen eco-design
 findings" is not joules, not grams, and not comparable between two repositories.
@@ -159,7 +159,7 @@ number nobody can check.
 ### 1.6 So what is static analysis actually good for here?
 
 Everything in the list below is deterministic, checkable, and already the
-division of labour `saggio` keeps: the static pass owns the counting and never
+division of labor `saggio` keeps: the static pass owns the counting and never
 owns a wattage.
 
 - **What the repository is**: languages by extension weight, archetype, which
@@ -170,7 +170,7 @@ owns a wattage.
   recorded rather than silently resolved. This is what makes a capped slice a
   *fraction* rather than a guess.
 - **Which paid services are called, and on which line**: evidence with a file
-  and a line number, priced from a sourced catalogue.
+  and a line number, priced from a sourced catalog.
 - **Analytic operation counts, where the arithmetic is published.** For a
   transformer, total training compute is approximated as `FLOPs ≈ c · N · D`
   over parameters and tokens, with `c` [between 5 and 8 and 6 taken as a
@@ -285,7 +285,7 @@ describe each workload with numerical **features** you choose — number of
 records, file size, node count — and the tool fits each basic block's execution
 count against each feature with a linear model `y = a + bx` and a power law
 `y = a·x^b`, reporting R² for the fit. Blocks whose costs move together are
-grouped into **clusters**, so the output is a handful of scaling behaviours
+grouped into **clusters**, so the output is a handful of scaling behaviors
 rather than thousands of counters. The exponent `b` is the answer: an empirical
 scaling exponent, over the range actually exercised, with a goodness-of-fit
 attached.
@@ -311,12 +311,12 @@ predicting complexity, and prediction itself is far from solved —
 [CodeComplex](https://arxiv.org/abs/2401.08719) exists precisely because it is
 hard. A complexity class guessed by a model is not evidence.
 
-**Worst case by search.** Average behaviour is not the risk; the input that
+**Worst case by search.** Average behavior is not the risk; the input that
 triggers the quadratic path is. [SlowFuzz](https://www.researchgate.net/publication/319327715_SlowFuzz_Automated_Domain-Independent_Detection_of_Algorithmic_Complexity_Vulnerabilities)
 evolves inputs towards higher cost, [PerfFuzz](https://arxiv.org/pdf/1807.02863)
 does it against multiple objectives at once, and
 [Singularity](https://www.cs.utexas.edu/~isil/fse18.pdf) searches for an input
-*pattern* rather than an input, synthesising it as a recurrent computation graph
+*pattern* rather than an input, synthesizing it as a recurrent computation graph
 via genetic programming — which is what lets it report an asymptotic class
 rather than one slow example.
 
@@ -325,7 +325,7 @@ rather than one slow example.
 Measuring a machine is easier than measuring a process on it.
 [pyJoules](https://github.com/powerapi-ng/pyJoules) wraps a Python function in a
 decorator and is explicit that what it returns is *the whole machine's* energy
-during the window, operating system and neighbours included.
+during the window, operating system and neighbors included.
 [JoularJX](https://joular.github.io/joularjx/) attaches to the JVM (Java Virtual Machine) and attributes
 down to the method, using RAPL on Linux, `powermetrics` on macOS and a custom
 monitor on Windows. [Kepler](https://sustainable-computing.io/) attributes to
@@ -372,7 +372,7 @@ measures something other than language:
 
 - languages are conflated with their implementations (Ruby and JRuby counted as
   two languages);
-- the "same algorithm" benchmarks differ in parallelism, vectorisation and
+- the "same algorithm" benchmarks differ in parallelism, vectorization and
   third-party libraries — the C++/C regex gap of 8.9× comes from PCRE versus
   Boost, not from the languages;
 - JIT (just-in-time) warm-up dominates short runs: first iterations up to **3×**
@@ -386,7 +386,7 @@ measures something other than language:
 
 Their conclusion, controlled for the above: *"the choice of programming language
 implementation has no significant impact on energy consumption beyond execution
-time"*, so the advice that follows is to optimise performance rather than shop
+time"*, so the advice that follows is to optimize performance rather than shop
 for a language.
 
 That is a strong statement for the design of this package, and it should not be
@@ -403,7 +403,7 @@ over-read. Time is not a complete substitute for energy:
 So the defensible position — and it is the one already encoded in this
 package — is that **duration is the variable worth measuring hardest**, average
 power is the variable worth *reading off a counter* wherever the machine allows
-it and off a sourced catalogue otherwise, and neither may be inferred from the
+it and off a sourced catalog otherwise, and neither may be inferred from the
 shape of the source text.
 
 This is also the shape the standards have settled on. The [Software Carbon
@@ -441,7 +441,7 @@ carry.
 | Static cost-bound tools (COSTA, RaML, KoAT) | Symbolic bounds on abstract cost | n/a | **Refuse.** Program classes do not intersect what is audited here. |
 | Static energy models (WCEC on an instruction set architecture, ISA) | Joules per instruction | n/a | **Refuse.** No per-instruction model exists for the targets. |
 | Cyclomatic / cognitive complexity as a cost figure | A metric with R² ≈ 0.005 against energy | none | **Refuse outright.** It would look like a checked number. |
-| Rule-catalogue findings (creedengo-style) | Named practice, file, line | no number | **Adopt the shape, not the score**, if adopted at all. |
+| Rule-catalog findings (creedengo-style) | Named practice, file, line | no number | **Adopt the shape, not the score**, if adopted at all. |
 | Complexity predicted by a language model | A class label | none | **Refuse.** A number nobody can check. |
 
 ### The one change worth making, now made
@@ -453,7 +453,7 @@ assumption. When it is wrong it is wrong by a power, not by a margin.
 trend-prof's method turns it into something checkable, and the repository
 already supplied the missing ingredient: the static pass reads the declared work
 size, so a slice can be run at several sizes rather than one. That is now what
-`--scaling-steps N` does, whose arithmetic is a strict generalisation of what
+`--scaling-steps N` does, whose arithmetic is a strict generalization of what
 was there before:
 
 ```
@@ -500,7 +500,7 @@ saggio measure --units 1000 --fraction 0.01 -- python train.py --steps 100
 - Wilhelm et al., [*The Worst-Case Execution Time Problem — Overview of Methods and Survey of Tools*](https://www.cs.fsu.edu/~whalley/papers/tecs07.pdf), ACM (Association for Computing Machinery) TECS 2008.
 - Albert et al., [*COSTA: Design and Implementation of a Cost and Termination Analyzer for Java Bytecode*](https://www.researchgate.net/publication/221047639_COSTA_Design_and_Implementation_of_a_Cost_and_Termination_Analyzer_for_Java_Bytecode).
 - Giesl et al., [*KoAT: Automatic Complexity and Termination Analysis of Integer Programs*](https://arxiv.org/pdf/2606.28542); [*Improving Automatic Complexity Analysis of Integer Programs*](https://arxiv.org/pdf/2202.01769).
-- Hoffmann et al., [Resource Aware ML and automatic amortised resource analysis](https://www.raml.co/publications/).
+- Hoffmann et al., [Resource Aware ML and automatic amortized resource analysis](https://www.raml.co/publications/).
 
 **Static energy**
 
@@ -519,7 +519,7 @@ saggio measure --units 1000 --fraction 0.01 -- python train.py --steps 100
 - Shepperd, [*A critique of cyclomatic complexity as a software metric*](https://www.cs.du.edu/~snarayan/sada/teaching/COMP3705/lecture/p1/cycl-1.pdf).
 - [radon](https://radon.readthedocs.io/) · [lizard](https://github.com/terryyin/lizard) · [complexipy](https://github.com/rohaquinlop/complexipy).
 
-**Rule catalogues**
+**Rule catalogs**
 
 - [creedengo / ecoCode rules](https://github.com/green-code-initiative/ecoCode) · [EcoSonar](https://github.com/green-code-initiative/EcoSonar).
 - [*ecoCode: a SonarQube Plugin to Remove Energy Smells from Android Projects*](https://dl.acm.org/doi/fullHtml/10.1145/3551349.3559518).

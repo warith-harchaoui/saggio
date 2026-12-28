@@ -3,13 +3,13 @@
 Module summary
 --------------
 One watt means little until it stands next to something the reader already
-knows. This figure puts the two graphics processors of the hardware catalogue
+knows. This figure puts the two graphics processors of the hardware catalog
 on one logarithmic axis with a horse, a human body, a nuclear reactor and every
-data centre on Earth. Each bar carries its source, listed under the figure in
+data center on Earth. Each bar carries its source, listed under the figure in
 both pages. A bar without one does not get drawn.
 
 The two processors are read from ``saggio/data/hardware.yaml``, never copied,
-so the figure cannot drift from the catalogue it illustrates. The other bars are
+so the figure cannot drift from the catalog it illustrates. The other bars are
 fixed facts or one-line derivations from a cited figure, each written out next
 to its row.
 
@@ -56,7 +56,7 @@ ROW_HEIGHT: Final[int] = 46
 LOG_MIN: Final[int] = 1
 LOG_MAX: Final[int] = 11
 
-#: One colour per family, from the house palette.
+#: One color per family, from the house palette.
 COLOURS: Final[dict[str, str]] = {
     "grid": "#FF9500",
     "compute": "#007AFF",
@@ -71,7 +71,7 @@ KCAL_J: Final[float] = 4184.0
 
 
 def _gpu_watts(key: str) -> float:
-    """Return a processor's rated power from the hardware catalogue.
+    """Return a processor's rated power from the hardware catalog.
 
     Examples
     --------
@@ -112,9 +112,9 @@ def rows() -> list[tuple[str, float, str]]:
 
 TEXT: Final[dict[str, dict[str, str]]] = {
     "en": {
-        "title": "From a brain to every data centre, where a GPU stands",
+        "title": "From a brain to every data center, where a GPU stands",
         "subtitle": "Power drawn, logarithmic axis. Each gridline is ten times the one before.",
-        "datacentres": "Every data centre on Earth, 2024",
+        "datacentres": "Every data center on Earth, 2024",
         "reactor": "Nuclear reactor, EDF 900 MW series",
         "dgx": "Server of 8 H100 (NVIDIA DGX H100), maximum",
         "horse": "Horse, peak effort",
@@ -129,10 +129,10 @@ TEXT: Final[dict[str, dict[str, str]]] = {
         "unit": "Unit",
         "foot": (
             "Sources under the figure in MEASURING.md. The two GPUs come "
-            "from saggio's hardware catalogue."
+            "from saggio's hardware catalog."
         ),
         "alt": (
-            "Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data centre on "
+            "Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data center on "
             "Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW "
             "series, 900 MW; "
             "a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric "

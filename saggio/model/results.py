@@ -84,7 +84,7 @@ class Issue:
         return f"{label} {self.path}: {self.message}"
 
     def to_mapping(self) -> dict[str, str]:
-        """Serialise the issue for a JSON surface.
+        """Serialize the issue for a JSON surface.
 
         Returns
         -------
@@ -242,13 +242,13 @@ class Report:
         return "\n".join(issue.to_text() for issue in self.issues)
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the whole verdict for a JSON surface.
+        """Serialize the whole verdict for a JSON surface.
 
         Returns
         -------
         dict
             A mapping with ``ok``, ``errors``, and ``warnings``, each list
-            holding serialised issues.
+            holding serialized issues.
 
         Examples
         --------

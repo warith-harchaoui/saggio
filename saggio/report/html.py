@@ -4,7 +4,7 @@ The standalone HTML report.
 Module summary
 --------------
 One file, opening offline, with no request to anybody: the stylesheet, the script,
-the logo, and the catalogue data it needs are all inlined at render time. That
+the logo, and the catalog data it needs are all inlined at render time. That
 makes it something you can attach to an email, commit next to the code, or print
 to PDF without the layout falling apart.
 
@@ -542,7 +542,7 @@ def _verdict(model: CostModel) -> str:
     weakest = overall_status(model)
     if weakest is None:
         return ""
-    # The status is passed already wrapped: the catalogue holds the sentence and
+    # The status is passed already wrapped: the catalog holds the sentence and
     # the renderer holds the tag, the same division that moved markdown's own
     # emphasis out of `report.scenario.no_costs`. This page wrote its own copy
     # of this sentence because the key carried `**` and backticks and was
@@ -607,7 +607,7 @@ def _felt_size_paragraph(costs: object, *, per: str = "unit") -> str:
             )
         elif known and fraction >= 0.005:
             parts.append(f"{fraction:.0%} " + _node("span", f"equivalence.flight.{route}"))
-    # Which of the two scope 2 figures these kilometres came from, said only
+    # Which of the two scope 2 figures these kilometers came from, said only
     # where both are on the page. See :func:`~saggio.report.markdown.both_scope_two_methods`.
     note = "equivalence.note.located" if both_scope_two_methods(costs) else "equivalence.note"
     return (
@@ -736,7 +736,7 @@ def _projections_section(model: CostModel) -> str:
                 # key there made the language button write "Dimension" into it.
                 # And `column.amount` rather than `column.value`, because this
                 # table is per run and `column.value` says "Per unit" — pressing
-                # the button relabelled a whole-run figure as a per-unit one.
+                # the button relabeled a whole-run figure as a per-unit one.
                 i18n_keys=["", "column.amount", "column.status", "column.method"],
                 widths=[18, 20, 11, 51],
             )
@@ -1160,7 +1160,7 @@ def _measurement_section(model: CostModel) -> str:
         blocks.append(_table(rows, headers=["", ""], widths=[30, 70]))
     split = measurement.get("power_by_domain")
     if isinstance(split, dict) and split:
-        # The only split in this report that is measured rather than modelled:
+        # The only split in this report that is measured rather than modeled:
         # each row came off its own counter, so it is drawn rather than described.
         figure = power_by_domain(
             {str(k): float(v) for k, v in split.items() if isinstance(v, (int, float))}
@@ -1204,7 +1204,7 @@ def _whatif_section(model: CostModel, *, overlay: Any = None) -> str:
     model : CostModel
         The model, whose machine energy is what gets rescaled.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Returns
     -------
@@ -1354,7 +1354,7 @@ def _list_section(key: str, items: object) -> str:
 def _page_data(model: CostModel, *, overlay: Any = None) -> str:
     """Build the JSON blob the page's script reads.
 
-    Everything the script needs arrives this way, serialised with
+    Everything the script needs arrives this way, serialized with
     :func:`json.dumps`, so no value is ever pasted into a JavaScript literal by
     hand and an apostrophe in a French sentence cannot break the page.
 
@@ -1363,7 +1363,7 @@ def _page_data(model: CostModel, *, overlay: Any = None) -> str:
     model : CostModel
         The model.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Returns
     -------
@@ -1388,7 +1388,7 @@ def _page_data(model: CostModel, *, overlay: Any = None) -> str:
         # Energy is runtime times power, so moving the hardware cursor has to
         # recompute the energy rather than rescale it — and the status has to
         # move with it: this model's own power may be a counter reading, and
-        # every catalogue row here is a nameplate rating. A panel that showed
+        # every catalog row here is a nameplate rating. A panel that showed
         # the second wearing the first's status would be the worst number on
         # the page.
         "runtime_s": runtime.number() if runtime.is_known() else None,
@@ -1444,12 +1444,12 @@ def render_html(model: CostModel | dict[str, Any], *, overlay: Any = None) -> st
     model : CostModel or dict
         The model.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory, used for the what-if panel's data.
+        Catalog overlay directory, used for the what-if panel's data.
 
     Returns
     -------
     str
-        A complete document, with the stylesheet, script, logo, and catalogue data
+        A complete document, with the stylesheet, script, logo, and catalog data
         inlined, so it opens offline and makes no request to anybody.
 
     Examples

@@ -87,7 +87,7 @@ come from `IOReport`, which answers an ordinary user, and that is what
 neither the library nor the channel names; the mapping used here was established
 by reading the channels on real machines, in the way
 [macmon](https://github.com/vladkens/macmon) and its relatives do, and a chip
-whose channels are not recognised measures nothing rather than something
+whose channels are not recognized measures nothing rather than something
 invented.
 
 **The memory zone.** On Linux, `dram` is a *subzone* of a package in the sysfs
@@ -111,7 +111,7 @@ estimates from installed capacity.
 `absent` is not a failure. A virtual machine whose host does not pass the
 counters through, an ARM board with no powercap tree, a container without
 `/sys/class/powercap` mounted: all of them are honest `absent`, and the cost
-model falls back to an estimate labelled as one. A weaker number, not a wrong
+model falls back to an estimate labeled as one. A weaker number, not a wrong
 one.
 
 ## The rule about privileges
@@ -138,7 +138,7 @@ to open it: Until the next reboot:  sudo chmod a+r /sys/class/powercap/*/energy_
 Read-only, and only the energy files: the power limits beside them stay shut, so
 nothing here lets a reader throttle or overheat the machine. Whether to reopen a
 published side channel on a machine you may share with other people is a
-judgement about who those people are, and it stays yours.
+judgment about who those people are, and it stays yours.
 
 On a shared cluster the better answer is usually not to open anything. Your
 operator already meters whole nodes through the baseboard controller, whose
@@ -383,7 +383,7 @@ runs, so this comparison can be redone from the file rather than taken here.
 
 **What the costs still use is the metered total.** Not because it is better — it
 is the second-least stable of the three — but because it is the only one a meter
-produced. Substituting a modelled figure would put an estimate under a field
+produced. Substituting a modeled figure would put an estimate under a field
 that says `measured`, at which point the model would stop saying what it knows.
 
 **What would change that**, stated so it can be argued with: the domain
@@ -397,7 +397,7 @@ A chip that counts its subsystems apart is not asked to add them up. Apple
 Silicon publishes the processor cores, the graphics cores, the neural engine and
 the memory as four separate counters, so the report draws them as four separate
 bars — the only split in a saggio report that is **measured rather than
-modelled**. A donut of estimated shares would have been easier to draw and would
+modeled**. A donut of estimated shares would have been easier to draw and would
 have been a picture of an assumption.
 
 ## The size of a watt
@@ -406,11 +406,11 @@ A number in watts means little until it stands beside something the reader
 already knows, hence the figure that follows, on a logarithmic axis. At its
 rated power, a GPU (graphics processing unit) of the H100 class draws about
 one metric horsepower. Eight of them in one server draw what a horse produces
-at its peak effort. Every data centre on Earth averaged 47 GW in 2024, about
+at its peak effort. Every data center on Earth averaged 47 GW in 2024, about
 fifty reactors of the French 900 MW series running without a pause.
 
 <p align="center">
-  <img src="assets/measuring-power.svg" alt="Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data centre on Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW series, 900 MW; a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric horsepower, 735 W; an H100 SXM, 700 W; a human body on a 2,000 kcal day, 97 W; a T4, 70 W; the human brain, 19 W. An H100 draws about one horsepower." width="900">
+  <img src="assets/measuring-power.svg" alt="Horizontal bars on a logarithmic axis from 10 W to 100 GW. Every data center on Earth drew about 47 GW on average in 2024; a nuclear reactor of EDF's 900 MW series, 900 MW; a server of eight H100, 10.2 kW at most; a horse at peak effort, 11.1 kW; one metric horsepower, 735 W; an H100 SXM, 700 W; a human body on a 2,000 kcal day, 97 W; a T4, 70 W; the human brain, 19 W. An H100 draws about one horsepower." width="900">
 </p>
 
 Each bar has a source, listed under [Sources](#sources). The two GPUs come from
@@ -424,7 +424,7 @@ On a 2,000 kcal day, the human body hands a fifth of its energy to the brain.
 A measured average power is the first link in a chain, whose remainder is [Green
 Algorithms](https://doi.org/10.1002/advs.202100707), written out in
 [`skills/saggio/references/green-algorithms.md`](skills/saggio/references/green-algorithms.md):
-runtime × power × datacentre overhead gives energy, energy × grid intensity
+runtime × power × datacenter overhead gives energy, energy × grid intensity
 gives carbon, and every step names the numbers it came from.
 
 The measurement changes the *status* of what follows, not only its value. Measure
@@ -459,7 +459,7 @@ something else, both saying what they assumed:
   the ratio of peak throughputs *at the precision the work runs in*, and reports
   a **bracket** rather than a number, because arithmetic throughput and memory
   bandwidth give different ratios — 3.2 and 2.2 between an A100 and an H100 — and
-  a real run lands between them. It refuses outright when the catalogue has no
+  a real run lands between them. It refuses outright when the catalog has no
   throughput figure for that precision.
 - **To another processor**: a processor has *two* speeds and they do not move
   together. One thread on one core is the first; every core busy at once is the
@@ -477,7 +477,7 @@ number a reader is not harmed by having believed.
 
 A processor also publishes no peak figure worth scaling by. Clock speed and core
 count do not give one, because the work done per cycle differs between parts, so
-the catalogue wants a *published benchmark* instead — `single_thread_score`,
+the catalog wants a *published benchmark* instead — `single_thread_score`,
 `throughput_score`, the `benchmark` they came from. Those columns ship empty:
 filling one in means taking a result from
 [spec.org](https://www.spec.org/cpu2017/results/), dividing it by that system's
@@ -518,7 +518,7 @@ long as nobody looked.
 
 
 
-If a machine's counters are not recognised — a new Apple chip renaming a channel,
+If a machine's counters are not recognized — a new Apple chip renaming a channel,
 a driver publishing an unfamiliar unit — it measures nothing and says so. Sending
 the channel names is enough to add the part; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -554,7 +554,7 @@ the channel names is enough to add the part; see
 
 **Orders of magnitude, for the figure of [The size of a watt](#the-size-of-a-watt)**
 
-- IEA, [Energy and AI, energy demand from AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) (2025) — about 415 TWh drawn by data centres in 2024.
+- IEA, [Energy and AI, energy demand from AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) (2025) — about 415 TWh drawn by data centers in 2024.
 - IAEA (International Atomic Energy Agency), [PRIS, France](https://pris.iaea.org/PRIS/CountryStatistics/CountryDetails.aspx?current=FR) — the Power Reactor Information System, which lists the reactors of the 900 MW series.
 - NVIDIA, [DGX H100 user guide](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) — system power usage, 10.2 kW at most.
 - Stevenson & Wassersug, *Horsepower from a horse*, Nature 364:195 (1993), [doi:10.1038/364195a0](https://doi.org/10.1038/364195a0) — 14.9 horsepower at peak effort.

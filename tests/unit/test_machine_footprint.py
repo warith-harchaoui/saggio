@@ -3,7 +3,7 @@
 Why this file exists
 --------------------
 Manufacturers publish carbon footprints for the products they sell, a Mac or a
-rack server, far more often than for the chips inside them. So the catalogue
+rack server, far more often than for the chips inside them. So the catalog
 has a ``machines`` section matched on the identifier the firmware gives, and
 the embodied assumption reads it between the accelerator and the processor.
 And when no row answers, the ``TODO`` has to say how to close it, with the

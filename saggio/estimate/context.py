@@ -16,11 +16,11 @@ different honesty status:
 
 1. the caller passed one, which is a human assertion, so ``measured``;
 2. the environment names one, same thing, so ``measured``;
-3. the machine's timezone sits in exactly one country in the catalogue, which is
+3. the machine's timezone sits in exactly one country in the catalog, which is
    an inference, so ``estimated``, with a note saying it was inferred;
 4. nothing resolved, so ``TODO``, and the report asks for it by name.
 
-Everything else the context provides comes from the catalogues, so every number
+Everything else the context provides comes from the catalogs, so every number
 it hands back carries the URL it was read from and the date it was read.
 
 Usage example
@@ -31,7 +31,7 @@ Usage example
 >>> intensity.unit, intensity.status, bool(intensity.source_url)
 ('gCO2e/kWh', 'estimated', True)
 
-What the figure *is* belongs to the catalogue and moves when the catalogue is
+What the figure *is* belongs to the catalog and moves when the catalog is
 refreshed. What this module promises is that it arrives with its unit, its
 status and the page it was read from, which is what the example shows.
 
@@ -122,7 +122,7 @@ def _names_a_zone(candidate: str) -> bool:
 DEFAULT_PROVIDER: Final[str] = "on-prem"
 
 #: The currency the bundled tariffs are quoted in. A model may hold any currency;
-#: this is only the one the catalogue's own prices carry.
+#: this is only the one the catalog's own prices carry.
 CATALOG_CURRENCY: Final[str] = "USD"
 
 
@@ -138,7 +138,7 @@ def local_timezone_name() -> str | None:
     Each of the three is checked against the timezone database by
     :func:`_names_a_zone`, and all three are checked the same way. They used to
     be checked three different ways, which is how ``TZ=Japan`` came to be
-    ignored in favour of the laptop it was set on.
+    ignored in favor of the laptop it was set on.
 
     **A ``TZ`` that is set ends the search**, whether or not the database can
     resolve it. Fixing the detection left the fall-through: on a system whose
@@ -155,7 +155,7 @@ def local_timezone_name() -> str | None:
     -------
     str or None
         An IANA zone name such as ``Europe/Paris`` or ``UTC``, or ``None`` when
-        no source offered one the database recognises.
+        no source offered one the database recognizes.
 
     Examples
     --------
@@ -206,7 +206,7 @@ def country_from_timezone(timezone: str, *, overlay: Path | None = None) -> str 
     timezone : str
         An IANA zone name such as ``Europe/Paris``.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Returns
     -------
@@ -242,11 +242,11 @@ class DeploymentContext:
         How the country was arrived at, written into every quantity derived from
         it so a reader can see the inference rather than having to guess at it.
     provider : str
-        Catalogue key of the provider, such as ``on-prem`` or ``gcp``.
+        Catalog key of the provider, such as ``on-prem`` or ``gcp``.
     instance : str or None
-        Catalogue key of the machine shape, when one is named.
+        Catalog key of the machine shape, when one is named.
     overlay : pathlib.Path or None
-        Catalogue overlay directory.
+        Catalog overlay directory.
 
     Examples
     --------
@@ -281,9 +281,9 @@ class DeploymentContext:
         provider : str or None, optional
             A provider key; defaults to :data:`DEFAULT_PROVIDER`.
         instance : str or None, optional
-            A machine-shape key from the instances catalogue.
+            A machine-shape key from the instances catalog.
         overlay : pathlib.Path or None, optional
-            Catalogue overlay directory.
+            Catalog overlay directory.
         allow_timezone_inference : bool, optional
             Whether to try the timezone rung of the ladder. Turn it off in tests,
             and whenever an inferred country would be worse than none at all.
@@ -326,7 +326,7 @@ class DeploymentContext:
         explicit : str or None
             A country the caller asserted.
         overlay : pathlib.Path or None
-            Catalogue overlay directory.
+            Catalog overlay directory.
         allow_timezone_inference : bool
             Whether the timezone rung may be used.
 
@@ -372,7 +372,7 @@ class DeploymentContext:
         return None, TODO, say("context.country.unresolved")
 
     def _country_row(self) -> dict[str, Any] | None:
-        """Return the grid catalogue row for the resolved country.
+        """Return the grid catalog row for the resolved country.
 
         Returns
         -------
@@ -389,12 +389,12 @@ class DeploymentContext:
         return Catalog.load("grid", overlay=self.overlay).row("countries", self.country)
 
     def _provider_row(self) -> dict[str, Any] | None:
-        """Return the providers catalogue row for the resolved provider.
+        """Return the providers catalog row for the resolved provider.
 
         Returns
         -------
         dict or None
-            The row, or ``None`` when the provider is not in the catalogue.
+            The row, or ``None`` when the provider is not in the catalog.
 
         Examples
         --------
@@ -430,7 +430,7 @@ class DeploymentContext:
         -------
         Quantity
             Grams of CO2 equivalent per kilowatt-hour, sourced from the grid
-            catalogue, or a ``TODO`` naming what is missing. The result is never
+            catalog, or a ``TODO`` naming what is missing. The result is never
             stronger than the country it depends on: an inferred country yields
             an estimated intensity at best.
 
@@ -474,15 +474,15 @@ class DeploymentContext:
         """Return the water the grid's power plants consume per kilowatt-hour.
 
         This is the second water, spent at the power stations rather than in
-        the data centre, so it multiplies the facility's energy -- everything
+        the data center, so it multiplies the facility's energy -- everything
         the building draws was generated somewhere -- where the on-site water
         usage effectiveness multiplies the machine's.
 
         Returns
         -------
         Quantity
-            Litres consumed per kilowatt-hour of the national mix, from the
-            grid catalogue, or a ``TODO`` when the country is unknown or the
+            Liters consumed per kilowatt-hour of the national mix, from the
+            grid catalog, or a ``TODO`` when the country is unknown or the
             source does not cover it. Never stronger than the country.
 
         Examples
@@ -521,7 +521,7 @@ class DeploymentContext:
     def grid_losses(self) -> Quantity:
         """Return the energy the grid loses per kilowatt-hour it delivers.
 
-        The catalogue carries the published rate, losses as a share of output.
+        The catalog carries the published rate, losses as a share of output.
         The ratio returned divides it by what reached the meter, so that
         multiplying the facility's energy by it gives the energy lost on the way:
         6.42 % of output is 0.0686 kWh lost per kilowatt-hour delivered.
@@ -613,9 +613,9 @@ class DeploymentContext:
         if provider_row and self.provider != DEFAULT_PROVIDER:
             note += " " + say("context.tariff.machine_hours", provider=provider_row.get("name"))
         elif not provider_row and self.provider and self.provider != DEFAULT_PROVIDER:
-            # The caller named a provider the catalogue does not know. The
+            # The caller named a provider the catalog does not know. The
             # tariff is still the country's, but saying so without naming the
-            # unrecognised provider would make the fallback look deliberate.
+            # unrecognized provider would make the fallback look deliberate.
             note += " " + say("context.tariff.unknown_provider", provider=repr(self.provider))
         # The period the tariff describes, which is not the day it was read. A
         # figure read today out of a Q3 release is a Q3 figure, and a reader
@@ -640,7 +640,7 @@ class DeploymentContext:
         -------
         Quantity
             Power usage effectiveness, dimensionless, or a ``TODO`` when the
-            provider is not catalogued.
+            provider is not cataloged.
 
         Examples
         --------
@@ -670,9 +670,9 @@ class DeploymentContext:
         -------
         bool
             True only for the default self-run provider in a country the grid
-            catalogue flags as a Member State. Both halves matter: the Union's
+            catalog flags as a Member State. Both halves matter: the Union's
             reported average describes rooms the directive covers, so it says
-            nothing about a vendor's datacentre, and nothing about a room in a
+            nothing about a vendor's datacenter, and nothing about a room in a
             European country outside the Union.
 
         Examples
@@ -690,7 +690,7 @@ class DeploymentContext:
         return bool(row and row.get("in_european_union"))
 
     def water_effectiveness(self) -> Quantity:
-        """Return litres of cooling water per kilowatt-hour of IT load.
+        """Return liters of cooling water per kilowatt-hour of IT load.
 
         Returns
         -------
@@ -755,7 +755,7 @@ class DeploymentContext:
         -------
         Quantity
             Watts for the whole node, or a ``TODO`` when no instance is named or
-            it is not catalogued.
+            it is not cataloged.
 
         Examples
         --------
@@ -812,7 +812,7 @@ class DeploymentContext:
         return f"{note} {self.country_note}"
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the context for the model's deployment block.
+        """Serialize the context for the model's deployment block.
 
         Returns
         -------

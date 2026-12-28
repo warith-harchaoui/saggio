@@ -49,7 +49,7 @@ def describe_command(command: tuple[str, ...]) -> str:
     parts = [Path(command[0]).name]
     for part in command[1:]:
         # Only turn something that looks like a path into a basename; a flag or a
-        # value would be unrecognisable without it.
+        # value would be unrecognizable without it.
         parts.append(Path(part).name if "/" in part or "\\" in part else part)
     return " ".join(parts)
 

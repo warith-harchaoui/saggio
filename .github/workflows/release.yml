@@ -14,10 +14,10 @@
 # import, because a working tree resolves its dependencies once, long ago, and a
 # user resolves them today. That is exactly how 1.5.0 was nearly released with
 # an unbounded `mcp`: everything green here, `TypeError` on the first install
-# anywhere else. So this builds the artefacts, installs the wheel into an
+# anywhere else. So this builds the artifacts, installs the wheel into an
 # environment that has never seen this repository, and runs it there.
 #
-# The artefacts are kept on the run. Download `dist` and upload *that* — the
+# The artifacts are kept on the run. Download `dist` and upload *that* — the
 # bytes this job tested — rather than rebuilding on a laptop and hoping the two
 # agree.
 
@@ -65,7 +65,7 @@ jobs:
       - name: Check what the index will show
         run: python -m twine check dist/*
 
-      # The artefact is tested as an artefact: installed from the wheel into an
+      # The artifact is tested as an artifact: installed from the wheel into an
       # environment that has never seen this repository, with the extra a reader
       # is told to install. This is where 1.5.0's dependency bound was found.
       - name: Install the wheel into an empty environment and run it
@@ -76,7 +76,7 @@ jobs:
           cd /tmp
           /tmp/fresh/bin/saggio --version
           /tmp/fresh/bin/python -m saggio --version
-          # This fails the check when a catalogue row has gone stale, which is
+          # This fails the check when a catalog row has gone stale, which is
           # deliberate: the figures ship inside the wheel, and a release is the
           # moment they are handed to people who will quote them. Re-read the
           # source with `saggio catalog refresh`; do not re-date it.

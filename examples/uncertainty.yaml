@@ -71,8 +71,8 @@ assumptions:
       basic_uncertainty: 1.05
     notes: 'Annual average for France, data year 2025. The scores read: a published dataset whose method is documented
       but which rests partly on reported rather than metered figures (reliability 2); the whole country rather
-      than a sample of it (completeness 1); one year older than the period modelled (temporal 2); the country
-      being modelled (geographical 1); an annual average standing in for the mix at the hour the request ran,
+      than a sample of it (completeness 1); one year older than the period modeled (temporal 2); the country
+      being modeled (geographical 1); an annual average standing in for the mix at the hour the request ran,
       which is a different technology on a different day (technological 3). The basic uncertainty is stated here
       and is not supplied by this package: it depends on the kind of quantity, and the published table that sets
       it describes industrial flows rather than these dimensions.'

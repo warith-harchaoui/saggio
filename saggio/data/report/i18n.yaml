@@ -52,7 +52,7 @@ en:
   figure.location.title: "How the location moves the carbon"
   figure.domains.title: "Where the measured power went"
   figure.location.caption: "gCO2e per kWh of grid electricity (lower is better) — this model's carbon scales linearly with it"
-  figure.domains.caption: "Measured, not modelled: each row is its own counter."
+  figure.domains.caption: "Measured, not modeled: each row is its own counter."
   whatif.country: "Country"
   whatif.provider: "Provider"
   whatif.machine: "Machine"

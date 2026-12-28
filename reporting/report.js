@@ -1,4 +1,4 @@
-/* Behaviour for the standalone HTML cost report.
+/* Behavior for the standalone HTML cost report.
  *
  * Three things happen here, and nothing else: the theme toggle, the language
  * toggle, and the what-if panel that recomputes carbon and money for a different
@@ -62,7 +62,7 @@
   /* --- Language -------------------------------------------------------- */
 
   /* A flag is not a language — English is spoken in rather more places than
-     one — but it is the signifier a reader recognises at a glance, and the
+     one — but it is the signifier a reader recognizes at a glance, and the
      accessible name beside it says the language in words. A code with no flag
      here falls back to its own letters rather than borrowing a wrong country. */
   var FLAGS = { fr: "\ud83c\uddeb\ud83c\uddf7", en: "\ud83c\uddec\ud83c\udde7" };
@@ -166,7 +166,7 @@
     /* Moving the machine cursor does not rescale the energy: it recomputes it,
        because energy is runtime times power and only the power changed. And it
        changes what the figure *is*. This model's own power may be a counter
-       reading; every catalogue row is a datasheet rating, so the moment one is
+       reading; every catalog row is a datasheet rating, so the moment one is
        chosen the readout stops being a measurement and the note says so. A
        panel that let a nameplate wear a measurement's status would be the
        worst number on the page. */

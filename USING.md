@@ -204,13 +204,13 @@ verb from one place: a surface that offers a language on some of its routes and
 not others is a surface a caller has to remember the shape of. The agent tools
 are generated from those routes, so seven of them take the argument without
 anybody having written it twice. The four that do not — health, the two
-catalogue readers, the freshness report — answer with data rather than prose.
+catalog readers, the freshness report — answer with data rather than prose.
 `saggio.languages()` is what all of them are built from — so a
 GUI (graphical user interface) offering a picker asks the library rather than hard-coding a list that goes
 stale. A tag nothing is written in falls back to English and says so in the
 notes, because an audit must not fail over a language.
 
-**The engine's own sentences are moving into a message catalogue**, module by
+**The engine's own sentences are moving into a message catalog**, module by
 module, so that `--language fr` renders them too rather than only the furniture.
 `saggio/data/messages/*.yaml` holds them, one file per language; a sentence names
 its arguments in braces so each language can put the numbers where its own

@@ -17,8 +17,8 @@ is why the vocabulary is one click away instead.
 ### Measuring a watt against things a reader knows
 
 MEASURING.md gains a figure on a logarithmic axis. It puts the H100 and the T4
-of the hardware catalogue beside a horse, a human body, a nuclear reactor and
-every data centre on Earth. Each bar names its source. The horse draws 11 kW,
+of the hardware catalog beside a horse, a human body, a nuclear reactor and
+every data center on Earth. Each bar names its source. The horse draws 11 kW,
 the peak measured by Stevenson and Wassersug in 1993, where the slide this
 replaces gave it 40 kW.
 
@@ -28,7 +28,7 @@ replaces gave it 40 kW.
 frame: "Usage:", "Options", "Show this message and exit.", the exit codes, the
 template descriptions and a dozen closing notes. Click looks up its own words
 through gettext. saggio ships no translation for them. The frame now comes from
-the message catalogue like everything else, with the French colon and semicolon
+the message catalog like everything else, with the French colon and semicolon
 spacing.
 
 ### A first run says what to do next, once, in its own language
@@ -37,8 +37,8 @@ spacing.
 Logged at the info level, the hint showed only under `-v`. A missing model is
 reported once instead of twice, in the language asked for, with the
 `saggio init` command that writes one. A first audit no longer asks for a
-refresh of the wattage and the PUE it copied from the catalogue: the validator
-holds each to its catalogue's own window, a year, where a tariff keeps the
+refresh of the wattage and the PUE it copied from the catalog: the validator
+holds each to its catalog's own window, a year, where a tariff keeps the
 90-day mark.
 
 ### The grid's losses are counted, apart from the electricity bought
@@ -49,7 +49,7 @@ transformers between the power plant and the meter, as a new dimension,
 GHG Protocol files them under scope 3 category 3, fuel- and energy-related
 activities. The loss rate is the World Bank's indicator EG.ELC.LOSS.ZS, which
 republishes the International Energy Agency's statistics with theft included for
-the 38 catalogue countries. A run's carbon grows by 6.9 % in France. In the
+the 38 catalog countries. A run's carbon grows by 6.9 % in France. In the
 United States it grows by 5.6 %, in India by 17 %.
 `saggio catalog refresh grid --column losses` re-reads the rate, as
 `--column all` now does. The model shows the ratio as
@@ -63,15 +63,15 @@ its carbon had 31 left. The water, good for a year, was older, but the notice
 measured it against a month. The gate that fails the build counted right
 throughout.
 
-### The power plants' water is counted, beside the data centre's
+### The power plants' water is counted, beside the data center's
 
 A new dimension, `water_generation`, counts the water that power plants
 evaporate to generate the electricity a run draws. It is often larger than the
-cooling water of the data centre itself, which `water` keeps counting. It
+cooling water of the data center itself, which `water` keeps counting. It
 multiplies the building's energy by a factor per country, read from the World
 Resources Institute's 2020 table: 3.67 L/kWh in France, 3.13 in the United
 States, 18.6 in Brazil, whose dams lose water to evaporation. Thirty-two of the
-catalogue's countries are covered. The other six, among them Singapore and the
+catalog's countries are covered. The other six, among them Singapore and the
 United Arab Emirates, stay `TODO`. The model also shows the factor itself as
 `assumptions.generation_water_intensity`.
 
@@ -107,7 +107,7 @@ Precision workstations, from Dell's product carbon footprints. Each is the
 manufacturing phase of the maker's own figure, usually its total times its
 production share, with the configuration and the arithmetic written in
 `embodied_scope`. Left out after reading: three Macs whose report ties the
-production share to its phase only by a chart's colour, and the PowerEdge
+production share to its phase only by a chart's color, and the PowerEdge
 R750, whose two Dell sheets disagree on the total by a factor of two. The Max
 and Ultra Macs stay `TODO`; Apple gives them a total and no phase split.
 
@@ -116,13 +116,13 @@ and Ultra Macs stay `TODO`; Apple gives them a total and no phase split.
 The embodied `TODO` used to say a footprint was missing and stop. It now gives
 the two places one can go, with the command written out and this machine's
 names filled in: the model in front of you
-(`assumptions.hardware_embodied_carbon`), or the catalogue every later audit
+(`assumptions.hardware_embodied_carbon`), or the catalog every later audit
 reads (`saggio catalog add cpu apple-m2-max ...`). Where the firmware names the
 product, it also offers the whole-machine route, because Apple, Dell, HPE and
 Lenovo publish footprints for the products they sell far more often than for
 the chips inside them.
 
-That route is new. The hardware catalogue has a `machines` section, matched on
+That route is new. The hardware catalog has a `machines` section, matched on
 the identifier the firmware gives (`sysctl hw.model` on a Mac,
 `/sys/class/dmi/id/product_name` on Linux), exactly and never by resemblance.
 The embodied assumption reads it after the accelerator and before the
@@ -172,7 +172,7 @@ licensed music.
 
 ### Nine footprints, not eight, and the six that looked close enough to be the tenth
 
-The embodied catalogue was searched again for every accelerator and processor
+The embodied catalog was searched again for every accelerator and processor
 it lacks a footprint for. One row came of it: `H100-SXM` now carries 164.0
 kgCO2e, NVIDIA's 1,312 for the HGX H100 baseboard divided by its eight GPUs —
 the same document and the same division as the `H100` row, because the
@@ -184,7 +184,7 @@ Everything else stays `TODO`, and `STANDARDS.md` says why, part by part:
 NVIDIA still publishes exactly two product carbon footprints; AMD publishes
 none for an Instinct accelerator; `A100-40GB` is not the torn-down SXM card,
 because detection files a PCIe A100 40 GB under it too; `A100-80GB`, `H200`,
-`B100` and `MI325X` are each a neighbour of a part with a footprint rather
+`B100` and `MI325X` are each a neighbor of a part with a footprint rather
 than that part; Intel's per-processor figures are confidential letters a
 reader cannot open; Apple's reports are for a whole Mac. Boavizta, asked again
 for the eight processors it was refused on, gave the same eight answers.
@@ -194,13 +194,13 @@ for the eight processors it was refused on, gave the same eight answers.
 `STANDARDS.md` has said since the Commission's first assessment under Article 12
 that for a self-run room inside the Union, *"On-premises publishes no water
 usage effectiveness"* is no longer true: the Union-wide average is in the
-catalogue as `on-prem-eu`. The code never knew. Nothing in the package read that
+catalog as `on-prem-eu`. The code never knew. Nothing in the package read that
 row, nothing pointed a reader at it, and a French room got the same bare `TODO`
 as a room in a country with no reporting duty at all. A page claiming a fix and
 an engine not performing it is the drift this repository exists to refuse, and
 it had it.
 
-The grid catalogue now carries `in_european_union` on its sixteen Member States,
+The grid catalog now carries `in_european_union` on its sixteen Member States,
 and the water refusal names the row when it applies. **It still does not take
 it.** A Union-wide average over the rooms that reported may be nothing like
 yours, so the figure is offered and the field stays open — naming a way out is
@@ -246,19 +246,19 @@ wrong way, and for a real reason — text recorded in a model stays as it was
 written, so adding English prose to a model makes a report slightly less
 translatable. Worth knowing before the next note is written.
 
-### `WATER.md` and `EAU.md`: why litres, when the water is neither lost nor spoiled
+### `WATER.md` and `EAU.md`: why liters, when the water is neither lost nor spoiled
 
 Water was the one dimension nobody had explained, and the two objections a
 careful reader raises are both correct. Cooling water is not destroyed — it
 evaporates and falls again as rain. And it does not come back undrinkable — the
-evaporated share leaves as pure vapour, which is distillation, and the salts
+evaporated share leaves as pure vapor, which is distillation, and the salts
 stay behind.
 
 So the page concedes both and says what the number actually measures:
-**relocation, in place and in time.** The litre is gone from this basin, this
+**relocation, in place and in time.** The liter is gone from this basin, this
 summer, for the farm downstream — and returns over an ocean four days later,
 which helps nobody who was queuing for it here. That is why a water figure
-without a place is close to meaningless, and why this package reports the litre
+without a place is close to meaningless, and why this package reports the liter
 and the country and refuses to weight them by scarcity: a weighted figure cannot
 be un-weighted by whoever reads it next, and the unweighted one can always be
 combined afterwards.
@@ -304,7 +304,7 @@ a star on the repository. Both are on screen and both are spoken.
 Four gates hold it, as before, and all four are green: 14 of 14 claims verified
 against the files that decide them, no number on screen in either language that
 nobody declared, no hard prose findings in either language, and the
-problem-then-solution-then-secret-sauce ordering recognised. The two figures the
+problem-then-solution-then-secret-sauce ordering recognized. The two figures the
 example scene shows are checked against `examples/uncertainty.yaml` itself, so
 the film cannot go on quoting an interval the model no longer carries.
 
@@ -377,7 +377,7 @@ numbers it came from.** A carbon figure computed from an intensity known within
 a fifth is not a single number, and that is now an error. The bound is found by
 walking the corners of every input's interval through the same arrangements the
 validator already uses to recompute the value, so it needs no new arithmetic and
-no new unit rules. Wider than the inputs force is a modelling judgement and
+no new unit rules. Wider than the inputs force is a modeling judgment and
 passes; narrower is a claim nobody earned.
 
 What stays refused is the narrow part: a bundled table of provider energy
@@ -442,7 +442,7 @@ limit now named on a projection, and one vocabulary this package will have to
 learn when carbon lands in OpenTelemetry.
 
 **The French page now shows a French map.** Both halves had been showing the
-same English-labelled positioning map. There are two now, named in their own
+same English-labeled positioning map. There are two now, named in their own
 languages from the same numbers rather than translated from each other, and the
 site's two home pages show one each.
 
@@ -484,12 +484,12 @@ wrapped text rather than fixed, so the French ones grow where French is longer
 instead of clipping.
 
 **Two things are read rather than restated.** The palette comes from
-`reporting/report.css`, so the colour the figures draw `estimated` in is the
-colour the reader meets again in their own report — the drawing and the badge
+`reporting/report.css`, so the color the figures draw `estimated` in is the
+color the reader meets again in their own report — the drawing and the badge
 cannot disagree about what a status looks like. The numbers in the derivation
 figure come from the model `saggio init --template annotated` writes, through
 the package's own `saggio.i18n.number`, so the chain cannot quietly stop
-matching the template, and `0,1 s` in French is the same localisation rule the
+matching the template, and `0,1 s` in French is the same localization rule the
 reports already follow.
 
 **What the derivation figure shows, and what it does not.** Its numbers are the
@@ -523,10 +523,10 @@ free; click is a fifth runtime dependency and a real cost. What it buys:
   package wrote.
 - **Completion**, which this surface did not have at all. Verbs, sub-verbs, and
   the values of every choice: the four report formats, the two languages, the
-  six catalogue kinds. Documented in both READMEs; it is off until a shell is
+  six catalog kinds. Documented in both READMEs; it is off until a shell is
   told where to get it.
 - **The verbs are public.** A contract test used to read
-  `parser._subparsers._group_actions`, with a comment apologising that argparse
+  `parser._subparsers._group_actions`, with a comment apologizing that argparse
   offered no public reader and that the alternative was a second
   hand-maintained list of verbs — the thing that test exists to stop existing.
   `click.Group.commands` is published, so the apology is gone.
@@ -543,7 +543,7 @@ attributes, and `_verb` builds one from what click parsed.
    each, and this surface had twelve written *and translated* — what a `model`
    is, what `before` and `after` mean, that `measure`'s command goes after
    `--`. The gate that refuses wording nothing reaches caught it: the twelve
-   catalogue keys went dead the moment the arguments stopped asking for them.
+   catalog keys went dead the moment the arguments stopped asking for them.
 
    **The first fix was wrong and continuous integration said so.** `click.argument`
    took no `help=` in 8.4, so a `DescribedArgument` carried it and a
@@ -557,7 +557,7 @@ attributes, and `_verb` builds one from what click parsed.
    move to turn out to be restating click, after the one suggesting a nearest
    verb; the section header is click's own wording, *Positional arguments*.
 2. **`--help` came out in English however it was asked for.** Every help string
-   comes from the catalogue through `say`, and a decorator evaluates its
+   comes from the catalog through `say`, and a decorator evaluates its
    arguments at import — so declaring the commands at module level froze all of
    them in the authored language. `build_cli()` is a function for exactly this
    reason, called inside the language context on every run, which is what
@@ -604,7 +604,7 @@ engineer's French questions, and the nearest wrong one — a cloud bill, which w
 refused in English only.
 
 Two gates replace the count that would have been satisfied by adding anything
-French. The first names **four quadrants** — the two ends of an organisation
+French. The first names **four quadrants** — the two ends of an organization
 times the two languages — and fails naming the empty one. The second pins that
 the nearest wrong question is refused in both languages. The evals have no
 1024-character ceiling, so unlike the description there was never a budget
@@ -640,7 +640,7 @@ they discover through a refused frontmatter.
 
 #### What did not hold, said out loud
 
-The method that found the last defect here did not generalise. Iteration 14
+The method that found the last defect here did not generalize. Iteration 14
 measured a capability against the description and got 33% where the others
 scored above 60%. Run again as term overlap over each workflow step, it rated
 *Audit the repository* — the skill's central capability, and a literal trigger
@@ -649,10 +649,10 @@ in the description — at **9%**, because it was counting words like *Belgium* a
 reachability, and no number from it is quoted here.
 
 What replaced it was reading: list the asks the body serves, check each against
-the triggers. That also killed the first candidate it produced. The catalogue
-step looked unreachable — nothing in the description mentions catalogues, vendor
+the triggers. That also killed the first candidate it produced. The catalog
+step looked unreachable — nothing in the description mentions catalogs, vendor
 datasheets or a product carbon footprint — until the step's first line said
-*when the audit says a device is not in the catalogue*. It is a remedy inside
+*when the audit says a device is not in the catalog*. It is a remedy inside
 the workflow, not a thing a user arrives asking for, and the description is
 right not to trigger on it.
 
@@ -693,7 +693,7 @@ the schema beside them had holes.
 
 - **`read_catalogue.name`** said `string`. The valid values are a known finite
   set, so an agent had to guess, read the 404 that names them, and try again.
-  The description is built from `BUNDLED_CATALOGS`, so a catalogue added to the
+  The description is built from `BUNDLED_CATALOGS`, so a catalog added to the
   package cannot leave the sentence behind. Deliberately not an `enum`: that
   would make a wrong name a framework 422 instead of the route's 404, which
   names the ones that do exist.
@@ -787,17 +787,17 @@ Both this and the entry below were put to `bites.py`: the new tests fail when
 the side effect is put back.
 
 
-### Asking where the catalogue overlay lives created its directory, and seven commands died on a read-only filesystem
+### Asking where the catalog overlay lives created its directory, and seven commands died on a read-only filesystem
 
 `overlay_directory()` returned the per-user directory that holds local
-catalogue additions, and created it on the way out. Its docstring gave the
+catalog additions, and created it on the way out. Its docstring gave the
 reason: a caller about to write there should not have to check first.
 
 It has two callers. `add_row` writes — and creates the directory itself on the
 very next line, so it never needed the convenience. `Catalog.load` reads, and
 asks for this path only to look for a file that is usually absent; `_read_yaml`
 already answers a missing overlay with an empty mapping, and the bundled
-catalogue stands alone without one. So the only caller the side effect could
+catalog stands alone without one. So the only caller the side effect could
 serve was the one that had already served itself, and **the reader was made to
 write in order to be allowed to read.**
 
@@ -808,7 +808,7 @@ commands tried, **seven died**: `machine`, `scopes`, `render`, `audit`,
 `catalog list` for either kind tried, and `catalog freshness`. `saggio
 machine`, whose whole job is to report what this machine is, was one of them.
 The four that lived — `power`, `validate`, `next`, `consent status` — are the
-four that never reach a catalogue.
+four that never reach a catalog.
 
 `overlay_directory()` now only names the directory, and the writer keeps the
 one line that makes it. **Naming a location is not the same act as making
@@ -826,7 +826,7 @@ has stopped producing them.
 Babel is the fourth runtime dependency, and the comment in `pyproject.toml` that
 said there were deliberately three now says why there is a fourth. It carries
 the Common Locale Data Repository (CLDR), the Unicode Consortium's database of
-how each language writes a number, orders a list, pluralises a count and names a
+how each language writes a number, orders a list, pluralizes a count and names a
 country. This package had four of those written by hand.
 
 **Two were wrong, and nothing here could have caught either.**
@@ -847,7 +847,7 @@ country. This package had four of those written by hand.
 thirty-seven agreed with the database. The thirty-eighth said Turkey, and the
 country asked the United Nations to be called **Türkiye** in 2022 — exactly the
 sort of thing a hand-kept list never hears about. The thirty-eight keys are
-gone; the grid catalogue's `name` column stays, because thirty-two of the
+gone; the grid catalog's `name` column stays, because thirty-two of the
 thirty-eight rows are still matched to the tariff source by it, and the six that
 are not are named in `PRICE_NAME_OF_KEY` — Türkiye among them, because the
 source lists it as Turkey. The gate that used to pin the English key to its row
@@ -861,7 +861,7 @@ no-break space for French thousands.
 #### What came back
 
 A conjunction. `' and '.join` was the only translated conjunction in this
-source, and three commits ago I removed it in favour of a comma and a sentence
+source, and three commits ago I removed it in favor of a comma and a sentence
 shaped around it — a conjunction key being the kind of fragment that reads wrong
 in the next language. The database has the conjunction *and* the comma rule that
 goes with it: English puts a comma before *and* in a list of three and France
@@ -888,7 +888,7 @@ Collation. `sort_key` is still this package's own and says so where it is
 defined: it folds accents, which is right for French and wrong for a language
 whose alphabet ends in the letters another one accents. Babel does not implement
 collation and the alternative is a much heavier dependency, so this stays
-hand-rolled and stays labelled.
+hand-rolled and stays labeled.
 
 Dates and currency stay as they were, which is a choice and not an omission:
 the International Organization for Standardization's ISO 8601 for a date and
@@ -902,7 +902,7 @@ and a gate refuses a page whose three disagree with the database.
 
 ### The thousands separator we never had, and four recommendations we already beat
 
-A guide to internationalisation in Python — i18n, the numeronym for the word,
+A guide to internationalization in Python — i18n, the numeronym for the word,
 being eighteen letters between its first and last — read against what this
 package does. One of its
 recommendations named a defect that was measurably here; the rest named problems
@@ -976,7 +976,7 @@ which is a design decision rather than a wall.
 #### Three limits of ours that are real, and bite at the third language
 
 Not today's problem with two, and named so the third does not find them by
-surprise: **pluralisation does not follow the repository's rules**
+surprise: **pluralization does not follow the repository's rules**
 (`plural(count, one, many)` plus a zero-form key is right for English and French
 and wrong for Polish's four forms and Arabic's six); **sorting does not either**
 (`sort_key` folds accents, which is right for French and wrong for Swedish,
@@ -984,7 +984,7 @@ where å ä ö sort after z); and **the locale data is hand-written** — three 
 we maintain where the repository has them for seven hundred locales.
 
 Adopting Babel as a *locale-data* dependency — plural categories, grouping,
-collation — without touching the catalogue or the gates is the move if a third
+collation — without touching the catalog or the gates is the move if a third
 language arrives. With two, hand-rolled is correct and the gates are the part
 worth having.
 
@@ -1047,7 +1047,7 @@ extraction, each worth the rule it bought:
 ### Germany is Allemagne, and the column that could not be translated
 
 Thirty-eight country names, in both languages. A French report said `Germany`
-because the name came off the grid catalogue row, and I had written that
+because the name came off the grid catalog row, and I had written that
 translating it was a decision about data rather than about a renderer. It is,
 and the decision turns on one measurement: **thirty-two of the thirty-eight rows
 are matched to the tariff source by that very field.** `PRICE_NAME_OF_KEY`
@@ -1056,7 +1056,7 @@ Kingdom` against `UK`. Translating the column would have broken the refresh
 silently, for thirty-two countries, in a code path nobody runs weekly.
 
 So the column keeps its job and the words a reader sees are `country.<ISO2>` in
-the message catalogue. That leaves the English of each key a copy of its row,
+the message catalog. That leaves the English of each key a copy of its row,
 which is the defect this project keeps finding — so **a contract test pins them
 together**, and says which is authoritative. A second test refuses a grid row
 with no name in any language, because the next row somebody adds is the one it
@@ -1084,7 +1084,7 @@ this package writes.
 
 #### A gate that was right about everything except how many dots a prefix has
 
-`test_no_sentence_is_dead` recognises a family of keys by the literal a module
+`test_no_sentence_is_dead` recognizes a family of keys by the literal a module
 leaves behind — `say(f"boundary.field.{key}")` leaves `boundary.field.` in the
 source. It asked for two dots in that literal, which let `boundary.field.`
 through and kept `country.` out, so thirty-eight names were unreachable
@@ -1107,7 +1107,7 @@ nothing would have failed until one of them was edited. `_node(tag, key)` takes
 no text: the words are not the caller's to supply, which is what `_heading`
 settled for headings in #34 and what this settles for everything else.
 
-**Two catalogue values carried their own markdown emphasis**, which is why this
+**Two catalog values carried their own markdown emphasis**, which is why this
 page wrote its own copy of them rather than reading the table.
 `report.weakest` was `**…which is \`{status}\`.** {meaning}` — asterisks,
 backticks and a second sentence inside one translated value, usable by exactly
@@ -1151,7 +1151,7 @@ had been hardcoded in English for precisely this reason. It reads the table now.
   no translation could reach it, and kept the authored decimal point: a French
   report read `temps 1.31 s to 1.371 s`. It reads `temps de 1,31 s à 1,371 s`
   now.
-- **One branch of three that forgot to localise.** `boundary.idle_included`
+- **One branch of three that forgot to localize.** `boundary.idle_included`
   has three branches; two wrapped their watts in `number()` and the middle one
   did not.
 
@@ -1163,7 +1163,7 @@ and a proper noun.
 ### The five figures, and three of their sentences the tables already held
 
 `report/figures.py` drew five pictures whose words were all English literals.
-Six catalogue keys and three reused ones, and the module has none left.
+Six catalog keys and three reused ones, and the module has none left.
 
 **Three were second copies, found before a line was written.** The overview
 figure's title *was* `dashboard.honesty` — "How well founded each model is",
@@ -1191,7 +1191,7 @@ Three defects that only reading both languages side by side found:
 
 - **A colon composed in Python.** Three figures built their hover text as
   `f"{name}: {value}"`, so French read `Cœurs processeur: 18,50 W`. The French
-  typography check could not see it: that check reads the catalogue, and this
+  typography check could not see it: that check reads the catalog, and this
   separator was in the source. It is `figure.tooltip` now, one key and four
   uses, and the honesty overview's description had the same literal.
 - **Numbers that never reached the separator.** `location_impact` wrote
@@ -1205,15 +1205,15 @@ Three defects that only reading both languages side by side found:
   also why `dashboard.lede` is hardcoded in the dashboard rather than read from
   the table — the next entry's problem.
 
-Country names stay as the grid catalogue spells them, so a French report says
-`Germany`. Translating them means a translated catalogue column for
+Country names stay as the grid catalog spells them, so a French report says
+`Germany`. Translating them means a translated catalog column for
 thirty-eight rows that each cite a source, which is a decision about data and
 not about this module.
 
 ### A run is an `exécution`, not a `course`
 
 `course` is a footrace or an errand. A computation that runs is an `exécution`,
-and the catalogue already said so in places — including, in
+and the catalog already said so in places — including, in
 `scaling.refuse.bad_fit`, inside the very sentence that also said `course`:
 *« la variation sur {count} exécutions … aucun exposant tiré d'elles ne
 décrirait la course »*. One thing, two words, one sentence apart.
@@ -1254,7 +1254,7 @@ The classes, each with its tell:
   tout` collapses the two and says the same thing twice. Now `ne suivra ni l'un
   ni l'autre rapport, et peut n'y gagner rien du tout`.
 - **An adjective that does not agree with what follows it.** `Absent du
-  catalogue : 'A100', 'H100'` — singular adjective, plural list. `Pas au
+  catalog : 'A100', 'H100'` — singular adjective, plural list. `Pas au
   catalogue` has no agreement to get wrong.
 - **A term of art translated rather than used.** "working set" is `ensemble de
   travail`, not `jeu de travail`. `au dossier` for "on file" is a filing-cabinet
@@ -1272,10 +1272,10 @@ Two findings that were not about French:
   languages now say so rather than leaving it to be inferred.
 
 One term left alone and worth a human's opinion: `course` for *run*, used across
-the whole catalogue since the projection work. It is consistent, and changing it
-is a catalogue-wide rename, not a proofread.
+the whole catalog since the projection work. It is consistent, and changing it
+is a catalog-wide rename, not a proofread.
 
-### Refreshing a catalogue, in the reader's language, and the two sentences that stay English
+### Refreshing a catalog, in the reader's language, and the two sentences that stay English
 
 The four refresh modules and the verbs that print them — grid, hardware,
 tariffs, timezones — held the last English prose outside the hardware half of
@@ -1284,11 +1284,11 @@ for what the sources answer and refuse, thirty-one for what the command prints.
 `catalog/refresh/` and `cli/commands.py` have no reader-facing English left.
 
 **Two sentences stay English on purpose, and now say why in the code.**
-`embodied_scope` is written *into* a catalogue file: a reader opens the file,
+`embodied_scope` is written *into* a catalog file: a reader opens the file,
 not the terminal of whoever last ran the refresh, and a data file in the
-language of its last writer is a worse artefact than an English one.
+language of its last writer is a worse artifact than an English one.
 `OPERATING_EMISSIONS` defines what the carbon column means, is read by whoever
-maintains the catalogue, and nothing prints it — a definition, not output. Both
+maintains the catalog, and nothing prints it — a definition, not output. Both
 carry a comment stating the boundary, because the next person to sweep for
 English strings will find them and should find the reason with them.
 
@@ -1314,7 +1314,7 @@ inside the paragraph that refuses it.
 ### The hardware half of a projection, and the three French faults English never had
 
 `project_to_machine` and `project_to_processor` held the last English prose in
-`estimate/extrapolate.py` — forty-seven strings, now none. Forty-four catalogue
+`estimate/extrapolate.py` — forty-seven strings, now none. Forty-four catalog
 keys: twenty for the accelerator projection, nineteen for the processor, three
 the two share because they say the same thing, and two shared with the slice
 projection that was already translated (`Refused.`, and the runtime that carries
@@ -1387,17 +1387,17 @@ text when a key is given now, and the two section helpers that passed a title
 beside a key no longer take one.
 
 With them, every sentence the page kept to itself while the markdown report read
-it from the catalogue: the services and models ledes, the scenario with no
+it from the catalog: the services and models ledes, the scenario with no
 costs, the projection headings and the bracket note, the profile table, the
 rate nobody published, the what-if machine's own two labels, the derivation
 figure's caption, and the page title.
 
 - **An emphasis moved out of a sentence.** `_This scenario states no costs yet._`
   carried markdown's underscores *inside the translated string*, which the HTML
-  page could not use. The catalogue holds the sentence; the markdown renderer
+  page could not use. The catalog holds the sentence; the markdown renderer
   adds its own emphasis.
 - **A key in the wrong table, caught by a test.** `column.why` went into the
-  message catalogue and onto a `<th data-i18n>`, where the page's script
+  message catalog and onto a `<th data-i18n>`, where the page's script
   resolves against the *label* table — so the button would have blanked the
   column. The contract test that compares a key's wording to the text beneath it
   found it immediately.
@@ -1441,7 +1441,7 @@ limits, which matter more than the feature — **a model carries the sentences i
 was written with**, so 48% of a static report's text comes from the file itself
 whatever you ask for, and the language button switches the page's furniture,
 4.9%, while asking for the report in a language gives 29.4% of it in French (on
-2026-10-19, a share that grows as the catalogue does; the date is there because
+2026-10-19, a share that grows as the catalog does; the date is there because
 the number moves).
 
 ### Projecting a slice onto a whole run, in the reader's language
@@ -1459,7 +1459,7 @@ different shape of code. Left for its own iteration rather than hurried.
 
 ### `--help` in the reader's language, which needed reading the argument twice
 
-Eighty-five help sentences into the catalogue, and a problem of order to solve
+Eighty-five help sentences into the catalog, and a problem of order to solve
 first: **`--help` is rendered from strings the parser already holds, and the
 parser is built before anything is parsed.** So the language is read off the
 arguments by hand, once, before the parser exists — `requested_language()` —
@@ -1489,7 +1489,7 @@ falling back to `SAGGIO_LANGUAGE` for a container that states it once.
 
 ### A language on every route that answers with prose
 
-The command line has had `--language` on every verb since the catalogue existed.
+The command line has had `--language` on every verb since the catalog existed.
 The HTTP surface had it on **one route**, `/audit`, for the local model's
 sentence — while `/validate`, `/scopes`, `/next`, `/render`, `/diff` and
 `/catalog/read-pcf` all answer with prose that now follows the language in
@@ -1500,7 +1500,7 @@ force, and had no way to ask for one.
 - **The agent tools come with it**: they are generated from the routes, so seven
   of the eleven now take a `language` argument without anybody writing it twice.
   The four that do not answer with data rather than prose — the version, the two
-  catalogue readers, the freshness report.
+  catalog readers, the freshness report.
 - **The two refusals answer in the caller's language too.** "This deployment
   does not clone repositories… it is off unless SAGGIO_API_ALLOW_CLONE is set"
   is the sentence a caller reads most often from this surface, and it was the
@@ -1549,7 +1549,7 @@ force, and had no way to ask for one.
 - Converted by matching **AST source segments** rather than hand-typed copies:
   the literals sit at four different indentations, and a patch that guesses one
   of them fails halfway through a file. Five of them turned out to have tails I
-  had paraphrased from memory; the catalogue now carries the authored wording,
+  had paraphrased from memory; the catalog now carries the authored wording,
   which is the one a test can check.
 
 ### The spread, the embodied half, and the odds a reader can hold
@@ -1559,15 +1559,15 @@ force, and had no way to ask for one.
   `2/(n+1)` put as *"one time in 3"* rather than a decimal — in French too,
   because a reader counts occasions in whatever language they count in.
 - **The embodied half and the SCI score** (`estimate/embodied.py`): the calendar
-  amortisation the standard defines, the four reasons the figure stays open, and
+  amortization the standard defines, the four reasons the figure stays open, and
   the refusal to publish half an SCI under the standard's name.
 - `MEASURED_ONCE` and `_SPREAD_LABELS` were constants; a constant holds one
-  language. They are `measured_once()` and a catalogue family now.
+  language. They are `measured_once()` and a catalog family now.
 
 ### What an audit writes, in the language it was asked in
 
 Three modules whose sentences are composed while the measurement happens and
-**written into the model file**, which is the half of the catalogue that does
+**written into the model file**, which is the half of the catalog that does
 not change how an existing report reads: a model carries the sentences it was
 written with. Running the audit in French is what produces a French model.
 
@@ -1580,19 +1580,19 @@ written with. Running the audit in French is what produces a French model.
   factor nobody else can check, the two reasons an embodied figure stays open,
   what a measured power and runtime are.
 - **Where the code runs** (`estimate/context.py`): seventeen sentences, every
-  one of them about a catalogue row that is there or is not — the country stated
+  one of them about a catalog row that is there or is not — the country stated
   or inferred, the tariff standing in, the water effectiveness nobody
   publishes, the instance shape nobody named.
 
 ### The measurement block, the honesty statuses, and the static report's own prose
 
-Three more modules into the catalogue, in the order of how much of a report they
+Three more modules into the catalog, in the order of how much of a report they
 write. A static report renders **26.9%** French now, up from 11% when the
-catalogue held one module.
+catalog held one module.
 
 - **What a power figure covers** (`analyze/power/boundary.py`): the whole-machine
   sentence, the floor, the attributable share, the twelve row labels of a
-  measurement block, the counters, the spread. And the two **recognisers** that
+  measurement block, the counters, the spread. And the two **recognizers** that
   read prose back — the fold has to know whether an exclusion line is about idle
   capacity, and whether it says idle is in or out — now check **every language**
   rather than English. A line written during a French audit was invisible to
@@ -1622,7 +1622,7 @@ and nobody had noticed because both copies were English.
 - **A defect the unification found.** The projections table carried
   `i18n_keys=["column.dimension", "column.value", …]` while the server wrote
   `["", "Value", …]`: pressing the language button wrote **"Dimension" into a
-  deliberately blank header** and relabelled a whole-run figure **"Per unit"**,
+  deliberately blank header** and relabeled a whole-run figure **"Per unit"**,
   which is the one thing a column header must not do. The page looked right
   until somebody pressed the button, and nothing tested that. A contract test
   now reads every `data-i18n` node on both pages and fails when its key's
@@ -1630,16 +1630,16 @@ and nobody had noticed because both copies were English.
 - The share the button switches went from 4.8% to **4.9%** — three more tables —
   and a static report is **14%** French, from the inventory module and this one.
 
-### A message catalogue, so the engine can say what it says in another language
+### A message catalog, so the engine can say what it says in another language
 
 The decision was Warith's, after the measurement in the entry above: a full
-catalogue rather than a narrowed promise. This is the mechanism and the first
+catalog rather than a narrowed promise. This is the mechanism and the first
 module.
 
 - **`saggio/data/messages/*.yaml`, one file per language.** A sentence names its
   arguments in braces — `{dimension}`, `{method}` — so each language puts the
   figures where its own grammar wants them, which is the whole difference
-  between a catalogue and a concatenation.
+  between a catalog and a concatenation.
 - **`say("key", **arguments)` reads the language in force**, held in a
   `ContextVar` that the command line sets around every verb. A parameter would
   have had to be threaded through every function that composes a sentence
@@ -1648,7 +1648,7 @@ module.
 - **`--language` is on every verb, from one definition**, attached by walking
   the sub-parsers rather than written out sixteen times: a verb added later gets
   it without anybody remembering to.
-- **Four contract tests**, because a catalogue rots quietly: a key the code asks
+- **Four contract tests**, because a catalog rots quietly: a key the code asks
   for that nothing answers (which renders as `[the.key]` in a report rather than
   crashing), a key one language has and another does not, wording nothing in the
   package reaches, and a translation that renames or drops an argument.
@@ -1657,9 +1657,9 @@ module.
   Guidance turns on. `saggio scopes examples/render.yaml --language fr` reads in
   French; **11% of a static report** comes out in French from this module alone.
 - The five sentence constants it used to export — `LOCATION_BASED`,
-  `MARKET_BASED_MISSING` and their neighbours — are functions now
+  `MARKET_BASED_MISSING` and their neighbors — are functions now
   (`location_based()`, `market_based_missing()`, …). A constant holds one
-  language by construction, and leaving one beside the catalogue would have been
+  language by construction, and leaving one beside the catalog would have been
   a second way to get the sentence that ignores the language.
 
 ### Consent asked in a language the reader has, and two defects in the asking
@@ -1748,14 +1748,14 @@ somebody was reading in French.
   stale.
 - **The closed set of workload kinds is never translated.** Those values are
   matched literally on the way back in, so a translated `training` would be
-  discarded as an unrecognised answer: the model would have been asked a question
+  discarded as an unrecognized answer: the model would have been asked a question
   whose right answer this package rejects. A contract test reads the offered set
   out of the built prompt, in every language.
 - **`prose_language` is recorded beside the sentence.** An English sentence in a
   French model file is otherwise indistinguishable from a bug, and a French one
   in an English file from a model wandering off on its own.
 - **A tag nothing is written in falls back to English and says so in the notes**,
-  next to every other missing catalogue row. An audit must not fail over a
+  next to every other missing catalog row. An audit must not fail over a
   language, and it must not silently answer in one nobody asked for.
 - **Two translation files, one loader.** `saggio/i18n.py` reads both and answers
   for the package as a whole: a language counts as available only when the
@@ -1827,15 +1827,15 @@ somebody is already looking.
   not that.
 - **The contrast audit found four real failures, and they are the worst four
   the palette could have had.** `--ink-faint` was 3.55:1 against the page,
-  below the 4.5:1 WCAG AA asks for text at that size — and it colours `th`,
-  `td.unknown`, `.muted` and the what-if labels. That is to say: **the colour
+  below the 4.5:1 WCAG AA asks for text at that size — and it colors `th`,
+  `td.unknown`, `.muted` and the what-if labels. That is to say: **the color
   marking a figure as uncertain was the hardest one on the page to read.** The
   `estimated` badge was 4.21:1 against its own background, the same fault in
   the same place.
 - Fixed by moving four values, hue and saturation held: `#86867c` → `#707068`
   (light), `#82806f` → `#8c8a78` (dark), `#9a6a12` → `#936511`. Solved against
   the **sunken** surface rather than the page, because that is the darkest of
-  the three backgrounds the colour sits on — a first attempt calibrated on the
+  the three backgrounds the color sits on — a first attempt calibrated on the
   page passed there and still failed at 4.28:1 on a sunken card.
 - A test pins the floor at 4.5:1 and reads the shipped stylesheet rather than a
   copy of the values; putting `#86867c` back fails it.
@@ -1855,7 +1855,7 @@ somebody is already looking.
   machine **recomputes** it, because energy is runtime times power and only the
   power moved.
 - **And it changes what the figure is.** This model's own power may be a
-  counter reading; every catalogue row is a datasheet rating. The moment a
+  counter reading; every catalog row is a datasheet rating. The moment a
   different machine is chosen the note under the panel says so: *"at its
   datasheet rating of 350 W. That rating is estimated, not measured: these
   figures are no longer this machine's."* A panel that let a nameplate wear a
@@ -1876,7 +1876,7 @@ somebody is already looking.
 
 - The previous release argued there should be **no** verb that reads a PCF,
   because the figure a document states is for a baseboard while this
-  catalogue's unit is one accelerator, and the divisor is on another page. That
+  catalog's unit is one accelerator, and the divisor is on another page. That
   was a reason to build it carefully, not a reason to refuse — and the design
   that makes it safe was already written down in the refusal itself.
 - `saggio catalog read-pcf <url>` fetches the document, extracts its text, and
@@ -1886,16 +1886,16 @@ somebody is already looking.
 - **It lands on the committed numbers without being told them.** Run against
   the two documents this package cites, it reads 1,312 and 2,274 kgCO2e for the
   HGX H100 and HGX B200 baseboards, finds `Form Factor 8x …` on another page,
-  and produces 164.0 and 284.25 — the figures a human put in the catalogue a
+  and produces 164.0 and 284.25 — the figures a human put in the catalog a
   month earlier, by hand.
 - **Three refusals make it safe.** A figure must come from a *sentence*: the
   parser is an OCR engine, so a bar chart becomes text like everything else,
   and a number lifted off a chart is the one thing this package will not carry.
   A board figure with no form factor is **refused**, not divided by a guess.
-  And nothing is written — there is no `--into`, because a catalogue row is a
+  And nothing is written — there is no `--into`, because a catalog row is a
   claim somebody makes and the person making it is the one who can be asked
   why. The draft also carries no `key`: a document does not know what this
-  catalogue calls things.
+  catalog calls things.
 - The draft's `embodied_scope` is written for it, and satisfies the contract
   added last release: it begins by naming one unit and states the division.
 - Five surfaces, as the rule requires: the library, the command line, `POST
@@ -1911,13 +1911,13 @@ somebody is already looking.
 ### Why there is no verb that reads a product carbon footprint
 
 - The working list has carried, since October, the idea of a verb that reads a
-  vendor's PCF PDF and **proposes** a catalogue row for a human to accept. The
+  vendor's PCF PDF and **proposes** a catalog row for a human to accept. The
   two documents this package already cites were opened and worked through by
   hand to find out whether that is a good idea. It is not, and the reason is
   arithmetic rather than taste.
 - Both summaries state their figure in prose a parser would find on the first
   try: *"the carbon footprint from cradle-to-gate for one HGX H100 GPU
-  baseboard is 1,312 kg CO₂e"*, and 2,274 for the HGX B200. **This catalogue's
+  baseboard is 1,312 kg CO₂e"*, and 2,274 for the HGX B200. **This catalog's
   unit is one accelerator.** The divisor sits on a different page, in a spec
   table reading *"Form Factor: 8x NVIDIA H100 SXM"*, and the knowledge that a
   division is needed at all comes from the schema rather than from the
@@ -1941,16 +1941,16 @@ somebody is already looking.
 
 ### A regulation that publishes numbers back, and the water TODO it closes
 
-- The working notes said the EU data centre reporting scheme would turn the PUE
-  and WUE `TODO`s into catalogue rows with provenance. **Half of that was
-  wrong**, and the report says so itself: *"All data have been anonymised to
+- The working notes said the EU data center reporting scheme would turn the PUE
+  and WUE `TODO`s into catalog rows with provenance. **Half of that was
+  wrong**, and the report says so itself: *"All data have been anonymized to
   avoid disclosing personal, company, or location-specific details pursuant to
   Article 5(5) of Delegated Regulation (EU) 2024/1364."* There is no
   facility-level figure to put anywhere, and there will not be.
 - What **is** published is Union-wide, and it is worth having.
   [COM(2026) 500 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf)
   of 21 September 2026 gives a 2024 **PUE of 1.36**, energy-weighted over the
-  681 data centres whose figure passed the quality review, and a **WUE of
+  681 data centers whose figure passed the quality review, and a **WUE of
   0.58** L/kWh over the 458 that reported water above zero. Both are now the
   `on-prem-eu` provider.
 - **It closes a `TODO` that every self-run model has carried since the first
@@ -1959,9 +1959,9 @@ somebody is already looking.
   longer true, and a measured EU audit now closes five of seven dimensions
   instead of four.
 - The row carries what the report says about **itself**: only about 36% of the
-  data centres in scope reported at all, 70.1% of what they reported passed the
+  data centers in scope reported at all, 70.1% of what they reported passed the
   quality review, and the WUE average excludes dry-cooled rooms and so
-  overstates the typical one. A catalogue row is read instead of the document
+  overstates the typical one. A catalog row is read instead of the document
   it came from, so the document's own limits have to travel with it.
 - **National averages are refused**, and the reason is the package's own rule.
   They exist in the report — 1.15 to 1.66 — but only as labels on a bar chart,
@@ -2002,7 +2002,7 @@ somebody is already looking.
   account over a month, and splitting it across units of work needs a key
   nobody publishes. What is allowed is said beside the refusal: read the figure
   yourself and record it with `source_kind: stated`, which is **better**
-  provenance than the `aggregator` tariff the catalogue would otherwise use.
+  provenance than the `aggregator` tariff the catalog would otherwise use.
 - **Two entries on the working list were not refusals at all.** Extra
   dimensions are accepted — the registry takes them, the annotated template
   ships `egress`, and a contract test exercises it. A sixth surface has a
@@ -2063,7 +2063,7 @@ somebody is already looking.
   domain counter does not move when something else on the machine wakes up.
   That was not the expected result.
 - **The costs still use the metered total**, and the page says why: it is the
-  only one a meter produced, and substituting a modelled figure would put an
+  only one a meter produced, and substituting a modeled figure would put an
   estimate under a field that says `measured`. What would change that is
   stated so it can be argued with — the domain share prices *processor* energy
   alone and would understate any accelerator workload.
@@ -2099,7 +2099,7 @@ somebody is already looking.
 
 - Three iterations found the same defect — a figure the object holds and the
   file never gets (`measure --json`, `marginal_watts`, `fraction_completed`) —
-  so the obvious move was a contract over every serialisable class. It was
+  so the obvious move was a contract over every serializable class. It was
   measured first, as the last two iterations taught.
 - **Name matching: 47 of 111 fields (42%) never appear as a key.** Almost all
   are renames — `Spread.values` is written as `runs`, `SliceResult.baseline` as
@@ -2168,16 +2168,16 @@ somebody is already looking.
 - The argument of this package is that a figure says where it came from, and a
   source a reader cannot reach is a figure that no longer does. **Nothing
   checked the links.** `docs/check_links.py` follows all 208 of them — the
-  pages, and the catalogue rows beside the numbers they vouch for — and sorts
+  pages, and the catalog rows beside the numbers they vouch for — and sorts
   the answers instead of reducing them to pass or fail.
-- **It found a citation that had moved.** The service catalogue's Gemini
+- **It found a citation that had moved.** The service catalog's Gemini
   pricing row pointed at `ai.google.dev/pricing`, which Google now redirects to
-  `ai.google.dev/gemini-api/docs/pricing`. Updated in the catalogue and in the
+  `ai.google.dev/gemini-api/docs/pricing`. Updated in the catalog and in the
   two example models that had copied it. A redirect is reported apart from a
   refusal for exactly this reason: the document is still there and the citation
   is no longer pointing at it.
 - **And four pages carried an invented source on a real vendor's domain.** The
-  recipe for adding a catalogue row used
+  recipe for adding a catalog row used
   `nvidia.com/en-us/data-center/h300/` for a graphics card that does not exist.
   A made-up citation on a real domain is indistinguishable from a stale one,
   which is the worst a citation can be. Illustrative links now live on a domain
@@ -2192,7 +2192,7 @@ somebody is already looking.
 - It is a maintenance script and not a test, for the reason `docs/sync_api.py`
   is: a suite that fails because somebody's server is slow teaches people to
   ignore the suite. A contract test checks only that its collector still sees
-  both the pages and the catalogue rows.
+  both the pages and the catalog rows.
 
 ### An arithmetic written in prose must be an arithmetic that works
 
@@ -2206,7 +2206,7 @@ somebody is already looking.
   out by 1.15x and whose **carbon** was out by 0.736x, while their time and
   energy were right. The factors name the cause: an electricity tariff
   refreshed from 0.240 to 0.276 USD/kWh, and a grid intensity refreshed to
-  41.2 gCO2e/kWh. The per-unit costs were recomputed against the new catalogue
+  41.2 gCO2e/kWh. The per-unit costs were recomputed against the new catalog
   and the projections were left behind — in the repository's own teaching
   example, through several releases.
 - They are recomputed from each model's **own stated method** applied to its
@@ -2407,7 +2407,7 @@ somebody is already looking.
   per-subsystem split — the only measured split in the report. The Markdown
   report, committed beside every model in the gallery, showed none of them, and
   the scalars it did show arrived without units (`attributed watts | 2.65`).
-  Both reports now take labelled rows from one function, and a contract test
+  Both reports now take labeled rows from one function, and a contract test
   fails when a field of the block never reaches the page.
 
 ### The energy line of an EU AI Act filing
@@ -2440,7 +2440,7 @@ somebody is already looking.
   committed model — `examples/request.yaml`, measured — and shows what its
   figure becomes under four boundaries. Two are computed; **two are refused**,
   each naming what it would need.
-- The arithmetic is the package's own, on the catalogue's own figures. Amortise
+- The arithmetic is the package's own, on the catalog's own figures. Amortize
   NVIDIA's ISO 14067 footprint for an HGX H100 over the same runtime and the
   manufacturing term is **three to six times the electricity**, with the
   hardware lifetime alone moving the answer by a factor of two. A figure that
@@ -2494,13 +2494,13 @@ two new surfaces arrive as an extra the default install does not carry.
   agent asked which version answered it would have quoted prose. The version is
   put back after construction, and a test holds it there.
 
-### The catalogue was re-read for this release, not re-dated
+### The catalog was re-read for this release, not re-dated
 
 - All four refreshable columns asked their sources on release day: Ember's
   published yearly dataset for the thirty-eight carbon figures,
   GlobalPetrolPrices for the tariffs, the IANA database for the sixty-four
   timezones, Boavizta for the four processor footprints. **Nothing moved by more
-  than the catalogue's own precision**, and the dates now say that somebody
+  than the catalog's own precision**, and the dates now say that somebody
   looked.
 - It matters because of what the alternative looks like. The rows were sixteen
   days from the end of their window, and a window that closes shortly after a
@@ -2537,7 +2537,7 @@ two new surfaces arrive as an extra the default install does not carry.
   package, which is not the person who has to file the figure. There is now an
   **HTTP surface**, `pip install "saggio[api]"` and
   `uvicorn saggio.api.app:app`, with routes for validating, placing, rendering,
-  comparing, reading the catalogues and auditing a repository.
+  comparing, reading the catalogs and auditing a repository.
 - An **agent surface** sits on the same application: `uvicorn saggio.api.mcp:app`
   serves Model Context Protocol tools at `/mcp`. They are generated from the
   application's own OpenAPI document, so a tool's name is the route's identifier
@@ -2573,7 +2573,7 @@ two new surfaces arrive as an extra the default install does not carry.
 - The evals gained a **triggering** section. Every case in them tested a skill
   that had already loaded; whether it loads at all is the first thing that can
   fail and nothing was watching it.
-- [`TRIGGERS.md`](TRIGGERS.md) refused *organisational carbon accounting*
+- [`TRIGGERS.md`](TRIGGERS.md) refused *organizational carbon accounting*
   wholesale, which swallowed the adjacent question it does answer. A whole
   inventory is still somebody else's job; where the software's own figure
   belongs in one is not the same question and no longer shares its refusal.
@@ -2600,7 +2600,7 @@ two new surfaces arrive as an extra the default install does not carry.
   answering says so in its own words rather than through whichever test happens
   to notice.
 
-### `TZ=Japan` was being silently ignored in favour of the laptop
+### `TZ=Japan` was being silently ignored in favor of the laptop
 
 - The first macOS run failed on an assertion that a timezone name contains a
   slash. A CI runner is set to **UTC**, which no developer's laptop is, and the
@@ -2618,9 +2618,9 @@ two new surfaces arrive as an extra the default install does not carry.
   the standard library — now ask the **timezone database** the same question,
   through `zoneinfo`. No network and no dependency: those are the files
   `/etc/localtime` already points into.
-- A name the catalogue does not list still gives **no country rather than
+- A name the catalog does not list still gives **no country rather than
   another one**. `Japan` is a compatibility name the database keeps and the
-  catalogue lists `Asia/Tokyo`, so the country stays open — which is the right
+  catalog lists `Asia/Tokyo`, so the country stays open — which is the right
   answer and the whole point: before the fix it resolved to wherever the
   developer was sitting.
 
@@ -2633,7 +2633,7 @@ two new surfaces arrive as an extra the default install does not carry.
   against the provider's own disclosure; left out, it is simply missing.
 - The GHG Protocol settles it with one fact — **who buys the electricity and
   owns the machine** — and that fact was already in every model as
-  `deployment.provider`. The providers catalogue now records it as
+  `deployment.provider`. The providers catalog now records it as
   `operated_by`, so the rule is data rather than code: own the machine and the
   electricity is your **scope 2** and the hardware your **scope 3 category 2**;
   rent it and both are **scope 3 category 1**, because you bought a service.
@@ -2668,9 +2668,9 @@ two new surfaces arrive as an extra the default install does not carry.
   documents. Scope 2 is required **both ways**; half of it was a feature gap
   wearing a good explanation.
 - `carbon_market_based` is a canonical dimension now, computed from
-  `assumptions.market_carbon_intensity` — **the one fact only the organisation
+  `assumptions.market_carbon_intensity` — **the one fact only the organization
   holds.** State the factor and the figure appears beside the location-based
-  one, from the same energy, labelled with the method that produced it and
+  one, from the same energy, labeled with the method that produced it and
   drift-gated the same way. State nothing and the shopping list prints as
   before. Nothing is ever derived from a grid average, which is the other method
   by definition.
@@ -2700,7 +2700,7 @@ two new surfaces arrive as an extra the default install does not carry.
   omission. The sentence saying what was held constant now names the contracted
   factor as the assumption least likely to survive the move — a supply contract
   is signed for a site.
-- **The restatement in kilometres says which figure it restated**, but only
+- **The restatement in kilometers says which figure it restated**, but only
   where there are two. It has always restated the location-based number, which
   was unambiguous while it was the only carbon on the page; beside a figure that
   can differ from it tenfold it was not, and that line is the one a
@@ -2716,7 +2716,7 @@ two new surfaces arrive as an extra the default install does not carry.
   assurance provider, and six things this tool does not cover — no IT estate, a
   market-based factor it computes from but will never invent, no end of life, no
   netting against removals, a cloud figure that is a model rather than an
-  invoice, and a small catalogue.
+  invoice, and a small catalog.
 - The rules it is written against, checked on 2026-10-14 rather than recalled:
   the three GHG Protocol documents, [Directive (EU)
   2026/470](https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng) and what the
@@ -2726,14 +2726,14 @@ two new surfaces arrive as an extra the default install does not carry.
 - **A citation in that page was invented and caught before it shipped.** The
   Legifrance article identifier for L. 229-25 was written from memory rather
   than read, and pointed at a different article. Found by trying to follow it.
-  The rule this package applies to its catalogue applies to its prose.
+  The rule this package applies to its catalog applies to its prose.
 
 ### `LANDSCAPE.md` covers the other side of the room
 
 - The tools a sustainability team already has, which the comparison table
   deliberately does not score: the carbon accounting platforms that are the
   system of record for a whole inventory and cannot read your code, Boavizta —
-  whose API already computes four of this catalogue's processor footprints and
+  whose API already computes four of this catalog's processor footprints and
   whose GPU half is refused by name — the Green Software Foundation's Impact
   Framework, and Climatiq.
 
@@ -2741,7 +2741,7 @@ two new surfaces arrive as an extra the default install does not carry.
 
 - Every grid row cited `api.ember-energy.org/v1/carbon-intensity/yearly`. Asked
   without a key, that endpoint answers **HTTP 403** and
-  `{"detail":"No API key set"}`. So every carbon figure in the catalogue —
+  `{"detail":"No API key set"}`. So every carbon figure in the catalog —
   and in the eleven committed example models, and the eleven reports rendered
   from them — carried a citation that showed whoever followed it no number at
   all, in a package whose entire proposition is that a figure says where it
@@ -2749,14 +2749,14 @@ two new surfaces arrive as an extra the default install does not carry.
 - The rows now cite [Ember's published yearly
   dataset](https://ember-energy.org/data/yearly-electricity-data/): the same
   series, CC-BY-4.0, no key, and a page that opens. The endpoint is still named
-  — in the catalogue header and in the module — where naming it is provenance
+  — in the catalog header and in the module — where naming it is provenance
   of method rather than an invitation to go and look.
 - **The suite already had a test for exactly this fault**, written when four
   processor rows were found citing an endpoint that answers a reader with the
   wrong number. It was handed one URL and told about that one, so Ember's sat in
   thirty-eight rows for three iterations, passing it. The rule is now
   `ENDPOINTS_A_READER_CANNOT_FOLLOW`, declared by the modules that hold the
-  endpoints, and it is checked over the examples as well as the catalogue — the
+  endpoints, and it is checked over the examples as well as the catalog — the
   surface the first version never looked at, and where the defect had been
   copied twenty-two times.
 - `STANDARDS.md` had *described* this defect and argued itself out of it:
@@ -2805,12 +2805,12 @@ two new surfaces arrive as an extra the default install does not carry.
 - Google published a cradle-to-gate LCA of five TPU generations
   ([arXiv:2502.01671](https://arxiv.org/abs/2502.01671), ISO 14040/14044) — the
   first manufacturing figure for an AI accelerator from the people who designed
-  it, modelled from the node, die size and yield nobody outside has. Its Table 1
+  it, modeled from the node, die size and yield nobody outside has. Its Table 1
   separates the accelerator's own emissions from the host processor's and the
-  datacenter's, which is the boundary this catalogue's other accelerator rows
+  datacenter's, which is the boundary this catalog's other accelerator rows
   already use.
 - `TPU-v4` carries **366.0 kgCO2e** per chip, HBM included, host and building
-  excluded and named. The eighth footprint in the catalogue, and the fourth
+  excluded and named. The eighth footprint in the catalog, and the fourth
   accelerator.
 - The same paper gives v4i, v5e, v6e and v5p, and they are **not** added. It
   publishes no power figure of the kind every row here carries: `tdp_w` is a
@@ -2822,7 +2822,7 @@ two new surfaces arrive as an extra the default install does not carry.
   documentation. Two readings of the same part agreeing is the only reason to
   believe the footprint belongs to this row.
 
-### Six pages quoted a count of the catalogue and nothing checked it
+### Six pages quoted a count of the catalog and nothing checked it
 
 - "Three accelerators out of 25 rows and four processors out of 12" appears in
   `README.md`, `LISEZMOI.md`, `STANDARDS.md`, `NORMES.md`, `LANDSCAPE.md` and
@@ -2830,7 +2830,7 @@ two new surfaces arrive as an extra the default install does not carry.
   and no test looked — the same shape as the release preface that said
   "twenty-one entries" above twenty-three.
 - A contract test now reads the counts out of the prose, in both languages and
-  both phrasings, and compares them with the catalogue. `CHANGELOG.md` is
+  both phrasings, and compares them with the catalog. `CHANGELOG.md` is
   exempt on purpose: its old entries say *seven footprints* and should go on
   saying so, because they describe a release where that was true.
 
@@ -2866,7 +2866,7 @@ two new surfaces arrive as an extra the default install does not carry.
   That is a pleasant default and a surprising one — a render fails on a train,
   and two renders of one model can differ because a template moved.
 - Neither is a defect, and neither was declared. `--offline` now refuses every
-  network-touching step, and the behaviour without it is written down rather
+  network-touching step, and the behavior without it is written down rather
   than left to be discovered.
 
 ## 1.4.2 — 2026-10-04
@@ -2947,13 +2947,13 @@ A release that contains what its notes describe, which 1.4.0 did not.
   where a relative link is the one that survives a fork.
 - Found by building the wheel, installing it into an empty environment outside
   the repository, and running the journeys against it — which also confirmed
-  that all twelve catalogue and template files ship, and that the console
+  that all twelve catalog and template files ship, and that the console
   script reports the version the metadata declares.
 
 ### Fewer tests, more of them functional, and a job half as long
 
 - **2,174 cases become 1,701**, with nothing stopped being checked. Three
-  catalogue rules were parametrised over all 111 rows and one documentation
+  catalog rules were parametrized over all 111 rows and one documentation
   rule over all 152 commands — 333 and 152 cases each saying the same sentence
   about a different key. Collapsed, each is one test that walks everything and
   **names every offender in one failure**, which is what somebody fixing them
@@ -2992,11 +2992,11 @@ Twenty-one entries that accumulated under the previous heading before anybody
 stopped to cut a release. Nothing here is breaking. Two of 1.3.0's own claims
 were corrected along the way, and those corrections are described below rather
 than quietly folded into the text above: *A derivation is checked* was closed
-only for the shapes it had been tested against, and the catalogue's provenance
+only for the shapes it had been tested against, and the catalog's provenance
 was honest per row before it was honest per column.
 
 
-### The grid catalogue is one vintage, from one source
+### The grid catalog is one vintage, from one source
 
 - The 38 country intensities are refreshed from the Ember API, data year 2025.
   Each row now carries `carbon_source_url`, `carbon_retrieved_date` and
@@ -3004,7 +3004,7 @@ was honest per row before it was honest per column.
   figure and the tariff beside it do not come from the same place and do not
   move together.
 - Checking the old figures against Ember's full series first — year by year,
-  to confirm the catalogue was merely a year behind — showed it was not. The
+  to confirm the catalog was merely a year behind — showed it was not. The
   committed values best-matched Ember years scattered from 2000 to 2025, and
   **eight countries matched no Ember year within 8%**. Sweden sat at 13
   gCO2e/kWh where the lowest figure Ember has ever published for it is 34.91.
@@ -3077,7 +3077,7 @@ was honest per row before it was honest per column.
 - **A100: 127.6 here, 123.2 there — 3.4% apart.** Two methods sharing no inputs
   — a teardown with primary elemental analysis, and a parametric model from die
   area and memory — landing that close is the best evidence available that the
-  one non-vendor figure in the catalogue is about right.
+  one non-vendor figure in the catalog is about right.
 - **H100: 164.0 here, 196.5 there — 19.8% apart.** The paper explains it itself:
   it estimates memory higher than NVIDIA does, from a different life-cycle
   database, and the processor and board lower. The vendor figure is kept —
@@ -3085,7 +3085,7 @@ was honest per row before it was honest per column.
   `STANDARDS.md` now says a credible independent estimate puts it a fifth
   higher, because a reader quoting 164 deserves to know that.
 - The dataset is a **check, not a source**, for the same reason Eurostat checks
-  the tariffs rather than supplying them. Nothing in the catalogue comes from it.
+  the tariffs rather than supplying them. Nothing in the catalog comes from it.
 - Matching was done on **exact product names**. The first attempt matched on
   substrings and paired `L4` with `L40`, `T4` with `T400` and `P100` with
   `Quadro GP100` — the same fuzzy-match failure this package refused from
@@ -3138,7 +3138,7 @@ was honest per row before it was honest per column.
 
 - `machine.py` **72% → 98%** and `capability.py` **78% → 87%**. Almost every
   branch in the detection is one that does *not* match — a processor nobody has
-  catalogued, two different accelerators in one box, a machine that cannot be
+  cataloged, two different accelerators in one box, a machine that cannot be
   inspected at all — and none of those happen on a developer's laptop or a cloud
   runner, so the paths that matter most to somebody with unusual hardware were
   the least exercised.
@@ -3153,10 +3153,10 @@ was honest per row before it was honest per column.
   hardware they already have.
 - **A comment in the detection stated a mechanism that does not exist.** It said
   an overlay could remove the generic processor rows, and the branch below it
-  was written for that. An overlay merges *over* the bundled catalogue: it can
+  was written for that. An overlay merges *over* the bundled catalog: it can
   add or override a row, never delete one. The comment now says what is true,
   the branch is reached the one way it is reachable, and a contract test keeps
-  the fallback rows in the catalogue — they are easy to delete while tidying,
+  the fallback rows in the catalog — they are easy to delete while tidying,
   because nothing names them except the fallback that needs them.
 
 ### The refresh commands are tested on the half a user sees
@@ -3168,7 +3168,7 @@ was honest per row before it was honest per column.
   actually reads was not**.
 - Nine tests cover it now: what each command prints, every refusal it names, the
   cross-check URL the tariff refresh has to carry, the `Read-only` line that
-  stops a reader believing the catalogue already moved, and the deliberate
+  stops a reader believing the catalog already moved, and the deliberate
   second step that writes. 73% → **83%**.
 - Among them the one case where a refresh *fails* rather than reports: a
   timezone list that did not check out is not stamped, and the test asserts the
@@ -3177,7 +3177,7 @@ was honest per row before it was honest per column.
   omission. The four files split this week each mixed unrelated concerns; this
   one has a single concern — implement the verbs — and is long because the CLI
   has many. Splitting a flat list of twenty-two handlers would add import
-  plumbing and a fifth round of patch-target churn for no behavioural gain. The
+  plumbing and a fifth round of patch-target churn for no behavioral gain. The
   coverage was the defect; the length is cosmetic.
 
 ### The refresh is four sources, so it is four modules
@@ -3190,7 +3190,7 @@ was honest per row before it was honest per column.
   Eurostat cross-check), `timezones` (IANA), `embodied` (processor footprints).
   They share **nothing**: no constant, no helper, no record type. Each holds the
   same three things — what the source said, how to ask it, how to write the
-  answer into a catalogue — and each carries the reason it is that source rather
+  answer into a catalog — and each carries the reason it is that source rather
   than a more convenient one.
 - **The witness was blind on its first try**, and that is the part worth keeping.
   Sabotaging the chip-name comparison — dropping the underscore from the
@@ -3211,7 +3211,7 @@ was honest per row before it was honest per column.
   interface has its own units, its own failure mode and its own scope:
   `tables`, `sysfs`, `rapl`, `accelerator`, `graphics`, `soc`, `reading`,
   `meter`.
-- **Behaviour identical**, against a baseline captured before the first cut and
+- **Behavior identical**, against a baseline captured before the first cut and
   verified first by halving a figure on purpose and confirming it noticed.
 - The monkeypatch lesson a third time, and costlier here: **28 patch targets**
   across three test files, all naming `saggio.analyze.power.<x>` for names that
@@ -3244,7 +3244,7 @@ was honest per row before it was honest per column.
 - **The suite-detection rule was Python- and JavaScript-shaped**: `tests/`,
   `test_*.py`, `*.test.ts`. Rust puts its tests in a *file* called `tests.rs`,
   so ten model identifiers named `test-model` and `mock-model` arrived with no
-  caveat at all. It now recognises a suite in whatever language it is written —
+  caveat at all. It now recognizes a suite in whatever language it is written —
   and refuses `latest.rs`, `contest.py` and `protest.go`, which a looser first
   attempt swept up before a probe caught it.
 - **An example is not the workload either.** The package already refused to take
@@ -3274,7 +3274,7 @@ was honest per row before it was honest per column.
 - The tables live together and apart from the code that reads with them.
   `FRAMEWORK_PATTERNS` is built rather than written, so the small function that
   builds it sits there too — it makes a table rather than reading one.
-- **Verified against a behaviour baseline**, and the baseline was itself
+- **Verified against a behavior baseline**, and the baseline was itself
   verified: deliberately breaking a detector changed it, which is what proves a
   witness is not blind. After the split, the only difference across fifteen
   probes was this repository's own Python file count, 94 → 103 — the ten modules
@@ -3290,7 +3290,7 @@ was honest per row before it was honest per column.
 ### The freshness job gives notice before the deadline, not after
 
 - The scheduled job ran `saggio catalog freshness` bare. That prints "every
-  catalogue row is within its refresh window" every Monday until the week the
+  catalog row is within its refresh window" every Monday until the week the
   rows expire, and only then fails — **notice after the deadline**, which is no
   notice at all for a figure somebody is about to quote. It now passes
   `--within 21`: four Mondays of warning, each carrying the refresh command
@@ -3342,7 +3342,7 @@ was honest per row before it was honest per column.
   about the alternatives, which for a lot of jobs are the better answer. It now
   carries **the same work, through the other tools**: five families — episode
   trackers, power daemons, calculators, spend tools, and this one — on the
-  artefact each produces, the unit its answer is per, and **what each does when
+  artifact each produces, the unit its answer is per, and **what each does when
   an input is missing**.
 - That last column is the comparison. saggio writes `TODO`; episode trackers
   emit a number anyway; a daemon's series has a gap; a calculator's field is
@@ -3366,14 +3366,14 @@ was honest per row before it was honest per column.
 - `LANDSCAPE.md` / `PAYSAGE.md` said **"No embodied carbon"**, which stopped
   being true some releases ago. A stale self-assessment is worse than none when
   it is the page a comparison is drawn from, so it now states what is
-  implemented and how thinly it is catalogued.
+  implemented and how thinly it is cataloged.
 
-### The embodied-carbon promise meets its catalogue
+### The embodied-carbon promise meets its catalog
 
 - The README offered the four terms of ISO/IEC 21031. The arithmetic had them;
-  the catalogue had **three footprints across 25 accelerator rows and none at
+  the catalog had **three footprints across 25 accelerator rows and none at
   all across 12 processors**, so most real machines got a `TODO`. Both halves
-  are addressed: the catalogue is extended where it honestly can be, and the
+  are addressed: the catalog is extended where it honestly can be, and the
   promise now states its own coverage rather than implying more.
 - `saggio catalog refresh hardware --column embodied` reads processor footprints
   from [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/), an
@@ -3400,7 +3400,7 @@ was honest per row before it was honest per column.
   default too.
 - `STANDARDS.md` / `NORMES.md` carry the seven figures in one table, keep the
   two strengths of claim apart rather than averaging them into one word, and
-  list the eight refusals with their reasons. The README says the catalogue is
+  list the eight refusals with their reasons. The README says the catalog is
   incomplete and why, instead of leaving it to be discovered.
 
 ### Every column of a grid row says where it came from, and runs on its own clock
@@ -3414,7 +3414,7 @@ was honest per row before it was honest per column.
   [IANA Time Zone Database](https://data.iana.org/time-zones/tzdb/zone1970.tab)
   and stamps the release each row matched — `timezones_tzdb_version: "2026e"`.
   It **verifies rather than replaces**: the database says which zones exist, not
-  which a country uses in the way this catalogue means it, and the catalogue
+  which a country uses in the way this catalog means it, and the catalog
   deliberately carries compatibility names like `Europe/Kiev` and
   `Asia/Calcutta` because those are what a real machine reports. All 64 zones on
   file check out. A zone published under no name fails the command rather than
@@ -3425,7 +3425,7 @@ was honest per row before it was honest per column.
   sources at three speeds. Under one clock the row went stale monthly on account
   of a timezone list nobody needed to re-read, which teaches a maintainer to
   re-date rather than re-read.
-- Three provenance contracts generalised from one `source_url` per row to one
+- Three provenance contracts generalized from one `source_url` per row to one
   per column, which is a stronger claim than they made before: every number has
   a source, not every row.
 
@@ -3487,15 +3487,15 @@ was honest per row before it was honest per column.
 
 ### Tests stop restating what the package refreshes
 
-- Seven tests failed on the refresh, every one because it had copied a catalogue
+- Seven tests failed on the refresh, every one because it had copied a catalog
   number into an assertion instead of reading it. A package whose argument is
   that it refreshes its own facts cannot have a suite that breaks when it does:
   the refresh read as a regression.
 - Each now asserts what its own name claims. The audit and context tests compare
-  against the catalogue; the Norway test checks that Norway resolves at all,
+  against the catalog; the Norway test checks that Norway resolves at all,
   which is what guards against YAML reading `NO` as false; the JSON-report test
-  stubs a value far from anything the catalogue could hold, rather than a
-  plausible one that passed only until the catalogue caught up with it.
+  stubs a value far from anything the catalog could hold, rather than a
+  plausible one that passed only until the catalog caught up with it.
 - Three doctests now show the unit, the status and that a `source_url` came with
   the figure, rather than the figure. An example restating a refreshable number
   is wrong the first time somebody runs the refresh command this package ships.
@@ -3511,7 +3511,7 @@ was honest per row before it was honest per column.
   anything else on the page.
 - `saggio.model.derivation` recomputes the value from its inputs, by **units**
   rather than by field name. Every unit is parsed into a scale and a set of base
-  dimensions — joules, seconds, grams of CO₂ equivalent, litres, bytes, and
+  dimensions — joules, seconds, grams of CO₂ equivalent, liters, bytes, and
   whatever currency a model names. `W` is `J/s`, `kWh` is 3 600 000 joules,
   `gCO2e/kWh` is grams over joules with the factor folded in. Nothing is a
   special case: seconds times watts come out as energy because a watt *is* a
@@ -3519,7 +3519,7 @@ was honest per row before it was honest per column.
 - The **product comes first**, and where it lands on the stated unit that is the
   reading: a derivation multiplies unless it cannot. Where the product misses,
   each input is tried as a divisor too, because a derivation may divide —
-  amortising an embodied footprint over a lifetime is a division, and the model
+  amortizing an embodied footprint over a lifetime is a division, and the model
   names the lifetime among its inputs just the same.
 - Exactly one arrangement reaching the unit means the relationship is
   unambiguous, and more than 1% away is an **error**. Several arrangements mean
@@ -3551,7 +3551,7 @@ was honest per row before it was honest per column.
   the standing of a stopwatch because the file happened to contain one. A value
   outside what a run observes now has to attribute itself; a cost read off an
   invoice is a real measurement, and saying so in `notes` is all the rule asks.
-- A unit the package does not recognise gets the benefit of the doubt. Asserting
+- A unit the package does not recognize gets the benefit of the doubt. Asserting
   that somebody's instrument cannot exist would be inventing a rule about their
   field.
 - A **warning** throughout, not an error: somebody may genuinely have measured it
@@ -3569,7 +3569,7 @@ was honest per row before it was honest per column.
 
 - Counted before this change: **0 measured, 24 estimated, 144 TODO** across the
   six committed examples. The package's whole proposition is that `measured`
-  means a counter said so, and the most visible artefact it ships demonstrated
+  means a counter said so, and the most visible artifact it ships demonstrated
   none of it.
 - The walkthrough was re-run and now does. Its power comes off a counter rather
   than a datasheet, which the diff reports in the line worth reading twice:
@@ -3614,10 +3614,10 @@ was honest per row before it was honest per column.
   platform in any `os:` or `runs-on:` line. A list of supported platforms that
   lives in two files needs a test, not a convention.
 
-### A catalogue can be re-read from the source it cites
+### A catalog can be re-read from the source it cites
 
 - `saggio catalog refresh grid` asks Ember what each country's grid emitted and
-  prints it against what the catalogue holds. **Read-only**: a command that
+  prints it against what the catalog holds. **Read-only**: a command that
   rewrites thirty-eight sourced figures on a bare invocation is one somebody
   runs by accident, and the diff it leaves looks exactly like one a person
   checked. `--write PATH` is the deliberate second step.
@@ -3632,14 +3632,14 @@ was honest per row before it was honest per column.
   came from elsewhere and keep the row's own provenance. The file is edited line
   by line rather than round-tripped through a YAML dumper, which would have lost
   the header, the grouping, and the comment explaining that an unquoted `NO`
-  is the boolean false and takes Norway out of the catalogue.
+  is the boolean false and takes Norway out of the catalog.
 - A country the source does not answer for is left alone and named. Nothing is
   interpolated, carried over, or averaged.
 - **A row is now as fresh as its stalest number.** Rows carry more than one date
   since this and the embodied footprints landed, so `is_stale` and
   `expiring_report` take the oldest of every `*_retrieved_date` rather than only
   the row's own. That change immediately failed a test pinning freshness to a
-  hard-coded day the catalogue had moved past; the test now measures from the
+  hard-coded day the catalog had moved past; the test now measures from the
   day the newest row was read, which is true whenever it runs.
 - Found by the test written to find it: five of the thirty-eight country keys
   had no ISO 3166-1 alpha-3 code on file and would have been silently
@@ -3668,7 +3668,7 @@ was honest per row before it was honest per column.
   interfaces in `MEASURING.md` / `MESURER.md` and becomes a statement of scope
   beneath it, and the "where this is weakest" list in `LANDSCAPE.md` /
   `PAYSAGE.md` now reads "two platforms, not three" — narrower than its
-  neighbours, and narrow on purpose. The Energy Meter Interface stays in the
+  neighbors, and narrow on purpose. The Energy Meter Interface stays in the
   sources, as the evidence for the exclusion rather than as a capability.
 
 ### The freshness gate gives notice before it fails
@@ -3714,7 +3714,7 @@ was honest per row before it was honest per column.
   graphics cores, the neural engine and the memory separately, and this package
   was adding them up and throwing the split away.
 - `power_by_domain()` draws that split in the HTML report, the only figure in
-  one of these reports that is measured rather than modelled, each bar read off
+  one of these reports that is measured rather than modeled, each bar read off
   its own counter. The donut of estimated shares this replaces would have been easier to
   draw and would have been a picture of an assumption.
 
@@ -3723,7 +3723,7 @@ was honest per row before it was honest per column.
 ### The hardware's own carbon, and the standard it completes
 
 - A new canonical dimension, `embodied_carbon`: what building the hardware
-  emitted, amortised over the share of its life one unit of work reserved.
+  emitted, amortized over the share of its life one unit of work reserved.
   Manufacturing one HGX H100 baseboard emits 1,312 kgCO2e before it computes
   anything, and a model that reported only the electricity was claiming that
   figure was zero.
@@ -3732,7 +3732,7 @@ was honest per row before it was honest per column.
   assembles `(E × I + M) per R` — refusing when either half is open, because
   reporting one of them under the name of a standard would understate it with
   the standard's authority.
-- Three sourced footprints in the catalogue, each read from its own primary
+- Three sourced footprints in the catalog, each read from its own primary
   document and carrying its boundary in words: A100 at 127.6 kgCO2e from a
   teardown LCA, H100 at 164.0 and B200 at 284.25 from NVIDIA's own ISO
   14067 product carbon footprints, both one eighth of a baseboard. A part with
@@ -3743,7 +3743,7 @@ was honest per row before it was honest per column.
   and withheld the denominator. `assumptions.hardware_lifetime` is a `TODO`
   until a human states it; published figures cluster between three and six
   years and that range alone moves the answer by a factor of two.
-- The amortisation is calendar time, as the specification defines it, so a card
+- The amortization is calendar time, as the specification defines it, so a card
   idle half its life charges that half to nobody. Every figure says so, because
   the common alternative gives a larger number and is not what the standard
   says.
@@ -3790,12 +3790,12 @@ was honest per row before it was honest per column.
   together, and the placement tells the same story as before — which is the
   point of regenerating rather than redrawing.
 
-### The diagrams carry colour
+### The diagrams carry color
 
-- The Mermaid diagram in `ANALYSIS.md` and `ANALYSE.md` is coloured with Okabe
-  and Ito's colour-vision-deficiency-safe set, the palette the reports and the
+- The Mermaid diagram in `ANALYSIS.md` and `ANALYSE.md` is colored with Okabe
+  and Ito's color-vision-deficiency-safe set, the palette the reports and the
   website already use: blue for what is read, green for what is run, the kept
-  answer filled, the refusal dashed in vermillion. Every colour sits beside a
+  answer filled, the refusal dashed in vermillion. Every color sits beside a
   written label, so it carries emphasis and never the meaning on its own.
 
 
@@ -3808,7 +3808,7 @@ was honest per row before it was honest per column.
   exponent is one and is a factor of a thousand different when the work is
   quadratic and the slice was a thousandth.
 - The exponent is `measured`, over the sizes that were run and nowhere else: it
-  summarises readings off a clock, the way watts from an energy counter over a
+  summarizes readings off a clock, the way watts from an energy counter over a
   duration do. The projection stays `estimated`, because a measurement of
   something smaller was never a measurement of this. R² and every run the fit
   used travel with it in `measurement.scaling`, so a reader can redo the
@@ -3850,7 +3850,7 @@ was honest per row before it was honest per column.
 ### What reading code, and running it, can each be asked
 
 - `ANALYSIS.md` and `ANALYSE.md`: the investigation behind the package's
-  division of labour between the static pass and the measured one. What static
+  division of labor between the static pass and the measured one. What static
   cost-bound analysis (COSTA, RaML, KoAT) and static energy analysis (worst-case
   energy consumption on an instruction set) actually require, why neither reaches
   a Python repository on a machine with an accelerator, and what static analysis
@@ -3917,7 +3917,7 @@ was honest per row before it was honest per column.
   than run, with the reason the counter is shut beside it: Linux has kept
   `energy_uj` root-only since 5.10 because sampling it fast enough recovers what
   other processes are computing — CVE-2020-8694, the PLATYPUS attack. Reopening
-  a published side channel on a shared machine is a judgement, and it stays the
+  a published side channel on a shared machine is a judgment, and it stays the
   reader's.
 - Nothing in this package escalates: no `sudo`, no password prompt, no quiet
   fall-back to a tool that would ask for one. `powermetrics` and the baseboard
@@ -3941,7 +3941,7 @@ was honest per row before it was honest per column.
   single-threaded ratio and a many-core target makes it *slower*; near the
   machine's core count it follows the throughput ratio; between the two nothing
   is settled and the slower end is quoted.
-- The catalogue gains `cores` on the processor rows whose own notes already
+- The catalog gains `cores` on the processor rows whose own notes already
   stated it, and the two score columns the projection reads. The scores ship
   empty on purpose: a processor publishes no peak figure worth scaling by, so
   the refusal explains how to take one from a published result, divide it by the
@@ -3986,7 +3986,7 @@ was honest per row before it was honest per column.
 
 - `saggio.estimate.equivalences` restates a carbon figure the three ways the
   Green Algorithms paper does, with the paper's own coefficients: months of
-  sequestration by a mature tree (11 kg of CO2 a year), kilometres in an average
+  sequestration by a mature tree (11 kg of CO2 a year), kilometers in an average
   passenger car (175 g/km in Europe, 251 in the United States), and a fraction
   of a reference flight (Paris–London, New York–San Francisco, New York–Melbourne).
   An equivalence is a restatement, not a new measurement: it inherits the
@@ -4000,9 +4000,9 @@ was honest per row before it was honest per column.
 ### The reports grew the calculator's flagship panel, and a team view
 
 - The HTML report's what-if card ends with *how the location moves the carbon*:
-  one bar of grid intensity per country, sampled across the catalogue so the
+  one bar of grid intensity per country, sampled across the catalog so the
   cleanest and dirtiest grids always anchor the scale, the model's own country
-  in the accent colour. Hand-authored inline SVG on the page's own tokens, with
+  in the accent color. Hand-authored inline SVG on the page's own tokens, with
   its polarity stated.
 - `saggio dashboard model.yaml [model.yaml ...]` renders every committed model
   on one self-contained page. It leads with the only comparison that is honest
@@ -4017,7 +4017,7 @@ was honest per row before it was honest per column.
 - `node_power(usage_factor=...)` scales the processor and accelerator terms by
   the Green Algorithms core usage factor, never the memory term, because memory
   draws by being populated rather than by being busy. The default stays the
-  paper's own: full rated draw when nothing measured the utilisation.
+  paper's own: full rated draw when nothing measured the utilization.
 
 ### One audit of the whole package, and what it closed
 
@@ -4039,7 +4039,7 @@ finding landed with a regression test. The ones a user could have met:
 - Work sizes written `6e5` are read whole, not as their mantissa; a commented-out
   size no longer outranks the real one; a repository cloned under a directory
   named `build` is still read; `openai_agents` no longer matches `openai`.
-- A partial catalogue overlay updates its columns instead of erasing the ones it
+- A partial catalog overlay updates its columns instead of erasing the ones it
   did not restate; an unquoted `NO` key is refused out loud; a future
   `retrieved_date` reads as stale; the aggregator price table is fetched once
   per process instead of once per detected model.
@@ -4049,7 +4049,7 @@ finding landed with a regression test. The ones a user could have met:
   next to a currency; negative runtimes, powers, tariffs, and intensities are
   refused as the sign errors they are.
 - `saggio catalog` with no action exits as the usage error it is; a hostile URL
-  cannot break a Markdown table; a malformed catalogue row cannot take the HTML
+  cannot break a Markdown table; a malformed catalog row cannot take the HTML
   page down; the dashboard, the projections table, and the bar controls all
   translate.
 
@@ -4067,7 +4067,7 @@ finding landed with a regression test. The ones a user could have met:
   figure is per unit. When the model already states how much work a whole run
   performs, a whole-run projection follows, carrying the assumption it rests on:
   that one unit of work is one of the things the repository counts.
-- A power figure the machine actually measured replaces the catalogue's estimate,
+- A power figure the machine actually measured replaces the catalog's estimate,
   and a reading that measured nothing leaves the estimate alone rather than
   replacing a sourced number with silence.
 - Three things are refused rather than written: a command that exited non-zero,
@@ -4121,7 +4121,7 @@ finding landed with a regression test. The ones a user could have met:
 
 ### Projecting onto another accelerator is a bracket, and it reaches a cost
 
-- The catalogue carries `memory_gb`, and a projection onto a board smaller than
+- The catalog carries `memory_gb`, and a projection onto a board smaller than
   the one the measurement came from says so before the number is used: 80 GB of
   measured work does not fit on a 24 GB card, and an arithmetic answer for a run
   that would not start is worse than a warning. It is a warning rather than a
@@ -4131,7 +4131,7 @@ finding landed with a regression test. The ones a user could have met:
 
 - Two things limit a workload on an accelerator: arithmetic throughput and memory
   bandwidth. The projection used to know about the first only, which made it
-  optimistic by construction. It now reads both, and the catalogue carries
+  optimistic by construction. It now reads both, and the catalog carries
   `memory_bandwidth_gbps` for every accelerator in it. Between an A100 and an H100
   the two ratios are 3.2 and 2.2; reporting the first alone understated the bill of
   a memory-bound run by a third.
@@ -4139,7 +4139,7 @@ finding landed with a regression test. The ones a user could have met:
   established the work is compute-bound, the bandwidth ratio when it established
   the opposite, and the slower of the two when nothing established either, because
   the slower ratio is the longer run and the larger bill. Both ends are on the
-  record under `bounds`. A part whose bandwidth the catalogue does not carry still
+  record under `bounds`. A part whose bandwidth the catalog does not carry still
   projects, and says the figure is an upper bound on the speed-up rather than a
   bracket around it.
 - The projection reaches energy, money and carbon on the target board instead of
@@ -4148,7 +4148,7 @@ finding landed with a regression test. The ones a user could have met:
   country, the tariff, the grid intensity and the datacenter overhead are the ones
   stated for this deployment, because moving work to another accelerator usually
   means moving it somewhere else.
-- Precision is now a catalogue question rather than a wall. Each precision names
+- Precision is now a catalog question rather than a wall. Each precision names
   the column that quotes throughput for it, and a refusal says which column is
   missing for which part and how to add it. FP16 and BF16 share a column, and the
   projection says so instead of substituting one for the other in silence.
@@ -4212,7 +4212,7 @@ finding landed with a regression test. The ones a user could have met:
   exist, each links to the other, and both show the same commands with the same
   flags. A page written once is listed with the reason it is written once, and a
   new page that is neither fails the build. The French half was quietly missing a
-  `diff` invocation and carried a different retrieval date for the same catalogue
+  `diff` invocation and carried a different retrieval date for the same catalog
   row; both are fixed.
 
 ### Renamed to saggio
@@ -4281,7 +4281,7 @@ finding landed with a regression test. The ones a user could have met:
   `TODO`, measure it, and compare. A side with no number now reads as
   `no number`, in both directions, and the gate still fails the run that goes
   from a measurement back to an open field.
-- A machine with an accelerator the catalogue cannot name no longer gets a power
+- A machine with an accelerator the catalog cannot name no longer gets a power
   figure with the accelerator silently left out of it. Several hundred watts used
   to vanish from a sum that still called itself this machine's nameplate total;
   the figure is now a `TODO` naming the row to add.
@@ -4312,7 +4312,7 @@ finding landed with a regression test. The ones a user could have met:
   `SAGGIO_COUNTRY` and `SAGGIO_MODEL`, where they were `RUNNING_CODE_COST_COUNTRY`
   and `RUNNING_CODE_COST_MODEL`. Nothing was published under the old name, so the
   old spellings are not kept working.
-- The catalogue module pointed at a `saggio.catalog.contribute` that does not
+- The catalog module pointed at a `saggio.catalog.contribute` that does not
   exist. It names `add_row` and `saggio catalog add`, which do.
 
 ### Documentation
@@ -4377,11 +4377,11 @@ First release.
   what makes projecting from a laptop onto a datacenter accelerator possible at
   all.
 - Machine-to-machine projection is precision-aware: it refuses a precision the
-  catalogue does not quote throughput at, and says which one.
+  catalog does not quote throughput at, and says which one.
 - A local model, through Ollama, is asked what shape the work is and nothing else.
   Anything numeric it returns is discarded before it reaches the model.
 
-### The catalogues
+### The catalogs
 
 - Hardware, grids, providers, instances, and services, as provenance-carrying YAML
   shipped in the wheel and extensible per user through an overlay.

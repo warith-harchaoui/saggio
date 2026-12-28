@@ -22,7 +22,7 @@ has an answer.
 3. **Which method?** For scope 2 there are two, both required, and a grid
    average is only one of them.
 
-This tool answers all three in the artefact itself, because it never produces a
+This tool answers all three in the artifact itself, because it never produces a
 number without them. `saggio scopes cost_of_running.yaml` prints the answers;
 every rendered report carries them in a section of its own.
 
@@ -30,7 +30,7 @@ every rendered report carries them in a section of its own.
 
 The GHG Protocol settles the scope with one fact: **who buys the electricity and
 owns the machine.** That fact is already in the model, as `deployment.provider`,
-which the providers catalogue records as `operated_by`.
+which the providers catalog records as `operated_by`.
 
 | Where it runs | The electricity | The hardware |
 |---|---|---|
@@ -48,10 +48,10 @@ it against your provider's own disclosure.
 
 **Hardware you own is capital goods, not purchased goods.** The standard splits
 category 1 from category 2 on whether the asset lasts more than a year. A server
-does — which is also why the footprint is amortised across the work it does
+does — which is also why the footprint is amortized across the work it does
 rather than charged once in the year it was bought.
 
-**A provider the catalogue does not classify gets no scope at all.** Not a
+**A provider the catalog does not classify gets no scope at all.** Not a
 default, not the nearest guess. The two answers differ by *which legal entity
 reports the emission*, and a wrong one looks exactly as tidy as a right one.
 
@@ -84,7 +84,7 @@ What the tool does instead is carry the second figure as a dimension of its own,
 machine you operate ships `assumptions.market_carbon_intensity` **open**, with
 that shopping list in its notes. State the factor — with the document it comes
 from and the date you read it — and the figure is computed from the same energy
-as the first, placed beside it, labelled with the method that produced it, and
+as the first, placed beside it, labeled with the method that produced it, and
 drift-gated the same way. Leave it open and the reports print the shopping list
 rather than a plausible number.
 
@@ -98,7 +98,7 @@ assumptions:
     unit: gCO2e/kWh
     source_url: ''
     notes: 'The emission factor of the electricity you contracted for, which no
-      catalogue can hold: it is a property of your contract, not of your country.
+      catalog can hold: it is a property of your contract, not of your country.
       [...] Leaving it open is a complete answer; a zero because the electricity
       is ''green'' is not one.'
 ```
@@ -107,7 +107,7 @@ Replace the `null` with the factor your document states, the empty `source_url`
 with that document, the `TODO` with `estimated` or `measured`. Nothing else has
 to change: the figure, its derivation and its placement follow.
 
-A number that comes from a contract rather than from a catalogue is checkable in
+A number that comes from a contract rather than from a catalog is checkable in
 a different way from everything else here, from which three rules follow:
 
 - **It needs its document, as an error.** A missing `source_url` elsewhere is a
@@ -138,7 +138,7 @@ enforced rather than encouraged:
 | **A status** | `measured`, `estimated`, `placeholder`, or `TODO`. A derived figure may never claim to be better founded than its weakest input, and the validator fails a model that tries. |
 | **Its provenance** | A Uniform Resource Locator (URL) and the date somebody read it — on a page a reader can actually open, which is checked. |
 | **Its derivation** | The inputs it came from, named, with the arithmetic re-computed from them and refused when it does not reconcile to within a percent. |
-| **A freshness window** | Each catalogue column goes stale on its own schedule, and the gate fails a build that ships a figure nobody has re-read. |
+| **A freshness window** | Each catalog column goes stale on its own schedule, and the gate fails a build that ships a figure nobody has re-read. |
 
 Two consequences worth stating plainly to an auditor.
 
@@ -161,7 +161,7 @@ The useful half of any conformance claim is the part that fails.
   A software cost model is one input to an inventory, not an inventory.
 - **The market-based factor is yours, not ours.** The tool computes the figure,
   places it, holds it to a stricter provenance rule than anything else in the
-  model — but it will not invent the factor. No catalogue here carries a
+  model — but it will not invent the factor. No catalog here carries a
   residual mix or a supplier factor, and the freshness gate cannot re-read your
   contract when it is restated next year.
 - **No end of life, no biogenic or removal accounting.** The published hardware
@@ -172,7 +172,7 @@ The useful half of any conformance claim is the part that fails.
   provider publishes a per-customer figure, that figure is the primary source
   and this one is a cross-check. Most publish nothing at that granularity, which
   is the reason to compute it at all.
-- **The hardware catalogue is small**, deliberately. Nine part footprints and 48 whole machines ship, and everything else
+- **The hardware catalog is small**, deliberately. Nine part footprints and 48 whole machines ship, and everything else
   reports `TODO` with the command that closes it written out —
   which is not the same as the hardware having been free to build.
   [`STANDARDS.md`](STANDARDS.md)
@@ -208,7 +208,7 @@ this page keeps insisting on: scope 2 *location-based and market-based*.
 [article L. 229-25 of the code de l'environnement](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039369665)
 is its own obligation with its own filing, published on
 [bilans-ges.ademe.fr](https://bilans-ges.ademe.fr/). Since décret n° 2022-982 it
-covers significant indirect emissions — scope 3 — for the organisations it
+covers significant indirect emissions — scope 3 — for the organizations it
 applies to, which is where a software figure of this kind would land.
 
 ## Doing it
@@ -229,7 +229,7 @@ saggio render cost_of_running.yaml -f docx -o cost_of_running.docx
 
 The scope is read from the provider, so a model that does not name one is told
 so rather than placed by guesswork. To classify a provider of your own, give its
-catalogue row `operated_by: self` or `operated_by: vendor`.
+catalog row `operated_by: self` or `operated_by: vendor`.
 
 ## Sources
 

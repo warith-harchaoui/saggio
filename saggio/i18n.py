@@ -27,7 +27,7 @@ A contract test refuses a table that speaks a language the other does not, so a
 half-added language is a failing test rather than a page with English holes.
 
 **What is not in either table.** How a language writes a figure, orders a list,
-pluralises a count and names a country are properties of the language and not of
+pluralizes a count and names a country are properties of the language and not of
 this package, and they come from the Common Locale Data Repository — the Unicode
 Consortium's database, which covers seven hundred languages — through Babel.
 Four of them were written here by hand and the hand got two wrong: the space
@@ -59,7 +59,7 @@ reads.
 What is *not* translated, deliberately: the closed set of workload kinds the
 model chooses from. Those values are matched against
 :data:`saggio.analyze.llm.WORKLOAD_KINDS` on the way back in, so a translated
-``training`` would be thrown away as an unrecognised answer, and the model
+``training`` would be thrown away as an unrecognized answer, and the model
 would have been asked a question whose right answer this package rejects.
 
 Usage example
@@ -97,7 +97,7 @@ DEFAULT_LANGUAGE: Final[str] = "en"
 
 #: Where the two tables live. The report's one is packaged beside the stylesheet
 #: and the script it goes with, because ``reporting/sync.py`` keeps that whole
-#: folder in step with the authored copies; the prompt's one is a catalogue like
+#: folder in step with the authored copies; the prompt's one is a catalog like
 #: any other and is never sent to a browser.
 _LABEL_PACKAGE: Final[str] = "saggio.data.report"
 _LABEL_FILE: Final[str] = "i18n.yaml"
@@ -107,7 +107,7 @@ _PROMPT_FILE: Final[str] = "prompts.yaml"
 #: Where the engine's own sentences live: one file per language, because there
 #: are hundreds of them and a translator should be able to read their diff.
 #: Reached through the data package rather than as a package of its own, so it
-#: needs no ``__init__.py`` and ships as package data like every catalogue.
+#: needs no ``__init__.py`` and ships as package data like every catalog.
 _MESSAGE_FOLDER: Final[str] = "messages"
 
 #: The language the current piece of work is being done in. A context variable
@@ -573,7 +573,7 @@ def joined(items: Iterable[str]) -> str:
     """Return a list written the way this language writes a list.
 
     A conjunction is a word, and this package had the only one in its source:
-    ``' and '.join`` in a refusal that named two catalogue keys. It was replaced
+    ``' and '.join`` in a refusal that named two catalog keys. It was replaced
     by a comma and a sentence shaped around it, because a conjunction key is the
     kind of fragment that reads wrong in the next language. The Common Locale
     Data Repository has the conjunction, and the comma rule that goes with it:
@@ -685,11 +685,11 @@ def say(key: str, /, **arguments: object) -> str:
     Parameters
     ----------
     key : str
-        The sentence's key in the message catalogue.
+        The sentence's key in the message catalog.
     **arguments
         What the sentence names in braces. Formatted with :meth:`str.format`,
         so a sentence may use its arguments in whatever order its own language
-        needs — which is the point of a catalogue rather than a concatenation.
+        needs — which is the point of a catalog rather than a concatenation.
 
     Returns
     -------
@@ -717,7 +717,7 @@ def say(key: str, /, **arguments: object) -> str:
                 return wording.format(**arguments) if arguments else wording
             except (IndexError, KeyError) as error:
                 # A translation naming an argument the caller does not pass is a
-                # defect in the catalogue, caught by a contract test. Here it
+                # defect in the catalog, caught by a contract test. Here it
                 # must not take an audit down, and it must not pretend either.
                 return f"[{key}: {error}]"
     return f"[{key}]"
@@ -756,10 +756,10 @@ def resolve(language: str | None) -> str:
 def unknown_language_note(language: str | None) -> str | None:
     """Return what to tell a caller who asked for a language nothing is written in.
 
-    Falling back to English is the right behaviour — an audit must not fail over
+    Falling back to English is the right behavior — an audit must not fail over
     a language tag — but doing it silently would leave somebody holding a report
     in a language they did not ask for with nothing saying why. So the fallback
-    is a note, in the same place every other missing catalogue row goes.
+    is a note, in the same place every other missing catalog row goes.
 
     Parameters
     ----------
@@ -800,7 +800,7 @@ def phrase(key: str, *, language: str = DEFAULT_LANGUAGE, table: str = "prompt")
         Which table to read: what the package asks, what a page labels, or what
         the engine says. ``say`` is the way to read the last of these in the
         language in force; this is the way to read one language in particular,
-        which the recognisers of already-written prose need.
+        which the recognizers of already-written prose need.
 
     Returns
     -------

@@ -128,7 +128,7 @@ def _rewrite_idle_exclusion(
     list of str
         One line describing the rewrite, or nothing when the model carried no
         such claim. A line the model never had is never invented here: folding a
-        measurement is not licence to add prose to somebody's document.
+        measurement is not license to add prose to somebody's document.
 
     Examples
     --------
@@ -214,7 +214,7 @@ def fold_measurement(
         drawing before the slice, the share of the machine's processor work the
         run was, and what that share attributes.
 
-        It is written whole rather than summarised, and it is the same mapping
+        It is written whole rather than summarized, and it is the same mapping
         an audit writes, because a model folded by hand and a model audited with
         `--run` that said different things about the same machine would be two
         tools. Without it a folded model keeps the number and loses its

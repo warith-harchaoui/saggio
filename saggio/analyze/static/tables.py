@@ -247,7 +247,7 @@ FRAMEWORK_INVOCATIONS: Final[dict[str, str]] = {
 
 
 def _framework_pattern(modules: tuple[str, ...]) -> re.Pattern[str]:
-    """Build the pattern that recognises importing any of these modules.
+    """Build the pattern that recognizes importing any of these modules.
 
     Python's ``import x`` and ``from x import`` both start a line, and JavaScript's
     ``require("x")`` and ``from "x"`` both quote the name. Anchoring to those two

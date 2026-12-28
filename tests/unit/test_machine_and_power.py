@@ -23,7 +23,7 @@ from saggio.estimate.machine import (
     detect_machine,
 )
 
-# --- Matching the machine against the catalogue ------------------------------
+# --- Matching the machine against the catalog ------------------------------
 
 
 @pytest.mark.parametrize(
@@ -77,7 +77,7 @@ def test_the_profile_serialises_only_facts_about_the_machine() -> None:
 
 
 def test_an_unknown_device_names_itself_so_somebody_can_add_it() -> None:
-    profile = MachineProfile("linux", catalog_misses=("GPU 'Future-1' is not in the catalogue",))
+    profile = MachineProfile("linux", catalog_misses=("GPU 'Future-1' is not in the catalog",))
     assert "Future-1" in profile.catalog_misses[0]
 
 
@@ -211,7 +211,7 @@ def test_a_machine_with_only_a_board_says_the_processor_is_missing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # Apple Silicon has no package counter of the Intel kind. An accelerator figure
-    # there is worth having, and worth labelling as the accelerator alone.
+    # there is worth having, and worth labeling as the accelerator alone.
     monkeypatch.setattr("saggio.analyze.power.meter.read_package_energy_microjoules", lambda: None)
     monkeypatch.setattr(
         "saggio.analyze.power.meter.read_accelerator_energy_millijoules", lambda: 600_000

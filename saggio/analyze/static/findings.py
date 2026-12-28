@@ -52,13 +52,13 @@ class ServiceHit:
     """One call to a paid service, with the line that gave it away.
 
     The line is kept because it is evidence. It goes into the report so a reader
-    can confirm the detection, and into a catalogue contribution so a maintainer
+    can confirm the detection, and into a catalog contribution so a maintainer
     reviewing the pull request can see why the row was proposed.
 
     Parameters
     ----------
     key : str
-        The service catalogue key, such as ``openai``.
+        The service catalog key, such as ``openai``.
     name : str
         The service's human name.
     path : str
@@ -84,7 +84,7 @@ class ServiceHit:
     pricing_source_url: str = ""
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the hit for the model's external services block.
+        """Serialize the hit for the model's external services block.
 
         Returns
         -------
@@ -143,7 +143,7 @@ class ModelHit:
     line: str
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the hit, evidence included.
+        """Serialize the hit, evidence included.
 
         Returns
         -------
@@ -251,7 +251,7 @@ class RepositoryReading:
 
         A deep-learning framework in a training repository is a strong enough
         signal to say yes. Anything else declines to guess, because a wrong yes
-        would licence a machine-to-machine projection that does not hold.
+        would license a machine-to-machine projection that does not hold.
 
         Returns
         -------
@@ -272,7 +272,7 @@ class RepositoryReading:
         return None
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the reading for the model's analysis block.
+        """Serialize the reading for the model's analysis block.
 
         Returns
         -------

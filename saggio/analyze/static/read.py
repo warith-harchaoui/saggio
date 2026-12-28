@@ -33,7 +33,7 @@ def read_repository(path: str | Path, *, overlay: Path | None = None) -> Reposit
     path : str or pathlib.Path
         The repository root.
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory, for service detection.
+        Catalog overlay directory, for service detection.
 
     Returns
     -------

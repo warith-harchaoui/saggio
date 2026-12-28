@@ -42,8 +42,8 @@ unit_of_work:
     - "Training and fine-tuning."
 
 deployment:
-  provider: "on-prem"              # a providers catalogue key
-  instance_type: "node-1x-h100"    # an instances catalogue key
+  provider: "on-prem"              # a providers catalog key
+  instance_type: "node-1x-h100"    # an instances catalog key
   country: "FR"                    # ISO 3166-1 alpha-2
   country_provenance: "Stated by the maintainer."
 
@@ -112,7 +112,7 @@ provenance_rules:
 `money` (a currency), `time` (s), `energy` (kWh), `carbon` (gCO2e, location-based
 scope 2), `carbon_market_based` (gCO2e), `carbon_grid_losses` (gCO2e, the grid's
 losses, scope 3 category 3), `embodied_carbon` (gCO2e), `water` (L, the data
-centre's cooling) and `water_generation` (L, the power plants'). A project adds its own in the `dimensions` block and then uses the key in `costs`.
+center's cooling) and `water_generation` (L, the power plants'). A project adds its own in the `dimensions` block and then uses the key in `costs`.
 The validator, both reports, and the drift gate pick it up with no change to the
 package.
 

@@ -166,7 +166,7 @@ def test_the_figure_draws_a_row_per_subsystem() -> None:
     svg = power_by_domain({"cpu": 18.5, "gpu": 0.1, "memory": 2.3})
     assert svg.count("<rect") == 3
     assert "Processor cores" in svg
-    assert "Measured, not modelled" in svg
+    assert "Measured, not modeled" in svg
 
 
 def test_a_chip_with_nothing_split_apart_gets_no_figure() -> None:

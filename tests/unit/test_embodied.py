@@ -183,7 +183,7 @@ def test_the_score_names_the_standard_it_implements() -> None:
     assert "21031" in str(score.notes)
 
 
-# --- The catalogue it reads from --------------------------------------------
+# --- The catalog it reads from --------------------------------------------
 
 
 @pytest.mark.parametrize(("key", "expected"), [("A100", 127.6), ("H100", 164.0), ("B200", 284.25)])

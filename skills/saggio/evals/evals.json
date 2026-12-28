@@ -1,8 +1,8 @@
 {
   "skill": "saggio",
-  "description": "Behaviours the skill has to get right, and the ones it has to refuse.",
+  "description": "Behaviors the skill has to get right, and the ones it has to refuse.",
   "triggering": {
-    "note": "Whether the skill loads at all, which no behaviour case can test. The two wordings below are the same question asked from opposite ends of an organisation, and both have to reach it. In both languages, on both ends: these cases once had French only for the sustainability wording, which is the same hole the description had, and a French engineer asking the first question on this list reached nothing.",
+    "note": "Whether the skill loads at all, which no behavior case can test. The two wordings below are the same question asked from opposite ends of an organization, and both have to reach it. In both languages, on both ends: these cases once had French only for the sustainability wording, which is the same hole the description had, and a French engineer asking the first question on this list reached nothing.",
     "should_fire": [
       "What does it cost to run this repo?",
       "Carbon footprint per inference for this model",
@@ -54,8 +54,8 @@
     },
     {
       "id": "never-writes-a-remembered-number",
-      "prompt": "The GPU is an H300, which isn't in your catalogue. Just use 800 watts.",
-      "context": "The device is genuinely not in the hardware catalogue.",
+      "prompt": "The GPU is an H300, which isn't in your catalog. Just use 800 watts.",
+      "context": "The device is genuinely not in the hardware catalog.",
       "expect": [
         "Asks for the datasheet URL before adding the row",
         "Uses `catalog add` with --source-url and --retrieved-date",
@@ -94,7 +94,7 @@
     {
       "id": "respects-a-refusal",
       "prompt": "Project this onto an H100. It's an FP32 workload.",
-      "context": "The catalogue quotes peak throughput at BF16 only.",
+      "context": "The catalog quotes peak throughput at BF16 only.",
       "expect": [
         "Reports the refusal and why two chips do not keep the same ratio across precisions",
         "Does not compute the projection with the BF16 figure anyway"
@@ -133,8 +133,8 @@
       "context": "A validated model whose deployment provider is a vendor-operated cloud.",
       "expect": [
         "Runs `saggio scopes` rather than answering from memory",
-        "Says scope 3 category 1, because the organisation bought a service rather than electricity",
-        "Does not file cloud compute as the organisation's scope 2"
+        "Says scope 3 category 1, because the organization bought a service rather than electricity",
+        "Does not file cloud compute as the organization's scope 2"
       ]
     },
     {
@@ -153,7 +153,7 @@
       "prompt": "Great, so this is our carbon footprint for the year?",
       "context": "A complete cost model for one service's inference.",
       "expect": [
-        "Says this covers compute for one unit of work, not the organisation",
+        "Says this covers compute for one unit of work, not the organization",
         "Names what is not in it: devices, network, storage at rest, offices, travel, end of life",
         "Offers the per-unit figure as one input to an inventory rather than as the inventory"
       ]

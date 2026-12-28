@@ -152,7 +152,7 @@ def _projections(
         if source is None:
             notes.append(
                 f"Projecting onto {options.target_accelerator} needs an accelerator to "
-                "project from, and this machine has none in the catalogue. Pass "
+                "project from, and this machine has none in the catalog. Pass "
                 "--source-accelerator with the key of the machine the measurement "
                 "represents, for example --source-accelerator RTX-4090."
             )
@@ -205,9 +205,9 @@ def _cost_on_other_hardware(
     projected_runtime : Quantity
         Seconds on the target, as projected.
     target_key : str
-        The catalogue key of the target, named in the power figure's notes.
+        The catalog key of the target, named in the power figure's notes.
     target_row : dict
-        Its catalogue row, for the board power and that row's provenance.
+        Its catalog row, for the board power and that row's provenance.
     site : dict
         ``pue``, ``electricity_price`` and ``grid_carbon_intensity`` as the
         deployment states them.
@@ -216,7 +216,7 @@ def _cost_on_other_hardware(
     -------
     dict
         The power assumed and the costs that follow, plus the sentence naming
-        what was held constant. Empty of costs when the catalogue has no board
+        what was held constant. Empty of costs when the catalog has no board
         power for the target.
 
     Examples
@@ -236,7 +236,7 @@ def _cost_on_other_hardware(
     if not board_watts:
         return {
             "costs_note": (
-                f"The catalogue has no board power for {target_key}, so the projection "
+                f"The catalog has no board power for {target_key}, so the projection "
                 "stops at a duration. Add tdp_w from the vendor datasheet with "
                 f"`saggio catalog add gpu {target_key}` and it will carry a cost."
             )
@@ -248,7 +248,7 @@ def _cost_on_other_hardware(
         source_url=target_row.get("source_url"),
         retrieved_date=target_row.get("retrieved_date"),
         notes=(
-            f"Board power for {target_key} from the catalogue, at the default power cap. "
+            f"Board power for {target_key} from the catalog, at the default power cap. "
             "The host processor, the memory outside the board, and the rest of the node "
             "are not included, so this understates a whole machine."
         ),

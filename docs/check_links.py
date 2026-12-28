@@ -5,7 +5,7 @@ Module summary
 The argument of this package is that a figure says where it came from, and a
 source a reader cannot reach is a figure that no longer does. Nothing checked
 the links. There are more than two hundred of them — in the pages, and in the
-catalogue rows beside the numbers they vouch for — and link rot is the one kind
+catalog rows beside the numbers they vouch for — and link rot is the one kind
 of decay that happens without anybody touching the repository.
 
 This is a maintenance script rather than a test, for the same reason
@@ -113,7 +113,7 @@ def sources() -> dict[str, list[str]]:
         for url in URL.findall(page.read_text(encoding="utf-8")):
             if not illustrative(url):
                 found[url.rstrip(TRAILING)].append(where)
-    # The catalogue rows matter more than the pages: a row's URL is what a
+    # The catalog rows matter more than the pages: a row's URL is what a
     # reader follows to check the number sitting beside it.
     from saggio.catalog.registry import SECTION_OF_KIND, Catalog
 
@@ -201,7 +201,7 @@ def main() -> int:
         elif isinstance(status, int) and 300 <= status < 400:
             # Reported apart from a refusal, because it means something else:
             # the document is still there and the citation no longer points at
-            # it. This is how the Gemini pricing row in the service catalogue
+            # it. This is how the Gemini pricing row in the service catalog
             # was found pointing at a page Google had moved.
             buckets["moved"].append(f"{status}  {url}\n      now at {detail}")
         else:

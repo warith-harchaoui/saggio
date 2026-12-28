@@ -235,7 +235,7 @@ def _repeated(power: float, low: float, high: float) -> dict:
 
 def test_a_movement_inside_both_measured_ranges_does_not_fail_the_gate() -> None:
     # The defect: the gate fired on every re-measurement of unchanged code and
-    # could not tell a regression from a noisy neighbour.
+    # could not tell a regression from a noisy neighbor.
     comparison = compare(_repeated(17.0, 16.0, 37.0), _repeated(35.0, 30.0, 40.0))
     carbon = next(c for c in comparison.changes if c.path.endswith("costs.carbon"))
     assert carbon.percent_change is not None and carbon.percent_change > 100.0

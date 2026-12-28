@@ -431,7 +431,7 @@ class ProfileEntry:
     calls: int
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the entry for the model's measurement block.
+        """Serialize the entry for the model's measurement block.
 
         Returns
         -------
@@ -681,7 +681,7 @@ class SliceResult:
         return "the measured scope, which covers no accelerator"
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the result for the model's measurement block.
+        """Serialize the result for the model's measurement block.
 
         Returns
         -------
@@ -725,7 +725,7 @@ class SliceResult:
         if self.power.by_domain:
             # Watts per subsystem, each read from its own counter. Diagnostic
             # context like the rest of this block, and the only split in a report
-            # that is measured rather than modelled.
+            # that is measured rather than modeled.
             mapping["power_by_domain"] = {
                 domain: round(value, 3) for domain, value in self.power.by_domain.items()
             }
@@ -781,7 +781,7 @@ def _end_process_tree(child: subprocess.Popen[Any], grouped: bool) -> None:
         The direct child.
     grouped : bool
         Whether the child was started as its own session, in which case the
-        whole process group is signalled; otherwise only the child can be.
+        whole process group is signaled; otherwise only the child can be.
     """
     if grouped:
         try:

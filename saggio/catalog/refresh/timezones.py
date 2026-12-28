@@ -3,8 +3,8 @@
 Module summary
 --------------
 This verifies rather than replaces. The database says which zones exist, not
-which of them a country uses in the way this catalogue means it, and the
-catalogue deliberately carries compatibility names like ``Europe/Kiev`` because
+which of them a country uses in the way this catalog means it, and the
+catalog deliberately carries compatibility names like ``Europe/Kiev`` because
 those are what a real machine reports. A zone published under no name at all
 fails the check rather than being corrected: that is a question, not a fix.
 
@@ -37,19 +37,19 @@ TIMEZONE_VERSION_SOURCE: Final[str] = "https://data.iana.org/time-zones/tzdb/ver
 
 
 #: The compatibility links. ``zone1970.tab`` lists only canonical zones, so a
-#: catalogue naming ``Europe/Oslo`` or ``Europe/Kiev`` -- both still correct, and
+#: catalog naming ``Europe/Oslo`` or ``Europe/Kiev`` -- both still correct, and
 #: both what a real machine reports -- would look wrong without this file.
 TIMEZONE_LINKS_SOURCE: Final[str] = "https://data.iana.org/time-zones/tzdb/backward"
 
 
 @dataclass(frozen=True)
 class TimezoneCheck:
-    """Whether every zone the catalogue names is one IANA publishes.
+    """Whether every zone the catalog names is one IANA publishes.
 
-    This verifies rather than replaces. The catalogue deliberately lists more
+    This verifies rather than replaces. The catalog deliberately lists more
     zones than ``zone1970.tab`` does, because that file carries only canonical
     names while a machine may report a compatibility link, and a country the
-    package cannot recognise from its own machine's timezone is a country the
+    package cannot recognize from its own machine's timezone is a country the
     user has to type by hand.
 
     Parameters
@@ -57,7 +57,7 @@ class TimezoneCheck:
     version : str
         The tzdb release, such as ``2026e``.
     known : int
-        How many catalogued zones IANA publishes.
+        How many cataloged zones IANA publishes.
     unknown : dict
         Country key to the zones IANA does not publish under any name.
     source : str
@@ -81,7 +81,7 @@ class TimezoneCheck:
 
     @property
     def ok(self) -> bool:
-        """Return whether every catalogued zone is one IANA publishes."""
+        """Return whether every cataloged zone is one IANA publishes."""
         return not self.unknown
 
 
@@ -131,12 +131,12 @@ def _iana_zones(timeout: int) -> tuple[set[str], str]:
 
 
 def check_timezones(rows: dict[str, Any], *, timeout: int = 30) -> TimezoneCheck:
-    """Check the catalogue's timezone names against the database that defines them.
+    """Check the catalog's timezone names against the database that defines them.
 
     Parameters
     ----------
     rows : dict
-        The catalogue, keyed by ISO 3166-1 alpha-2 code.
+        The catalog, keyed by ISO 3166-1 alpha-2 code.
     timeout : int, optional
         Seconds to allow each request.
 
@@ -167,14 +167,14 @@ def apply_timezone_check(path: Path, check: TimezoneCheck) -> int:
     r"""Stamp a verified timezone list with the release it was checked against.
 
     The list itself is not rewritten. The database says which zones exist, not
-    which of them a country uses in the way this catalogue means it, and a
+    which of them a country uses in the way this catalog means it, and a
     refresh that replaced the list would throw away the compatibility names that
     are exactly what a real machine reports.
 
     Parameters
     ----------
     path : pathlib.Path
-        The catalogue to edit. It must already exist.
+        The catalog to edit. It must already exist.
     check : TimezoneCheck
         A check that passed. One that did not is refused: stamping a list as
         verified when it is not would be the whole mistake in miniature.

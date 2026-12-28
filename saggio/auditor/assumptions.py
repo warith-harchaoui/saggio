@@ -1,4 +1,4 @@
-"""The assumptions an audit takes from the catalogues, and the one it cannot.
+"""The assumptions an audit takes from the catalogs, and the one it cannot.
 
 Module summary
 --------------
@@ -6,11 +6,11 @@ Four numbers an audit does not measure and does not invent: what the hardware
 draws, what building it emitted, how long it stays in service, and how long the
 work runs. Each arrives as a :class:`~saggio.model.quantity.Quantity` carrying
 the status it has earned -- usually ``estimated``, and ``TODO`` when the
-catalogue has nothing to say, which is not the same as zero.
+catalog has nothing to say, which is not the same as zero.
 
 A fifth is open by construction rather than by accident: the market-based
-emission factor of the electricity the organisation contracted for. No
-catalogue can hold it, because it is a property of a contract rather than of a
+emission factor of the electricity the organization contracted for. No
+catalog can hold it, because it is a property of a contract rather than of a
 country, so it ships as a ``TODO`` whose notes are the shopping list.
 
 Author
@@ -46,7 +46,7 @@ def _how_to_close(machine: MachineProfile, *, part: str | None, section: str | N
 
     A ``TODO`` that only says something is missing hands the reader a search.
     This hands them the two places a figure can go -- the model in front of
-    them, or the catalogue every later audit reads -- and the command for each,
+    them, or the catalog every later audit reads -- and the command for each,
     with what is already known about this machine filled in.
 
     Parameters
@@ -55,7 +55,7 @@ def _how_to_close(machine: MachineProfile, *, part: str | None, section: str | N
         What this machine is; its product identifier, when the firmware gave
         one, goes into the machine-level command.
     part : str or None
-        The catalogue key the footprint belongs to, when one was identified.
+        The catalog key the footprint belongs to, when one was identified.
     section : str or None
         Its row kind, ``gpu`` or ``cpu``.
 
@@ -83,7 +83,7 @@ def _how_to_close(machine: MachineProfile, *, part: str | None, section: str | N
 def _embodied_assumption(machine: MachineProfile, options: AuditOptions) -> Quantity:
     """Return what building the hardware this work reserved emitted, or a ``TODO``.
 
-    Read from the catalogue the same way a wattage is, and open the same way
+    Read from the catalog the same way a wattage is, and open the same way
     when the row has no figure: nobody having read a product carbon footprint
     for a part is not the same as the part having been free to build.
 
@@ -99,9 +99,9 @@ def _embodied_assumption(machine: MachineProfile, options: AuditOptions) -> Quan
     ----------
     machine : MachineProfile
         What this machine is, including the accelerator key and the machine's
-        own catalogue key when it has them.
+        own catalog key when it has them.
     options : AuditOptions
-        Carried for the catalogue overlay.
+        Carried for the catalog overlay.
 
     Returns
     -------
@@ -126,7 +126,7 @@ def _embodied_assumption(machine: MachineProfile, options: AuditOptions) -> Quan
         part, section, row = machine.machine_key, "machine", machine_row
     elif machine.cpu_key is not None and not machine.cpu_is_fallback:
         # No accelerator, so the processor is the hardware this work reserved. Its
-        # footprint used to be refused on the grounds that none was catalogued,
+        # footprint used to be refused on the grounds that none was cataloged,
         # which stopped being true the day four of them were: a machine whose only
         # chip is known would have gone on reporting TODO while the figure sat in
         # the file beside it.
@@ -167,7 +167,7 @@ def _embodied_assumption(machine: MachineProfile, options: AuditOptions) -> Quan
 def _lifetime_assumption() -> Quantity:
     """Return the hardware lifespan, which nobody but the operator knows.
 
-    Shipped open on purpose. Every published footprint in the catalogue is
+    Shipped open on purpose. Every published footprint in the catalog is
     cradle-to-gate and excludes the use phase, so the vendor gave the numerator
     and deliberately withheld the denominator; how long a card stays in service
     is a fact about a fleet. Filling it in with a plausible four years would put

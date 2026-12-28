@@ -90,7 +90,7 @@ def _rapl_remedy() -> str:
     """Return how to open the processor counter, in the language in force.
 
     The commands are not translated and never will be: a shell line is typed,
-    not read. What the catalogue carries is the sentence around each one.
+    not read. What the catalog carries is the sentence around each one.
 
     Returns
     -------
@@ -339,7 +339,7 @@ def _graphics_interface() -> Interface:
 
 
 def _node_interface() -> Interface:
-    """Return the state of the whole-node meters a datacentre has."""
+    """Return the state of the whole-node meters a datacenter has."""
     return Interface(
         name=say("capability.node.name"),
         covers=say("capability.node.covers"),

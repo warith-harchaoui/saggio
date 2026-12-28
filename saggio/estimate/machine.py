@@ -1,5 +1,5 @@
 """
-What this machine is, and what the catalogue knows about it.
+What this machine is, and what the catalog knows about it.
 
 Module summary
 --------------
@@ -8,10 +8,10 @@ That question is entirely about the operating system, and ``os-helper`` already
 answers it on the two systems this package supports: CPU model and core count, installed
 memory, discrete GPUs and their memory, Apple Silicon chip name. This module does
 not re-implement any of that. It asks ``os-helper``, then does the one thing
-``os-helper`` cannot: match the answers against the power catalogue.
+``os-helper`` cannot: match the answers against the power catalog.
 
 The matching is deliberately explicit about failure. When a CPU or a GPU is not
-in the catalogue, the profile says so by name, in
+in the catalog, the profile says so by name, in
 :attr:`MachineProfile.catalog_misses`. That string is the whole contribution
 loop: it tells a user, or an agent, exactly which row to look up and add, and it
 is the reason a power figure is never quietly invented.
@@ -40,7 +40,7 @@ import os_helper as osh
 
 from ..catalog.registry import Catalog
 
-#: Substrings that identify a CPU family in the catalogue, tried in order. The
+#: Substrings that identify a CPU family in the catalog, tried in order. The
 #: first match wins, so the more specific patterns come first.
 _CPU_PATTERNS: Final[tuple[tuple[str, str], ...]] = (
     (r"m4\s*max", "apple-m4-max"),
@@ -55,7 +55,7 @@ _CPU_PATTERNS: Final[tuple[tuple[str, str], ...]] = (
     (r"ryzen\s*9\s*7950", "ryzen-9-7950x"),
 )
 
-#: Substrings that identify a GPU in the catalogue, tried in order.
+#: Substrings that identify a GPU in the catalog, tried in order.
 _GPU_PATTERNS: Final[tuple[tuple[str, str], ...]] = (
     (r"h200", "H200"),
     (r"h100", "H100"),
@@ -79,7 +79,7 @@ _GPU_PATTERNS: Final[tuple[tuple[str, str], ...]] = (
     (r"a6000", "RTX-A6000"),
 )
 
-#: Catalogue key used when the CPU is recognised as nothing in particular. Which
+#: Catalog key used when the CPU is recognized as nothing in particular. Which
 #: of the two is chosen depends on whether the machine looks like a server.
 _FALLBACK_SERVER_CPU: Final[str] = "default-server-cpu"
 _FALLBACK_DESKTOP_CPU: Final[str] = "default-desktop-cpu"
@@ -90,14 +90,14 @@ _SERVER_CORE_THRESHOLD: Final[int] = 24
 
 
 def _match_key(text: str, patterns: tuple[tuple[str, str], ...]) -> str | None:
-    """Return the catalogue key whose pattern first matches a device name.
+    """Return the catalog key whose pattern first matches a device name.
 
     Parameters
     ----------
     text : str
         A device name as the operating system reports it.
     patterns : tuple
-        Pairs of regular expression and catalogue key, in priority order.
+        Pairs of regular expression and catalog key, in priority order.
 
     Returns
     -------
@@ -129,7 +129,7 @@ class MachineProfile:
     cpu_model : str or None
         The CPU as the operating system names it.
     cpu_key : str or None
-        The catalogue key its power figure comes from, or ``None`` when even the
+        The catalog key its power figure comes from, or ``None`` when even the
         generic fallback could not be resolved.
     cpu_is_fallback : bool
         Whether ``cpu_key`` is a generic default rather than this actual CPU.
@@ -144,8 +144,8 @@ class MachineProfile:
     gpu_names : tuple of str
         Discrete GPUs as the operating system names them.
     gpu_key : str or None
-        The catalogue key of the first GPU, or ``None`` when there is no discrete
-        GPU or it is not in the catalogue.
+        The catalog key of the first GPU, or ``None`` when there is no discrete
+        GPU or it is not in the catalog.
     accelerator_count : int
         How many discrete GPUs are installed.
     apple_chip : str or None
@@ -155,11 +155,11 @@ class MachineProfile:
         a Mac, ``PowerEdge R760`` on a Linux server. ``None`` when the system
         does not say.
     machine_key : str or None
-        The catalogue row for that whole machine, when one carries its
+        The catalog row for that whole machine, when one carries its
         identifier. A manufacturer that publishes a footprint at all usually
         publishes it for the product it sells, not for the chip inside it.
     catalog_misses : tuple of str
-        Devices the operating system reported that the catalogue does not know,
+        Devices the operating system reported that the catalog does not know,
         each as a sentence naming what to add.
 
     Examples
@@ -224,7 +224,7 @@ class MachineProfile:
         return ", ".join(parts)
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the profile for the model's deployment block.
+        """Serialize the profile for the model's deployment block.
 
         Returns
         -------
@@ -259,7 +259,7 @@ _DMI_PRODUCT_NAME: Final[Path] = Path("/sys/class/dmi/id/product_name")
 
 #: Firmware product names that say nothing about the product. A board that
 #: answers "To Be Filled By O.E.M." has been named by nobody, and matching a
-#: catalogue row on it would match every unnamed board in the world.
+#: catalog row on it would match every unnamed board in the world.
 _PLACEHOLDER_PRODUCT_NAMES: Final[frozenset[str]] = frozenset(
     {"", "to be filled by o.e.m.", "system product name", "default string", "none"}
 )
@@ -309,7 +309,7 @@ def machine_model(platform: str) -> str | None:
 
 
 def match_machine(model: str | None, machines: dict[str, dict[str, Any]]) -> str | None:
-    """Return the key of the catalogue row naming this machine, or ``None``.
+    """Return the key of the catalog row naming this machine, or ``None``.
 
     Exact match on the identifier, ignoring case and surrounding space. A Mac's
     identifier names one model, and a fuzzy match would hand a 14-inch laptop the
@@ -321,7 +321,7 @@ def match_machine(model: str | None, machines: dict[str, dict[str, Any]]) -> str
     model : str or None
         What :func:`machine_model` returned.
     machines : dict
-        The catalogue's ``machines`` rows by key. ``model_identifiers`` is a list
+        The catalog's ``machines`` rows by key. ``model_identifiers`` is a list
         of identifiers, or a single one: a Mac's identifier contains a comma, so
         a string is never split.
 
@@ -351,16 +351,16 @@ def match_machine(model: str | None, machines: dict[str, dict[str, Any]]) -> str
 
 
 def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
-    """Inspect the local machine and match it against the power catalogue.
+    """Inspect the local machine and match it against the power catalog.
 
     Every fact here comes from ``os-helper``, which owns the per-operating-system
-    probing. This function only translates those facts into catalogue keys and
-    records, by name, whatever the catalogue could not match.
+    probing. This function only translates those facts into catalog keys and
+    records, by name, whatever the catalog could not match.
 
     Parameters
     ----------
     overlay : pathlib.Path or None, optional
-        Catalogue overlay directory; defaults to the user's own.
+        Catalog overlay directory; defaults to the user's own.
 
     Returns
     -------
@@ -397,7 +397,7 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
     if cpu_key is None or cpu_key not in known_cpus:
         if cpu_model:
             misses.append(
-                f"CPU {cpu_model!r} is not in the catalogue; add it with "
+                f"CPU {cpu_model!r} is not in the catalog; add it with "
                 f"`saggio catalog add cpu` once you have a datasheet TDP"
             )
         fallback = (
@@ -409,19 +409,19 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
         else:
             # Defensive, and narrower than it used to claim. This comment said
             # an overlay could remove the generic rows; it cannot -- an overlay
-            # merges *over* the bundled catalogue and can add or override a row
+            # merges *over* the bundled catalog and can add or override a row
             # but never delete one. What this guards is the bundled rows
             # themselves going missing, which is an editing mistake rather than
             # a user's choice, and a contract test now keeps them there.
             #
-            # Either way, handing out a key the catalogue cannot honour would
+            # Either way, handing out a key the catalog cannot honor would
             # surface later as a baffling TODO telling the user to add the
             # *fallback*; better to say now that even the generic figure is
             # unavailable.
             cpu_key = None
             misses.append(
                 f"the generic fallback {fallback!r} is missing from the hardware "
-                "catalogue, so no per-core power can be assumed at all"
+                "catalog, so no per-core power can be assumed at all"
             )
 
     raw_gpus = info.get("gpus")
@@ -432,7 +432,7 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
     if gpu_names:
         # Each board is matched on its own name: a compute card next to a
         # display adapter must not be billed as two compute cards. A uniform,
-        # catalogued fleet is counted in full; anything mixed or unrecognised
+        # cataloged fleet is counted in full; anything mixed or unrecognized
         # leaves the key open, so node_power refuses with the full board count
         # instead of pricing a machine it cannot describe.
         matched = {name: _match_key(name, _GPU_PATTERNS) for name in gpu_names}
@@ -440,7 +440,7 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
         for name, key in matched.items():
             if key is None or key not in known_gpus:
                 misses.append(
-                    f"GPU {name!r} is not in the catalogue; add it with "
+                    f"GPU {name!r} is not in the catalog; add it with "
                     f"`saggio catalog add gpu` once you have a datasheet TDP"
                 )
         only = next(iter(keys)) if len(keys) == 1 else None

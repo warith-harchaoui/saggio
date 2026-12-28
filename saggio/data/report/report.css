@@ -2,13 +2,13 @@
  *
  * This file is a file. In an earlier design the same rules lived inside a Python
  * string, which meant the linter had to be told to ignore that module, no editor
- * could highlight it, and changing a colour meant editing Python. Here the report
+ * could highlight it, and changing a color meant editing Python. Here the report
  * renderer reads this file and inlines it, so the page stays self-contained while
  * the source stays a stylesheet.
  *
  * The palette is defined once on :root for light, and only the tokens that differ
  * are redefined for dark. Both an explicit choice (data-theme) and the system
- * setting are honoured, and the explicit one wins in both directions.
+ * setting are honored, and the explicit one wins in both directions.
  */
 
 :root {
@@ -18,9 +18,9 @@
   --ink: #1a1a18;
   --ink-soft: #55554e;
   /* 4.5:1 against the sunken surface, which is the darkest of the three this
-     colour ever sits on. It was #86867c and failed at 3.55:1 — on `th`,
+     color ever sits on. It was #86867c and failed at 3.55:1 — on `th`,
      `td.unknown`, `.muted` and the what-if labels, which is to say on exactly
-     the places the report says a figure is uncertain. The colour that marks a
+     the places the report says a figure is uncertain. The color that marks a
      weaker number was the hardest one to read. */
   --ink-faint: #707068;
   --line: #e2e2dc;

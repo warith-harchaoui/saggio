@@ -478,7 +478,7 @@ class Comparison:
                 # have produced is not evidence that anything changed. The
                 # gate had this evidence in both files it was comparing and
                 # read neither, so it fired on every re-measurement and could
-                # not tell a regression from a noisy neighbour.
+                # not tell a regression from a noisy neighbor.
                 and not change.within_noise()
             ):
                 failing.append(change)
@@ -558,7 +558,7 @@ class Comparison:
         return report
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the comparison for a JSON surface.
+        """Serialize the comparison for a JSON surface.
 
         Returns
         -------

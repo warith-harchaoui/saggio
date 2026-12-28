@@ -1,5 +1,5 @@
 """
-Refreshing a catalogue from the source it cites, rather than from memory.
+Refreshing a catalog from the source it cites, rather than from memory.
 
 Module summary
 --------------
@@ -12,7 +12,7 @@ at is precisely the thing this package exists to refuse.
 So the refresh is mechanical, and it is bound by the same rules as everything
 else here.
 
-**It reads the source the catalogue cites.** The grid rows say Ember, so this
+**It reads the source the catalog cites.** The grid rows say Ember, so this
 reads Ember — either the yearly dataset Ember publishes openly, which needs no
 key and is what the rows cite, or the API at ``api.ember-energy.org``, which
 needs one and is the same series. Which of the two answered is printed, never
@@ -44,7 +44,7 @@ What is where
 -------------
 One module per source, because they share nothing: no constant, no helper, no
 record type. Each holds the same three things -- what the source said, how to ask
-it, and how to write the answer into a catalogue -- and each carries the reason
+it, and how to write the answer into a catalog -- and each carries the reason
 it is that source rather than a more convenient one.
 
 ================================================ ============================
@@ -125,7 +125,7 @@ from .timezones import (
 )
 
 #: The URLs here that answer a machine and show a reader nothing usable. A
-#: catalogue row may name one in its *scope*, where it is provenance of method,
+#: catalog row may name one in its *scope*, where it is provenance of method,
 #: but never in a ``source_url``, which is an invitation to go and check. The
 #: tuple exists so that contract is checked against what the modules declare
 #: rather than against a list somebody has to remember to extend: Boavizta's

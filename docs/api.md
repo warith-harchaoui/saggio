@@ -43,9 +43,9 @@ which `help()` will show you.
 
 | Name | What it is for |
 |---|---|
-| `Catalog` | One catalogue: its bundled rows, overlaid with the user's own. |
+| `Catalog` | One catalog: its bundled rows, overlaid with the user's own. |
 | `add_row(kind: 'str', row: 'dict[str, Any]', *, overlay: 'Path \| None' = None) -> 'Path'` | Add a row to the user's overlay, refusing one with no provenance. |
-| `stale_report(*, overlay: 'Path \| None' = None, today: 'date \| None' = None) -> 'dict[str, list[str]]'` | Return the keys of every catalogue row that is past its refresh date. |
+| `stale_report(*, overlay: 'Path \| None' = None, today: 'date \| None' = None) -> 'dict[str, list[str]]'` | Return the keys of every catalog row that is past its refresh date. |
 
 
 ## Estimation
@@ -54,7 +54,7 @@ which `help()` will show you.
 |---|---|
 | `DeploymentContext` | The resolved answer to "where does this run, and what does that cost". |
 | `MachineProfile` | What the tool knows about the machine a measurement was taken on. |
-| `detect_machine(*, overlay: 'Path \| None' = None) -> 'MachineProfile'` | Inspect the local machine and match it against the power catalogue. |
+| `detect_machine(*, overlay: 'Path \| None' = None) -> 'MachineProfile'` | Inspect the local machine and match it against the power catalog. |
 | `node_power(*, cpu_key: 'str \| None', physical_cores: 'int', memory_gb: 'float', gpu_key: 'str \| None' = None, accelerator_count: 'int' = 0, usage_factor: 'float \| None' = None, overlay_catalog: 'Catalog \| None' = None) -> 'Quantity'` | Estimate what a machine draws under load, from its parts. |
 | `it_energy_from_runtime(runtime: 'Quantity', power: 'Quantity') -> 'Quantity'` | Return the energy the machine itself draws over a runtime. |
 | `loss_carbon_from_energy(energy: 'Quantity', losses: 'Quantity', intensity: 'Quantity') -> 'Quantity'` | Return the carbon of the electricity the grid lost delivering an amount of energy. |
@@ -64,7 +64,7 @@ which `help()` will show you.
 | `water_from_energy(it_energy: 'Quantity', effectiveness: 'Quantity') -> 'Quantity'` | Return the cooling water for an amount of machine energy. |
 | `money_from_energy(energy: 'Quantity', price: 'Quantity') -> 'Quantity'` | Return what an amount of facility energy costs. |
 | `tree_months(carbon: 'Quantity') -> 'Quantity'` | Restate a carbon figure as months of sequestration by one mature tree. |
-| `car_km(carbon: 'Quantity', region: 'str' = 'EU') -> 'Quantity'` | Restate a carbon figure as kilometres driven in an average passenger car. |
+| `car_km(carbon: 'Quantity', region: 'str' = 'EU') -> 'Quantity'` | Restate a carbon figure as kilometers driven in an average passenger car. |
 | `flight_fraction(carbon: 'Quantity', route: 'str' = 'paris-london') -> 'Quantity'` | Restate a carbon figure as a fraction of a reference flight. |
 | `equivalences(carbon: 'Quantity') -> 'dict[str, Quantity]'` | Return the full set of restatements for one carbon figure. |
 | `placed_model(model: 'CostModel \| dict[str, Any]', *, scenario: 'str \| None' = None, overlay: 'Any' = None) -> 'dict[str, Any]'` | Return one scenario's costs, each with the inventory line it belongs on. |

@@ -212,7 +212,7 @@ class ScalingFit:
         return float(self.coefficient) * float(size) ** self.exponent.number()
 
     def to_mapping(self) -> dict[str, Any]:
-        """Serialise the fit for a model's measurement block.
+        """Serialize the fit for a model's measurement block.
 
         The exponent is nested under ``exponent`` rather than spread across the
         mapping, because a mapping with a ``value`` key *is* a quantity as far as

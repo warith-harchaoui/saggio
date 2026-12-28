@@ -96,7 +96,7 @@ def _tokens(text: str) -> list[str] | None:
     Parameters
     ----------
     text : str
-        Normalised text.
+        Normalized text.
 
     Returns
     -------
@@ -147,7 +147,7 @@ class _Reader:
 
 
 def _atom(reader: _Reader) -> float:
-    """Read a number or a parenthesised expression."""
+    """Read a number or a parenthesized expression."""
     token = reader.take()
     if token == "(":
         value = _sum(reader)

@@ -1,4 +1,4 @@
-"""The carbon of what the grid lost: catalogued, derived, checked and placed."""
+"""The carbon of what the grid lost: cataloged, derived, checked and placed."""
 
 from __future__ import annotations
 
@@ -80,5 +80,5 @@ def test_the_losses_land_in_scope_3_category_3_on_owned_hardware() -> None:
 
     owned = placement("carbon_grid_losses", "on-prem")
     assert (owned.scope, owned.category) == ("3", 3)
-    # On a vendor's machine the organisation bought compute, not electricity.
+    # On a vendor's machine the organization bought compute, not electricity.
     assert placement("carbon_grid_losses", "aws").category == 1

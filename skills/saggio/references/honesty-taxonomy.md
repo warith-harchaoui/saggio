@@ -44,7 +44,7 @@ anything else on the page.
 
 The validator now recomputes the value from its inputs, by **units** rather than
 by field name. Every unit is parsed into a scale and a set of base dimensions —
-joules, seconds, grams of CO₂ equivalent, litres, bytes, and whatever currency a
+joules, seconds, grams of CO₂ equivalent, liters, bytes, and whatever currency a
 model names. `W` is `J/s`; `kWh` is 3 600 000 joules; `gCO2e/kWh` is grams over
 joules with the factor folded in. Nothing is a special case: seconds times watts
 come out as energy because a watt *is* a joule per second.
@@ -52,7 +52,7 @@ come out as energy because a watt *is* a joule per second.
 Then the inputs are combined. The **product comes first**, and where it lands on
 the stated unit that is the reading — a derivation multiplies unless it cannot.
 Where the product misses, each input is tried as a divisor too, because a
-derivation may divide: amortising an embodied footprint over a lifetime is a
+derivation may divide: amortizing an embodied footprint over a lifetime is a
 division, and the model names the lifetime among its inputs just the same.
 
 | Inputs | Give | How |
@@ -61,7 +61,7 @@ division, and the model names the lifetime among its inputs just the same.
 | energy × a dimensionless overhead | energy | product |
 | kilowatt-hours × *something*/kWh | that something | product, denominator cancels |
 | one input restated | itself, converted | `3600 s` → `1 h` |
-| kgCO₂e, a lifetime, a runtime | an amortised mass | the runtime over the lifetime |
+| kgCO₂e, a lifetime, a runtime | an amortized mass | the runtime over the lifetime |
 
 What happens next depends on how many arrangements reach the stated unit:
 
@@ -99,7 +99,7 @@ happened to contain one. So the block vouches by dimension, and a value outside
 what a run observes has to attribute itself — a cost read off an invoice is a
 real measurement, and saying so in `notes` is all the rule asks.
 
-A unit the package does not recognise gets the benefit of the doubt: asserting
+A unit the package does not recognize gets the benefit of the doubt: asserting
 that somebody's instrument cannot exist would be inventing a rule about their
 field.
 
@@ -136,7 +136,7 @@ gCO2e per request" is a claim the model never made.
 ## The overall status of a model
 
 A model is worth its weakest number, wherever that number is hiding. That is the
-sentence a report leads with, and the one to lead with when summarising a model to
+sentence a report leads with, and the one to lead with when summarizing a model to
 somebody: not the impressive figures, the weakest one.
 
 ## Provenance, beside the status

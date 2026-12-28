@@ -9,8 +9,8 @@ frameworks it imports, how much work a full run performs, which paid services it
 calls and on which line, and what could be run as a short representative slice.
 
 Everything in this module is deterministic and quotes its evidence. That is the
-division of labour the package keeps: **the static pass owns every number**, and
-the local model, when one is available, owns only qualitative judgements. A number
+division of labor the package keeps: **the static pass owns every number**, and
+the local model, when one is available, owns only qualitative judgments. A number
 that came out of a language model is a number nobody can check.
 
 The work-size read is where care is needed. A repository often states its size in

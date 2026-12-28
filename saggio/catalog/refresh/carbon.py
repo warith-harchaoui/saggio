@@ -31,7 +31,7 @@ from ...i18n import say
 
 #: Where a machine reads the figures. Not what a row cites: asked without a key
 #: it answers ``{"detail": "No API key set"}`` and HTTP 403, so a reader who
-#: followed it from a catalogue row would be shown no number at all -- the same
+#: followed it from a catalog row would be shown no number at all -- the same
 #: failure as :data:`~saggio.catalog.refresh.embodied.EMBODIED_CPU_API`, which
 #: answers a reader with the wrong number and is kept out of citations for it.
 EMBER_API: Final[str] = "https://api.ember-energy.org/v1/carbon-intensity/yearly"
@@ -48,8 +48,8 @@ EMBER_CITATION: Final[str] = "https://ember-energy.org/data/yearly-electricity-d
 
 
 #: The file that page offers, which is what :func:`fetch_grid_public` reads. No
-#: key, which is the point: a catalogue whose most important column can only be
-#: re-read by whoever holds a credential is a catalogue that stops being re-read.
+#: key, which is the point: a catalog whose most important column can only be
+#: re-read by whoever holds a credential is a catalog that stops being re-read.
 EMBER_PUBLIC_CSV: Final[str] = (
     "https://files.ember-energy.org/public-downloads/generation/outputs/"
     "release_generation_yearly_global.csv"
@@ -73,11 +73,11 @@ EMBER_INTENSITY_COLUMN: Final[str] = "Emissions intensity (gCO2e/kWh)"
 EMBER_KEY_VARIABLE: Final[str] = "EMBER_API_KEY"
 
 
-#: What the catalogue column means, and therefore what the source must mean too.
+#: What the catalog column means, and therefore what the source must mean too.
 #: Written here because it is the one fact that decides whether a dataset may be
 #: used at all, and it is easy to lose between a column name and an API field.
-#: English, and not in the message catalogue: this is a definition of a column,
-#: read by whoever maintains the catalogue, and nothing prints it to a reader.
+#: English, and not in the message catalog: this is a definition of a column,
+#: read by whoever maintains the catalog, and nothing prints it to a reader.
 OPERATING_EMISSIONS: Final[str] = (
     "annual average operating emissions of the national grid, in gCO2e per kWh — "
     "not lifecycle, which includes building the generating plant and is a larger "
@@ -85,7 +85,7 @@ OPERATING_EMISSIONS: Final[str] = (
 )
 
 
-#: ISO 3166-1 alpha-2 to alpha-3, for the countries the bundled catalogue holds.
+#: ISO 3166-1 alpha-2 to alpha-3, for the countries the bundled catalog holds.
 #: Explicit rather than a dependency: thirty-eight rows do not justify a library,
 #: and a key with no entry here is reported rather than guessed at.
 ISO3_OF_ISO2: Final[dict[str, str]] = {
@@ -150,7 +150,7 @@ class GridRefresh:
     years : dict
         Key to the data year *that country's own figure* describes. Separate
         from `year` because the source does not publish every country up to the
-        same year, and collapsing the two is how the catalogue came to carry
+        same year, and collapsing the two is how the catalog came to carry
         Ukraine's 2022 figure stamped 2025: every other country had a 2025
         reading, the newest year won, and one row was left claiming a currency
         it did not have. A reader cannot see that from the number -- 250.5 is a
@@ -192,10 +192,10 @@ class GridRefresh:
         Parameters
         ----------
         current : dict
-            The catalogue as it stands: key to row mapping.
+            The catalog as it stands: key to row mapping.
         tolerance : float, optional
             How many gCO2e per kWh of difference counts as unchanged. Ember
-            restates figures to more decimal places than this catalogue carries.
+            restates figures to more decimal places than this catalog carries.
 
         Returns
         -------
@@ -264,7 +264,7 @@ def fetch_grid(
     Parameters
     ----------
     keys : list or tuple of str
-        ISO 3166-1 alpha-2 country codes, as the catalogue keys them.
+        ISO 3166-1 alpha-2 country codes, as the catalog keys them.
     api_key : str or None, optional
         Ember API key. Falls back to the environment.
     year : int or None, optional
@@ -394,7 +394,7 @@ def fetch_grid_public(
     Parameters
     ----------
     keys : list or tuple of str
-        ISO 3166-1 alpha-2 country codes, as the catalogue keys them.
+        ISO 3166-1 alpha-2 country codes, as the catalog keys them.
     year : int or None, optional
         Data year. ``None`` takes the most recent each country has, which is not
         the same year for every country. A year given is taken literally: a
@@ -491,12 +491,12 @@ def fetch_grid_public(
 
 
 def apply_grid(path: Path, refresh: GridRefresh) -> int:
-    """Write the refreshed intensities into a grid catalogue file.
+    """Write the refreshed intensities into a grid catalog file.
 
     Edited as text, line by line, rather than loaded and dumped. A round trip
     through a YAML parser would rewrite the whole file: it would lose the header
     that explains every column, the comment warning that ``NO`` unquoted is the
-    boolean false and takes Norway out of the catalogue, and the blank lines that
+    boolean false and takes Norway out of the catalog, and the blank lines that
     group the rows. A refresh is not a reformat.
 
     Only the carbon intensity is touched, and the provenance that belongs to it.
@@ -515,7 +515,7 @@ def apply_grid(path: Path, refresh: GridRefresh) -> int:
     Parameters
     ----------
     path : pathlib.Path
-        The grid catalogue to edit in place.
+        The grid catalog to edit in place.
     refresh : GridRefresh
         What the source said.
 
@@ -528,7 +528,7 @@ def apply_grid(path: Path, refresh: GridRefresh) -> int:
     ------
     FileNotFoundError
         When the path is not there. Nothing is created: a refresh that invented
-        a catalogue would be writing numbers into a file nobody had reviewed.
+        a catalog would be writing numbers into a file nobody had reviewed.
 
     Examples
     --------

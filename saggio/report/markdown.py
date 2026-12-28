@@ -291,7 +291,7 @@ def _equivalence_phrase(named: dict[str, Quantity]) -> str | None:
     Returns
     -------
     str or None
-        Tree-months, car kilometres, and a reference flight, dot-separated, or
+        Tree-months, car kilometers, and a reference flight, dot-separated, or
         ``None`` when nothing in the set carries a number. The flight is
         dropped below half a percent, where it stops meaning anything.
 
@@ -382,7 +382,7 @@ def both_scope_two_methods(costs: object) -> bool:
     The equivalences restate ``carbon``, which is the location-based number.
     Alone in the table that is unambiguous. Beside a market-based figure, which
     can differ from it by a factor of ten, it is not: nothing on the page says
-    which of the two the kilometres were computed from. So the restatement names
+    which of the two the kilometers were computed from. So the restatement names
     its half — but only where there are two, because a qualifier on the common
     case is noise.
 
@@ -503,7 +503,7 @@ def _escape(text: object) -> str:
     Returns
     -------
     str
-        The text with pipes and newlines neutralised.
+        The text with pipes and newlines neutralized.
 
     Examples
     --------
@@ -528,7 +528,7 @@ def _safe_url(url: object) -> str:
     Parameters
     ----------
     url : object
-        The URL a model or catalogue row carried.
+        The URL a model or catalog row carried.
 
     Returns
     -------

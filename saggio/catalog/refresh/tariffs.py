@@ -56,7 +56,7 @@ PRICE_CROSSCHECK_RATE: Final[str] = "https://www.ecb.europa.eu/stats/eurofxref/e
 
 
 #: The names that page uses where they are not the country's ordinary English
-#: name. Everything else matches the name already in the catalogue.
+#: name. Everything else matches the name already in the catalog.
 PRICE_NAME_OF_KEY: Final[dict[str, str]] = {
     "AE": "UAE",
     "CZ": "Czech Republic",
@@ -131,9 +131,9 @@ class PriceRefresh:
         Parameters
         ----------
         current : dict
-            The catalogue as it stands, keyed the same way.
+            The catalog as it stands, keyed the same way.
         tolerance : float, optional
-            Movement below this is the catalogue's own rounding, not news.
+            Movement below this is the catalog's own rounding, not news.
 
         Returns
         -------
@@ -223,7 +223,7 @@ def fetch_prices(
     keys : list of str
         ISO 3166-1 alpha-2 codes to look for.
     names : dict, optional
-        Country name per key, as the catalogue spells it. The source's own
+        Country name per key, as the catalog spells it. The source's own
         spellings, in :data:`PRICE_NAME_OF_KEY`, win where they differ.
     timeout : int, optional
         Seconds to allow the page.
@@ -278,16 +278,16 @@ def fetch_prices(
 
 
 def apply_prices(path: Path, refresh: PriceRefresh) -> int:
-    r"""Write a tariff refresh into a catalogue file, line by line.
+    r"""Write a tariff refresh into a catalog file, line by line.
 
-    Edited rather than re-serialised, for the same reason as the carbon column:
+    Edited rather than re-serialized, for the same reason as the carbon column:
     a round trip through a YAML writer loses every comment in the file, and the
     comments are where the reasons live.
 
     Parameters
     ----------
     path : pathlib.Path
-        The catalogue to edit. It must already exist.
+        The catalog to edit. It must already exist.
     refresh : PriceRefresh
         What to write.
 
