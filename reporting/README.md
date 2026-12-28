@@ -66,9 +66,9 @@ printable, light and dark, translated.
 
 What to change first:
 
-- **The palette** is the custom properties at the top of `report.css`. The
-  status colors (`--measured`, `--estimated`, `--placeholder`, `--todo`) carry
-  meaning, so keep them distinguishable for a colorblind reader, and keep the
+- **The palette** is the set of custom properties at the top of `report.css`.
+  The status colors (`--measured`, `--estimated`, `--placeholder`, `--todo`)
+  mean something, so keep them distinguishable for a colorblind reader, with the
   written status beside the color as the page already does.
 - **The strings** are `i18n.yaml`, keyed to the `data-i18n` attributes in the
   markup. A new top-level language code adds a language; the picker is built

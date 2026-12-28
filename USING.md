@@ -127,11 +127,11 @@ uvicorn saggio.api.mcp:app --host 127.0.0.1 --port 8000
 ```
 
 The tools are generated from the application's own OpenAPI document. A tool's
-name is the route's identifier, its description is the route's docstring, its
-arguments the request model's fields. Nothing is written twice, so nothing can
-drift: a hand-written wrapper would be a second description of the same
-endpoint, free to disagree with the first, and the disagreement would surface as
-an agent confidently telling somebody the wrong scope.
+name is the route's identifier, its description the route's docstring, its
+arguments the request model's fields. Nothing is written twice, so nothing
+drifts. A hand-written wrapper would be a second description of the same
+endpoint, free to disagree with the first. The disagreement would surface as an
+agent confidently telling somebody the wrong scope.
 
 The refusals come with it. There is no tool for measuring, because there is no
 route for it.
@@ -199,26 +199,25 @@ consent grant --language fr` prints them too, and the recorded decision names
 which terms were agreed to and in which language they were read.
 
 **Every route that answers with prose takes a `language` field**, from one
-definition, for the same reason the command line attaches `--language` to every
-verb from one place: a surface that offers a language on some of its routes and
-not others is a surface a caller has to remember the shape of. The agent tools
-are generated from those routes, so seven of them take the argument without
-anybody having written it twice. The four that do not — health, the two
-catalog readers, the freshness report — answer with data rather than prose.
-`saggio.languages()` is what all of them are built from — so a
-GUI (graphical user interface) offering a picker asks the library rather than hard-coding a list that goes
-stale. A tag nothing is written in falls back to English and says so in the
-notes, because an audit must not fail over a language.
+definition. The command line attaches `--language` to every verb from one place
+for the same reason: a surface that offers a language on some routes and not on
+others forces a caller to remember its shape. The agent tools are generated from
+those routes, so seven of them take the argument without anybody having written
+it twice. The four others (health, the two catalog readers, the freshness
+report) answer with data instead of prose. All of them are built from
+`saggio.languages()`, so a GUI (graphical user interface) offering a picker asks
+the library and never hard-codes a list that goes stale. A tag in which nothing
+is written falls back to English and says so in the notes, so that an audit
+never fails over a language.
 
 **The engine's own sentences are moving into a message catalog**, module by
-module, so that `--language fr` renders them too rather than only the furniture.
-`saggio/data/messages/*.yaml` holds them, one file per language; a sentence names
-its arguments in braces so each language can put the numbers where its own
-grammar wants them. Contract tests refuse a key the code asks for and nothing
-answers, a key one language has and another does not, wording nothing reaches,
-and a translation that renames an argument. Where the inventory placements had
-moved on 2026-10-19 — the first module — **11% of a static report** came out in
-French.
+module, so that `--language fr` renders them as well as the furniture.
+`saggio/data/messages/*.yaml` holds them, one file per language. A sentence names
+its arguments in braces so each language puts the numbers where its own grammar
+wants them. Contract tests refuse a key the code asks for that nothing answers, a
+key one language has and another lacks, wording nothing reaches and a translation
+that renames an argument. On 2026-10-19, once the inventory placements had moved
+(the first module), **11% of a static report** came out in French.
 
 **What the button alone does not switch, measured.** It exchanges **6.8%** of the
 visible text on a rendered report. The structure moves:

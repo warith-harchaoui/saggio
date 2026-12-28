@@ -104,6 +104,16 @@ Les trois doivent passer. La suite de tests exécute les doctests en plus des
 tests : un exemple de docstring qui cesse d'être vrai fait échouer le build, ce
 qui est précisément pourquoi on les écrit.
 
+Avant un push, `ci/local.sh` rejoue toute la CI (intégration continue) du dépôt
+sur une copie propre du commit, sous Python 3.10. Il enchaîne ces trois
+commandes, mypy, `saggio power` puis la fraîcheur des catalogues, qui échoue dès
+qu'une ligne arrive à moins de trois semaines de son échéance. Pour un tag, il
+construit aussi le wheel, le contrôle avec twine et l'installe dans un
+environnement vide. GitHub ne lance plus les workflows de `.github/workflows/`,
+qui restent la définition des étapes. Le crochet `.githooks/pre-push` refuse un
+push tant que cette CI est rouge ; on l'active une fois par clone avec
+`git config core.hooksPath .githooks`. Il faut `uv`.
+
 ### Ce qu'une modification doit apporter
 
 **Un test qui échoue sans elle.** Pour un bug, un test qui le reproduit. Pour une

@@ -79,16 +79,15 @@ sentence, rather than half-working.
 
 Two entries in that table deserve a sentence each.
 
-**Apple Silicon.** For most of this package's history a Mac measured nothing, on
-the stated reason that macOS publishes power only through `powermetrics`, which
-needs a password. The first half was wrong. The counters `powermetrics` prints
-come from `IOReport`, which answers an ordinary user, and that is what
-[`saggio/analyze/apple.py`](saggio/analyze/apple.py) reads. Apple documents
-neither the library nor the channel names; the mapping used here was established
-by reading the channels on real machines, in the way
-[macmon](https://github.com/vladkens/macmon) and its relatives do, and a chip
-whose channels are not recognized measures nothing rather than something
-invented.
+**Apple Silicon.** For most of this package's history a Mac measured nothing.
+The stated reason was that macOS publishes power only through `powermetrics`,
+which needs a password. The first half of that reason was wrong. The counters
+`powermetrics` prints come from `IOReport`, which answers an ordinary user. That
+library is what [`saggio/analyze/apple.py`](saggio/analyze/apple.py) reads.
+Apple documents neither the library nor the channel names. The mapping used here
+was established by reading the channels on real machines, as
+[macmon](https://github.com/vladkens/macmon) and its relatives do. A chip whose
+channels are not recognized measures nothing instead of something invented.
 
 **The memory zone.** On Linux, `dram` is a *subzone* of a package in the sysfs
 tree, but its energy is **not** inside that package's figure. Reading zones by
@@ -110,9 +109,9 @@ estimates from installed capacity.
 
 `absent` is not a failure. A virtual machine whose host does not pass the
 counters through, an ARM board with no powercap tree, a container without
-`/sys/class/powercap` mounted: all of them are honest `absent`, and the cost
-model falls back to an estimate labeled as one. A weaker number, not a wrong
-one.
+`/sys/class/powercap` mounted: all of them are honest `absent`. The cost
+model then falls back to an estimate labeled as one, a weaker number but not
+a wrong one.
 
 ## The rule about privileges
 
@@ -135,10 +134,11 @@ to open it: Until the next reboot:  sudo chmod a+r /sys/class/powercap/*/energy_
     in /etc/udev/rules.d/99-saggio-rapl.rules.
 ```
 
-Read-only, and only the energy files: the power limits beside them stay shut, so
-nothing here lets a reader throttle or overheat the machine. Whether to reopen a
-published side channel on a machine you may share with other people is a
-judgment about who those people are, and it stays yours.
+That remedy is read-only and touches only the energy files. The power limits
+beside them stay shut, so nothing here lets a reader throttle or overheat the
+machine. Whether to reopen a published side channel on a machine shared with
+other people is a judgment about who those people are. That judgment stays
+yours.
 
 On a shared cluster the better answer is usually not to open anything. Your
 operator already meters whole nodes through the baseboard controller, whose
@@ -214,15 +214,15 @@ Subtracting a baseline rests on something nobody checked: that the rest of the
 machine kept doing what it was doing. There is another way to ask the same
 question that does not need that assumption, which this package now asks too.
 
-Every operating system worth reading keeps a running total of processor time,
-machine-wide, split into work and idle. Read it before the slice and after: the
-difference is how many processor-seconds the *whole machine* spent working while
-the slice ran. The slice already knows its own, from `RUSAGE_CHILDREN`. The
-ratio is its share of the work, and multiplying the measured draw by that share
-**attributes** the draw rather than subtracting a floor from it. It is the same
-family of method [Kepler](https://sustainable-computing.io/) uses to split a
-node between pods and that `GreenAlgorithms4HPC` applies to a scheduler's
-accounting — but not the same arithmetic, and the difference is below.
+The operating systems this package reads keep a running total of processor time,
+machine-wide, split into work and idle. Read it before the slice and after it.
+The difference is how many processor-seconds the *whole machine* spent working
+while the slice ran. The slice already knows its own, from `RUSAGE_CHILDREN`.
+The ratio is the slice's share of the work. Multiplying the measured draw by
+that share **attributes** the draw instead of subtracting a floor from it.
+[Kepler](https://sustainable-computing.io/) uses the same family of method to
+split a node between pods, as `GreenAlgorithms4HPC` does with a scheduler's
+accounting. The arithmetic differs, as explained below.
 
 Linux publishes the totals in `/proc/stat`. macOS publishes them through the
 Mach call `host_processor_info`, per logical processor, to an ordinary user.
@@ -381,10 +381,11 @@ Every number above is in the model: `measurement.spread` records what the
 runtime, the total, the floor and the attributed share each did across the
 runs, so this comparison can be redone from the file rather than taken here.
 
-**What the costs still use is the metered total.** Not because it is better — it
-is the second-least stable of the three — but because it is the only one a meter
-produced. Substituting a modeled figure would put an estimate under a field
-that says `measured`, at which point the model would stop saying what it knows.
+**What the costs still use is the metered total.** Its stability is no reason,
+since it is the second-least stable of the three. It is chosen because it is the
+only one a meter produced. Substituting a modeled figure would put an estimate
+under a field that reads `measured`. The model would then stop saying what it
+knows.
 
 **What would change that**, stated so it can be argued with: the domain
 attribution prices *processor* energy alone. On a workload that keeps an
@@ -395,8 +396,8 @@ it is recorded beside the total rather than in place of it.
 
 A chip that counts its subsystems apart is not asked to add them up. Apple
 Silicon publishes the processor cores, the graphics cores, the neural engine and
-the memory as four separate counters, so the report draws them as four separate
-bars — the only split in a saggio report that is **measured rather than
+the memory as four separate counters. The report draws them as four separate
+bars, the only split in a saggio report that is **measured rather than
 modeled**. A donut of estimated shares would have been easier to draw and would
 have been a picture of an assumption.
 
@@ -421,11 +422,11 @@ On a 2,000 kcal day, the human body hands a fifth of its energy to the brain.
 
 ## From a counter to a cost
 
-A measured average power is the first link in a chain, whose remainder is [Green
+A measured average power is the first link in a chain. The rest of the chain is [Green
 Algorithms](https://doi.org/10.1002/advs.202100707), written out in
 [`skills/saggio/references/green-algorithms.md`](skills/saggio/references/green-algorithms.md):
-runtime × power × datacenter overhead gives energy, energy × grid intensity
-gives carbon, and every step names the numbers it came from.
+runtime × power × datacenter overhead gives energy, then energy × grid intensity yields carbon.
+Every step names the numbers it was computed from.
 
 The measurement changes the *status* of what follows, not only its value. Measure
 the runtime and the energy becomes `measured` on its own; leave the country
@@ -456,10 +457,10 @@ something else, both saying what they assumed:
   while the work is uniform, with the assumption written into the model.
 - **To another accelerator**: not a swap of wattages. A faster chip finishes
   sooner, so it draws more power for less time. The projection scales runtime by
-  the ratio of peak throughputs *at the precision the work runs in*, and reports
-  a **bracket** rather than a number, because arithmetic throughput and memory
-  bandwidth give different ratios — 3.2 and 2.2 between an A100 and an H100 — and
-  a real run lands between them. It refuses outright when the catalog has no
+  the ratio of peak throughputs *at the precision the work runs in*. It reports a
+  **bracket** instead of a number, because arithmetic throughput and memory
+  bandwidth give different ratios (3.2 and 2.2 between an A100 and an H100). A real
+  run lands between them. The projection refuses outright when the catalog has no
   throughput figure for that precision.
 - **To another processor**: a processor has *two* speeds and they do not move
   together. One thread on one core is the first; every core busy at once is the
@@ -476,15 +477,15 @@ is settled, and the slower end is quoted — the longer run, the larger bill, th
 number a reader is not harmed by having believed.
 
 A processor also publishes no peak figure worth scaling by. Clock speed and core
-count do not give one, because the work done per cycle differs between parts, so
-the catalog wants a *published benchmark* instead — `single_thread_score`,
-`throughput_score`, the `benchmark` they came from. Those columns ship empty:
-filling one in means taking a result from
-[spec.org](https://www.spec.org/cpu2017/results/), dividing it by that system's
-socket count so two parts are compared one socket against one socket, and
-recording the URL (Uniform Resource Locator) and the date like every other row.
-A score of one benchmark is never divided by a score of another; that is refused
-by name.
+count do not give one, because the work done per cycle differs between parts.
+The catalog wants a *published benchmark* instead, in `single_thread_score` and
+`throughput_score`, with the `benchmark` they came from. Those columns ship
+empty. Filling one in means taking a result from
+[spec.org](https://www.spec.org/cpu2017/results/) and dividing it by that
+system's socket count, so two parts are compared one socket against one socket.
+The URL (Uniform Resource Locator) and the date are recorded as in every other
+row. A score of one benchmark is never divided by a score of another. That
+division is refused by name.
 
 Peak throughput is a datasheet figure, not a benchmark. A real run reaches a
 fraction of it, and the fraction differs by chip; a workload bound by storage, by
@@ -518,10 +519,10 @@ long as nobody looked.
 
 
 
-If a machine's counters are not recognized — a new Apple chip renaming a channel,
-a driver publishing an unfamiliar unit — it measures nothing and says so. Sending
-the channel names is enough to add the part; see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+If a machine's counters are not recognized (a new Apple chip renaming a channel,
+a driver publishing an unfamiliar unit), the package measures nothing and says
+so. To add the part, send the channel names, as
+[CONTRIBUTING.md](CONTRIBUTING.md) describes.
 
 ## Sources
 

@@ -48,12 +48,12 @@ it against your provider's own disclosure.
 
 **Hardware you own is capital goods, not purchased goods.** The standard splits
 category 1 from category 2 on whether the asset lasts more than a year. A server
-does — which is also why the footprint is amortized across the work it does
-rather than charged once in the year it was bought.
+does, which is also why its footprint is amortized across the work it does
+instead of charged once in the year it was bought.
 
-**A provider the catalog does not classify gets no scope at all.** Not a
-default, not the nearest guess. The two answers differ by *which legal entity
-reports the emission*, and a wrong one looks exactly as tidy as a right one.
+**A provider the catalog does not classify gets no scope at all**: no
+default, no nearest guess. The two answers differ by *which legal entity
+reports the emission*. A wrong one looks exactly as tidy as a right one.
 
 ## Scope 2: both halves, and which one is yours to state
 
@@ -79,14 +79,14 @@ things, in descending order of preference:
    which exists precisely so that unclaimed electricity is not counted as clean
    by default.
 
-What the tool does instead is carry the second figure as a dimension of its own,
+Instead, the tool keeps the second figure as a dimension of its own,
 `carbon_market_based`, computed from the one fact only you hold. An audit of a
 machine you operate ships `assumptions.market_carbon_intensity` **open**, with
-that shopping list in its notes. State the factor — with the document it comes
-from and the date you read it — and the figure is computed from the same energy
-as the first, placed beside it, labeled with the method that produced it, and
-drift-gated the same way. Leave it open and the reports print the shopping list
-rather than a plausible number.
+that shopping list in its notes. Once you state the factor, with the document it
+comes from and the date you read it, the figure is computed from the same energy
+as the first. That figure is placed beside the other one, labeled with the
+method that produced it and drift-gated the same way. Leave the factor open and
+the reports print the shopping list instead of a plausible number.
 
 This is the row `saggio audit` writes on a machine you operate, unfilled:
 
@@ -111,10 +111,9 @@ A number that comes from a contract rather than from a catalog is checkable in
 a different way from everything else here, from which three rules follow:
 
 - **It needs its document, as an error.** A missing `source_url` elsewhere is a
-  warning. Here it fails validation: nobody but you holds that contract, and
-  nothing in this tool can go and read it — so without the supplier statement,
-  certificate or residual-mix publication behind it, the figure is unverifiable
-  by construction.
+  warning. Here it fails validation. You alone hold that contract, which this
+  tool has no way to read. Without the supplier statement, certificate or
+  residual-mix publication behind it, the figure is unverifiable by construction.
 - **It is never published alone.** A market-based figure with no location-based
   one beside it is warned about. It is the half a contract can improve, so on
   its own it reads better than the disclosure actually is.
@@ -160,10 +159,10 @@ The useful half of any conformance claim is the part that fails.
   employee devices, no network transit, no storage at rest, no office, no travel.
   A software cost model is one input to an inventory, not an inventory.
 - **The market-based factor is yours, not ours.** The tool computes the figure,
-  places it, holds it to a stricter provenance rule than anything else in the
-  model — but it will not invent the factor. No catalog here carries a
-  residual mix or a supplier factor, and the freshness gate cannot re-read your
-  contract when it is restated next year.
+  places it and holds it to a stricter provenance rule than anything else in the
+  model. It will not invent the factor. The catalogs here contain no residual mix
+  and no supplier factor. The freshness gate cannot re-read your contract when it
+  is restated next year.
 - **No end of life, no biogenic or removal accounting.** The published hardware
   footprints are cradle-to-gate and exclude the use phase and disposal; this
   tool reports what they cover and not a gram more. Nothing is netted against
@@ -172,11 +171,10 @@ The useful half of any conformance claim is the part that fails.
   provider publishes a per-customer figure, that figure is the primary source
   and this one is a cross-check. Most publish nothing at that granularity, which
   is the reason to compute it at all.
-- **The hardware catalog is small**, deliberately. Nine part footprints and 48 whole machines ship, and everything else
-  reports `TODO` with the command that closes it written out —
-  which is not the same as the hardware having been free to build.
-  [`STANDARDS.md`](STANDARDS.md)
-  has the table and the refusals.
+- **The hardware catalog is small**, deliberately. Nine part footprints and 48
+  whole machines ship. Everything else reports `TODO`, with the command that
+  closes it written out. An open footprint does not mean the hardware was free
+  to build. [`STANDARDS.md`](STANDARDS.md) has the table and the refusals.
 - **It is not an assurance opinion**, and no tool is one.
 
 ## The rules this is written against
@@ -205,11 +203,12 @@ by two, so the same disclosure becomes **E1-8**. Its text spells out the pair
 this page keeps insisting on: scope 2 *location-based and market-based*.
 
 **France, separately.** The *bilan d'émissions de gaz à effet de serre* under
-[article L. 229-25 of the code de l'environnement](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039369665)
+[article L. 229-25 of the code de
+l'environnement](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039369665)
 is its own obligation with its own filing, published on
 [bilans-ges.ademe.fr](https://bilans-ges.ademe.fr/). Since décret n° 2022-982 it
-covers significant indirect emissions — scope 3 — for the organizations it
-applies to, which is where a software figure of this kind would land.
+covers significant indirect emissions (scope 3) for the organizations it applies
+to. A software figure of this kind would land among those indirect emissions.
 
 ## Doing it
 
@@ -241,7 +240,10 @@ catalog row `operated_by: self` or `operated_by: vendor`.
 - [Ember's yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/) — the grid intensities here, location-based by construction.
 - [World Resources Institute, *Guidance for Calculating Water Use Embedded in Purchased Electricity* (2020)](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity) — the water the power plants consume per kilowatt-hour, per country.
 - [World Bank, *Electric power transmission and distribution losses (% of output)*, EG.ELC.LOSS.ZS](https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS) — the share of the electricity produced that the grid loses before the meter, per country, from the International Energy Agency.
-- [The AIB's European Residual Mix](https://www.aib-net.org/facts/european-residual-mix) — the market-based factor of last resort, for electricity no instrument claims. This tool carries none of it: the figure is yours to state.
+- [The AIB's European Residual
+  Mix](https://www.aib-net.org/facts/european-residual-mix), the market-based
+  factor of last resort, for electricity no instrument claims. This tool ships
+  none of it. The figure is yours to state.
 
 ---
 

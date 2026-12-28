@@ -27,13 +27,13 @@ placed on the market before 2 August 2025 have until **2 August 2027**.
 
 ## What is still being written, and why that matters
 
-The methodology is not settled. The Commission ran a targeted consultation
-between April and June 2026 on **measuring the energy consumption and emissions
-of AI models and systems**, aimed at the organizations that build and deploy
-them. The AI Office is to publish an aggregated summary, and the Act empowers
-the Commission to adopt delegated acts detailing measurement and calculation
+The methodology remains open. Between April and June 2026, the Commission ran a
+targeted consultation on **measuring the energy consumption and emissions of AI
+models and systems**, aimed at the organizations that build and deploy them.
+The AI Office is to publish an aggregated summary. The Act empowers the
+Commission to adopt delegated acts detailing measurement and calculation
 methods **"with a view to allowing for comparable and verifiable
-documentation"** — with an energy and emissions labeling scheme named as a
+documentation"**. An energy and emissions labeling scheme is named as a
 possible outcome.
 
 Two words in that phrase are the whole design brief of this package.
@@ -62,9 +62,10 @@ is.
 
 ## What it does not do, said plainly
 
-- **It is not a filing, nor is it advice.** Whether a given model is in scope,
-  and what else Annex XI asks of it, is for the regulation and your advisers.
-  This package produces one artifact that one line of it needs.
+- **It is not a filing, nor is it advice.** Whether a given model falls in
+  scope, along with whatever else Annex XI asks of it, is a question for the
+  regulation and your advisers. This package produces one artifact that one line
+  of the annex needs.
 - **It covers one unit of work on one machine.** A training run on a cluster is
   only covered if the measurement happened on that cluster; otherwise the
   figures describe the machine that did the reading, which the model says in
@@ -90,6 +91,6 @@ prevent.
 ## Sources
 
 - [Energy efficiency requirements under the EU AI Act](https://www.whitecase.com/insight-alert/energy-efficiency-requirements-under-eu-ai-act) — the Annex XI energy duty, the dates and the penalties.
-- [Targeted consultation on measuring energy consumption and emissions of AI models and systems](https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-measuring-energy-consumption-and-emissions-ai-models-and-systems) — what the Commission asked, and what it intends to do with the answers.
+- [Targeted consultation on measuring energy consumption and emissions of AI models and systems](https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-measuring-energy-consumption-and-emissions-ai-models-and-systems): what the Commission asked and what it intends to do with the answers.
 - [SCI for AI and EU AI Act environmental compliance](https://greensoftware.foundation/policy/research/sci-ai-eu-ai-act/) — the Green Software Foundation's mapping of one onto the other.
 - [Annex XI — general-purpose artificial intelligence (GPAI) technical documentation](https://artificialintelligenceact.eu/ai-act-explorer/) — the text itself.

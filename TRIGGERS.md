@@ -83,11 +83,11 @@ gets more expensive", "track the carbon cost in CI (continuous integration)", "i
 - **Live observability.** "Which endpoint is slow right now" is a question for
   tracing and metrics. This tool measures a bounded slice, once.
 - **A whole organizational inventory.** Buildings, commuting, business travel,
-  procurement, the purchased laptops. That is a carbon accounting platform's job,
-  and a cost model for one unit of work is one input to it rather than a
-  substitute for it. The adjacent question that *does* fire is narrower and worth
-  separating out: **where the software's own figure belongs** in that inventory,
-  which `scopes` answers and [`INVENTORY.md`](INVENTORY.md) explains.
+  procurement, the purchased laptops. That is a carbon accounting platform's job. A
+  cost model for one unit of work is one input to it, not a substitute for it. The
+  adjacent question that *does* fire is narrower, worth separating out: **where the
+  software's own figure belongs** in that inventory, which `scopes` answers and
+  [`INVENTORY.md`](INVENTORY.md) explains.
 - **Whether an organization falls inside a reporting obligation.** The directive
   and their advisers answer that. This tool produces a number and says how far it
   can be trusted.

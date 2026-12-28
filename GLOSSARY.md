@@ -32,7 +32,7 @@ where it appears below.
 | **AIB** | Association of Issuing Bodies | the European body that publishes the residual electricity mix |
 | **PPA** | power purchase agreement | a contract to buy electricity from a named generator, which is one of the instruments a market-based figure rests on |
 | **ADEME** | Agence de la transition écologique | the French environment agency, which publishes emission factors |
-| **AFNOR** | Association française de normalization | the French standards body |
+| **AFNOR** | Association française de normalisation | the French standards body |
 | **ECB** | European Central Bank | whose published rates this package reads for a currency conversion |
 
 ## Standards bodies and legal citations

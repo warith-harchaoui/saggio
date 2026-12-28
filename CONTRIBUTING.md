@@ -37,14 +37,14 @@ package exists to be the opposite of. Link the vendor datasheet, the regulator's
 page, the provider's own sustainability report. "Everyone knows an A100 is 400
 watts" is not a source.
 
-**And a manufacturing footprint needs one thing more: what one of it is.** This
-is the field people expect a tool to fill in for them, and the one a tool
-cannot. NVIDIA's PCF (product carbon footprint) summaries state, in prose a
-parser would find on the first try, that the cradle-to-gate footprint of an HGX
-H100 baseboard is 1,312 kgCO2e — 2,274 for an HGX B200. This catalog's unit is
-**one accelerator**. The divisor is on a different page, in a spec table reading
-*"Form Factor: 8x NVIDIA H100 SXM"*, and the knowledge that it is needed at all
-comes from the schema rather than from the document.
+**A manufacturing footprint needs one thing more: what one of it is.** People
+expect a tool to fill in this field for them, but no tool can. NVIDIA's PCF
+(product carbon footprint) summaries state, in prose a parser would find on the
+first try, that the cradle-to-gate footprint of an HGX H100 baseboard is 1,312
+kgCO2e (2,274 for an HGX B200). This catalog's unit is **one accelerator**. The
+divisor is printed on another page, in a spec table reading
+*"Form Factor: 8x NVIDIA H100 SXM"*. Only the schema says that the footprint has
+to be divided.
 
 A row carrying `embodied_kgco2e: 1312` under the key `H100` would be wrong by a
 factor of eight and would look impeccable: a real vendor URL (Uniform Resource
@@ -99,6 +99,15 @@ ruff format --check .
 All three have to pass. The test suite runs the doctests as well as the tests, so
 an example in a docstring that stops being true fails the build; that is the point
 of writing them.
+
+Before a push, `ci/local.sh` replays the repository's whole CI (continuous
+integration) on a clean checkout of the commit, under Python 3.10: these three
+commands, then mypy, `saggio power` and the catalog freshness check (no row
+within three weeks of its expiry). For a tag, it also builds the wheel, checks
+it with twine and installs it into an empty environment. GitHub no longer runs
+the workflows in `.github/workflows/`, which remain the definition of the steps.
+The `.githooks/pre-push` hook refuses a push while this CI is red; turn it on
+once per clone with `git config core.hooksPath .githooks`. It needs `uv`.
 
 ### What a change needs
 
@@ -172,11 +181,12 @@ network. Run it before a release:
 python docs/check_links.py
 ```
 
-It follows every link the repository asks a reader to follow — in the pages and
-in the catalog rows beside the numbers they vouch for — then sorts the answers
-rather than reducing them to pass or fail. A 403 from Legifrance or ResearchGate
-is a robot filter, not a dead document, and calling it dead would be the worse
-lie. Only a server stating that it holds no such document fails the run.
+It follows every link the repository asks a reader to follow, in the pages as
+well as in the catalog rows beside the numbers those rows vouch for. It then
+sorts the answers instead of reducing them to pass or fail. A 403 from
+Legifrance or ResearchGate comes from a robot filter, not from a dead document.
+Calling it dead would be the worse lie. Only a server stating that it holds no
+such document fails the run.
 
 Two of its categories are worth reading even when the exit code is zero:
 **redirected** means the document moved and the citation did not follow — that

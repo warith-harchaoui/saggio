@@ -42,18 +42,18 @@ they multiply to, and pass — which was the worst shape the gap could take, sin
 a wrong number carrying a correct derivation looks *better* founded than
 anything else on the page.
 
-The validator now recomputes the value from its inputs, by **units** rather than
-by field name. Every unit is parsed into a scale and a set of base dimensions —
-joules, seconds, grams of CO₂ equivalent, liters, bytes, and whatever currency a
-model names. `W` is `J/s`; `kWh` is 3 600 000 joules; `gCO2e/kWh` is grams over
-joules with the factor folded in. Nothing is a special case: seconds times watts
-come out as energy because a watt *is* a joule per second.
+The validator now recomputes the value from its inputs, by **units** instead of
+by field name. Each unit is parsed into a scale and a set of base dimensions:
+joules, seconds, grams of CO₂ equivalent, liters, bytes and whatever currency a
+model names. `W` is `J/s` and `kWh` is 3 600 000 joules, while `gCO2e/kWh` is
+grams over joules with the factor folded in. No unit is a special case. Seconds
+times watts come out as energy because a watt *is* a joule per second.
 
-Then the inputs are combined. The **product comes first**, and where it lands on
-the stated unit that is the reading — a derivation multiplies unless it cannot.
-Where the product misses, each input is tried as a divisor too, because a
-derivation may divide: amortizing an embodied footprint over a lifetime is a
-division, and the model names the lifetime among its inputs just the same.
+Then the inputs are combined. The **product comes first**. Where it lands on the
+stated unit, it is the reading: a derivation multiplies unless it cannot. Where
+the product misses, each input is tried as a divisor too, because a derivation
+may divide. Amortizing an embodied footprint over a lifetime is a division. The
+model names that lifetime among its inputs like any other factor.
 
 | Inputs | Give | How |
 |---|---|---|
@@ -135,9 +135,9 @@ gCO2e per request" is a claim the model never made.
 
 ## The overall status of a model
 
-A model is worth its weakest number, wherever that number is hiding. That is the
-sentence a report leads with, and the one to lead with when summarizing a model to
-somebody: not the impressive figures, the weakest one.
+A model is worth its weakest number, wherever that number is hiding. A report
+leads with that sentence. Lead with it too when summarizing a model to somebody:
+not the impressive figures, the weakest one.
 
 ## Provenance, beside the status
 

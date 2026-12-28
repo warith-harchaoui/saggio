@@ -28,7 +28,7 @@ From one run you get:
 - **a model in YAML** (YAML Ain't Markup Language), committed next to your
   code and reviewed in a pull request like any other file;
 - **reports rendered from it**: this HTML (HyperText Markup Language) page,
-  Markdown for a pull request, and Word or PDF (Portable Document Format) for
+  Markdown for a pull request, Word or PDF (Portable Document Format) for
   people who will never open a terminal;
 - **a build gate**: `saggio diff` fails when a cost drifts or a number loses
   its footing.
@@ -88,20 +88,21 @@ The numbers are the ones `saggio init --template annotated` writes. The two
 `measured` boxes are what a run fills in when this machine's counters answer;
 without them the chain is the same chain, one status weaker throughout.
 
-And the derivation is **checked, not just declared**. The validator parses every
-unit down to its base dimensions — a watt *is* a joule per second — and
-recomputes the value from its named inputs, multiplying them and, where that
-cannot reach the stated unit, dividing: amortizing an embodied footprint over a
-lifetime is a division, so the model names the lifetime among its inputs just
-the same. A value more than a percent from what its inputs give is an error.
-Where several readings reach the unit and the units cannot say which was meant,
-a value matching none of them is still an error, because it is wrong under every
-reading. A unit no arrangement of the inputs can produce is an error needing no
-arithmetic at all. The mistake this closes is the worst-looking one: a number
-orders of magnitude out, carrying a perfectly correct list of the inputs it
+The derivation is also **checked, not just declared**. The validator parses
+every unit down to its base dimensions (a watt *is* a joule per second). It then
+recomputes the value from its named inputs, multiplying them, or dividing where
+multiplication cannot reach the stated unit. Amortizing an embodied footprint
+over a lifetime is a division, so the model names the lifetime among its inputs
+just the same. A value more than a percent from what its inputs give is an
+error. Where several readings reach the unit and the units leave open which was
+meant, a value matching none of them is still an error, because it is wrong
+under every reading. A unit no arrangement of the inputs can produce is an error
+needing no arithmetic at all. This check closes the worst-looking mistake. A
+number orders of magnitude out, listing the perfectly correct inputs it
 supposedly came from, reads as better founded than anything else on the page.
-And where any unit involved is one the package does not know — a dimension you
-registered this morning — it says nothing rather than inventing a rule.
+Where a unit involved is one the package does not know (a dimension you
+registered this morning), the validator says nothing instead of inventing a
+rule.
 
 Three properties fall out of writing it this way. They are the reason for the
 design:
@@ -128,72 +129,75 @@ everything on the right is rendered from it.
 full run performs, which paid APIs you call and on which line. All of it
 deterministic, all of it quoting its evidence.
 
-**Runs a slice of it, if you let it.** With `--run`, and after you have agreed
-once, it executes a capped slice of your real entry point, times it, reads
-whatever energy counters the machine publishes to an ordinary user, and profiles
-where the time went. On Linux that is the powercap tree, memory zone included,
-and the graphics driver's own sensor; on an Apple Silicon Mac it is the chip's
-own counters, read without a password; on any machine with an NVIDIA board it is
-the driver. `saggio power` says which of them answer here, and prints what it
-would take to open the ones that do not — without ever opening them itself. The
-size the slice covers is read from your own configuration, so projecting to a
-whole run is arithmetic rather than a guess.
+**Runs a slice of it, if you let it.** With `--run`, after you have agreed once,
+it executes a capped slice of your real entry point, times it, reads whatever
+energy counters the machine publishes to an ordinary user, then profiles where
+the time went. On Linux that means the powercap tree, memory zone included, plus
+the graphics driver's own sensor. On an Apple Silicon Mac it means the chip's
+own counters, read without a password. On any machine with an NVIDIA board it
+means the driver. `saggio power` says which of them answer here. It also prints
+what opening the others would take, without ever opening them itself. The size
+the slice covers is read from your own configuration, so projecting to a whole
+run is arithmetic instead of a guess.
 
-**Looks things up rather than assuming them.** What a GPU (graphics processing unit) draws, what a kilowatt
-hour emits in Poland, what overhead a datacenter adds, where an API (application programming interface) publishes its
-prices: sourced YAML catalogs, each row carrying the URL (Uniform Resource Locator) it came from and the
-date somebody read it, each one going stale on a schedule that matches how fast
-that kind of fact actually moves.
+**Looks things up rather than assuming them.** What a GPU (graphics processing
+unit) draws, what a kilowatt hour emits in Poland, what overhead a datacenter
+adds, where an API (application programming interface) publishes its prices:
+sourced YAML catalogs hold the answers. Every row records the URL (Uniform
+Resource Locator) it came from and the date somebody read it. Each row goes
+stale on a schedule that matches how fast that kind of fact moves.
 
-**Projects, saying what it assumed — or measures the assumption away.** From a
-measured slice to a whole run. From one accelerator to another, and all the way
-to money and carbon rather than stopping at a duration. The first projection
-rests on the work being uniform. `--scaling-steps 3` replaces that assumption
-with a number: three slices of different sizes, a fitted exponent, and a refusal
-to project at all when the fit says the slices are not measuring one consistent
-behavior. That second projection is a bracket, not a number: work is limited by
-arithmetic throughput or by memory bandwidth, the two ratios differ by more than
-a factor of two between an A100 and an H100, and reporting the compute ratio
-alone would understate the bill by a third. It refuses outright when the
+**It projects and says what it assumed, or it measures the assumption away.** The
+projection goes from a measured slice to a whole run and from one accelerator to
+another, then on to money and carbon instead of stopping at a duration. The first
+projection rests on the work being uniform. `--scaling-steps 3` replaces that
+assumption with a number: three slices of different sizes, with an exponent
+fitted to them. When the fit shows the slices are not measuring one consistent
+behavior, it refuses to project at all. The second projection, to another
+accelerator, gives a bracket instead of a single number. Work is limited by
+arithmetic throughput or by memory bandwidth. Between an A100 and an H100 the two
+ratios differ by more than a factor of two, so reporting the compute ratio alone
+would understate the bill by a third. That projection refuses outright when the
 catalog has no throughput figure for the precision the work runs in.
 
 **Counts the hardware, not only the electricity.** Manufacturing one HGX H100
 baseboard emits 1,312 kgCO2e before it computes anything. A model that reports
 only the energy is claiming that figure is zero. The `embodied_carbon` dimension
 amortizes a published product carbon footprint over the share of the hardware's
-life one unit of work reserved — which completes the four terms of the Software
-Carbon Intensity standard, published jointly by the International Organization
-for Standardization and the International Electrotechnical Commission as
-[ISO/IEC 21031:2024](https://greensoftware.foundation/standards/sci/), and whose
-shape this package already had.
+life one unit of work reserved. That dimension completes the four terms of the
+Software Carbon Intensity standard, whose shape this package already had. The
+International Organization for Standardization and the International
+Electrotechnical Commission published the standard jointly as [ISO/IEC
+21031:2024](https://greensoftware.foundation/standards/sci/).
 
 The arithmetic is complete; **the catalog is not, nor does it pretend to be.**
 Nine part footprints ship, five accelerators out of 25 rows and four processors
-out of 12, and so do 48 whole machines: 33 Apple Silicon Macs and 15 Dell
-servers and workstations, each matched on the exact identifier its firmware
-gives. The machines outnumber the parts because most vendors publish a
-footprint for the product they sell rather than for the chip inside it.
-Everything else reports `TODO`, which is not the same as it having been free to
-build, and the note beside it writes out the command that closes it. The one open database that covers
+out of 12. So do 48 whole machines: 33 Apple Silicon Macs and 15 Dell servers
+and workstations, each matched on the exact identifier its firmware gives. The
+machines outnumber the parts because most vendors publish a footprint for the
+product they sell instead of for the chip inside it. Everything else reports
+`TODO` beside a note that writes out the command closing it. That status is no
+claim that the hardware was free to build. The one open database that covers
 processors answers for a chip it does not have by substituting the nearest one
-it does — asked for an Apple M4 Max it returns an Apple M1 Max, four generations
-earlier, with no warning. Those answers are refused by name rather than
-imported. [`STANDARDS.md`](https://github.com/warith-harchaoui/saggio/blob/master/STANDARDS.md) has the table, the boundary of every
-figure, and the eight refusals with their reasons.
+it does. Asked for an Apple M4 Max, it returns an Apple M1 Max, four generations
+earlier, with no warning. Those answers are refused by name and never imported.
+[`STANDARDS.md`](https://github.com/warith-harchaoui/saggio/blob/master/STANDARDS.md)
+has the table, the boundary of every figure and the eight refusals with their
+reasons.
 
-**Writes reports that people read.** Markdown for a pull request. A single self-
-contained HTML (HyperText Markup Language) page for everyone else: offline,
-light and dark, English and French, with a panel that recomputes the model for a
-different country in the browser and a chart of how the grid would move the
-carbon elsewhere. Word and PDF through `md2star` when a document is what
-somebody wants, their title block naming what produced them and the date they
-were produced — which is not the date the model last changed, and says so. Every
-known carbon figure is also restated in terms a reader can feel — tree-months of
-sequestration, kilometers in an average car, a fraction of a Paris–London flight
-— with the [Green Algorithms](https://doi.org/10.1002/advs.202100707)
-coefficients, and without gaining any confidence in the restating: an open
-figure stays open, and a measured one reads `estimated`, because the tree is an
-average tree.
+**Writes reports that people read.** A pull request gets Markdown. Everyone else
+gets a single self-contained HTML (HyperText Markup Language) page that works
+offline, in light and dark, in English and French. The page has a panel that
+recomputes the model for a different country in the browser and a chart of how
+the grid would move the carbon elsewhere. When somebody wants a document,
+`md2star` produces Word and PDF, with a title block naming what made them and
+the date they were made. The title block also says that this date is not the
+date the model last changed. Every known carbon figure is also restated in terms
+a reader can feel, with the [Green
+Algorithms](https://doi.org/10.1002/advs.202100707) coefficients: tree-months of
+sequestration, kilometers in an average car, a fraction of a flight from Paris
+to London. The restating gains no confidence. A figure that was open stays open. A
+measured one reads `estimated`, because the tree is an average tree.
 
 **Shows the team, not just the project.** `saggio dashboard` renders every
 committed cost model on one page. It leads with the one comparison that is honest
@@ -242,9 +246,9 @@ conda activate env-for-saggio
 ### Completion
 
 The command line completes its verbs, its sub-verbs and the values of every
-choice — the four report formats, the two languages, the six catalog kinds.
-It comes from click rather than from anything written here, and it is off until
-a shell is told where to get it:
+choice (the four report formats, the two languages, the six catalog kinds). The
+completion is click's work, with nothing written here behind it. It stays off
+until a shell is told where to get it:
 
 ```bash
 eval "$(_SAGGIO_COMPLETE=bash_source saggio)"      # bash, in ~/.bashrc
@@ -301,10 +305,10 @@ FastAPI and Airflow with the files committed beside it,
 [`docs/api.md`](https://github.com/warith-harchaoui/saggio/blob/master/docs/api.md) is every name `import saggio` gives you, and
 [`docs/`](https://github.com/warith-harchaoui/saggio/blob/master/docs/README.md) is the map of the rest.
 
-[`ANALYSIS.md`](https://github.com/warith-harchaoui/saggio/blob/master/ANALYSIS.md) is the investigation behind the division of labor
-above: what static and dynamic analysis have actually been shown to deliver for
-complexity and for consumption, which of it belongs here, and which of it is
-refused and why.
+[`ANALYSIS.md`](https://github.com/warith-harchaoui/saggio/blob/master/ANALYSIS.md)
+is the investigation behind the division of labor above. It sets out what static
+and dynamic analysis have been shown to deliver for complexity and for
+consumption, which part of it belongs here and which part is refused and why.
 
 ## Running your code, and what that means
 
@@ -334,9 +338,9 @@ saying why.
 
 ## What it never does
 
-It never puts a number in a file that nobody chose. The country is stated by a
-person or inferred from the machine's timezone and labeled as an inference; it is
-never read off a locale and written down as fact.
+This package never puts a number in a file that nobody chose. The country is
+stated by a person or inferred from the machine's timezone and labeled as an
+inference; it is never read off a locale and written down as fact.
 
 It never parses a pricing page, nor asks a model what one says. With `--fetch-
 prices` it reads rates from sources published *as data*, records which model the
@@ -360,14 +364,15 @@ running your code all come back in it. Figures are written the way the language
 writes them: `17.4 W` in English, `17,4 W` in French. Four hundred sentences
 live in translation files; adding a language is those files and no code.
 
-Two limits, measured rather than implied. A model carries the sentences it was
-written with, so a model audited in English renders in English however you ask
-for it — **51% of a static report's text** comes from the file itself. And the
-language button on an HTML page switches the page's furniture, **6.8%** of it,
-because the rest is prose the renderer composed server-side; ask for the report
-in a language instead and **30.0%** of it comes out French, a share that grows as
-the catalog does. All three are recomputed by contract tests from the report
-they describe, because a number in a sentence goes stale without lying.
+The language support stops at two limits, both measured. A model keeps the
+sentences it was written with, so a model audited in English renders in English
+however you ask for it, since **51% of a static report's text** comes from the
+file itself. The language button on an HTML page switches only the page's
+furniture, **6.8%** of it, because the rest is prose the renderer composed
+server-side. Ask for the report in a language instead and **30.0%** of it comes
+out French, a share that grows with the catalog. Contract tests recompute all
+three figures from the report they describe, because a number in a sentence goes
+stale without lying.
 
 And it never counts what it cannot count. Making the hardware, the people, the
 office: all of it is listed in the report as excluded, because a footprint that
@@ -389,21 +394,21 @@ reproducible of three — a range of 67% to 190% across five runs, against 8% to
 how far it can be trusted, which is the one thing every number here is for.
 `saggio measure` runs a slice you chose, and stops.
 
-It reads a vendor's product carbon footprint. That is not a contradiction with
-the sentence above: it is the same rule reaching opposite answers. A PCF states
-a figure *and says what the figure is of*; an invoice states a total and leaves
-the split to whoever wants one. So `saggio catalog read-pcf <url>` reads the
+It reads a vendor's product carbon footprint (PCF). The sentence above does not
+contradict this: the same rule reaches opposite answers. A PCF states a figure
+*and says what the figure is of*, while an invoice states a total and leaves the
+split to whoever wants one. `saggio catalog read-pcf <url>` therefore reads the
 document, shows the sentence it took the number from and the line it took the
-divisor from, prints a draft row — and stops. It writes nothing. Where the
+divisor from, prints a draft row and stops. It writes nothing. Where the
 document gives a figure for a baseboard and never says how many accelerators the
-board holds, it **refuses** rather than dividing by a number nobody wrote down.
-A catalog row is a claim somebody makes, and the person making it is the
-person who can be asked why.
+board holds, it **refuses** instead of dividing by a number nobody wrote down. A
+catalog row is a claim somebody makes. The person making that claim is the one
+who can be asked why.
 
 It never reads your cloud invoice. A bill states money for an account over a
-month; splitting it across units of work needs a key nobody publishes, which an
-importer would have to invent. What you may do is read the figure yourself and
-record it: a quantity carries `source_kind: stated` for exactly that. A figure a
+month. Splitting that money across units of work needs a key nobody publishes,
+which an importer would have to invent. You are free to read the figure yourself
+and record it: a quantity takes `source_kind: stated` for that case. A figure a
 human took off the vendor's own invoice has **better** provenance than the
 `aggregator` tariff the catalog would otherwise use.
 
@@ -420,9 +425,9 @@ money follow the building, because that is what the meter counts. Water follows
 the machine, because water usage effectiveness is defined per kilowatt-hour of IT (information technology)
 load and using the building figure would count the cooling twice.
 
-Hardware wattages, grid intensities, tariffs, and datacenter overheads live in
+Hardware wattages, grid intensities, tariffs and datacenter overheads live in
 [`saggio/data/`](https://github.com/warith-harchaoui/saggio/tree/master/saggio/data), one row each with its source and its
-date. Missing a row is a normal outcome; the tool tells you which one by name:
+date. A missing row is a normal outcome. The tool names the one it lacks:
 
 ```bash
 saggio catalog list gpu
@@ -485,11 +490,11 @@ Everything in the left-hand column ends in the same call. That is the rule
 rather than a description of the current state: a surface that could do
 something the library cannot would fail a test.
 
-Every one of them is an adapter over the same public functions, which is a rule
-tests enforce rather than a habit: a surface that could do something the library
-cannot would be a capability every other caller is locked out of. The HTTP
-surface runs nobody's code, because over a network there is nobody to ask for
-consent; it clones a repository only where the operator allowed it.
+Every one of them is an adapter over the same public functions, a rule the tests
+enforce. A surface able to do something the library cannot would hand one caller
+a capability every other caller is locked out of. The HTTP surface runs nobody's
+code, because over a network there is nobody to ask for consent. It clones a
+repository only where the operator allowed it.
 
 [`USING.md`](https://github.com/warith-harchaoui/saggio/blob/master/USING.md) is the whole of it: what each surface is for, what
 none of them may do, and how to add a sixth.
@@ -510,12 +515,12 @@ ruff format --check .
 ## For whoever has to file the number
 
 A cost model answers what one unit of work costs. A greenhouse-gas inventory asks
-whose emission it is and under which scope it is declared — and the answer turns
-on one fact the model already states, who operates the machine. `saggio scopes`
-prints it, every report carries it, and
+whose emission it is and under which scope it is declared. The answer turns on one
+fact the model already states: who operates the machine. `saggio scopes` prints it.
+Every report repeats it.
 [`INVENTORY.md`](https://github.com/warith-harchaoui/saggio/blob/master/INVENTORY.md)
-sets out what that gives an assurance provider, what the scope 2 figure here is
-and is not, and the six things it does not cover.
+sets out what that gives an assurance provider, what the scope 2 figure here is and
+is not, plus the six things it does not cover.
 
 ## Related work
 
@@ -527,11 +532,12 @@ entirely.
 
 ## The name
 
-*Saggio* is Italian for the assay of a metal: you draw a sample, you determine
-its fineness, and the result is stamped with who determined it and when. It
-means an essay as well, and *judicious*. All three are the point. This tool
-draws a capped sample of a real run, reports how well founded each number is,
-and records where every figure came from and on what date somebody read it.
+*Saggio* is Italian for the assay of a metal. You draw a sample, determine its
+fineness, then stamp the result with who determined it and when. As a noun it
+also means an essay. As an adjective, it means *judicious*. This tool works in
+all three senses: it draws a capped sample of a real run, reports how well
+founded each number is, then records where every figure came from and on what
+date somebody read it.
 
 ## Licence
 

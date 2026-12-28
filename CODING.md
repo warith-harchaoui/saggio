@@ -89,11 +89,10 @@ def test_an_unknown_label_ranks_below_todo() -> None:
 **A test that asserts a behavior nobody chose is worse than no test.** Pin what
 the code is for, not what it happens to do.
 
-**A test must never touch the machine it runs on.** Anything that would write to
-the user's config directory, their catalog overlay, or their consent record
-takes an injectable path, and every test passes a temporary one. A test that
-changed what the person running it had agreed to would be a test that broke their
-machine to check a package.
+**A test never touches the machine it runs on.** Anything that would write to the
+user's config directory, their catalog overlay or their consent record takes an
+injectable path. Every test passes a temporary one. A test that changed what the
+person running it had agreed to would break their machine to check a package.
 
 ## Prose, in code and out of it
 

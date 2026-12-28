@@ -16,7 +16,7 @@ saggio scopes cost_of_running.yaml --json
 ## The one fact that settles the scope
 
 Not the code, not the language, not the workload: **who buys the electricity and
-owns the machine.** The model already states it, as `deployment.provider`, and the
+owns the machine.** The model already states it as `deployment.provider`. The
 providers catalog records it as `operated_by`.
 
 | Where it runs | The electricity | The hardware |
@@ -42,16 +42,16 @@ The grid intensities here are national averages, which **is** the location-based
 method by definition. The market-based figure is a different number, and both are
 required wherever contractual instruments exist.
 
-**Never compute a market-based figure from a grid average, and never let the user
-do it either.** It does not follow from one. It comes from the supplier's own
-factor for their contract, from the instruments they hold, or from their market's
-residual mix, and the organization is the only party that holds any of the three.
+**Never compute a market-based figure from a grid average, nor let the user do
+it.** No grid average implies one. The figure comes from the supplier's own factor
+for the organization's contract, from the instruments the organization holds or
+from the residual mix of its market. Only the organization has any of the three.
 
-What to do instead: tell them the dimension exists, `carbon_market_based`, and
-that `audit` ships `assumptions.market_carbon_intensity` open on a machine they
-operate. They state the factor with the document it came from, and the figure is
-computed from the same energy, placed beside the first, and labeled with the
-method that produced it.
+What to do instead: tell them that the dimension `carbon_market_based` exists
+and that `audit` ships `assumptions.market_carbon_intensity` open on a machine
+they operate. They state the factor along with its source document. The figure
+is then computed from the same energy, placed beside the first and labeled with
+the method that produced it.
 
 Two rules that are stricter here than anywhere else in the package, and both are
 worth saying out loud:

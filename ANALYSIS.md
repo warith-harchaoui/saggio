@@ -53,10 +53,10 @@ from source, and it is worth knowing precisely what it needs.
 Both families work. Both are narrow by construction. The recurrence family is
 [explicitly unable to infer tight bounds for programs that are non-linearly
 recursive, amortized, non-monotonic or
-multiphase](https://arxiv.org/pdf/2202.01769) — even when a simple closed form
-exists. The amortized family wants a typed functional language. Neither accepts
-a repository whose cost is dominated by NumPy, a CUDA kernel, a database, and a
-network call.
+multiphase](https://arxiv.org/pdf/2202.01769), even when a simple closed form
+exists. The amortized family wants a typed functional language. A repository
+whose cost is dominated by NumPy, a CUDA kernel, a database and a network call
+fits neither family.
 
 The honest summary is that these tools answer *complexity*, on program classes
 far narrower than the ones this package audits, about an abstract cost measure —
@@ -64,15 +64,15 @@ steps, allocations, ticks — not about joules.
 
 ### 1.3 Static energy: it exists, and it does not transfer
 
-Static **energy** analysis is not a hypothetical. [Grech, Georgiou, Pallister,
+Static **energy** analysis already exists. [Grech, Georgiou, Pallister,
 Kerrison and Eder](https://arxiv.org/abs/1405.4565) built energy models by
-characterizing the energy of each instruction in a processor's instruction set,
-then lifted the analysis to LLVM IR (intermediate representation) so that a high-level program structure could
-be related to a low-level energy model. The follow-up work extends this to
-[worst-case energy consumption with data-dependent
-models](https://dl.acm.org/doi/10.1145/3078659.3078666) and examines [the value
-and limits of multi-level energy analysis for deeply embedded single- and
-multi-threaded programs](https://arxiv.org/pdf/1510.07095).
+characterizing the energy of each instruction in a processor's instruction set.
+They then lifted the analysis to LLVM IR (intermediate representation), which
+relates a high-level program structure to a low-level energy model. The
+follow-up work extends the method to [worst-case energy consumption with
+data-dependent models](https://dl.acm.org/doi/10.1145/3078659.3078666) and
+examines [the value and limits of multi-level energy analysis for deeply
+embedded single- and multi-threaded programs](https://arxiv.org/pdf/1510.07095).
 
 The precondition is a per-instruction energy model for the target. That exists
 for an XMOS microcontroller. It does not exist, and will not, for a superscalar
@@ -144,23 +144,23 @@ JavaScript, PHP, Python, C#, Android and iOS;
 around it. The Android rule set is [grounded in a published code-smell
 catalog](https://dl.acm.org/doi/fullHtml/10.1145/3551349.3559518).
 
-This is useful work and the direction of travel is right. Two things have to be
-said about it anyway. The rules encode *good practice catalogs*, not measured
-deltas — the repository itself carries the warning that the project is at a very
-early stage — and a rule count is not a quantity. "Seventeen eco-design
-findings" is not joules, not grams, and not comparable between two repositories.
+creedengo is useful work and its direction of travel is right. Its limits still
+need saying. The rules encode *good practice catalogs*, not measured deltas. The
+repository itself warns that the project is at a very early stage. A rule count
+is not a quantity either. "Seventeen eco-design findings" is neither joules nor
+grams, nor comparable between two repositories.
 
 Where a rule is unambiguous and cheap, the pattern worth borrowing is the one
 this package already uses for API (application programming interface) calls:
 **quote the line, name the practice, attach no number.** A finding with a file
-and a line number is evidence a reader can check. A finding with a score is a
-number nobody can check.
+and a line number is evidence a reader can check. A score attached to a
+finding gives the reader nothing to check.
 
 ### 1.6 So what is static analysis actually good for here?
 
-Everything in the list below is deterministic, checkable, and already the
-division of labor `saggio` keeps: the static pass owns the counting and never
-owns a wattage.
+Everything in the list below is deterministic and checkable. It also follows
+the division of labor `saggio` already keeps: the static pass owns the
+counting and never owns a wattage.
 
 - **What the repository is**: languages by extension weight, archetype, which
   compute frameworks are imported and whether they are imported by the workload
@@ -169,7 +169,7 @@ owns a wattage.
   every place it is stated, with precedence made explicit and disagreements
   recorded rather than silently resolved. This is what makes a capped slice a
   *fraction* rather than a guess.
-- **Which paid services are called, and on which line**: evidence with a file
+- **Which paid services are called and on which line**: evidence with a file
   and a line number, priced from a sourced catalog.
 - **Analytic operation counts, where the arithmetic is published.** For a
   transformer, total training compute is approximated as `FLOPs ≈ c · N · D`
@@ -280,15 +280,14 @@ better than its visibility suggests.
 
 **[trend-prof](https://theory.stanford.edu/~aiken/publications/papers/fse07.pdf)**
 (Goldsmith, Aiken and Wilkerson, FSE 2007) measures *empirical computational
-complexity*. You run a program over workloads spanning orders of magnitude, you
-describe each workload with numerical **features** you choose — number of
-records, file size, node count — and the tool fits each basic block's execution
-count against each feature with a linear model `y = a + bx` and a power law
-`y = a·x^b`, reporting R² for the fit. Blocks whose costs move together are
-grouped into **clusters**, so the output is a handful of scaling behaviors
-rather than thousands of counters. The exponent `b` is the answer: an empirical
-scaling exponent, over the range actually exercised, with a goodness-of-fit
-attached.
+complexity*. You run a program over workloads spanning orders of magnitude. You
+describe each workload with numerical **features** you choose (number of records,
+file size, node count). The tool then fits each basic block's execution count
+against each feature with a linear model `y = a + bx` and a power law `y = a·x^b`,
+reporting R² for the fit. Blocks whose costs move together are grouped into
+**clusters**, so the output is a handful of scaling behaviors rather than
+thousands of counters. The exponent `b` is the answer: an empirical scaling
+exponent over the range actually exercised, with a goodness-of-fit attached.
 
 **[aprof](http://season-lab.github.io/papers/pldi055-coppa.pdf)** (Coppa,
 Demetrescu and Finocchi, PLDI 2012) removes the need to choose features. Its
@@ -311,29 +310,31 @@ predicting complexity, and prediction itself is far from solved —
 [CodeComplex](https://arxiv.org/abs/2401.08719) exists precisely because it is
 hard. A complexity class guessed by a model is not evidence.
 
-**Worst case by search.** Average behavior is not the risk; the input that
-triggers the quadratic path is. [SlowFuzz](https://www.researchgate.net/publication/319327715_SlowFuzz_Automated_Domain-Independent_Detection_of_Algorithmic_Complexity_Vulnerabilities)
-evolves inputs towards higher cost, [PerfFuzz](https://arxiv.org/pdf/1807.02863)
-does it against multiple objectives at once, and
+**Worst case by search.** The input that triggers the quadratic path is the
+risk, whatever the average behavior.
+[SlowFuzz](https://www.researchgate.net/publication/319327715_SlowFuzz_Automated_Domain-Independent_Detection_of_Algorithmic_Complexity_Vulnerabilities)
+evolves inputs towards higher cost. [PerfFuzz](https://arxiv.org/pdf/1807.02863)
+does the same against multiple objectives at once.
 [Singularity](https://www.cs.utexas.edu/~isil/fse18.pdf) searches for an input
-*pattern* rather than an input, synthesizing it as a recurrent computation graph
-via genetic programming — which is what lets it report an asymptotic class
-rather than one slow example.
+*pattern* rather than an input: it synthesizes the pattern as a recurrent
+computation graph via genetic programming, which lets it report an asymptotic
+class rather than one slow example.
 
 ### 2.4 Attribution, and why it is harder than measurement
 
-Measuring a machine is easier than measuring a process on it.
+A machine is easier to measure than a process running on it.
 [pyJoules](https://github.com/powerapi-ng/pyJoules) wraps a Python function in a
 decorator and is explicit that what it returns is *the whole machine's* energy
 during the window, operating system and neighbors included.
-[JoularJX](https://joular.github.io/joularjx/) attaches to the JVM (Java Virtual Machine) and attributes
-down to the method, using RAPL on Linux, `powermetrics` on macOS and a custom
-monitor on Windows. [Kepler](https://sustainable-computing.io/) attributes to
-containers and pods and recently [moved off eBPF to plain `/proc` and `/sys`
+[JoularJX](https://joular.github.io/joularjx/) attaches to the JVM (Java Virtual
+Machine) and attributes down to the method, using RAPL on Linux, `powermetrics`
+on macOS and a custom monitor on Windows.
+[Kepler](https://sustainable-computing.io/) attributes to containers and pods.
+It recently [moved off eBPF to plain `/proc` and `/sys`
 reads](https://ascii.co.uk/news/article/news-20260701-2c378902/kepler-rewrites-power-monitoring-architecture-ditches-ebpf),
-dropping its `CAP_BPF` and `CAP_SYSADMIN` requirements — the same
-least-privilege instinct that makes this package print the remedy for a
-root-only counter instead of performing it.
+dropping its `CAP_BPF` and `CAP_SYSADMIN` requirements. The same least-privilege
+instinct makes this package print the remedy for a root-only counter instead of
+performing it.
 
 Attribution is a model on top of a measurement, which the CCGrid result above is
 the reason to hold at arm's length: two mature tools, given two different
@@ -373,7 +374,7 @@ measures something other than language:
 - languages are conflated with their implementations (Ruby and JRuby counted as
   two languages);
 - the "same algorithm" benchmarks differ in parallelism, vectorization and
-  third-party libraries — the C++/C regex gap of 8.9× comes from PCRE versus
+  third-party libraries: the C++/C regex gap of 8.9× comes from PCRE versus
   Boost, not from the languages;
 - JIT (just-in-time) warm-up dominates short runs: first iterations up to **3×**
   slower, with averaging over ten or more iterations improving measured energy
@@ -400,11 +401,10 @@ over-read. Time is not a complete substitute for energy:
 - race-to-idle and frequency scaling mean a faster run can draw disproportionately
   more power while it lasts.
 
-So the defensible position — and it is the one already encoded in this
-package — is that **duration is the variable worth measuring hardest**, average
-power is the variable worth *reading off a counter* wherever the machine allows
-it and off a sourced catalog otherwise, and neither may be inferred from the
-shape of the source text.
+The defensible position that follows is already encoded in this package. In it,
+**duration is the variable worth measuring hardest**. Average power comes from
+*reading off a counter* wherever the machine allows it and from a sourced
+catalog otherwise. Neither is ever inferred from the shape of the source text.
 
 This is also the shape the standards have settled on. The [Software Carbon
 Intensity specification](https://greensoftware.foundation/standards/sci/), now
@@ -450,11 +450,11 @@ carry.
 the assumption it rested on — that the work is uniform. Nothing checked that
 assumption. When it is wrong it is wrong by a power, not by a margin.
 
-trend-prof's method turns it into something checkable, and the repository
-already supplied the missing ingredient: the static pass reads the declared work
-size, so a slice can be run at several sizes rather than one. That is now what
-`--scaling-steps N` does, whose arithmetic is a strict generalization of what
-was there before:
+trend-prof's method turns that assumption into something checkable. The
+repository already supplied the missing ingredient. Its static pass reads the
+declared work size, so a slice can be run at several sizes rather than one.
+`--scaling-steps N` now runs those sizes. Its arithmetic is a strict
+generalization of what was there before:
 
 ```
 whole run = measured slice / fraction ** exponent

@@ -165,8 +165,8 @@ that could have embarrassed it.
 Python- and JavaScript-shaped: `tests/`, `test_*.py`, `*.test.ts`. Rust puts its
 tests in a *file* called `tests.rs`, so ten model identifiers named `test-model`
 and `mock-model` arrived with no caveat at all. The rule now recognizes a suite
-in whatever language it is written, and refuses `latest.rs` and `contest.py`,
-which a looser first attempt swept up.
+in whatever language it is written. It also refuses `latest.rs` and
+`contest.py`, which a looser first attempt swept up.
 
 **And one that is not fixed, named here rather than hidden.** Rust keeps unit
 tests *inside* the file they test, in a `#[cfg(test)] mod tests` block.
@@ -191,12 +191,12 @@ with the country stated.
 | [`uncertainty`](examples/uncertainty.yaml) · [report](examples/uncertainty.md) | the same request, with the grid intensity scored | 0.00385 s, measured | 1.19e-06 gCO2e (9.76e-07 – 1.45e-06), estimated | water, market-based scope 2, embodied |
 
 **The third row is the second one again, with its uncertainty carried.** The
-grid intensity there is scored on the pedigree matrix — how reliable the
-source, how complete, how recent, how close in place and in technology — and
-those scores give it an interval instead of a point. The carbon figure then
-*has* to carry an interval, and the one it carries is not a judgment: it is
-what the arithmetic leaves once an input stops being a single number. Take the
-interval off and the model fails, which is the whole of the idea.
+grid intensity there is scored on the pedigree matrix (how reliable the source
+is, how complete, how recent, how close in place and in technology). Those
+scores give it an interval instead of a point. The carbon figure then *has* to
+include an interval. That interval is no judgment: it is what the arithmetic
+leaves once an input stops being a single number. Take the interval off and
+the model fails, which is the whole of the idea.
 
 The first two were measured on an Apple M2 Max, twelve cores, in France, by
 running the work many times inside one interpreter — fifty renders, two hundred
@@ -233,17 +233,17 @@ that. The model carries the run whose runtime
 was the median and states the range beside it; a sixth measurement is free to
 land anywhere inside. **Nothing was discarded to make this look better.**
 
-The `request` model was measured once, before `--repeat` existed, and says so
-in its own notes rather than leaving the silence to read as stability.
+The `request` model was measured once, before `--repeat` existed. Its own
+notes say so, instead of leaving the silence to read as stability.
 
-**What "finished" means here, and what it does not.** Four of seven numbers are
+**What "finished" means here and what it does not.** Four of seven numbers are
 established and three are still open: that is the end state rather than an
 unfinished one. Water stays open because no water usage effectiveness is
 published for a laptop. The market-based half of scope 2 stays open because it
-rests on an electricity contract, which is a fact about an organization and not
-about this code. Embodied carbon stays open because the hardware's lifetime is a
-fact about a fleet. **None of the three can be closed by measuring harder** —
-each needs somebody to state something, and each says so in its own notes.
+rests on an electricity contract, a fact about an organization and not about
+this code. Embodied carbon stays open because the hardware's lifetime is a fact
+about a fleet. **None of the three can be closed by measuring harder.** Each
+needs somebody to state something and says so in its own notes.
 
 The difference from the eight above is the one worth looking at: a measured
 runtime turns three `TODO`s into figures through the derivation chain, while the
@@ -289,18 +289,18 @@ scenarios[0].runtime: no number -> 0.00132057, TODO -> measured
 scenarios[0].costs.energy: no number -> 2.03e-08, TODO -> estimated
 ```
 
-**A datasheet said 83.76 W. The counter said 31.10 W.** The nameplate was wrong
-by a factor of two and a half for this workload, which is the whole argument for
-reading a counter rather than a specification — and the figure only moved because
-the machine would answer, which it does on Linux and on Apple Silicon.
+**A datasheet gave 83.76 W. The counter read 31.10 W.** For this workload the
+nameplate was wrong by a factor of two and a half, which is the whole argument
+for reading a counter instead of a specification. The figure moved only because
+the machine answered, as it does on Linux and on Apple Silicon.
 
 Then the rule computes itself, in four steps anybody can follow. The runtime is
 `measured`, because a stopwatch was held around it. The power is `measured`,
 because a counter was read. The **machine** energy is therefore `measured` too,
-with no decision taken by anybody: both of its inputs are. And the **facility**
+with no decision taken by anybody, since both of its inputs are. The **facility**
 energy is `estimated`, because it is the machine energy multiplied by a datacenter
-overhead that nobody here measured. The weakest-link rule is not a policy applied
-afterwards; it is what the arithmetic produces.
+overhead that nobody here measured. The weakest-link rule is no policy applied
+afterwards. The arithmetic produces it.
 
 Stage five does the same thing in one command, and is the more interesting file
 of the two because of what it refuses:
@@ -346,11 +346,11 @@ the place to judge it rather than this one:
 | Spend tools | [Infracost](https://www.infracost.io/), [Cloud Carbon Footprint](https://www.cloudcarbonfootprint.org/), [OpenCost](https://www.opencost.io/) |
 
 **None of those last-column behaviors is a flaw.** A daemon that stopped the
-world to ask you a question would be a bad daemon; a gap in a time series is the
+world to ask you a question would be a bad daemon. A gap in a time series is the
 honest shape of a missing sample. A calculator with a required field is doing
-exactly its job. The column is not a scoreboard — it is the reason these tools
-are not interchangeable, and the reason a figure from one of them cannot simply
-be pasted where a figure from another is expected.
+its job. The column is no scoreboard. It shows why these tools are not
+interchangeable and why a figure from one of them cannot simply be pasted where
+a figure from another is expected.
 
 What the comparison cannot show, nor pretend to: **the numbers do not line up.**
 A CodeCarbon figure for a training run and a saggio figure for one inference are
@@ -394,13 +394,14 @@ that *read* a repository is not the machine the code runs on. A figure that does
 not say which machine it describes is a figure somebody will file against the
 wrong one.
 
-**A case-study catalog.** The Green Software Foundation publishes
-[eleven Software Carbon Intensity (SCI) case studies](https://sci-guide.greensoftware.foundation/CaseStudies/)
-— CAST, UBS, NTT DATA, Microsoft, AFAS and others — each a filed figure for a
-real application. The index carries the organization, a sentence and a link; the
-figure, the functional unit and the boundary live inside the linked document.
+**A case-study catalog.** The Green Software Foundation publishes [eleven
+Software Carbon Intensity (SCI) case
+studies](https://sci-guide.greensoftware.foundation/CaseStudies/) (CAST, UBS,
+NTT DATA, Microsoft, AFAS and others), each a filed figure for a real
+application. The index lists the organization, a sentence and a link. The
+figure, the functional unit and the boundary are inside the linked document.
 **Inverted here on purpose:** the artifact *is* the index. Every row above links
-the model file itself, and the unit of work is its first field rather than a
+the model file itself, with the unit of work as its first field instead of a
 detail three clicks away.
 
 **A pull-request comment.** [Infracost](https://www.infracost.io/) puts its
@@ -469,12 +470,12 @@ one was built, read, then used as a bug report against the package that produced
 it.
 
 **Three defects it found, since fixed.** A `model:` in a Python type annotation
-was read as a model being called, which is where Whisper's phantom model came
-from. A string literal with a `+` against it was read the same way, which is where
-FastAPI's `Body_` came from. And the rule deciding which file states the length of
-a run was alphabetical, so `configs/eval` beat `configs/train` and DINOv2's epoch
-count came out of an evaluation config. The files above are regenerated, and none
-of the three shows any more.
+was read as a model being called, which produced Whisper's phantom model. A string
+literal with a `+` against it was read the same way, producing FastAPI's `Body_`.
+The rule deciding which file states the length of a run was alphabetical, so
+`configs/eval` beat `configs/train` while DINOv2's epoch count was taken from an
+evaluation config. The files above are regenerated. None of the three shows any
+more.
 
 **One it found that is not shipped here.** vLLM was audited too and is not in the
 table: its model is 162 KB, and 95% of that is a list of 333 model identifiers
@@ -535,5 +536,5 @@ saggio render examples/airflow.yaml -f md -o examples/airflow.md
 ```
 
 The numbers will not come back identical. These repositories change, as does the
-catalog they are read against. That is the point of committing a model next to
-the code it describes: when it moves, `diff` says so.
+catalog they are read against. A model committed next to the code it describes
+exists for this case: when a number moves, `diff` says so.

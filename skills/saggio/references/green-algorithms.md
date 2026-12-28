@@ -48,12 +48,12 @@ The result is always `estimated`. A datasheet is not a wattmeter.
 
 **The usage factor.** The paper's full formula scales the compute terms by a core
 usage factor `u_c` in `(0, 1]`: the fraction of rated power actually drawn while
-the code runs. `node_power(usage_factor=...)` accepts it, applied to processors
-and accelerators but never to memory. When nothing measured the utilization the
-default stays 1.0, the paper's own assumption — full rated draw is the honest
-upper figure, not a hedge. Note the TDP itself can *understate* real draw when
-hyperthreading is on (up to 2x in pathological cases), which is one more reason a
-datasheet number is `estimated`.
+the code runs. `node_power(usage_factor=...)` accepts it and applies it to
+processors and accelerators, never to memory. When nothing measured the
+utilization, the default stays 1.0, the paper's own assumption. Full rated draw
+gives the honest upper figure, not a hedge. With hyperthreading on, the TDP
+(thermal design power) itself is known to *understate* real draw (up to 2x in
+pathological cases), one more reason a datasheet number is `estimated`.
 
 **Storage** draws about 0.001 W per gigabyte — two orders of magnitude below
 memory — so it is excluded, as the paper excludes it. The motherboard is excluded
@@ -101,8 +101,8 @@ average car, and an open carbon figure gives an open equivalence.
 - The Greenhouse Gas (GHG) basket behind "CO2e" is CO2, CH4, and N2O under GWP100 (IPCC), which
   together cover 97.9% of global GHG emissions.
 - Parallelizing has an optimum: past it, adding cores cuts runtime slower than it
-  adds power, and the footprint climbs (the paper doubles emissions going from 15
-  to 60 cores for a halved runtime).
+  adds power, so the footprint climbs (the paper doubles emissions going from 15 to
+  60 cores for a halved runtime).
 
 ## Projecting a measured slice to a whole run
 

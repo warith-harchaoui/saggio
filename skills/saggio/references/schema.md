@@ -109,12 +109,13 @@ provenance_rules:
 
 ## The canonical dimensions
 
-`money` (a currency), `time` (s), `energy` (kWh), `carbon` (gCO2e, location-based
-scope 2), `carbon_market_based` (gCO2e), `carbon_grid_losses` (gCO2e, the grid's
-losses, scope 3 category 3), `embodied_carbon` (gCO2e), `water` (L, the data
-center's cooling) and `water_generation` (L, the power plants'). A project adds its own in the `dimensions` block and then uses the key in `costs`.
-The validator, both reports, and the drift gate pick it up with no change to the
-package.
+The package defines `money` (a currency), `time` (s) and `energy` (kWh). For
+carbon there are `carbon` (gCO2e, location-based scope 2), `carbon_market_based`
+(gCO2e), `carbon_grid_losses` (gCO2e, the grid's losses, scope 3 category 3) and
+`embodied_carbon` (gCO2e). Water has `water` (L, the data center's cooling) and
+`water_generation` (L, the power plants'). A project adds its own in the
+`dimensions` block and then uses the key in `costs`. The validator, both reports
+and the drift gate pick it up with no change to the package.
 
 ## Rules the validator enforces
 

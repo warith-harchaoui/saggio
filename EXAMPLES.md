@@ -184,8 +184,8 @@ export SAGGIO_COUNTRY=FR
 saggio audit . -o cost_of_running.yaml
 ```
 
-`--country` wins over the variable; neither is ever guessed: with no country
-from either, the carbon and money figures stay open.
+`--country` wins over the variable. The tool guesses neither: with no
+country from either, the carbon and money figures stay open.
 
 ### Pricing the APIs it calls
 
@@ -277,14 +277,14 @@ from. `--json` for a pipeline.
     ...
 ```
 
-Four states, only one of them a question for you. `absent` is a property of the
-machine, not a failure. `root-only` is a counter this package will not reach
-for, on purpose. `reads` needs nothing from anybody. `blocked` is the
-interesting one: the counter is here and closed to *you*, which on Linux since
-5.10 is the default, because sampling it fast enough recovers what other
-processes are computing — the PLATYPUS attack, cataloged in Common
-Vulnerabilities and Exposures as CVE-2020-8694. So the remedy is printed rather
-than run, with the reason beside it:
+Of the four states, only one is a question for you. `absent` is a property of
+the machine, not a failure. `root-only` is a counter this package will not
+reach for, on purpose. `reads` needs nothing from anybody. `blocked` is the
+interesting case. The counter is here and closed to *you*, the default on Linux
+since 5.10, because sampling it fast enough recovers what other processes are
+computing (the PLATYPUS attack, cataloged in Common Vulnerabilities and
+Exposures as CVE-2020-8694). The remedy is therefore printed instead of run,
+with the reason beside it:
 
 ```
 [blocked] Linux powercap (RAPL)
@@ -413,12 +413,13 @@ The accelerator is usually the one that matters: a processor drawing 50 W beside
 a board drawing 300 W is a 350 W machine, so a model that reported the 50 W
 would be wrong by a factor of seven.
 
-Whatever answered is named in the report, and so is whatever did not. Both
-counters give a figure that says what it leaves out; the accelerator alone says
-the processor is missing; neither says so, the report says `not measured` and the
-model falls back to an estimate labeled as one. A counter that passed its
-ceiling once during the run is unwrapped by its published range, and the figure
-carries the wattage above which that recovery would have been wrong.
+Whatever answered is named in the report, as is whatever did not. When both
+counters answer, the figure states what it leaves out. When the accelerator
+answers alone, its figure states that the processor is missing. When neither
+answers, the report shows `not measured` and the model falls back to an estimate
+labeled as one. A counter that passed its ceiling once during the run is
+unwrapped by its published range. The figure then records the wattage above which
+that recovery would have been wrong.
 
 The two lines under the total are the function-level profile, and they cost
 something to obtain. `cProfile` charges per call, so a call-heavy workload can
@@ -507,20 +508,20 @@ before anything is written.
 recorded runtime is per unit. When the model already knows how much work a whole
 run performs, a whole-run projection follows from the per-unit costs.
 
-An analysis is rarely performed once. State how many times yours actually runs —
-tuning, debugging, re-runs — as `assumptions.pragmatic_scaling_factor` (the
-Green Algorithms paper's term; its worked examples range from 11 to 180); the
-next fold projects `repeated_runs`: the whole run times that factor, derived
-from both so the validator watches the arithmetic. The factor is the team's own
-estimate; nothing here invents one, and a factor still marked `TODO` yields a
-projection whose figures are open rather than absent, so the report shows the
-question.
+An analysis is rarely performed once. State how many times yours actually runs
+(tuning, debugging, re-runs) as `assumptions.pragmatic_scaling_factor`, the
+Green Algorithms paper's term, whose worked examples range from 11 to 180. The
+next fold projects `repeated_runs`, the whole run times that factor, derived
+from both so that the validator watches the arithmetic. The factor is the team's
+own estimate, which this package never invents. A factor still marked `TODO`
+yields a projection whose figures are open instead of absent, so the report
+shows the question.
 
-Three things are refused rather than written: a command that exited non-zero,
-because a failed run measured a failure and a failure has no cost per unit of
-work; a model with no scenario to write into; and any result that would no
-longer validate. Nothing is half-written: a fold that changes six numbers prints
-all six.
+Three things are refused instead of written. A fold refuses a command that
+exited non-zero, because a failed run measured a failure, which has no cost per
+unit of work. It also refuses a model with no scenario to write into, as well as
+any result that would no longer validate. A fold never half-writes: one that
+changes six numbers prints all six.
 
 ```bash
 saggio measure --into cost_of_running.yaml --scenario production -- pytest -q
@@ -853,16 +854,18 @@ over HTTP (HyperText Transfer Protocol) whenever no `--reference-doc` is given, 
 connection and two renders of one model can differ because the template moved.
 Neither is a defect; neither should be undeclared.
 
-The HTML (HyperText Markup Language) page carries its own stylesheet, script, logo, and catalog data, so it
-opens with no network at all. Its what-if panel recomputes carbon and money for a
-different country or provider in the browser, from the energy the model already
-states. A model with no stated energy gets no panel, because a what-if built on an
-invented baseline would be the worst number on the page.
+The HTML (HyperText Markup Language) page embeds its own stylesheet, script,
+logo and catalog data, so it opens with no network at all. Its what-if panel
+recomputes carbon and money for a different country or provider in the browser,
+from the energy the model already states. A model with no stated energy gets no
+panel, because a what-if built on an invented baseline would be the worst number
+on the page.
 
 Wherever a report shows a known carbon figure, a line beneath it restates the
-number in terms a reader can feel — tree-months, kilometers in an average
-European car, a fraction of a reference flight — using the Green Algorithms
-coefficients. The restatement never gains confidence: an open figure stays open.
+number in terms a reader can feel (tree-months, kilometers in an average
+European car, a fraction of a reference flight), using the Green Algorithms
+coefficients. The restatement never gains confidence: an open figure stays
+open.
 
 ### The team page
 
@@ -871,11 +874,11 @@ coefficients. The restatement never gains confidence: an open figure stays open.
 saggio dashboard examples/nanoGPT.yaml examples/whisper.yaml examples/fastapi.yaml -o dashboard.html
 ```
 
-The dashboard leads with the one comparison that is honest across projects: how
-much of each model is measured, estimated, or still open, drawn as one stacked
+The dashboard leads with a comparison that stays honest across projects: how
+much of each model is measured, estimated or still open, drawn as one stacked
 bar per project on the same hundred-percent scale. The costs table follows, per
 each project's own unit of work, under a line saying plainly that those rows do
-not compare with each other — one project's unit is a request, another's is a
+not compare with each other. One project's unit is a request, another's is a
 whole training run.
 
 ## Which question to answer first
@@ -1004,13 +1007,14 @@ deleted quantity still fails whatever the noise.
 
 **What this cannot catch, said plainly.** A regression is caught through
 whichever dimension was measured tightly. A workload made twice as slow fails
-the gate on `costs.time` and on the projected time — but its carbon, money and
-energy lines are *excused*, because a 109% power band swallows a 100% move.
-That is the gate being blind exactly where the evidence is blind, which is the
-intended behavior and still a limitation worth knowing: **a regression that
-raises the power without touching the runtime** — code that starts using the
-accelerator, say — would pass a gate built on a noisy power measurement.
-Measure on a quiet machine if you want the power band tight enough to gate on.
+the gate on `costs.time` and on the projected time. Its carbon, money and
+energy lines are *excused*, though, because a 109% power band swallows a 100%
+move. The gate is blind where the evidence is blind. This blindness is the
+intended behavior and still a limitation worth knowing. For instance, **a
+regression that raises the power without touching the runtime** (code that
+starts using the accelerator) would pass a gate built on a noisy power
+measurement. Measure on a quiet machine if you want the power band tight
+enough to gate on.
 
 
 
@@ -1069,18 +1073,18 @@ embodied_retrieved_date: '2026-10-19'
 The key is yours to supply: a document does not know what this catalog calls things.
 ```
 
-**The working is the output.** The figure is on page 3, the divisor is on page 1,
-and the knowledge that a division is needed at all comes from this catalog's
-schema rather than from the document — so the verb shows both halves and the
-arithmetic between them instead of handing over a number.
+**The working is the output.** The figure is on page 3 and the divisor on page 1.
+This catalog's schema, not the document, supplies the knowledge that a division
+is needed at all. The verb therefore shows both halves and the arithmetic between
+them instead of handing over a number.
 
-**Three things it will not do.** It will not take a figure that is not in a
-sentence: the parser is an OCR (optical character recognition) engine, so a bar
-chart becomes text like everything else — and a number lifted off a chart is the
-one thing this package will not carry. It will not divide by a number nobody
-wrote down — a document that gives a baseboard figure and never says how many
-chips the board holds is **refused**, not guessed at. And it will not write:
-there is no `--into`.
+**Three things it will not do.** It takes no figure that is not in a sentence.
+The parser is an OCR (optical character recognition) engine, so a bar chart
+becomes text like everything else, yet a number lifted off a chart is a number
+this package never accepts. It does not divide by a number nobody wrote down: a
+document that gives a baseboard figure without saying how many chips the board
+holds is **refused**, never guessed at. It does not write either, since there is
+no `--into`.
 
 It needs a document parser, which is not in the default install:
 `pip install 'saggio[pcf]'`. The five runtime dependencies are deliberate.
@@ -1128,9 +1132,9 @@ saggio catalog add gpu H300 \
     --field peak_bf16_tflops=2400
 ```
 
-The row lands in your own overlay, works immediately, and can be offered upstream
-later. Without a source and a date it is refused, which is the rule that keeps the
-catalogs worth trusting.
+The row lands in your own overlay, works immediately and is ready to offer
+upstream later. Without a source and a date it is refused, which is the rule that
+keeps the catalogs worth trusting.
 
 Ask which numbers have gone quietly out of date:
 
@@ -1148,11 +1152,11 @@ When something does go stale, there is a way to answer it rather than re-date it
 saggio catalog refresh grid
 ```
 
-Read-only. It prints what the source says today against what the catalog
-holds, writing nothing. `--write saggio/data/grid.yaml` is the deliberate second
-step. `--column` picks what to re-read — `carbon` by default, `price`, or `both`
-— because the two columns do not come from the same place and do not move
-together:
+The command is read-only. It prints what the source publishes today against what
+the catalog holds, without writing anything. `--write saggio/data/grid.yaml` is
+the deliberate second step. `--column` picks what to re-read (`carbon` by
+default, `price` or `both`), because the two columns have different sources and
+do not move together:
 
 ```bash
 saggio catalog refresh grid --column price
@@ -1164,12 +1168,12 @@ period the figure describes — `carbon_data_year: 2025`, `price_collected: "Q3
 2026"`. The date a number was *read* is not the period it describes; a row that
 recorded only the first would let a figure from 2019 look like today's.
 
-**And the period is per row, not per file.** Ember does not publish every country
-up to the same year: most reach 2025, Ukraine's series stops at 2022. A single
-data year stamped across the catalog is how Ukraine's 2022 figure came to ship
-as a 2025 one — an unremarkable number under a stamp that was the only place the
-three-year gap could ever have shown. A refresh now names the countries the
-source has not caught up on.
+**The period is per row, not per file.** Ember does not publish every country
+up to the same year: most reach 2025, but Ukraine's series stops at 2022. A
+single data year stamped across the catalog let Ukraine's 2022 figure ship as a
+2025 one. The number looked unremarkable. The stamp was the only place the
+three-year gap could have shown. A refresh now names the countries the source
+has not caught up on.
 
 **The carbon column** comes from [Ember's published yearly
 dataset](https://ember-energy.org/data/yearly-electricity-data/), which is
@@ -1189,16 +1193,18 @@ than quietly doing it. Ember's own published dataset is not that swap, and it wa
 checked against the API country by country before being adopted rather than
 assumed equivalent.
 
-**The timezone column** is checked rather than replaced, against the [Internet Assigned Numbers Authority (IANA) Time
-Zone Database](https://data.iana.org/time-zones/tzdb/zone1970.tab) that defines
-those names — the one every operating system ships, in the public domain, and
-versioned, so a row records which release it matched (`timezones_tzdb_version:
-"2026e"`) and not merely when somebody looked. The list is not rewritten: the
-database says which zones exist, not which of them a country uses in the way
-this catalog means it, and the catalog deliberately carries compatibility
-names like `Europe/Kiev` and `Asia/Calcutta` because those are what a real
-machine reports. A zone the database publishes under no name at all fails the
-command instead of being corrected, since that is a question and not a fix.
+**The timezone column** is checked instead of replaced, against the [Internet
+Assigned Numbers Authority (IANA) Time Zone
+Database](https://data.iana.org/time-zones/tzdb/zone1970.tab) that defines those
+names. Every operating system ships that database. It is in the public domain
+and versioned, so a row records which release it matched
+(`timezones_tzdb_version: "2026e"`) as well as when somebody looked. The list is
+not rewritten. The database establishes which zones exist, not which of them a
+country uses in the sense this catalog means. The catalog also keeps
+compatibility names like `Europe/Kiev` and `Asia/Calcutta` on purpose, because
+those are what a real machine reports. A zone the database publishes under no
+name at all fails the command instead of being corrected, since that is a
+question and not a fix.
 
 Each column also runs on its own clock. A tariff and a grid mix move monthly; a
 timezone list is published a handful of times a year. Asking for it monthly
@@ -1230,18 +1236,20 @@ interpolated, carried over, or averaged.
 
 **What the first real run found.** Before writing anything, the refreshed
 figures were checked against Ember's full series, year by year, to confirm the
-catalog was simply a year behind. It was not. The committed values
-best-matched Ember years scattered from 2000 to 2025. Eight countries matched no
-Ember year within 8% — Sweden sat at 13 gCO2e/kWh where the lowest figure Ember
+catalog was simply a year behind. It was not. The committed values best-matched
+Ember years scattered from 2000 to 2025. Eight countries matched no Ember year
+within 8%. The catalog gave Sweden 13 gCO2e/kWh, where the lowest figure Ember
 has ever published for it is 34.91. Every row cited Ember. A `source_url` that
-does not contain the number beside it is the exact failure this package exists
-to object to, and it was in the package's own data until `saggio catalog refresh
+does not contain the number beside it is the failure this package exists to
+object to. That failure was in the package's own data until
+`saggio catalog refresh
 grid` replaced the lot with one verifiable 2025 vintage.
 
-Seven tests then failed, every one of them because it had copied a catalog
-number into an assertion rather than reading it. A package whose argument is that
-it refreshes its own facts cannot have a suite that breaks when it does — the
-refresh read as a regression. They now assert what their names claim.
+Seven tests then failed, each because it had copied a catalog number into an
+assertion instead of reading it from the catalog. The refresh read as a
+regression. A package that argues it refreshes its own facts cannot keep a suite
+that breaks when those facts are refreshed. These tests now assert what their
+names promise.
 
 It also says what is *about* to expire, without failing:
 

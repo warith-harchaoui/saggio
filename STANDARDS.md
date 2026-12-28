@@ -55,8 +55,8 @@ H100 over a four-year life, that is 164 kg × 1 h / 35 064 h × 1 ≈ **4.7 gCO2
 — small next to the ~400 W-hour the same run draws, and not nothing, and
 emphatically not zero.
 
-Nine footprints ship in the catalog — **five accelerators out of 25 rows,
-four processors out of 12** — each read from its own primary source and carrying
+Nine footprints ship in the catalog (**five accelerators out of 25 rows, four
+processors out of 12**). Each was read from its own primary source and states
 the boundary in words beside the number:
 
 | Part | kgCO2e per device | Boundary | Source |
@@ -71,24 +71,25 @@ the boundary in words beside the number:
 | Core i9-13900K | 14.2 | Cradle-to-gate, from a 257 mm² die | [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/) |
 | Ryzen 9 7950X | 14.34 | Cradle-to-gate, from a 264 mm² die | [Boavizta](https://doc.api.boavizta.org/Explanations/components/cpu/) |
 
-Beside the parts, **48 whole machines** carry the manufacturing phase of their
-maker's own lifecycle figure: 33 Apple Silicon Macs from Apple's product
-environmental reports, and 15 Dell PowerEdge servers and Precision workstations
-from Dell's product carbon footprints. Each row in the `machines` section of
-`saggio/data/hardware.yaml` names its configuration and writes out its
-arithmetic, usually the vendor's total times the vendor's production share, and
-is matched only on the exact identifier the firmware gives. Four were read and
-left out: three Macs whose report ties the production share to its phase only
-by the color of a chart, and the PowerEdge R750, for which two Dell sheets
-disagree on the total by a factor of two. The Max and Ultra Macs, Apple's
-largest, stay `TODO`: their reports give a total and no phase split.
+Beside the parts, the catalog holds **48 whole machines** with the
+manufacturing phase of their maker's own lifecycle figure. Apple's product
+environmental reports give 33 Apple Silicon Macs. Dell's product carbon
+footprints give 15 Dell PowerEdge servers and Precision workstations. Each row
+in the `machines` section of `saggio/data/hardware.yaml` names its
+configuration and writes out its arithmetic, usually the vendor's total times
+the vendor's production share. A row is matched only on the exact identifier
+the firmware gives. Four were read and left out: three Macs whose report ties
+the production share to its phase only by the color of a chart, plus the
+PowerEdge R750, for which two Dell sheets disagree on the total by a factor of
+two. The Max and Ultra Macs, Apple's largest, stay `TODO` because their reports
+give a total and no phase split.
 
-The two kinds of row are not the same strength of claim, so the table keeps them
-apart rather than averaging them into one word. The accelerators are
+The two kinds of row make claims of different strength, so the table keeps them
+apart instead of averaging them into one word. The accelerators are
 vendor-published, torn down and weighed, or modeled by the part's own designer
-from parameters nobody outside has. The processors are **computed from the
-chip's die size by a published model** — a weaker thing, and the reason the
-method is linked rather than only the figure.
+from parameters no outsider has. The processors are **computed from the chip's
+die size by a published model**. That model is a weaker claim, so the table
+links the method as well as the figure.
 
 **The four other TPU generations in that paper are not here, for a reason that
 is a column rather than a doubt.** It publishes a footprint for v4i, v5e, v6e
@@ -120,10 +121,10 @@ refused, each for a reason that would otherwise be a substitution:
 - **Intel's per-processor footprints exist and cannot be cited.** They are sent
   as customer letters marked confidential, behind a login; a reader cannot
   check them, which is what a `source_url` is for.
-- **Apple's environmental reports are for a whole Mac**, screen and battery
-  included. The catalog has no row for a machine, and putting a laptop's
-  figure under the chip's key would be the error of a baseboard filed under a
-  card, made the other way round.
+- **Apple's environmental reports cover a whole Mac**, screen and battery
+  included. The catalog has no row for a machine. Putting a laptop's figure
+  under the chip's key would repeat the error of a baseboard filed under a
+  card, the other way round.
 
 **What a `source_url` is, and what it is not.** It exists so a reader can check
 the figure beside it, which means it has to be something a person can open. Two
@@ -169,9 +170,9 @@ third-party verified under ISO 14067 and it is about the exact part — but a
 reader should know a credible independent estimate puts it a fifth higher.
 
 The dataset is a **check, not a source**, for the same reason Eurostat is a
-check on the tariffs: it is a parametric model, and a model is a weaker claim
-than a teardown or a verified vendor disclosure. Nothing in the catalog comes
-from it.
+check on the tariffs: it is a parametric model, a weaker claim than a
+teardown or a verified vendor disclosure. No figure in the catalog comes from
+the dataset.
 
 
 
@@ -197,33 +198,33 @@ footprint for it — which is not the same as it having been free to build.
 
 The useful half of a conformance claim is the part that fails.
 
-**The lifespan is yours, and ships open.** Every one of those footprints is
+**The lifespan is yours and ships open.** Every one of those footprints is
 cradle-to-gate and explicitly excludes the use phase. The vendor has given the
-numerator and deliberately withheld the denominator, because how long a card
-stays in service is a fact about a fleet rather than about a part. So
-`assumptions.hardware_lifetime` is a `TODO` until you state it. Published
-figures cluster between three and six years, and choosing within that range
-moves the answer by a factor of two — which is exactly why it is asked rather
-than assumed.
+numerator while withholding the denominator on purpose, because how long a
+card stays in service is a fact about a fleet, not about a part. Until you
+state it, `assumptions.hardware_lifetime` is a `TODO`. Published figures
+cluster between three and six years. Choosing within that range moves the
+answer by a factor of two, which is why the package asks for it instead of
+assuming it.
 
 **End of life is excluded, because the sources exclude it.** The footprints stop
 at the factory gate. Recycling and disposal are real and are not in these
 numbers, which the report says rather than letting the omission pass as a zero.
 
-**The board, the memory, the network and the storage are not counted.** They all
-had to be made too. None of them is in the catalog, so none of them is in the
-figure, which says which part it covers. The processor is counted now where one
-is on file, and only then: a machine with an accelerator reports the
-accelerator, a machine without one reports its processor if that chip is known,
-and otherwise reports `TODO`. Nothing is added across parts, because no source
-here covers two of them under one boundary.
+**The board, the memory, the network and the storage are not counted.** Each of
+them had to be made too. The catalog holds none of them, so the figure leaves
+them out and says which part it covers. The processor is counted now only where
+one is on file. A machine with an accelerator reports the accelerator. A machine
+without an accelerator reports its processor if that chip is known. Otherwise it
+reports `TODO`. No figure is summed across parts, because no source here covers
+two of them under one boundary.
 
 **The amortization is calendar time, not busy time.** The specification defines
 the time share as duration over expected lifespan, so a card idle for half its
-life charges that half to nobody. The common alternative — loading all of the
-embodied carbon onto the hours that did work — gives a larger number and is not
-what the standard says. This package follows the standard, and every figure it
-produces carries a note saying which convention it used.
+life charges that half to nobody. The common alternative loads all of the
+embodied carbon onto the hours that did work. That alternative gives a larger
+number and departs from the standard. This package follows the standard. Each
+figure it produces holds a note saying which convention it used.
 
 Three things the specification requires that were already true here, worth
 naming because they are the ones tools most often get wrong: **no offsets** are
@@ -259,28 +260,28 @@ energy and water performance, which the Commission then publishes. [COM(2026)
 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf),
 of 21 September 2026, is the first such assessment.
 
-For 2024 it gives a Union-wide **PUE (power usage effectiveness) of 1.36**,
-energy-weighted over the 681 data centers whose figure passed the quality
-review, with a **WUE (water usage effectiveness) of 0.58** liters per
-kilowatt-hour over the 458 that reported water above zero. Both are in the
-catalog as the `on-prem-eu` provider, and the second one matters more than it
-looks: water was a `TODO` on every self-run model this package wrote, because
-*"On-premises publishes no water usage effectiveness"*. For a room inside the
-Union, that sentence is no longer true.
+For 2024 the assessment gives a Union-wide **PUE (power usage effectiveness)
+of 1.36**, energy-weighted over the 681 data centers whose figure passed the
+quality review. It also gives a **WUE (water usage effectiveness) of 0.58**
+liters per kilowatt-hour over the 458 that reported water above zero. Both
+are in the catalog as the `on-prem-eu` provider. The second one matters more
+than it looks: water was a `TODO` on every self-run model this package wrote,
+because *"On-premises publishes no water usage effectiveness"*. For a room
+inside the Union, that sentence is no longer true.
 
-**What the report says about itself**, carried in the row rather than left for a
-reader to find: only about 36% of the data centers in scope reported at all,
-70.1% of what they reported passed the quality review, and the WUE average
-excludes dry-cooled rooms and therefore overstates the typical one.
+**What the report says about itself** goes in the row instead of being left for
+a reader to find. Only about 36% of the data centers in scope reported at all.
+Of what they reported, 70.1% passed the quality review. The WUE average excludes
+dry-cooled rooms and therefore overstates the typical one.
 
-**And what cannot be put in a catalog.** National averages are in the report —
-they range from 1.15 to 1.66 — but only as labels on a bar chart; and the four
-Member States with fewer than three reporting facilities are flagged by the
-Commission itself as possibly unrepresentative. Transcribing a figure off a
-chart is how a number stops being able to say where it came from, so none of
-them is here. Facility-level figures are not available at all, and will not be:
-Article 5(5) of Delegated Regulation (EU (European Union)) 2024/1364 requires
-the database to be anonymized.
+**What cannot be put in a catalog.** National averages are in the report,
+ranging from 1.15 to 1.66, but only as labels on a bar chart. The Commission
+itself flags the four Member States with fewer than three reporting facilities
+as possibly unrepresentative. A figure transcribed off a chart loses the means
+to say where it came from, so none of them is here. Facility-level figures are
+not available at all and will stay unavailable: Article 5(5) of Delegated
+Regulation (EU (European Union)) 2024/1364 requires the database to be
+anonymized.
 
 ## How precisely, which is not how well founded
 
@@ -301,25 +302,24 @@ grid_carbon_intensity:
   high: 50.179561911005834
 ```
 
-**And the interval propagates, under the same rule as the status.** A derived
+**The interval propagates too, under the same rule as the status.** A derived
 value may not outrank the numbers it came from; it may not out-*resolve* them
 either. The carbon figure computed from that intensity and a measured energy
-cannot be a single number, because one of its inputs is not. The validator
-walks the corners of every input's interval through the same arrangements it
-already uses to recompute the value, and refuses an interval narrower than the
-one the inputs force. Wider is allowed — widening is judgment. Narrower is a
-claim nobody earned.
+cannot be a single number, because one of its inputs is an interval. The
+validator walks the corners of every input's interval through the same
+arrangements it already uses to recompute the value. It refuses an interval
+narrower than the one the inputs force. Wider is allowed: widening is judgment.
+Narrower would claim a precision the inputs do not have.
 
 [`examples/uncertainty.yaml`](examples/uncertainty.yaml) is that one model,
 end to end, and taking the interval off its carbon figure makes it fail.
 
 ### Where the interval comes from, when it comes from a judgment
 
-Stating an interval by hand is legitimate and often right. For the commoner
-case — a figure whose uncertainty is a reading of *where it came from* — this
-package implements the **pedigree matrix**, which life-cycle assessment has used
-since Weidema and Wesnaes brought it into the field in 1996, and which ecoinvent
-has applied since 2005.
+Stating an interval by hand is legitimate, often right. For the commoner case, a
+figure whose uncertainty is a reading of *where it came from*, this package
+implements the **pedigree matrix**. Weidema and Wesnaes brought it into
+life-cycle assessment in 1996. The ecoinvent database has applied it since 2005.
 
 Five indicators, each scored one to five, one being best: how reliable the
 source, how complete, how recent, how close in geography, how close in
@@ -350,12 +350,12 @@ the benefit of a doubt the source never extended.
 **A partial reading is refused.** The spread is the five indicators combined,
 so scoring four of them would understate it.
 
-And **`basic_uncertainty` is yours to state.** In the source it comes from a
-table indexed by the kind of flow — thermal energy, transport services, carbon
-dioxide emitted to air — and those rows describe an inventory of industrial
-processes, not the dimensions carried here. Transposing them would be inventing
-a calibration. Leave it out and the scores produce no interval at all, and the
-report says so: the same answer this package gives to a country nobody named.
+**`basic_uncertainty` is yours to state.** In the source it comes from a table
+indexed by the kind of flow (thermal energy, transport services, carbon dioxide
+emitted to air). Those rows describe an inventory of industrial processes, not
+the dimensions this package reports. Transposing them would be inventing a
+calibration. Leave it out and the scores produce no interval at all. The report
+then states it: the same answer this package gives to a country nobody named.
 
 The assumption the method rests on is the one its own sources state and this
 page repeats rather than buries: that the quantity is lognormally distributed.
@@ -367,8 +367,8 @@ saggio audit . --country FR --run -o cost_of_running.yaml
 ```
 
 The audit writes `assumptions.hardware_embodied_carbon` from the catalog and
-`assumptions.hardware_lifetime` as an open figure. Fill the lifetime in, and
-`embodied_carbon` resolves along with everything derived from it:
+`assumptions.hardware_lifetime` as an open figure. Once you fill the lifetime
+in, `embodied_carbon` resolves along with everything derived from it:
 
 ```yaml
 assumptions:

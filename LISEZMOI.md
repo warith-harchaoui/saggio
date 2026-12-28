@@ -376,15 +376,16 @@ chiffres sont écrits comme la langue les écrit : `17.4 W` en anglais, `17,4 W`
 en français. Quatre cents phrases vivent dans des fichiers de traduction ;
 ajouter une langue, c'est ces fichiers et pas une ligne de code.
 
-Deux limites, mesurées plutôt que sous-entendues. Un modèle porte les phrases
-avec lesquelles il a été écrit : un modèle audité en anglais se rend en anglais
-quoi que vous demandiez — **51 % du texte d'un rapport statique** vient du
-fichier lui-même. Et le bouton de langue d'une page HTML change l'ossature de la
-page, **6,8 %**, parce que le reste est de la prose que le moteur a composée côté
-serveur ; demandez plutôt le rapport dans une langue et **30,0 %** en sortent en
-français, une part qui grandit avec le catalogue. Les trois chiffres sont
-recalculés par des tests de contrat depuis le rapport qu'ils décrivent, parce
-qu'un nombre dans une phrase se périme sans mentir.
+La traduction a deux limites, mesurées au lieu d'être sous-entendues. Un modèle
+contient les phrases avec lesquelles il a été écrit : audité en anglais, il se
+rend en anglais quoi que vous demandiez (**51 % du texte d'un rapport statique**
+vient du fichier lui-même). Sur une page HTML, le bouton de langue change
+l'ossature de la page, soit **6,8 %**, parce que le reste est de la prose que le
+moteur a composée côté serveur. Si vous demandez d'emblée le rapport dans une
+langue, **30,0 %** en sortent en français, une part qui grandit avec le
+catalogue. Les trois chiffres sont recalculés par des tests de contrat depuis le
+rapport qu'ils décrivent, parce qu'un nombre dans une phrase se périme sans
+mentir.
 
 Et il ne compte jamais ce qu'il ne peut pas compter. La fabrication du matériel,
 les gens, les bureaux : tout cela est listé comme exclu dans le rapport, parce

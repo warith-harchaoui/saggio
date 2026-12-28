@@ -76,10 +76,10 @@ electricity is around 56 gCO2e/kWh. Writing either from memory, rather than from
 the catalog, produces a model that looks identical and is worthless, because
 nobody can tell which numbers were checked.
 
-That second figure is the demonstration. 56 was the catalog's own number until
-a refresh replaced it with Ember's 2025 figure, which is **41.2**. A model
-carrying 56 today is wrong by a third, reads exactly like a correct one, and has
-no field anywhere that would tell a reader which it is. Look it up:
+That second figure is the demonstration. 56 was the catalog's own number until a
+refresh replaced it with Ember's 2025 figure, **41.2**. A model still holding 56
+today is wrong by a third, reads exactly like a correct one and has no field
+anywhere to tell a reader which it is. Look it up:
 
 ```bash
 python -c "from saggio.estimate.context import DeploymentContext as D; print(D.build(country='FR').grid_intensity())"
@@ -203,25 +203,24 @@ is wrong or the derivation is.
 
 ### 7. Place each figure in the inventory
 
-If anyone downstream has to report these numbers, the next question is not what
-they are but **whose emission they are**, and under which scope the organization
-declares them:
+If anyone downstream has to report these numbers, the next question is **whose
+emission they are** and under which scope the organization declares them:
 
 ```bash
 saggio scopes cost_of_running.yaml
 ```
 
-The answer turns on one fact the model already states, who operates the machine.
+The answer turns on one fact the model already states: who operates the machine.
 Code on hardware the organization owns means it bought the kilowatt-hour, so the
 electricity is its scope 2 and the hardware its scope 3 category 2. Code on
-somebody's cloud means it bought a service, and the same two emissions reach it as
-scope 3 category 1. A provider whose operator nobody has recorded gets no scope at
-all rather than a guessed one.
+somebody's cloud means it bought a service. Through that service, the same two
+emissions reach it as scope 3 category 1. A provider with no recorded operator is
+left without a scope, never given a guessed one.
 
-Two things to carry into your reply rather than smooth over. **A market-based
-scope 2 figure is never computed here**: it rests on contracts, and no grid average
+Pass these limits on in your reply instead of smoothing them over. **A market-based
+scope 2 figure is never computed here**. It rests on contracts. No grid average
 implies one, so what prints is the list of what the organization would have to
-state. And **water has no scope**, because it is not a greenhouse gas; it is
+state. Last, **water has no scope**, because it is not a greenhouse gas. It is
 reported elsewhere.
 
 ### 8. Offer to watch it
