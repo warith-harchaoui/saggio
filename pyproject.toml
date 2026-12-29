@@ -56,7 +56,7 @@ dependencies = [
     # system on the two this package supports: CPU model and core count,
     # installed memory, discrete GPUs, platform detection, temporary files,
     # timers, logging. This package asks rather than re-implementing.
-    "os-helper>=2.0.0,<3",
+    "os-helper>=4.3.0,<5",
     "PyYAML>=6.0",
     "platformdirs>=4.0",
     # Babel carries the Common Locale Data Repository (CLDR), the Unicode

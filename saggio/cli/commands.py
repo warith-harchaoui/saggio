@@ -1807,8 +1807,8 @@ def consent(args: Arguments) -> int:
 
     Examples
     --------
-    >>> import contextlib, io, tempfile
-    >>> with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+    >>> import contextlib, io, os_helper as osh
+    >>> with osh.temporary_folder() as folder, contextlib.redirect_stdout(io.StringIO()):
     ...     code = consent(argparse.Namespace(decision="revoke", path=f"{folder}/d.json"))
     >>> code
     3

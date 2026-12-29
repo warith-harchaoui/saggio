@@ -17,6 +17,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import os_helper as osh
+
 from .findings import RepositoryReading
 from .tables import (
     _RUNS_ITSELF,
@@ -52,7 +54,7 @@ def detect_tests(root: Path) -> tuple[bool, tuple[str, ...]]:
     >>> found and command[1:3] == ("-m", "pytest")
     True
     """
-    has_tests = (root / "tests").is_dir() or (root / "test").is_dir()
+    has_tests = osh.dir_exists(str(root / "tests")) or osh.dir_exists(str(root / "test"))
     if not has_tests:
         # Via the filtered walk, so a test file inside .venv or node_modules does
         # not make the tool run somebody else's suite as if it were this one's.
@@ -86,8 +88,8 @@ def find_entrypoint(root: Path) -> str | None:
     Examples
     --------
     >>> from pathlib import Path
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "main.py").write_text("pass", encoding="utf-8")
     ...     find_entrypoint(Path(folder))
     'main.py'
@@ -95,7 +97,7 @@ def find_entrypoint(root: Path) -> str | None:
     A repository with no conventionally named script but exactly one that runs
     itself has an unambiguous entry point anyway:
 
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "config.py").write_text("size = 10", encoding="utf-8")
     ...     _ = (Path(folder) / "predict.py").write_text(
     ...         'if __name__ == "__main__":\n    pass\n', encoding="utf-8")
@@ -104,7 +106,7 @@ def find_entrypoint(root: Path) -> str | None:
 
     Two of them is not unambiguous, so neither is chosen:
 
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     for name in ("first.py", "second.py"):
     ...         _ = (Path(folder) / name).write_text(
     ...             'if __name__ == "__main__":\n    pass\n', encoding="utf-8")
@@ -112,7 +114,7 @@ def find_entrypoint(root: Path) -> str | None:
     True
     """
     for name in ENTRYPOINT_NAMES:
-        if (root / name).is_file():
+        if osh.file_exists(str(root / name)):
             return name
     # Nothing conventionally named. A repository can still have one obvious
     # script: exactly one file at the root that runs itself. Picking it when
@@ -122,7 +124,7 @@ def find_entrypoint(root: Path) -> str | None:
     runnable = sorted(
         path.name
         for path in root.glob("*.py")
-        if path.is_file() and _RUNS_ITSELF.search(_read_head(path))
+        if osh.file_exists(str(path)) and _RUNS_ITSELF.search(_read_head(path))
     )
     return runnable[0] if len(runnable) == 1 else None
 

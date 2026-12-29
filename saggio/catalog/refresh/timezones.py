@@ -23,6 +23,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
+import os_helper as osh
+
 from ...i18n import say
 
 #: Where the timezone names come from. The IANA Time Zone Database is the
@@ -193,9 +195,9 @@ def apply_timezone_check(path: Path, check: TimezoneCheck) -> int:
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> text = 'countries:\n  - key: "FR"\n    timezones: ["Europe/Paris"]\n'
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "grid.yaml"
     ...     _ = target.write_text(text, encoding="utf-8")
     ...     written = apply_timezone_check(target, TimezoneCheck("2026e", 1, {}))
@@ -205,7 +207,7 @@ def apply_timezone_check(path: Path, check: TimezoneCheck) -> int:
     >>> 'timezones_tzdb_version: "2026e"' in body
     True
     """
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(say("refresh.not_a_file", path=path))
     if not check.ok:
         # Named row by row rather than as the mapping's own repr: a reader who is

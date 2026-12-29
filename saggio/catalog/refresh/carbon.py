@@ -27,6 +27,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
+import os_helper as osh
+
 from ...i18n import say
 
 #: Where a machine reads the figures. Not what a row cites: asked without a key
@@ -532,13 +534,13 @@ def apply_grid(path: Path, refresh: GridRefresh) -> int:
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> text = '''countries:
     ...   - key: "FR"
     ...     carbon_gco2e_per_kwh: 56
     ...     retrieved_date: "2026-09-12"
     ... '''
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "grid.yaml"
     ...     _ = target.write_text(text, encoding="utf-8")
     ...     written = apply_grid(target, GridRefresh(2025, {"FR": 41.4}, {}, "ember"))
@@ -552,7 +554,7 @@ def apply_grid(path: Path, refresh: GridRefresh) -> int:
 
     A row whose own year is older than the refresh's newest keeps its own:
 
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "grid.yaml"
     ...     _ = target.write_text(text.replace('"FR"', '"UA"'), encoding="utf-8")
     ...     lagging = GridRefresh(2025, {"UA": 250.5}, {}, "ember", years={"UA": 2022})
@@ -561,7 +563,7 @@ def apply_grid(path: Path, refresh: GridRefresh) -> int:
     >>> "carbon_data_year: 2022" in body
     True
     """
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(say("refresh.not_a_file", path=path))
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     written = 0

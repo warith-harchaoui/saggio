@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import os_helper as osh
+
 from .tables import (
     _CONFIG_READ_BYTES,
     PROSE_MARKERS,
@@ -145,7 +147,7 @@ def _iter_source_files(root: Path):
         inside = path.relative_to(root) if path.is_relative_to(root) else path
         if any(part in SKIPPED_DIRECTORIES for part in inside.parts):
             continue
-        if not path.is_file():
+        if not osh.file_exists(str(path)):
             continue
         if is_test_path(path.relative_to(root) if path.is_relative_to(root) else path):
             deferred.append(path)

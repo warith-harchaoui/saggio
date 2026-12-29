@@ -463,6 +463,6 @@ def paths_read() -> tuple[str, ...]:
     paths: list[Path] = [path / "energy_uj" for _, path in _zones()]
     for directory in _graphics_hwmon_directories():
         for filename in (GRAPHICS_ENERGY_FILE, GRAPHICS_POWER_FILE):
-            if (directory / filename).exists():
+            if osh.file_exists(str(directory / filename)):
                 paths.append(directory / filename)
     return tuple(str(path) for path in paths)

@@ -51,10 +51,11 @@ from __future__ import annotations
 import ctypes
 import ctypes.util
 import os
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
+
+import os_helper as osh
 
 #: Where Linux keeps the machine-wide processor totals.
 PROC_STAT: Final[Path] = Path("/proc/stat")
@@ -184,9 +185,9 @@ def machine_cpu_seconds() -> float | None:
     >>> total is None or total > 0.0
     True
     """
-    if sys.platform.startswith("linux"):
+    if osh.linux():
         return _linux_cpu_seconds()
-    if sys.platform == "darwin":
+    if osh.macos():
         return _darwin_cpu_seconds()
     return None
 
@@ -204,12 +205,12 @@ def unavailable_reason() -> str:
     >>> "processor time" in unavailable_reason()
     True
     """
-    if sys.platform.startswith("linux"):
+    if osh.linux():
         return f"{PROC_STAT} does not publish machine-wide processor time here."
-    if sys.platform == "darwin":
+    if osh.macos():
         return "host_processor_info did not answer, so machine-wide processor time is unknown."
     return (
-        f"{sys.platform} is not a platform this package supports, so it reads no "
+        f"{osh.platform_name()} is not a platform this package supports, so it reads no "
         "machine-wide processor time here. saggio supports Linux and macOS."
     )
 

@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import os_helper as osh
+
 from .tables import (
     _MAX_SCANNED_BYTES,
     _SCANNED_EXTENSIONS,
@@ -66,29 +68,29 @@ def declares_console_script(root: Path) -> bool:
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "pyproject.toml").write_text(
     ...         '[project.scripts]\\nthing = "thing:run"\\n', encoding="utf-8")
     ...     declares_console_script(Path(folder))
     True
     """
     pyproject = root / "pyproject.toml"
-    if pyproject.is_file():
+    if osh.file_exists(str(pyproject)):
         try:
             if "[project.scripts]" in pyproject.read_text(encoding="utf-8", errors="replace"):
                 return True
         except OSError:
             pass
     setup = root / "setup.py"
-    if setup.is_file():
+    if osh.file_exists(str(setup)):
         try:
             if "console_scripts" in setup.read_text(encoding="utf-8", errors="replace"):
                 return True
         except OSError:
             pass
     package = root / "package.json"
-    if package.is_file():
+    if osh.file_exists(str(package)):
         try:
             return '"bin"' in package.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -113,8 +115,8 @@ def detect_archetype(root: Path, languages: dict[str, int]) -> str:
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "train.py").write_text("pass", encoding="utf-8")
     ...     detect_archetype(Path(folder), {"Python": 1})
     'training'
@@ -177,7 +179,7 @@ def detect_frameworks(root: Path) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if path.suffix.lower() not in _SCANNED_EXTENSIONS:
             continue
         try:
-            if path.stat().st_size > _MAX_SCANNED_BYTES:
+            if osh.size_file(str(path)) > _MAX_SCANNED_BYTES:
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:

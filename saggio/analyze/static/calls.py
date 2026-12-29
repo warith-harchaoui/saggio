@@ -17,6 +17,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import os_helper as osh
+
 from ...catalog.registry import Catalog
 from .findings import ModelHit, ServiceHit
 from .tables import (
@@ -47,8 +49,8 @@ def detect_services(root: Path, *, overlay: Path | None = None) -> tuple[Service
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "app.py").write_text("import openai\\n", encoding="utf-8")
     ...     detect_services(Path(folder))[0].key
     'openai'
@@ -59,7 +61,7 @@ def detect_services(root: Path, *, overlay: Path | None = None) -> tuple[Service
         if path.suffix.lower() not in _SCANNED_EXTENSIONS:
             continue
         try:
-            if path.stat().st_size > _MAX_SCANNED_BYTES:
+            if osh.size_file(str(path)) > _MAX_SCANNED_BYTES:
                 continue
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
@@ -191,8 +193,8 @@ def detect_models(root: Path) -> tuple[ModelHit, ...]:
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     _ = (Path(folder) / "app.py").write_text(
     ...         'client.chat(model="gpt-4o")\n', encoding="utf-8")
     ...     detect_models(Path(folder))[0].identifier
@@ -203,7 +205,7 @@ def detect_models(root: Path) -> tuple[ModelHit, ...]:
         if path.suffix.lower() not in _SCANNED_EXTENSIONS:
             continue
         try:
-            if path.stat().st_size > _MAX_SCANNED_BYTES:
+            if osh.size_file(str(path)) > _MAX_SCANNED_BYTES:
                 continue
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:

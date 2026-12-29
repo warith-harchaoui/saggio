@@ -340,8 +340,8 @@ class CostModel:
 
         Examples
         --------
-        >>> import tempfile, pathlib
-        >>> with tempfile.TemporaryDirectory() as folder:
+        >>> import os_helper as osh, pathlib
+        >>> with osh.temporary_folder() as folder:
         ...     target = pathlib.Path(folder) / "m.yaml"
         ...     _ = target.write_text("schema_version: '2.0'", encoding="utf-8")
         ...     version = CostModel.load(target).schema_version
@@ -602,8 +602,8 @@ class CostModel:
 
         Examples
         --------
-        >>> import tempfile, pathlib
-        >>> with tempfile.TemporaryDirectory() as folder:
+        >>> import os_helper as osh, pathlib
+        >>> with osh.temporary_folder() as folder:
         ...     out = CostModel.from_mapping({"a": 1}).save(pathlib.Path(folder) / "m.yaml")
         ...     out.name
         'm.yaml'

@@ -54,6 +54,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
+import os_helper as osh
+
 #: What to send when fetching. A vendor's content-delivery host refuses a
 #: default Python user agent, and being refused is not the same as being gone.
 _HEADERS: Final[dict[str, str]] = {
@@ -343,7 +345,7 @@ def _fetch(where: str) -> bytes:
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             raise FileNotFoundError(f"{where} could not be read: {error}") from error
     path = Path(where)
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(f"{where} is not a file and is not an http link.")
     return path.read_bytes()
 

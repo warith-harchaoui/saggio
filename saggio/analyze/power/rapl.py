@@ -18,6 +18,8 @@ from __future__ import annotations
 import glob
 from pathlib import Path
 
+import os_helper as osh
+
 from .sysfs import _read_integer
 from .tables import _DRAM_ZONE, _PACKAGE_PREFIX, _PSYS_ZONE, RAPL_ZONE_GLOB
 
@@ -48,7 +50,7 @@ def _zones() -> list[tuple[str, Path]]:
             name = (path / "name").read_text(encoding="utf-8").strip()
         except OSError:
             continue
-        if name and (path / "energy_uj").exists():
+        if name and osh.file_exists(str(path / "energy_uj")):
             found.append((name, path))
     return found
 

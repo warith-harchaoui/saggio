@@ -37,6 +37,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
+import os_helper as osh
+
 from ...i18n import say
 from .carbon import ISO3_OF_ISO2
 
@@ -212,10 +214,10 @@ def apply_losses(path: Path, refresh: LossRefresh) -> int:
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> text = 'countries:\n  - key: "FR"\n    price_usd_per_kwh: 0.24\n'
     >>> refresh = LossRefresh({"FR": 6.42}, {"FR": 2025}, {}, "wb", "2026-12-26")
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "grid.yaml"
     ...     _ = target.write_text(text, encoding="utf-8")
     ...     first = apply_losses(target, refresh)
@@ -228,7 +230,7 @@ def apply_losses(path: Path, refresh: LossRefresh) -> int:
     >>> "losses_data_year: 2025" in body
     True
     """
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(say("refresh.not_a_file", path=path))
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     written: set[str] = set()

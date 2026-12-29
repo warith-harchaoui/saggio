@@ -200,8 +200,8 @@ def consent_path(path: str | Path | None = None) -> Path:
     --------
     >>> consent_path().name
     'run-consent.json'
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     consent_path(Path(folder) / "decision.json").name
     'decision.json'
     """
@@ -231,11 +231,11 @@ def has_consent(path: str | Path | None = None) -> bool:
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     has_consent(Path(folder) / "decision.json")
     False
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     written = record_consent(True, Path(folder) / "d.json")
     ...     stale = written.write_text('{"granted": true}', encoding="utf-8")
     ...     has_consent(Path(folder) / "d.json")
@@ -263,8 +263,8 @@ def consent_record(path: str | Path | None = None) -> dict[str, object]:
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     consent_record(Path(folder) / "nothing.json")
     {}
     """
@@ -300,8 +300,8 @@ def record_consent(
 
     Examples
     --------
-    >>> import json, tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import json, os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     written = record_consent(True, Path(folder) / "decision.json", language="fr")
     ...     granted = has_consent(written)
     ...     record = json.loads(written.read_text(encoding="utf-8"))
@@ -360,20 +360,20 @@ def require_consent(
 
     Examples
     --------
-    >>> import contextlib, io, tempfile
-    >>> with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+    >>> import contextlib, io, os_helper as osh
+    >>> with osh.temporary_folder() as folder, contextlib.redirect_stdout(io.StringIO()):
     ...     decision = Path(folder) / "decision.json"
     ...     refused = require_consent(lambda _: "no", path=decision, interactive=True)
     ...     granted = require_consent(lambda _: "yes", path=decision, interactive=True)
     >>> refused, granted
     (False, True)
-    >>> with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+    >>> with osh.temporary_folder() as folder, contextlib.redirect_stdout(io.StringIO()):
     ...     french = require_consent(
     ...         lambda _: "oui", path=Path(folder) / "d.json", interactive=True, language="fr"
     ...     )
     >>> french
     True
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     silent = require_consent(path=Path(folder) / "d.json", interactive=False)
     >>> silent
     False

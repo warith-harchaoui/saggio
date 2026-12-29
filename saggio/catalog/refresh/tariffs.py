@@ -27,6 +27,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
+import os_helper as osh
+
 from ...i18n import say
 
 #: Where the electricity tariffs come from. One page, one method, one unit: the
@@ -174,7 +176,7 @@ def _rendered(url: str, *, timeout: int) -> str:
         nothing is the honest answer to "I could not look".
     """
     for browser in _BROWSERS:
-        if not Path(browser).exists() and shutil.which(browser) is None:
+        if not osh.file_exists(browser) and shutil.which(browser) is None:
             continue
         try:
             done = subprocess.run(  # noqa: S603 - a fixed argument list.
@@ -303,9 +305,9 @@ def apply_prices(path: Path, refresh: PriceRefresh) -> int:
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> text = 'countries:\n  - key: "FR"\n    price_usd_per_kwh: 0.24\n'
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "grid.yaml"
     ...     _ = target.write_text(text, encoding="utf-8")
     ...     written = apply_prices(
@@ -318,7 +320,7 @@ def apply_prices(path: Path, refresh: PriceRefresh) -> int:
     >>> 'price_collected: "March 2026"' in body
     True
     """
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(say("refresh.not_a_file", path=path))
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     written = 0

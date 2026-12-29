@@ -816,8 +816,8 @@ def add_row(kind: str, row: dict[str, Any], *, overlay: Path | None = None) -> P
 
     Examples
     --------
-    >>> import tempfile, pathlib
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh, pathlib
+    >>> with osh.temporary_folder() as folder:
     ...     written = add_row(
     ...         "gpu",
     ...         {"key": "TEST-1", "tdp_w": 1, "source_url": "https://example.invalid",
@@ -935,9 +935,9 @@ def stale_report(*, overlay: Path | None = None, today: date | None = None) -> d
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> from datetime import date
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     report = stale_report(overlay=pathlib.Path(folder), today=date(2020, 1, 1))
     >>> "gpu" in report  # a retrieved_date after `today` is a typo, not freshness
     True

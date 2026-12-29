@@ -124,8 +124,8 @@ def find_work_size(
 
     Examples
     --------
-    >>> import tempfile
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> import os_helper as osh
+    >>> with osh.temporary_folder() as folder:
     ...     here = Path(folder)
     ...     _ = (here / "config.py").write_text("max_iters = 600000", encoding="utf-8")
     ...     _ = (here / "train.py").write_text("max_iters = 300", encoding="utf-8")

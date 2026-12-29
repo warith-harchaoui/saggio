@@ -28,6 +28,8 @@ from datetime import date
 from pathlib import Path
 from typing import Final
 
+import os_helper as osh
+
 from ...i18n import say
 
 #: Where the processor footprints come from. Boavizta publishes an open,
@@ -250,9 +252,9 @@ def apply_embodied(path: Path, refresh: EmbodiedRefresh, *, section: str = "cpus
 
     Examples
     --------
-    >>> import tempfile, pathlib
+    >>> import os_helper as osh, pathlib
     >>> text = 'cpus:\n  - key: "epyc-7742"\n    tdp_w: 225\n'
-    >>> with tempfile.TemporaryDirectory() as folder:
+    >>> with osh.temporary_folder() as folder:
     ...     target = pathlib.Path(folder) / "hardware.yaml"
     ...     _ = target.write_text(text, encoding="utf-8")
     ...     written = apply_embodied(
@@ -265,7 +267,7 @@ def apply_embodied(path: Path, refresh: EmbodiedRefresh, *, section: str = "cpus
     >>> "1600 mm2" in body
     True
     """
-    if not path.is_file():
+    if not osh.file_exists(str(path)):
         raise FileNotFoundError(say("refresh.not_a_file", path=path))
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     written = 0
