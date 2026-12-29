@@ -14,6 +14,34 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
+## Non publié
+
+### os-helper répond aux questions de fichiers et de plateforme
+
+saggio demande désormais à os-helper si un fichier ou un dossier existe, quelle
+taille fait un fichier, sur quel système il tourne et où placer un dossier
+temporaire. La dépendance passe à `os-helper>=4.3.0,<5`. La CI installait la
+2.10.0, qui n'a pas ces fonctions. Quelques appels restent exprès dans la
+bibliothèque standard : la garde de plateforme, qui tourne avant tout import,
+l'empreinte du consentement et le test d'architecture, où `platform.machine()`
+répond sans lancer `system_profiler`.
+
+### La CI tourne sur cette machine
+
+Le crochet de pré-envoi (pre-push) exécute les étapes du workflow depuis une
+extraction propre du commit. Il refuse l'envoi quand l'une d'elles échoue.
+GitHub Actions ne tourne plus.
+
+### Une prose plus simple
+
+Tous les documents sont passés par la chaîne de réécriture d'unllm, journal
+compris. Hors citations, plus aucune virgule ne précède « and » dans le texte
+anglais. Les tirets sont devenus des virgules, des deux-points ou des points.
+Les phrases longues ont été coupées. Le texte anglais suit l'orthographe
+américaine ; les identifiants gardent leur nom. Le glossaire accueille le
+vocabulaire propre au projet, avec une première décision d'architecture
+consignée sur les deux langues.
+
 ## 1.6.0 — 2026-12-27
 
 ### Un watt mesuré à des choses connues
