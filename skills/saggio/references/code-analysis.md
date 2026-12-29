@@ -1,7 +1,7 @@
 # What an analysis is allowed to produce
 
-Two ways to learn what code costs, and the line between them is which one may
-write a number into a cost model.
+Static and dynamic analysis both tell what code costs. The line between them
+is which one may write a number into a cost model.
 
 The long form, with the evidence, is [`ANALYSIS.md`](../../../ANALYSIS.md) and
 [`ANALYSE.md`](../../../ANALYSE.md). This page is the rule an agent applies
@@ -17,8 +17,9 @@ Every one of those is a fact about the text, checkable by re-reading the text.
 counter, a share of time from a profile, a scaling exponent from repeated runs.
 
 **Neither owns a wattage inferred from source.** There is no path from the shape
-of a Python file to joules, and the attempts that exist need a per-instruction
-energy model for the target processor, which no laptop, server, or graphics processing unit (GPU) has.
+of a Python file to joules. The attempts that exist need a per-instruction
+energy model for the target processor, which no laptop, server or
+graphics processing unit (GPU) has.
 
 ## May produce a number
 
@@ -38,7 +39,7 @@ energy model for the target processor, which no laptop, server, or graphics proc
 | Cyclomatic, cognitive, or Halstead complexity | R² ≈ 0.005 against measured energy on its own. It would look like a checked figure. |
 | Rule-catalog findings scored or totaled | A rule count is not a quantity and does not compare between repositories. Quote the file and the line instead. |
 | Complexity predicted by a language model | A number nobody can check. The same rule as every other figure a model produces. |
-| A datasheet wattage presented as a reading | It is what the part can draw, not what this machine drew. `estimated`, and the note says nameplate. |
+| A datasheet wattage presented as a reading | It is what the part can draw, not what this machine drew. `estimated`, with a note that says nameplate. |
 | Node power inferred from a counter by adding an offset | The gap between a counter and the wall is not constant: measured regression slopes of 1.17 and 1.18, varying per node. |
 
 ## Four facts that decide designs
@@ -48,10 +49,11 @@ choice of language implementation has no significant effect on energy beyond
 execution time. Measure duration hardest; read power off a counter; never infer
 either from source.
 
-**Fast sampling distorts what it measures.** Running Average Power Limit (RAPL)-based tools polling at 1 kHz
-show time overheads from 0.25% to 46.75%, and energy overheads above 40%. At
-1 Hz the overhead is negligible. Prefer an accumulating counter read twice over
-a sampled wattage, and keep any unavoidable sampler slow.
+**Fast sampling distorts what it measures.** Running Average Power Limit
+(RAPL)-based tools polling at 1 kHz show time overheads from 0.25% to 46.75% and
+energy overheads above 40%. At 1 Hz the overhead is negligible. Prefer an
+accumulating counter read twice over a sampled wattage and keep any unavoidable
+sampler slow.
 
 **Data movement dominates arithmetic.** At 45 nm, a floating-point operation
 costs 0.4–3.7 pJ and an off-chip 64-bit dynamic random-access memory (DRAM) access 1300–2600 pJ. An estimate
@@ -66,14 +68,14 @@ attached says so.
 
 `saggio audit --scaling-steps 3` runs the slice at three sizes a factor of four
 apart and fits `seconds = a · size^b`. The exponent replaces the assumption that
-the work is uniform, and the projection becomes
-`whole = slice / fraction ** exponent` — which is the old division when the
+the work is uniform. The projection becomes
+`whole = slice / fraction ** exponent`, which is the old division when the
 exponent is one.
 
 Use it whenever the repository states its own work size and the run is worth
 projecting from. It costs about a third more than the single slice.
 
-What to write, and what not to:
+What to write and what not to:
 
 - The exponent is `measured` over the sizes that were run. Say so, with the range.
 - The whole-run projection stays `estimated`. A measurement of something smaller
@@ -82,7 +84,7 @@ What to write, and what not to:
   goodness of fit is an assertion.
 - A refused fit refuses the projection. Do not fall back to dividing by the
   fraction: having measured the scaling and failed is not the same as never
-  having looked, and the second licenses the linear assumption while the first
+  having looked. The second licenses the linear assumption while the first
   contradicts it.
 - A series runs without the profiler, so there is no hot path in that model. Say
-  that too, and say the runtime is not inflated either.
+  that too and say the runtime is not inflated either.

@@ -42,7 +42,8 @@ training run: whatever you named your unit to be.
 
 ## "But the water is not lost"
 
-Correct, and the word the field uses is the one that causes the confusion.
+The objection is correct. The word the field uses is the one that causes the
+confusion.
 
 Water accounting distinguishes **withdrawal** from **consumption**. Withdrawal
 is what you take out of a river, an aquifer or a municipal main. Consumption is
@@ -69,31 +70,31 @@ and the place can always be combined afterwards. The reverse is not true.
 
 ## "And it does not necessarily come back non-potable"
 
-Also correct, and the chemistry runs the opposite way from most people's
-intuition.
+The objection holds here too. The chemistry runs the opposite way from
+most people's intuition.
 
 Evaporation is distillation. A cooling tower releases pure water vapor while
 the dissolved salts and minerals stay behind. The evaporated share is therefore
 not degraded at all: the cleanest water in the building has simply moved
 somewhere else.
 
-The salts that stayed behind concentrate in the circulating loop with every
-pass. Left alone, they would scale and foul the heat exchangers, so a fraction
-of the loop is bled off and replaced — **blowdown** — and that fraction *is*
-degraded: saltier than what came in, and usually carrying the biocides and
-anti-scalants that kept the loop from growing things. It is a far smaller
-volume than the evaporated share, and it is the part that actually has an
-effluent problem.
+The salts that stayed behind concentrate in the circulating loop with each
+pass. Left alone, they would scale and foul the heat exchangers. To prevent
+that, a fraction of the loop is bled off and replaced. That fraction, called
+**blowdown**, *is* degraded: saltier than what came in and usually laced with
+the biocides and anti-scalants that kept the loop from growing things. Its
+volume is far smaller than the evaporated share. It is also the part of the
+water that actually has an effluent problem.
 
 So the honest summary is three facts, none of which one number can hold:
 
 | The share | What happens to it | Is it degraded? |
 |---|---|---|
 | Evaporated — the bulk | Leaves the basin as pure vapor | No. Relocated, not ruined. |
-| Blowdown — the remainder | Discharged, concentrated, treated | Yes, and it is the small part. |
+| Blowdown — the remainder | Discharged, concentrated, treated | Yes. It is the small part. |
 
-And a third fact that sits at neither end of that table: **what was drawn in
-the first place.** It is the one that matters most and gets discussed least.
+A third fact belongs at neither end of that table: **what was drawn in the
+first place.** It is the one that matters most and gets discussed least.
 
 A great deal of cooling water is **potable water**, treated to drinking
 standard at public expense and then evaporated to cool servers. The alternative
@@ -104,19 +105,19 @@ not at the outfall: not *"did they ruin it"* but
 supply to do it"*.
 
 Read WUE as **how much water this room moved**, never as *how much water this
-room ruined*. It does not know the difference, and neither does any single
-number.
+room ruined*. The ratio does not know the difference and neither does any
+single number.
 
-## What this package does, and what it refuses
+## What this package does and what it refuses
 
 This package reports liters per unit of work, with the country attached,
 derived from a published water usage effectiveness and the measured energy.
 
 **It never invents a water usage effectiveness.** Most operators publish none,
-and the field is left open — `TODO` rather than zero, because zero is a claim
-and absence is not. A room that is genuinely dry-cooled has a WUE of zero and
-should say so on purpose; a room whose operator never published is unknown, and
-the two must not look alike in a report.
+so the field is left open: `TODO` rather than zero, because zero is a claim and
+absence is not. A genuinely dry-cooled room has a WUE of zero, stated on
+purpose. A room whose operator never published is unknown. The report keeps the
+two from looking alike.
 
 Where a way out exists, the refusal names it. A self-run room inside a European
 Union Member State is covered by the reporting duty in the recast Energy
@@ -144,5 +145,5 @@ Every one of them is in the catalog with its address and the date it was read.
 Each also goes stale. `saggio catalog freshness` says which.
 
 See also [STANDARDS.md](STANDARDS.md) for the reporting duty behind the
-European row, and [BOUNDARIES.md](BOUNDARIES.md) for what this package declines
-to model.
+European row. [BOUNDARIES.md](BOUNDARIES.md) says what this package declines to
+model.

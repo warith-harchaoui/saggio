@@ -1,7 +1,7 @@
 # The cost-model file
 
-Schema 2.1. A plain YAML (YAML Ain't Markup Language) mapping, so it diffs, reviews in a pull request, and reads
-without this package installed.
+Schema 2.1. A plain YAML (YAML Ain't Markup Language) mapping, so it diffs,
+reviews in a pull request and reads without this package installed.
 
 ## A quantity
 
@@ -20,8 +20,8 @@ electricity_price:
   notes: "Indicative French tariff."
 ```
 
-Only `value` and `status` are always present. **A mapping with a `value` key is a
-quantity**, wherever it sits, and a number outside a quantity is an error the
+Only `value` and `status` are always present. **A mapping with a `value` key is
+a quantity** wherever it appears. A number outside a quantity is an error the
 validator reports by path.
 
 ## The blocks
@@ -128,7 +128,7 @@ and the drift gate pick it up with no change to the package.
   does not.
 - No cost is negative.
 - An estimate in `assumptions` that was read somewhere carries a `source_url`
-  (a warning), and its `retrieved_date` is watched for staleness.
+  (a warning) and has its `retrieved_date` watched for staleness.
 - A `source_kind`, when present, is one of `stated`, `first-party`, `aggregator`.
   It says how close a sourced number is to whoever sets it, which the status
   cannot: a vendor's own published price and a community transcription of it are

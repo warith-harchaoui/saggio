@@ -5,7 +5,7 @@ page is in English only, because it is the docstrings and the docstrings are in
 English. [`LISEZMOI.md`](LISEZMOI.md) is the French map of the documentation.
 
 **This page is generated.** The names come from `__all__`, the summaries are the
-first line of each object's own docstring, and `docs/sync_api.py --check` fails
+first line of each object's own docstring. `docs/sync_api.py --check` fails
 the build when the two have drifted. Edit the docstring, then run
 `python docs/sync_api.py`.
 

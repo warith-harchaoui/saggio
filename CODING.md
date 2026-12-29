@@ -5,14 +5,14 @@ here. This file is about the ones it cannot.
 
 ## Every project is a teaching artifact
 
-The code is read far more often than it is written, and someone reading it is
-usually trying to decide whether to trust a number it produced. So examples,
-docstrings, types, and tests are part of the public contract, not decoration
-around it.
+The code is read far more often than it is written. Someone reading it is
+usually trying to decide whether to trust a number it produced. Examples,
+docstrings, types and tests are therefore part of the public contract, not
+decoration around it.
 
 ## Docstrings
 
-**NumPy style, on everything.** Every module, class, function, and method,
+**NumPy style, on everything.** Each module and class, each function and method,
 including the private ones. A leading underscore says who the intended audience is,
 not that the quality bar is lower; a private helper with a surprising rule in it is
 exactly where a reader will be standing when they need the explanation.
@@ -54,7 +54,7 @@ Summary, Module summary, Usage example, Author. A module whose summary is
 
 ## Types
 
-Full annotations on every signature, every class attribute, and every
+Full annotations on every signature, every class attribute and every
 module-level constant. `from __future__ import annotations` at the top of every
 file.
 
@@ -72,7 +72,7 @@ return isinstance(status, str) and status in ALLOWED_STATUSES
 ```
 
 **Every magic number is a named constant with a sentence.** If the sentence is
-hard to write, the number is probably a guess, and this package does not ship
+hard to write, the number is probably a guess. This package does not ship
 guesses.
 
 ## Tests
@@ -96,8 +96,8 @@ person running it had agreed to would break their machine to check a package.
 
 ## Prose, in code and out of it
 
-The documentation, the error messages, and the reports are written in the same
-voice, and they follow the same rules.
+The documentation, the error messages and the reports are written in the same
+voice and follow the same rules.
 
 **Say what to do about it.** An error message that names the problem and stops is
 half an error message:

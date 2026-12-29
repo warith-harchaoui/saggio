@@ -1,12 +1,12 @@
-# Reading code, and running it
+# Reading code and running it
 
 [🇫🇷 ANALYSE.md](ANALYSE.md) · 🇬🇧 English
 
 Two questions sit under every cost model this package writes. They are not
 symmetric.
 
-**Can reading a repository tell you what it costs to run?** Mostly no, and the
-literature is unusually clear about why.
+**Can reading a repository tell you what it costs to run?** Mostly no, for
+reasons the literature states unusually clearly.
 
 **Can running a repository tell you how it scales?** Yes, within the range you
 ran it over, which is worth more than it sounds.
@@ -23,16 +23,16 @@ the refusal is argued rather than asserted.
 
 ## 1. What static analysis can and cannot be asked
 
-### 1.1 The wall, and where it is
+### 1.1 The wall and where it is
 
-The general question — *how long will this program run, and how much energy will
-it draw* — is not merely hard, it is undecidable. Worst-case execution time
+The general question (*how long will this program run and how much energy will
+it draw*) is undecidable, which is worse than hard. Worst-case execution time
 analysis is equivalent to the halting problem in the general case, so every
-sound static tool computes an **upper bound** rather than the answer, and needs
-loop bounds and recursion depths supplied by a human as *flow facts* before it
-can compute anything at all. This is the founding constraint of the field, set
-out in [the WCET survey of Wilhelm et
-al.](https://www.cs.fsu.edu/~whalley/papers/tecs07.pdf), and it is why the
+sound static tool computes an **upper bound** rather than the answer. Such a
+tool also needs loop bounds and recursion depths supplied by a human as *flow
+facts* before it computes anything at all. This is the founding constraint of
+the field, set out in [the WCET survey of Wilhelm et
+al.](https://www.cs.fsu.edu/~whalley/papers/tecs07.pdf) It explains why the
 industrial tools ([aiT](https://www.absint.com/ait/), OTAWA, Heptane) live in
 hard real-time embedded systems where the hardware is simple enough and the
 annotations are worth writing.
@@ -43,7 +43,7 @@ constraint. It makes it worse.
 ### 1.2 The serious line of work: cost and complexity bounds
 
 There is a real, decades-deep body of work that infers symbolic resource bounds
-from source, and it is worth knowing precisely what it needs.
+from source. What that work needs is worth knowing precisely.
 
 | Family | Tools | Input it accepts | What it returns |
 |---|---|---|---|
@@ -62,7 +62,7 @@ The honest summary is that these tools answer *complexity*, on program classes
 far narrower than the ones this package audits, about an abstract cost measure —
 steps, allocations, ticks — not about joules.
 
-### 1.3 Static energy: it exists, and it does not transfer
+### 1.3 Static energy: it exists and it does not transfer
 
 Static **energy** analysis already exists. [Grech, Georgiou, Pallister,
 Kerrison and Eder](https://arxiv.org/abs/1405.4565) built energy models by
@@ -75,10 +75,10 @@ examines [the value and limits of multi-level energy analysis for deeply
 embedded single- and multi-threaded programs](https://arxiv.org/pdf/1510.07095).
 
 The precondition is a per-instruction energy model for the target. That exists
-for an XMOS microcontroller. It does not exist, and will not, for a superscalar
-out-of-order core with three cache levels, a memory controller, an operating
-system scheduler, a garbage-collected interpreter, a discrete accelerator on the
-other side of a PCIe link.
+for an XMOS microcontroller. It does not exist and will not exist for a
+superscalar out-of-order core with three cache levels, a memory controller, an
+operating system scheduler, a garbage-collected interpreter, a discrete
+accelerator on the other side of a PCIe link.
 
 The nearest thing at the top of that stack is static **throughput** prediction
 for a single basic block: [uiCA](https://arxiv.org/abs/2107.14210) reports about
@@ -92,12 +92,13 @@ this training run cost".
 ### 1.4 The metrics that are not complexity
 
 Cyclomatic complexity, Halstead volume and cognitive complexity are the metrics
-a repository can actually compute today — [`radon`](https://radon.readthedocs.io/)
-for McCabe, Halstead and the maintainability index,
-[`lizard`](https://github.com/terryyin/lizard) for cyclomatic number across
-languages, [`complexipy`](https://github.com/rohaquinlop/complexipy) for
-SonarSource-style cognitive complexity, and `ruff`'s `C901` for the same McCabe
-count as a lint rule.
+a repository can actually compute today.
+[`radon`](https://radon.readthedocs.io/) computes McCabe, Halstead and the
+maintainability index, [`lizard`](https://github.com/terryyin/lizard) the
+cyclomatic number across languages and
+[`complexipy`](https://github.com/rohaquinlop/complexipy) SonarSource-style
+cognitive complexity. The lint rule `C901` of `ruff` gives the same McCabe
+count.
 
 They measure how hard code is to *read and maintain*. They are not measures of
 how much work it does. The evidence on using them as energy predictors is now
@@ -124,10 +125,10 @@ a predictor.
 
 Cyclomatic complexity is also [strongly correlated with lines of
 code](https://arxiv.org/pdf/1408.4523) and with Halstead volume, so a model
-built on several of them is mostly counting the same thing several times. And
-[both `radon` and `lizard` disregard Python's syntactic
-sugar](https://www.arothuis.nl/posts/cyclomatic-complexity/) — `3 <= month <= 5`
-scores half of `month >= 3 and month <= 5` — which is a fine property for a
+built on several of them is mostly counting the same thing several times. On top
+of that, [both `radon` and `lizard` disregard Python's syntactic
+sugar](https://www.arothuis.nl/posts/cyclomatic-complexity/) (`3 <= month <= 5`
+scores half of `month >= 3 and month <= 5`), which is a fine property for a
 maintainability score and a disqualifying one for a cost proxy.
 
 **Verdict for `saggio`: a cyclomatic complexity number must never appear in a
@@ -173,11 +174,11 @@ counting and never owns a wattage.
   and a line number, priced from a sourced catalog.
 - **Analytic operation counts, where the arithmetic is published.** For a
   transformer, total training compute is approximated as `FLOPs ≈ c · N · D`
-  over parameters and tokens, with `c` [between 5 and 8 and 6 taken as a
-  conservative baseline](https://arxiv.org/html/2511.17031v2). When a repository
-  declares its parameter count and its token budget, that is arithmetic over two
-  declared numbers and a sourced coefficient — `estimated`, with its source, and
-  never `measured`.
+  over parameters and tokens, with `c`
+  [between 5 and 8 and 6 taken as a conservative baseline](https://arxiv.org/html/2511.17031v2).
+  When a repository declares its parameter count and its token budget, that is
+  arithmetic over two declared numbers and a sourced coefficient. The result is
+  `estimated` with its source and never `measured`.
 - **Whether the work is compute-bound or memory-bound.** The [roofline
   model](https://docs.nersc.gov/tools/performance/roofline/) compares arithmetic
   intensity, in FLOP (floating-point operation) per byte moved, against the machine's own ratio of peak
@@ -186,29 +187,31 @@ counting and never owns a wattage.
   accelerator, because the compute ratio and the bandwidth ratio differ by more
   than a factor of two between an A100 and an H100.
 
-The reason that last point matters is physical, and it is the single most
-useful number in this whole document. In [Horowitz's 45 nm
-figures](https://gwern.net/doc/cs/hardware/2014-horowitz-2.pdf) at 0.9 V, a
-floating-point operation costs **0.4–3.7 pJ**, a cache access **10–100 pJ**, and
-an off-chip 64-bit DRAM (dynamic random-access memory) access **1300–2600 pJ**. Moving a word from memory costs
-three orders of magnitude more than multiplying it. Any static estimate built on
-operation counts alone is counting the cheap part.
+That last point matters for a physical reason, which also yields the single most
+useful number in this whole document. In
+[Horowitz's 45 nm figures](https://gwern.net/doc/cs/hardware/2014-horowitz-2.pdf)
+at 0.9 V, a floating-point operation costs **0.4–3.7 pJ**, a cache access
+**10–100 pJ** and an off-chip 64-bit DRAM (dynamic random-access memory) access
+**1300–2600 pJ**. Moving a word from memory costs three orders of magnitude more
+than multiplying it. Any static estimate built on operation counts alone is
+counting the cheap part.
 
-Which is also why FLOP counters mislead when read as cost. [`fvcore`](https://github.com/facebookresearch/fvcore/blob/main/docs/flop_count.md),
+FLOP counters mislead when read as cost for the same reason.
+[`fvcore`](https://github.com/facebookresearch/fvcore/blob/main/docs/flop_count.md),
 [`torch.utils.flop_counter`](https://github.com/pytorch/pytorch/blob/main/torch/utils/flop_counter.py)
-and the [DeepSpeed flops
-profiler](https://www.deepspeed.ai/tutorials/flops-profiler/) are accurate at
-what they do, with three caveats worth carrying: a custom module needs its own
-counter or it counts as zero, DeepSpeed *assumes* the backward pass costs twice
-the forward, and token-by-token generation with a KV (key-value) cache is generally out of
-scope. Add to that the finding that [FLOP count is poorly correlated with GPU
-latency](https://dev-discuss.pytorch.org/t/the-ideal-pytorch-flop-counter-with-torch-dispatch/505),
-and a FLOP total is best understood as a *description of the work*, not a
+and the
+[DeepSpeed flops profiler](https://www.deepspeed.ai/tutorials/flops-profiler/)
+are accurate at what they do, with three caveats worth keeping in mind: a custom
+module needs its own counter or it counts as zero, DeepSpeed *assumes* the
+backward pass costs twice the forward and token-by-token generation with a KV
+(key-value) cache is generally out of scope. Add to that the finding that
+[FLOP count is poorly correlated with GPU latency](https://dev-discuss.pytorch.org/t/the-ideal-pytorch-flop-counter-with-torch-dispatch/505).
+A FLOP total is then best understood as a *description of the work*, not a
 prediction of its cost.
 
 ## 2. What dynamic analysis can and cannot be asked
 
-### 2.1 The counters, and how far they can be trusted
+### 2.1 The counters and how far they can be trusted
 
 `saggio` reads energy counters directly: powercap/RAPL (Running Average Power
 Limit) zones by name on Linux, `IOReport` on Apple Silicon, NVML (NVIDIA
@@ -224,12 +227,12 @@ What they found, in the order it matters:
 
 - **The shape is right.** Pearson correlation with the wall meter is **0.93 to
   0.956** across tools. A software power meter tracks what the machine is doing.
-- **The level is not, and the gap is not a constant.** Regressing the external
-  meter on the tools gives a slope of **1.17** on CPU (central processing unit) benchmarks and **1.18** on
-  GPU benchmarks. Their conclusion: *"estimating the total power consumption
-  from the power reported by the tools can't be done by only adding a constant
-  offset"*, and the relation *"must be studied for each compute node
-  architecture or even for each individual compute node"*.
+- **The level is not, nor is the gap a constant.** Regressing the external meter
+  on the tools gives a slope of **1.17** on CPU (central processing unit)
+  benchmarks and **1.18** on GPU ones. Their conclusion: *"estimating the total
+  power consumption from the power reported by the tools can't be done by only
+  adding a constant offset"*, adding that the relation *"must be studied for
+  each compute node architecture or even for each individual compute node"*.
 - **Nothing measures the node.** *"No software-based power meter allows one to
   exactly measure the complete energy or the power consumed by the computing
   node while executing a workload."* Fans, storage, network interfaces and the
@@ -255,23 +258,24 @@ is system-call cost, not the counter — reading the MSR (model-specific registe
 the syscall path. At 1 Hz the same authors call the overhead negligible.
 
 The design consequence is blunt: **a fast sampler distorts the thing it
-measures**, and the distortion lands on wall time, which then multiplies through
-every energy, carbon and money figure downstream. Prefer accumulating counters
-read twice — RAPL, NVML's energy counter, `IOReport` — over sampled wattage, and
-keep any sampler that is unavoidable slow. [CodeGreen](https://arxiv.org/html/2603.17924)
-shows what careful engineering buys at method granularity: instrumentation
-decoupled from measurement through a lock-free buffer, R² = 0.9934 against RAPL,
-10.9% mean absolute error, and overhead still **1.5–11.3%**.
+measures**. The distortion lands on wall time, which then multiplies through
+each energy, carbon and money figure downstream. Prefer accumulating counters
+read twice (RAPL, NVML's energy counter, `IOReport`) over sampled wattage. Keep
+any unavoidable sampler slow. [CodeGreen](https://arxiv.org/html/2603.17924)
+shows what careful engineering buys at method granularity. It decouples
+instrumentation from measurement through a lock-free buffer and reaches R² =
+0.9934 against RAPL with 10.9% mean absolute error. Its overhead still reaches
+**1.5–11.3%**.
 
-The same caveat governs profilers, as `saggio` already states: a run taken with
+The same caveat governs profilers, as `saggio` already states. A run taken with
 `cProfile` attached reports an inflated wall time, because the profiler charges
 per call. Sampling profilers
 ([Scalene](https://www.usenix.org/conference/osdi23/presentation/berger),
-`py-spy`, `pyinstrument`) trade exactness for a much lower disturbance, and
-Scalene additionally separates time spent in Python from time spent in native
-code — the distinction that decides whether a hot line is worth rewriting. At
-the other extreme, instrumentation-based tools are honest about their price:
-`aprof`, below, runs at a **mean 30.6× slowdown, peaking at 78.3×**.
+`py-spy`, `pyinstrument`) trade exactness for a much lower disturbance. Scalene
+also separates time spent in Python from time in native code, the distinction
+that decides whether a hot line is worth rewriting. At the other extreme,
+instrumentation-based tools are honest about their price: `aprof`, below, runs
+at a **mean 30.6× slowdown, peaking at 78.3×**.
 
 ### 2.3 Measuring complexity by running the thing
 
@@ -291,24 +295,24 @@ exponent over the range actually exercised, with a goodness-of-fit attached.
 
 **[aprof](http://season-lab.github.io/papers/pldi055-coppa.pdf)** (Coppa,
 Demetrescu and Finocchi, PLDI 2012) removes the need to choose features. Its
-insight is *read memory size*: the number of distinct memory cells a routine
-invocation reads for the first time. For a routine that reads its input at least
-once, RMS approximates the true input size within constant factors, so the
-profiler can plot cost against input size for every routine automatically. The
-authors are equally clear about where it fails — RMS counts distinct cells, so a
-computation whose cost is driven by a *value* rather than by memory read
-(the naive factorial of `n`) is invisible to it, and binary search over an array
+insight is *read memory size* (RMS): the number of distinct memory cells a
+routine invocation reads for the first time. For a routine that reads its input
+at least once, RMS approximates the true input size within constant factors, so
+the profiler can plot cost against input size for every routine automatically.
+The authors are equally clear about where it fails. RMS counts distinct cells,
+so a computation whose cost is driven by a *value* rather than by memory read
+(the naive factorial of `n`) is invisible to it. Binary search over an array
 reads only O(log n) cells.
 
 **[BigO(Bench)](https://arxiv.org/abs/2503.15242)** (2025) brings the same idea
 to Python at scale: tooling that infers the time and space complexity of an
 arbitrary Python function from profiling measurements by scaling inputs and
 fitting candidate curves, used to annotate 3,105 problems and 1,190,250
-solutions. Its companion finding is a caution about the shortcut: language
+solutions. Its companion finding is a caution about the shortcut. Language
 models are markedly weaker at *generating* code to a complexity target than at
-predicting complexity, and prediction itself is far from solved —
-[CodeComplex](https://arxiv.org/abs/2401.08719) exists precisely because it is
-hard. A complexity class guessed by a model is not evidence.
+predicting complexity. Prediction itself is far from solved, which is precisely
+why [CodeComplex](https://arxiv.org/abs/2401.08719) exists. A complexity class
+guessed by a model is not evidence.
 
 **Worst case by search.** The input that triggers the quadratic path is the
 risk, whatever the average behavior.
@@ -320,7 +324,7 @@ does the same against multiple objectives at once.
 computation graph via genetic programming, which lets it report an asymptotic
 class rather than one slow example.
 
-### 2.4 Attribution, and why it is harder than measurement
+### 2.4 Attribution and why it is harder than measurement
 
 A machine is easier to measure than a process running on it.
 [pyJoules](https://github.com/powerapi-ng/pyJoules) wraps a Python function in a
@@ -347,16 +351,16 @@ measurements on shared runners move by a few percent between runs of
 byte-identical builds, which puts a hard floor under any threshold expressed in
 time. The standard answer is to gate on a deterministic proxy instead:
 [Cachegrind and Callgrind](https://valgrind.org/docs/manual/cl-manual.html)
-count instructions executed under simulation, and the count is reproducible.
+count instructions executed under simulation, a count that is reproducible.
 
-This is a proxy for work, not for energy — it knows nothing about frequency,
-memory stalls, or an idle accelerator — but it is exactly the right shape for a
+This is a proxy for work, not for energy (it knows nothing about frequency,
+memory stalls or an idle accelerator), but it is exactly the right shape for a
 regression gate that has to distinguish a change from a fluctuation. The
 research direction is live: whether [developers' own tests can spot energy
 regressions](https://arxiv.org/abs/2108.05691) has been studied and replicated
-industrially, and [EnergyTrackr](https://arxiv.org/html/2604.19373) mines
-commits, profiles energy per commit, and applies statistical testing before
-blaming a change.
+industrially. [EnergyTrackr](https://arxiv.org/html/2604.19373) mines commits,
+profiles energy per commit and applies statistical testing before blaming a
+change.
 
 ## 3. The bridge between the two: why time carries the weight
 
@@ -390,7 +394,7 @@ implementation has no significant impact on energy consumption beyond execution
 time"*, so the advice that follows is to optimize performance rather than shop
 for a language.
 
-That is a strong statement for the design of this package, and it should not be
+That is a strong statement for the design of this package, one that is easy to
 over-read. Time is not a complete substitute for energy:
 
 - across multiple cores the correlation weakens, because parallel execution cuts
@@ -406,24 +410,25 @@ The defensible position that follows is already encoded in this package. In it,
 *reading off a counter* wherever the machine allows it and from a sourced
 catalog otherwise. Neither is ever inferred from the shape of the source text.
 
-This is also the shape the standards have settled on. The [Software Carbon
-Intensity specification](https://greensoftware.foundation/standards/sci/), now
-the International Organization for Standardization and International
+This is also the shape the standards have settled on. The
+[Software Carbon Intensity specification](https://greensoftware.foundation/standards/sci/),
+now the International Organization for Standardization and International
 Electrotechnical Commission's
 [ISO/IEC 21031:2024](https://greensoftware.foundation/articles/sci-specification-achieves-iso-standard-status/),
-defines a **rate** — emissions per functional unit — rather than a total, which
-is the same commitment as this package's insistence on a declared unit of work,
-and the reason `saggio dashboard` refuses to compare per-unit costs across
-projects whose units differ.
+defines a **rate** (emissions per functional unit) rather than a total. That
+rate is the same commitment as this package's insistence on a declared unit of
+work. For the same reason, `saggio dashboard` refuses to compare per-unit costs
+across projects whose units differ.
 
-One last data point on how far apart honest people can be about the same
-quantity: for the energy of a single language-model query, OpenAI has stated
-about **0.34 Wh** with no measurement boundary given, Mistral and ADEME (Agence de la transition écologique) published
-**1.14 gCO2e** for a 400-token response without a Wh figure, and a 2026 analysis
-in *Joule* argues widely cited per-query figures are overstated by **4× to 20×**
-relative to production deployments, putting Llama 3.1 405B at a median 0.39 Wh.
-Three sourced numbers, three boundaries, no way to compare them. The cost of an
-API call is a `TODO` with a source attached, not an average.
+One last data point shows how far apart honest people can be about the same
+quantity, the energy of a single language-model query. OpenAI has stated about
+**0.34 Wh** with no measurement boundary given. Mistral and ADEME (Agence de la
+transition écologique) published **1.14 gCO2e** for a 400-token response without
+a Wh figure. A 2026 analysis in *Joule* argues widely cited per-query figures
+are overstated by **4× to 20×** relative to production deployments, putting
+Llama 3.1 405B at a median 0.39 Wh. Three sourced numbers, three boundaries, no
+way to compare them. The cost of an API call is a `TODO` with a source attached,
+not an average.
 
 ## 4. What this means for `saggio`
 
@@ -466,20 +471,20 @@ At an exponent of one this is the division it has always been. The pieces:
 |---|---|
 | `saggio.analyze.static.scaling_ladder` | Builds N capped commands a factor of four apart, the largest being the slice that would have been run anyway. The rungs below add about a third to the time. |
 | `saggio.analyze.run.run_scaling_series` | Runs them smallest first, without the profiler, with one baseline for the series. Drops any rung that failed or was truncated. |
-| `saggio.estimate.scaling.fit_power_law` | Least squares of `log(seconds)` on `log(size)`, the fit a power law *is* on those axes. Returns the exponent, the coefficient, R², and the runs it was fitted to. |
-| `saggio.estimate.extrapolate.project_to_completion` | Divides by `fraction ** exponent`, and names the range the exponent was measured over and how far past it the projection reached. |
+| `saggio.estimate.scaling.fit_power_law` | Least squares of `log(seconds)` on `log(size)`, the fit a power law *is* on those axes. Returns the exponent, the coefficient, R² and the runs it was fitted to. |
+| `saggio.estimate.extrapolate.project_to_completion` | Divides by `fraction ** exponent`, then names the range the exponent was measured over and how far past it the projection reached. |
 
-And the refusals, which are the part that makes it worth having. Fewer than three
-sizes, a size range under a factor of four, a non-positive size or duration, or a
-fit explaining less than 95% of the variation on log-log axes: each returns a
-refusal naming what would resolve it rather than a plausible exponent.
+The refusals are what make this method worth having. Each of the following cases
+returns a refusal naming what would resolve it rather than a plausible exponent:
+fewer than three sizes, a size range under a factor of four, a non-positive size
+or duration, a fit explaining less than 95% of the variation on log-log axes.
 
 The last of those changes an answer rather than withholding one. A fit that poor
-is a finding — the slice is not representative of the run it was cut from — so the
-whole-run projection is refused with it, and the reason reaches the reader. Having
-measured the scaling and failed is not the same as never having looked, and the
-two are kept apart: no series means the linear assumption, recorded as an
-assumption; a failed series means no projection.
+is a finding (the slice is not representative of the run it was cut from), so
+the whole-run projection is refused with it and the reason reaches the reader.
+Having measured the scaling and failed is not the same as never having looked.
+The package keeps the two apart: no series means the linear assumption, recorded
+as such; a failed series means no projection.
 
 The exponent is `measured`, over the sizes that were run and nowhere else. The
 projection remains `estimated`, because it always was: a measurement of
@@ -513,7 +518,7 @@ saggio measure --units 1000 --fraction 0.01 -- python train.py --steps 100
 - Abel and Reineke, [*uiCA: Accurate Throughput Prediction of Basic Blocks on Recent Intel Microarchitectures*](https://arxiv.org/abs/2107.14210), ICS 2022.
 - Laukemann et al., [*Automated Instruction Stream Throughput Prediction (OSACA)*](https://arxiv.org/pdf/1809.00912).
 
-**Metrics, and what they do not predict**
+**Metrics and what they do not predict**
 
 - [*Static Metrics Are Insufficient: Predicting Java Method Energy Usage with Execution Time*](https://arxiv.org/abs/2607.06124), 2026.
 - Shepperd, [*A critique of cyclomatic complexity as a software metric*](https://www.cs.du.edu/~snarayan/sada/teaching/COMP3705/lecture/p1/cycl-1.pdf).
@@ -539,7 +544,7 @@ saggio measure --units 1000 --fraction 0.01 -- python train.py --steps 100
 - [*BigO(Bench): Can LLMs Generate Code with Controlled Time and Space Complexity?*](https://arxiv.org/abs/2503.15242) · [CodeComplex](https://arxiv.org/abs/2401.08719).
 - [SlowFuzz](https://www.researchgate.net/publication/319327715_SlowFuzz_Automated_Domain-Independent_Detection_of_Algorithmic_Complexity_Vulnerabilities) · [Singularity](https://www.cs.utexas.edu/~isil/fse18.pdf) · [Callgrind](https://valgrind.org/docs/manual/cl-manual.html).
 
-**Energy, time, and the standards**
+**Energy, time and the standards**
 
 - [*It's Not Easy Being Green: On the Energy Efficiency of Programming Languages*](https://arxiv.org/html/2410.05460v1), 2024.
 - Pereira et al., [*Ranking Programming Languages by Energy Efficiency*](https://haslab.github.io/SAFER/scp21.pdf), SCP 2021.

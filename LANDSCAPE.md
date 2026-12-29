@@ -56,7 +56,7 @@ has four links in a fixed order. No tool on this page answers all four. This
 package is weakest at exactly the link the measurement tools exist for.
 
 <p align="center">
-  <img src="assets/landscape-links.svg" alt="The question “what does running this code cost” drawn as four links in order: what ran and how much of it, what it drew, what that costs, and per what and how well founded. Under each link are the tools that answer it best — the repository and the plan readers for the first, the power meters for the second, the sourced catalogs for the third, almost nobody for the fourth — and a pill saying what this package's own answer is worth: measured, TODO, estimated, measured. No tool on the page answers all four links." width="900">
+  <img src="assets/landscape-links.svg" alt="The question “what does running this code cost” drawn as four links in order: what ran and how much of it, what it drew, what that costs, per what and how well founded. Under each link are the tools that answer it best (the repository and the plan readers for the first, the power meters for the second, the sourced catalogs for the third, almost nobody for the fourth). A pill beside them says what this package's own answer is worth: measured, TODO, estimated, measured. No tool on the page answers all four links." width="900">
 </p>
 
 ## The map
@@ -67,27 +67,27 @@ along the two directions they actually differ on, orienting the map so saggio
 sits top-right. Two axes keep a little over seven tenths of what separates these
 eighteen tools: 50% horizontally, 21% vertically.
 
-The axis names are the machine's own reading of the loadings, and the two
-language versions of this page do not name them alike — *Controlled ↔
-Transparent* against *Autonomie ↔ Transparence* — because each was named in its
-own language from the same numbers rather than translated from the other. What
-the loadings say is plainer than either pair. The further **right**, the more a
-tool produces sourced, committed, per-unit answers a reader can check. The
-further **left**, the more it measures live power and attributes it to something
-smaller than the whole machine. The further **up**, the more it both measures
-and keeps what it measured, offline, on hardware you control. The further
-**down**, the more it is something you point at a bill or a form.
+The axis names are the machine's own reading of the loadings. The two language
+versions of this page do not name them alike (*Controlled ↔ Transparent* against
+*Autonomie ↔ Transparence*), because each was named in its own language from the
+same numbers rather than translated from the other. What the loadings show is
+plainer than either pair. The further **right**, the more a tool produces
+sourced, committed, per-unit answers a reader can check. The further **left**,
+the more it measures live power and attributes it to something smaller than the
+whole machine. The further **up**, the more it both measures and keeps what it
+measured, offline, on hardware you control. The further **down**, the more it is
+something you point at a bill or a form.
 
 <p align="center">
   <img src="assets/landscape.png" alt="Positioning map of the eighteen tools along two principal components. The horizontal axis runs from tools that measure live power, on the left, to tools that produce sourced per-unit answers a reader can check, on the right; the vertical axis runs from tools pointed at a bill or a form, at the bottom, to tools that measure offline on hardware you control and keep what they measured, at the top. saggio sits in the top-right corner." width="720">
 </p>
 
-The distances are the table's, not an opinion: two tools sit together because
-their rating rows are close. Nothing here is a second copy of those rows, which
-is the mistake this repository keeps catching in its own pages:
-[`assets/make_landscape_map.py`](assets/make_landscape_map.py) reads the stars
-off this page, counts them, and writes the numeric table the map is drawn from.
-After editing the table above, regenerate both:
+The distances are the table's, not an opinion. The map puts two tools near each
+other because their rating rows are close. Nothing here is a second copy of
+those rows, which is the mistake this repository keeps catching in its own
+pages. [`assets/make_landscape_map.py`](assets/make_landscape_map.py) reads the
+stars off this page, counts them and writes the numeric table the map is drawn
+from. After editing the table above, regenerate both:
 
 ```bash
 python assets/make_landscape_map.py
@@ -104,22 +104,22 @@ argued with rather than taken on trust.
 A landscape page that only explains why everything else fits worse is an
 advertisement. This round went looking for the opposite. Six things came back:
 two changed this page, one changed what it measures, two were listed as refusals
-and are now built, and one is a vocabulary this package will have to learn.
+and are now built, one is a vocabulary this package will have to learn.
 
 The two that were built are the reason this section is worth re-reading. Both
-refusals were real, and both were wider than they needed to be: each was hiding
+refusals were real and both were wider than they needed to be: each was hiding
 a narrow thing that genuinely cannot be done inside a broad thing that can. The
-narrow things are still refused, and they are named below.
+narrow things are still refused, each named below.
 
 ### Taken: a rating says which cohort and which date it is against
 
-The [AI Energy Score](https://huggingface.github.io/AIEnergyScore/) — Hugging
-Face, Salesforce, Cohere and Carnegie Mellon University — rates models from one
+The [AI Energy Score](https://huggingface.github.io/AIEnergyScore/) (Hugging
+Face, Salesforce, Cohere and Carnegie Mellon University) rates models from one
 star to five on watt-hours per thousand queries, measured across ten tasks on
-one generation of accelerator, and says in its own first lines that a star is
-relative to the other models on that leaderboard and that the whole scale is
+one generation of accelerator. Its own first lines say that a star is relative
+to the other models on that leaderboard and that the whole scale is
 recalibrated about twice a year. The star table at the top of this page has
-exactly the same property and did not say so. It does now.
+exactly the same property and did not say so. The table says so now.
 
 ### Taken: the question of what the number is *of*
 
@@ -129,16 +129,16 @@ exactly the same property and did not say so. It does now.
 [CEEMS](https://github.com/ceems-dev/ceems) all answer something this page was
 scoring nobody on: a counter meters hardware, so whose work is the number?
 JoularJX attributes power down to the Java method; CEEMS does it per scheduled
-job on a supercomputer. That is the sixth column now, and this package is tied
-for last in it. Before, the gap was named in prose at the bottom of this page
-and scored nowhere, which is the comfortable way to carry a weakness.
+job on a supercomputer. That is the sixth column now. This package is tied for
+last in it. Before, the gap was named in prose at the bottom of this page and
+scored nowhere, which is the comfortable way to live with a weakness.
 
-### Taken, and built: a bracket instead of a point
+### Taken and built: a bracket instead of a point
 
 [EcoLogits](https://github.com/genai-impact/ecologits) does not pick a number
 when the model behind a closed interface has an unknown size. It returns a
 `RangeValue` with a `min` and a `max`, documented as a 95% approximation
-interval, with the two reasons for the spread named: unknown model size, and the
+interval, with the two reasons for the spread named: unknown model size and the
 regression standing in for it.
 
 That was listed here as refused, for a reason that turned out wrong. It
@@ -157,21 +157,24 @@ interval wider than the inputs force is a modeling judgment and allowed. A
 narrower one is refused, since the inputs do not support that precision.
 
 [`examples/uncertainty.yaml`](examples/uncertainty.yaml) is a shipped model
-doing exactly that, and taking the interval off its carbon figure makes it fail.
+doing exactly that. Taking the interval off its carbon figure makes the model
+fail.
 
 What stays refused is the narrow thing: a bundled table of provider energy
-regressions. Those are only honest while somebody keeps them current, and that
-is a maintenance commitment rather than a feature. State the bracket, or score
-it — see the next section — and the machinery carries it the rest of the way.
+regressions. Those are only honest while somebody keeps them current, which
+makes them a maintenance commitment rather than a feature. Once a model states
+the bracket or scores it (see the next section), the machinery takes it the
+rest of the way.
 
-### Taken, and built: data quality as a scored vector
+### Taken and built: data quality as a scored vector
 
-Life-cycle assessment (LCA) solved the problem four statuses solve here, and
-solved it with more resolution. The [ecoinvent pedigree matrix](https://doi.org/10.1007/s11367-014-0759-5)
-scores every datum on named axes — how reliable the source, how complete, how
-recent, how close geographically and technologically — then converts those
-scores into an uncertainty factor, so a figure carries a distribution rather
-than a label.
+Life-cycle assessment (LCA) solved, with more resolution, the problem four
+statuses solve here. The
+[ecoinvent pedigree matrix](https://doi.org/10.1007/s11367-014-0759-5) scores
+every datum on named axes (how reliable the source, how complete, how recent,
+how close geographically and technologically). It then converts those scores
+into an uncertainty factor, so a figure comes with a distribution rather than a
+label.
 
 This was refused on the grounds that the conversion is empirically calibrated
 against a database this package does not have. Reading the source properly took
@@ -182,14 +185,14 @@ indicators gets the interval they give.
 
 The part that genuinely is not transposable is one number: the **basic
 uncertainty**, which in the source comes from a table indexed by the kind of
-industrial flow. Those rows do not describe these dimensions, so it has to be
-stated, and until it is, the scores produce no interval at all — which is the
+industrial flow. Those rows do not describe these dimensions, so the number
+has to be stated. Until it is, the scores produce no interval at all, the
 same answer this package gives to a country nobody named.
 
-**And the source handed over a refusal, which is the part worth having.** Two
+**The source also handed over a refusal, which is the part worth having.** Two
 cells of the published table are blank: geographical correlation at four,
 further technological correlation at two. A blank is not 1.00. The matrix
-defines no such mode, and a model that scores one is now an error rather than a
+defines no such mode. A model that scores one is now an error rather than a
 figure quietly given the benefit of a doubt the source never extended. That is
 this package's own doctrine, met in somebody else's paper.
 
@@ -219,11 +222,12 @@ field names will follow them.
 
 ### [CodeCarbon](https://codecarbon.io/)
 
-The best known tool in the space, and the right first choice when what you want
-is a line of Python that logs the emissions of a training run while it happens.
-It tracks CPU (central processing unit), GPU (graphics processing unit), and
-memory through RAPL (Running Average Power Limit) and `nvidia-smi`, looks up a
-regional grid intensity, then writes a CSV (comma-separated values).
+CodeCarbon is the best known tool in the space and the right first choice when
+what you want is a line of Python that logs the emissions of a training run
+while it happens. It tracks CPU (central processing unit), GPU (graphics
+processing unit) and memory through RAPL (Running Average Power Limit) and
+`nvidia-smi`, looks up a regional grid intensity, then writes a CSV
+(comma-separated values).
 
 Where it differs: CodeCarbon measures an *episode*. It answers "what did this
 run emit", not "what does one request cost". Its output is a log rather than a
@@ -262,11 +266,11 @@ like this one when you need it to mean something to a reader.**
 
 ### [JoularJX](https://github.com/joular/joularjx) and [PowerJoular](https://github.com/joular/powerjoular)
 
-Power monitoring at the level of the source code. PowerJoular meters a process;
+Power monitoring down to the source code. PowerJoular meters a process.
 JoularJX is a Java agent, needing no change to the program, that reports the
 power of every method the program called while it runs and the total energy of
 each one when it exits. It reads RAPL through powercap on Linux, `powermetrics`
-on macOS, a driver on Windows, and a fitted power model on a Raspberry Pi.
+on macOS, a driver on Windows and a fitted power model on a Raspberry Pi.
 
 Where it differs: it has the finest attribution in this table and no cost model
 at the end of it. No grid intensity, no tariff, no unit of work, no status on a
@@ -292,13 +296,12 @@ for a codebase.**
 ### [CEEMS](https://github.com/ceems-dev/ceems)
 
 The Compute Energy and Emissions Monitoring Stack
-([arXiv:2412.07290](https://arxiv.org/abs/2412.07290)): energy and emissions per
-compute job, across the SLURM (Simple Linux Utility for Resource Management)
-scheduler, OpenStack and Kubernetes alike, with accelerator metrics beside the
-processor ones and continuous eBPF profiling under both. It runs on the Jean Zay
-supercomputer at a churn of roughly twenty-five thousand jobs a day, and the
-part worth noting is that nobody submitting those jobs changed anything in order
-to be measured.
+([arXiv:2412.07290](https://arxiv.org/abs/2412.07290)) gives energy and
+emissions per compute job, across the SLURM (Simple Linux Utility for Resource
+Management) scheduler, OpenStack and Kubernetes alike, with accelerator metrics
+beside the processor ones and continuous eBPF profiling under both. It runs on
+the Jean Zay supercomputer at a churn of roughly twenty-five thousand jobs a
+day. The people submitting those jobs changed nothing in order to be measured.
 
 Where it differs: it is a platform's instrument, installed once by whoever runs
 the cluster, answering for every job on it. This is a repository's instrument,
@@ -323,14 +326,14 @@ GenAI, Hugging Face Hub, Mistral AI, OpenAI — and attaches an energy figure an
 a greenhouse-gas figure to each one. Mozilla Public License 2.0.
 
 It is the one tool here that answers the same question this package asks about a
-paid interface call, and it answers it better: this package prices such a call
-in money, from a published tariff, and says nothing at all about its energy.
+paid interface call. EcoLogits answers it better. This package prices such a
+call in money from a published tariff and says nothing at all about its energy.
 
 **The idea worth taking.** When the model behind a closed interface has an
-unknown size, EcoLogits does not pick a number — it returns a `RangeValue` with
-a `min` and a `max`, documented as a 95% approximation interval, with the
-uncertainty named: unknown model size, and the regression used to stand in for
-it. It is set out above, under
+unknown size, EcoLogits does not pick a number. It returns a `RangeValue` with a
+`min` and a `max`, documented as a 95% approximation interval, with the
+uncertainty named: unknown model size and the regression used to stand in for
+it. The idea is set out above, under
 [what this page took from the others](#taken-and-built-a-bracket-instead-of-a-point),
 with the reason it is recorded rather than built.
 
@@ -347,12 +350,12 @@ and graphics use to a comma-separated-values file. Intel, AMD and M-series
 processors; Linux, macOS **and Windows**. MIT license.
 
 It is worth naming here precisely because it reaches the platform this package
-refuses. It gets there by shipping a kernel-mode driver on Windows —
-LibreHardwareMonitor's — which is the answer to the question
+refuses. It gets there by shipping a kernel-mode driver on Windows
+(LibreHardwareMonitor's), which is the answer to the question
 [`MEASURING.md`](MEASURING.md) leaves open: Windows is measurable, at the price
 of installing a driver. That price is the reason this package still says no
-rather than half-working, and naming who pays it is more useful than repeating
-that it cannot be done.
+rather than half-working. Naming who pays it is more useful than repeating that
+it cannot be done.
 
 Where it differs: it produces a trace, not a model. No grid intensity, no
 tariff, no unit of work, no provenance on a row, no report. **Use EnergiBridge
@@ -468,9 +471,9 @@ line that is.
 
 ### Where the field publishes its measurements
 
-Not tools to choose between, and mostly not scored above: these are the places
+Not tools to choose between and mostly not scored above: these are the places
 this field puts its *evidence*, worth knowing because they set what a reader
-expects a page of numbers to carry. Read 2026-10-18.
+expects a page of numbers to show. Read 2026-10-18.
 
 **[Green Metrics
 Tool](https://github.com/green-coding-solutions/green-metrics-tool) and
@@ -508,15 +511,15 @@ than a hundred times an image. Two of those three terms are invisible to any
 tool that reads a repository.
 
 **[The AI Energy Score](https://huggingface.github.io/AIEnergyScore/)**, by
-Hugging Face, Salesforce, Cohere and Carnegie Mellon University. The same star
-shape as the table at the top of this page, over models rather than tools: ten
-general-domain tasks, energy measured on one generation of accelerator, reported
-as watt-hours per thousand queries, a one-to-five rating, and a leaderboard
-covering 166 models. Two of its decisions are worth copying by anyone who
-publishes a rating at all. The stars are explicitly relative to the cohort being
-rated, so nobody can quote one as an absolute. And the recalibration runs on a
-stated schedule, about twice a year, which is the only honest way to keep a
-comparative scale while the field keeps moving under it.
+Hugging Face, Salesforce, Cohere and Carnegie Mellon University. It has the same
+star shape as the table at the top of this page, over models rather than tools.
+Its ten general-domain tasks have their energy measured on one generation of
+accelerator and reported as watt-hours per thousand queries, on a one-to-five
+rating, with a leaderboard covering 166 models. Two of its decisions are worth
+copying by anyone who publishes a rating at all. The stars are explicitly
+relative to the cohort being rated, so nobody can quote one as an absolute. The
+recalibration also runs on a stated schedule, about twice a year, which keeps a
+comparative scale honest while the field moves under it.
 
 **[The Green Software Foundation's Software Carbon Intensity (SCI) case studies](https://sci-guide.greensoftware.foundation/CaseStudies/)**.
 Eleven published, from CAST, UBS, NTT DATA, Microsoft, AFAS and others, each a
@@ -527,7 +530,7 @@ looks like*, which is a different question from which tool produced it.
 
 ### The standards moved twice while this was being written
 
-Both of these sit upstream of every tool in the table, and neither is a tool.
+Both of these act upstream of every tool in the table, though neither is a tool.
 
 **[SCI for AI](https://greensoftware.foundation/standards/sci-ai/) was ratified
 in December 2025.** It extends the Software Carbon Intensity methodology over
@@ -541,19 +544,20 @@ of offsets. This package computes those four terms.
 deliberately does not.
 
 **Carbon is being proposed as a first-class OpenTelemetry signal.** The Green
-Software Foundation's [sci-otel](https://github.com/Green-Software-Foundation/sci-otel)
-work drafts semantic conventions for energy, carbon intensity, embodied carbon
-and the functional unit, and hands the blueprint to OpenTelemetry's own
-specification group. If it lands, this field gets one vocabulary and the field
-names in this package's YAML become a dialect of it.
+Software Foundation's
+[sci-otel](https://github.com/Green-Software-Foundation/sci-otel) work drafts
+semantic conventions for energy, carbon intensity, embodied carbon and the
+functional unit, then hands the blueprint to OpenTelemetry's own specification
+group. If it lands, this field gets one vocabulary and the field names in this
+package's YAML become a dialect of it.
 
 ### [Electricity Maps](https://www.electricitymaps.com/) and [WattTime](https://watttime.org/)
 
-Where a grid intensity comes from. WattTime publishes a *marginal* signal — the
-emissions of the generator that answers one more unit of demand — at five-minute
-resolution. Electricity Maps publishes an *average* signal, hourly, and in 2025
-**withdrew its own marginal offering**, saying publicly that it could not stand
-behind the veracity and verifiability of such a signal.
+Where a grid intensity comes from. WattTime publishes a *marginal* signal (the
+emissions of the generator that answers one more unit of demand) at five-minute
+resolution. Electricity Maps, which publishes an *average* signal hourly,
+**withdrew its own marginal offering** in 2025, saying publicly that it could
+not stand behind the veracity and verifiability of such a signal.
 
 That withdrawal is the most useful thing on this page for anyone building a tool
 like this one. A vendor took a product off the market because it could not
@@ -571,7 +575,7 @@ counter — there is no counter to read, because the inference happened on
 somebody else's machine.
 
 It is here because it meters the one cost this package structurally cannot see:
-not what your code costs to run, but what it cost to write. Both are real, and
+not what your code costs to run, but what it cost to write. Both are real, yet
 nothing in this table adds them together.
 
 ### [Boavizta](https://boavizta.org/en/tools)
@@ -618,17 +622,17 @@ Its factors enter upstream of a tool like this package, not beside it.
 Being honest about the gaps, since that is the whole premise of the tool.
 
 - **The costs still price the machine, not the process.** Every counter here
-  meters *hardware*, so the wattage a cost model carries includes the browser
-  beside the run. Two separations are now recorded next to it — the idle floor
-  the machine was drawing beforehand, the run's share of the machine's processor
-  time applied to the processor's own counter — and a measured model states both
-  in the sentence attached to its power figure. What has not changed is which
-  number the costs use: the whole one. Scaphandre, PowerAPI, Kepler and CEEMS go
-  further and model a per-process, per-container and per-job draw, and JoularJX
-  goes further still and attributes power to a method; this package records the
-  bracket and refuses to pick inside it. On a shared box that is still the gap
-  that matters most, which is why it is now the sixth column of the table above
-  rather than a sentence down here.
+  meters *hardware*, so the wattage in a cost model includes the browser beside
+  the run. Two separations are now recorded next to it. One is the idle floor
+  the machine was drawing beforehand. The other is the run's share of the
+  machine's processor time applied to the processor's own counter. A measured
+  model states both in the sentence attached to its power figure. What has not
+  changed is which number the costs use: the whole one. Scaphandre, PowerAPI,
+  Kepler and CEEMS go further and model a per-process, per-container and per-job
+  draw. JoularJX goes further still and attributes power to a method. This
+  package records the bracket and refuses to pick inside it. On a shared box
+  that is still the gap that matters most, which is why it is now the sixth
+  column of the table above rather than a sentence down here.
 - **Two platforms, not three.** Linux and macOS both read real counters
   (powercap zones by name, `IOReport` on Apple Silicon, NVML (NVIDIA Management
   Library) and the `amdgpu` / `i915` / `xe` sysfs interfaces for the
@@ -643,9 +647,9 @@ Being honest about the gaps, since that is the whole premise of the tool.
   narrower claim. An estimate is honest when the model behind it is published
   and fitted to the machine, yet no such model has been fitted for the Windows
   machines this package would meet.
-- **A counter is not the wall.** Fans, storage, network and the power supply sit
-  outside RAPL and NVML by construction, and the gap is not a constant that could
-  be added back: measured against physical meters it is a slope of about 1.17,
+- **A counter is not the wall.** RAPL and NVML leave out fans, storage, network
+  and the power supply by construction. The gap is not a constant that could be
+  added back: measured against physical meters it is a slope of about 1.17,
   varying per node. Every figure here is the scope it names, never the machine.
 - **No continuous monitoring.** One bounded slice, once. If you want a time series,
   this is the wrong shape of tool.
@@ -660,8 +664,8 @@ Being honest about the gaps, since that is the whole premise of the tool.
 - **The catalogs are small.** They cover the common accelerators and the larger
   grids. Beyond those, a lookup misses and the tool tells you which row to add.
 - **Projection between machines is a datasheet ratio.** Peak throughput is not a
-  benchmark. Real speedups are smaller, and the projection says so in its limits
-  rather than in a footnote.
+  benchmark. Real speedups are smaller. The projection states as much in its
+  limits rather than in a footnote.
 
 ## Where it is worth choosing
 

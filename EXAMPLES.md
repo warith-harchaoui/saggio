@@ -33,9 +33,9 @@ saggio render cost_of_running.yaml -f html -o cost_of_running.html
 open cost_of_running.html
 ```
 
-You now have a cost model where the runtime is a `TODO`, because nothing has
-been run yet, as is everything derived from it. That is the correct state for a
-model nobody has measured, and the report says so at the top.
+You now have a cost model where the runtime is a `TODO`, as is everything
+derived from it, because nothing has been run yet. That is the correct state
+for a model nobody has measured. The report states it at the top.
 
 To make it real, measure it:
 
@@ -80,17 +80,17 @@ saggio audit . --country FR -o cost_of_running.yaml
 ```
 
 Reading a repository establishes what it is: its languages, its shape, the
-frameworks it imports, how much work a full run performs, and which paid APIs it
+frameworks it imports, how much work a full run performs and which paid APIs it
 calls. All of it is deterministic and quotes the line it came from.
 
 The code that tests a repository is read apart from the code it runs. A suite
-writes fixtures; a fixture that writes `import torch` into a temporary file is
-not a project that trains anything. A framework is counted when a line actually
+writes fixtures. A fixture putting `import torch` into a temporary file is not
+a project that trains anything. A framework is counted when a line actually
 imports it, never when a line merely contains its name, so a table of framework
 names in a comment detects nothing. What the suite alone imports is reported
-under `frameworks_in_suite_only`, and a service or a model whose only evidence
-line is a test file arrives with a `caveat` saying so rather than being priced
-as part of the workload.
+under `frameworks_in_suite_only`. A service or a model whose only evidence line
+is a test file arrives with a `caveat` saying so rather than being priced as
+part of the workload.
 
 A detected service looks like this in the model:
 
@@ -244,8 +244,8 @@ same model it produces offline, with the prices left open.
 
 ### What this machine will let you read
 
-Before a measurement is worth anything, it is worth knowing what this machine
-is, what it is willing to say, and to whom.
+Before a measurement is worth anything, it pays to know what this machine is,
+what it is willing to say and to whom.
 
 ```bash
 # What this machine is: processor, cores, memory, accelerator, platform.
@@ -314,9 +314,9 @@ Over 2s this machine drew 27.2 W (54.3 J) through system-on-chip, memory.
 ```
 
 That figure is the *machine*, not your program: everything else running is in
-it. A laptop drawing 27 W while doing nothing of yours is exactly why a slice
-timed on a busy machine is not the slice's own cost, and why every figure this
-package prints says what it covers.
+it. A laptop drawing 27 W while doing nothing of yours shows why a slice timed
+on a busy machine is not the slice's own cost. It also shows why every figure
+this package prints says what it covers.
 
 ### One command of yours
 
@@ -362,9 +362,10 @@ saggio audit . --country FR --run --baseline 0 --scaling-steps 3 -o cost_of_runn
 ```
 
 **The fit it writes can be checked against its own evidence.** The block keeps
-the sizes and the seconds it was fitted over, the exponent as a quantity, and —
-since it stopped living only inside the method sentence — the coefficient, the
-`a` of `y = a · x^b`. With all four a reader redoes the arithmetic:
+the sizes and the seconds it was fitted over and the exponent as a quantity.
+Since the coefficient stopped living only inside the method sentence, the block
+also keeps it, the `a` of `y = a · x^b`. With all four a reader redoes the
+arithmetic:
 
 ```
 size  25: the fit predicts 0.072682 s, 0.073587 s was observed   (1.2%)
@@ -398,16 +399,15 @@ baseline returns "not measured" immediately rather than watching an instrument
 that does not exist for a second first.
 
 Power is measured from whichever counters this machine publishes, which
-`saggio power` above has already listed. On Linux that is the powercap tree —
-every package, the `psys` zone in preference to the packages it contains, and the
-memory zone beside them, whose energy is *not* inside the package figure. On an
-Apple Silicon Mac it is the chip's own counters: processor cores, graphics cores,
-neural engine, and memory, read without a password. On any machine with an NVIDIA
-board the driver answers, either as an accumulated energy counter or, on boards
-that keep no running total, as the mean of readings taken every half second
-across the run; where NVIDIA is not the board present, Linux's own `amdgpu`,
-`i915`, and `xe` drivers publish the same thing through sysfs to an ordinary
-user.
+`saggio power` above has already listed. On Linux these form the powercap tree:
+every package, the `psys` zone in preference to the packages it contains and the
+memory zone beside them, whose energy is *not* inside the package figure. An
+Apple Silicon Mac offers the chip's own counters (processor cores, graphics
+cores, neural engine and memory), read without a password. On any machine with
+an NVIDIA board the driver answers. It gives an accumulated energy counter, or
+the mean of readings taken every half second across the run on boards that keep
+no running total. Linux's own `amdgpu`, `i915` and `xe` drivers publish the same
+thing for other boards, through sysfs to an ordinary user.
 
 The accelerator is usually the one that matters: a processor drawing 50 W beside
 a board drawing 300 W is a 350 W machine, so a model that reported the 50 W
@@ -421,11 +421,11 @@ labeled as one. A counter that passed its ceiling once during the run is
 unwrapped by its published range. The figure then records the wattage above which
 that recovery would have been wrong.
 
-The two lines under the total are the function-level profile, and they cost
+The two lines under the total are the function-level profile. They cost
 something to obtain. `cProfile` charges per call, so a call-heavy workload can
 take close to twice as long under it. The wall-clock above is of the profiled
-run. The command says so in a warning. When the runtime is what you are after
-rather than where it went, take it without the profiler:
+run, as a warning from the command points out. When the runtime is what you
+are after rather than where it went, take it without the profiler:
 
 ```bash
 saggio measure --no-profile -- python train.py --steps 100
@@ -497,12 +497,12 @@ saggio measure --into cost_of_running.yaml --units 500 -- python predict.py --n 
   whole run: projected from the per-unit costs above
 ```
 
-This is the step people get wrong by hand. Pasting a runtime into the YAML (YAML Ain't Markup Language) leaves
-the energy, the money and the carbon holding their old values, and a model whose
-energy no longer matches its runtime is worse than one that had neither, because
-it looks finished. Every figure above is recomputed from the model's own
-assumptions, by the same functions the audit uses, and the result is validated
-before anything is written.
+This is the step people get wrong by hand. Pasting a runtime into the YAML (YAML
+Ain't Markup Language) leaves the energy, the money and the carbon holding their
+old values. A model whose energy no longer matches its runtime is worse than one
+that had neither, because it looks finished. Every figure above is recomputed
+from the model's own assumptions, by the same functions the audit uses. The
+result is validated before anything is written.
 
 `--units 500` says the command performed five hundred units of work, so the
 recorded runtime is per unit. When the model already knows how much work a whole
@@ -592,9 +592,9 @@ projection follows from it, which the audit says exactly.
 
 The projection above divides by `0.001` because the slice covered a thousandth
 of the run. That is right when the work is uniform. When it is not, it is wrong
-by a *power* rather than by a margin: a step that is quadratic in the batch
-turns a thousandth of a run into a millionth of its cost, and the projection
-understates the bill by three orders of magnitude while looking exactly as
+by a *power* rather than by a margin. A step that is quadratic in the batch
+turns a thousandth of a run into a millionth of its cost, so the projection
+understates the bill by three orders of magnitude while looking just as
 confident as a correct one.
 
 Nothing used to check that assumption. This does:
@@ -655,7 +655,7 @@ projections:
             6e+05 at the same scale, which is 1e+03 times the largest size actually run.
 ```
 
-#### When it refuses, and why that is the useful answer
+#### When it refuses and why that is the useful answer
 
 A measurement that comes back saying *I cannot tell* is worth more than an
 exponent nobody can check, so the series refuses in four situations and each
@@ -663,17 +663,17 @@ refusal names what would resolve it:
 
 | Situation | Why | What it says |
 |---|---|---|
-| Fewer than three sizes ran | Two points fit a straight line exactly, so they rule nothing out | Asks for three, and says why two is not two-thirds of an answer |
+| Fewer than three sizes ran | Two points fit a straight line exactly, so they rule nothing out | Asks for three, then says why two is not two-thirds of an answer |
 | The sizes span less than a factor of four | Over a narrow range every exponent fits about as well as every other | Names the ratio it got and the one it needs |
 | A size or a duration is not above zero | A power law is fitted on logarithms | Says a run too short for the clock needs a *larger* slice |
 | The fit explains less than 95% of the variation | The slices are not measuring one consistent behavior | Names the R² and the usual causes — a cache warming, a schedule that changes shape, a busy machine |
 
 The last one matters most, because it is the one that changes an answer. When
 the fit is that poor, the finding is that **the slice is not representative of
-the run it was cut from**: a projection made anyway would assert a
-proportionality the runs on hand contradict. So the whole-run block is not
-written at all, the reason travels to the reader as a note, and the refusal is
-recorded in the model:
+the run it was cut from**. A projection made anyway would assert a
+proportionality the runs on hand contradict. The whole-run block is therefore
+not written at all, the reason travels to the reader as a note and the refusal
+is recorded in the model:
 
 ```yaml
 measurement:
@@ -692,10 +692,10 @@ workload gets no projection.
 
 Two more things worth knowing before you use it. A scaling series runs **without
 the profiler**, because `cProfile` charges per call and would put its own growth
-curve into the fit — so there is no hot path in the model; in exchange every
-cost figure comes from an unprofiled run rather than an inflated one. And a
-repository whose stated size is too small to cut three distinct ways falls back
-to a single slice and says so.
+curve into the fit. That leaves the model with no hot path, but every cost
+figure comes from an unprofiled run rather than an inflated one. A repository
+whose stated size is too small to cut three distinct ways also falls back to a
+single slice and says so.
 
 The method is not new. It is [Goldsmith, Aiken and Wilkerson's *Measuring
 Empirical Computational Complexity*](https://theory.stanford.edu/~aiken/publications/papers/fse07.pdf)
@@ -742,15 +742,15 @@ projections:
       datacenter overhead are the ones stated for this deployment.
 ```
 
-Two things limit a workload on an accelerator; a projection that knows about
+Two things limit a workload on an accelerator. A projection that knows about
 only one of them is optimistic by construction. Arithmetic throughput limits
-work that keeps the tensor cores fed; memory bandwidth limits work that spends
+work that keeps the tensor cores fed. Memory bandwidth limits work that spends
 its time moving weights. Between a 4090 and an H100 those ratios are 6.0 and
 3.3, so the answer is a bracket rather than a number. The point estimate is the
-compute ratio when the read established the work is compute-bound, the bandwidth
-ratio when it established the opposite, and the slower of the two when nothing
-established either, because the slower ratio is the longer run and the larger
-bill.
+compute ratio when the read established the work is compute-bound and the
+bandwidth ratio when it established the opposite. When nothing established
+either, the estimate takes the slower of the two, because the slower ratio is
+the longer run and the larger bill.
 
 The projection reaches money and carbon, not just a duration, because a duration
 is not the question. It holds the country, the tariff and the grid constant and
@@ -795,9 +795,9 @@ scenarios:
         notes: "Median response size, from the access log."
 ```
 
-Nothing in the package needs to change. The validator holds it to the same rules,
-the report gives it a row, and the drift gate watches it. A custom dimension that
-overclaims its inputs is an error exactly as carbon would be.
+Nothing in the package needs to change. The validator holds it to the same
+rules, the report gives it a row and the drift gate watches it. A custom
+dimension that overclaims its inputs is an error just as carbon would be.
 
 To say that more is better rather than worse:
 
@@ -932,9 +932,10 @@ saggio scopes cost_of_running.yaml --json
 saggio scopes cost_of_running.yaml --scenario cold
 ```
 
-It computes nothing. Every number is already in the model; what is added is the
-scope, the sentence justifying it, and a count of how well founded the placed
-figures are — which is the estimation disclosure a filer owes, already written.
+It computes nothing. Every number is already in the model. What is added is the
+scope, the sentence justifying it and a count of how well founded the placed
+figures are. Together they form the estimation disclosure a filer owes, already
+written.
 
 The scope turns on one fact the model states, `deployment.provider`: own the
 machine and the electricity is your scope 2 and the hardware your scope 3
@@ -944,9 +945,9 @@ rather than the nearest guess.
 
 Two answers are refusals. Both matter more than the placements. A **market-
 based** scope 2 figure is never derived here, because no grid average implies
-one; state `assumptions.market_carbon_intensity` with the document it comes from
-and the figure is computed and placed beside the location-based one. And **water
-has no scope**, because it is not a greenhouse gas.
+one. State `assumptions.market_carbon_intensity` with the document it comes from
+and the figure is computed and placed beside the location-based one. The other
+refusal is that **water has no scope**, because it is not a greenhouse gas.
 
 [`INVENTORY.md`](INVENTORY.md) is the long form, for the person who has to file
 it rather than the one who measured it.
@@ -977,13 +978,13 @@ scenarios[0].costs.water: gone, was measured
 ```
 
 A number that worsened past the threshold. A status that weakened, because the
-model now knows less than it did even when the number is identical. And a quantity
+model now knows less than it did even when the number is identical. A quantity
 that disappeared, because the usual way a cost stops being reported is that
 somebody deleted the field.
 
-**And a fourth thing it no longer fails on.** When both models carry a
-`--repeat` spread, a movement that fits inside the ranges they each measured is
-not evidence that anything changed, so the gate says so instead of failing:
+**A fourth thing it no longer fails on.** When both models hold a `--repeat`
+spread, a movement that fits inside the ranges they each measured is not
+evidence that anything changed, so the gate reports that instead of failing:
 
 ```
 scenarios[0].costs.carbon: 8.27e-06 -> 1.85e-05 (+123.6%), inside the noise both
@@ -998,12 +999,12 @@ an older one measured *once* fails, because that single value sits outside the
 range the five runs spanned.
 
 The band of a derived figure is the product of the bands it was derived from,
-found by walking `derived_from` backwards — exact while each step is
-proportional to its inputs, which is how every cost in a model is built. A
-figure that reaches no measured range gets no band and is gated as it always
-was, so nothing changes for a model that repeated nothing. And the bands only
-ever excuse the threshold: a weakened status, a weakened provenance, or a
-deleted quantity still fails whatever the noise.
+found by walking `derived_from` backwards. That product is exact while each
+step is proportional to its inputs, which is how every cost in a model is
+built. A figure that reaches no measured range gets no band and is gated as
+it always was, so a model that repeated nothing sees no change. Even then,
+the bands only ever excuse the threshold: a weakened status, a weakened
+provenance or a deleted quantity still fails whatever the noise.
 
 **What this cannot catch, said plainly.** A regression is caught through
 whichever dimension was measured tightly. A workload made twice as slow fails
@@ -1116,7 +1117,7 @@ saggio catalog list country --json | jq '.FR'
 saggio catalog list service
 ```
 
-A miss is a normal outcome, and the tool names what it could not find:
+A miss is a normal outcome. The tool names what it could not find:
 
 ```
 Read before trusting this model:
@@ -1163,10 +1164,11 @@ saggio catalog refresh grid --column price
 saggio catalog refresh grid --column both --write saggio/data/grid.yaml
 ```
 
-Each column carries its own `*_source_url`, its own `*_retrieved_date`, and the
-period the figure describes — `carbon_data_year: 2025`, `price_collected: "Q3
-2026"`. The date a number was *read* is not the period it describes; a row that
-recorded only the first would let a figure from 2019 look like today's.
+Each column holds its own `*_source_url`, its own `*_retrieved_date` and the
+period the figure describes: `carbon_data_year: 2025`,
+`price_collected: "Q3 2026"`. The date a number was *read* is not the period it
+describes; a row that recorded only the first would let a figure from 2019 look
+like today's.
 
 **The period is per row, not per file.** Ember does not publish every country
 up to the same year: most reach 2025, but Ukraine's series stops at 2022. A
@@ -1175,23 +1177,24 @@ single data year stamped across the catalog let Ukraine's 2022 figure ship as a
 three-year gap could have shown. A refresh now names the countries the source
 has not caught up on.
 
-**The carbon column** comes from [Ember's published yearly
-dataset](https://ember-energy.org/data/yearly-electricity-data/), which is
-CC (Creative Commons)-BY-4.0 and needs no key. A key in `EMBER_API_KEY` or `--api-key` makes the
-command read Ember's API instead — the same series through its machine
-interface — and the run prints which of the two answered. The rows cite the page
-either way, because without a key the API answers a reader with HTTP 403 rather
-than with the figure, and a citation nobody can follow is not a citation.
+**The carbon column** comes from
+[Ember's published yearly dataset](https://ember-energy.org/data/yearly-electricity-data/),
+which is CC (Creative Commons)-BY-4.0 and needs no key. A key in `EMBER_API_KEY`
+or `--api-key` makes the command read Ember's API instead, the same series
+through its machine interface. The run prints which of the two answered. The
+rows cite the page either way, because without a key the API answers a reader
+with HTTP 403 rather than with the figure. A citation nobody can follow is not a
+citation.
 
-Nothing else is substituted. There is one tempting alternative — Our World in
-Data publishes an Ember-*derived* series through a stable CSV (comma-separated values) with no key at
-all — and it is wrong: its own metadata calls it *lifecycle* carbon intensity,
-while this column is *operating* emissions. Swapping one for the other would
-change what every committed model means, silently, and leave every number looking
-exactly as trustworthy as before. So the command refuses and says that, rather
-than quietly doing it. Ember's own published dataset is not that swap, and it was
-checked against the API country by country before being adopted rather than
-assumed equivalent.
+Nothing else is substituted. There is one tempting alternative. Our World in
+Data publishes an Ember-*derived* series through a stable CSV (comma-separated
+values) with no key at all. That series is wrong for this column: its own
+metadata calls it *lifecycle* carbon intensity, while this column is *operating*
+emissions. Swapping one for the other would silently change what every committed
+model means and leave every number looking just as trustworthy as before. The
+command therefore refuses and says that instead of quietly doing it. Ember's own
+published dataset is not that swap. It was checked against the API country by
+country before being adopted rather than assumed equivalent.
 
 **The timezone column** is checked instead of replaced, against the [Internet
 Assigned Numbers Authority (IANA) Time Zone
@@ -1219,17 +1222,19 @@ That table is written by a script rather than served, so the refresh renders the
 page in a headless browser; with no browser installed it says so and stops
 rather than guessing.
 
-The more authoritative body for Europe is [Eurostat](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&tax=I_TAX&currency=EUR&unit=KWH&lastTimePeriod=1), which was read
-— as a **check**, not as the source. It publishes in euros and for Europe only,
-so taking it would have meant a second source for the exchange rate, a
-conversion going stale daily, and eighteen rows that could not be compared with
-the other twenty. Converted at the [European Central Bank's reference
-rate](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), the two
-agree to a median of 7% across the eighteen countries both cover, and disagree
-by more than 15% for six: Finland, Romania, Poland, Norway, Sweden and Italy.
-That is a difference of method rather than an error in either — Eurostat
-averages a half-year by consumption band, the other is one collection. All three
-URLs are in the source, so the comparison can be run again.
+The more authoritative body for Europe is
+[Eurostat](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&tax=I_TAX&currency=EUR&unit=KWH&lastTimePeriod=1),
+which was read as a **check**, not as the source. It publishes in euros and for
+Europe only. Taking it would have meant a second source for the exchange rate, a
+conversion going stale daily and eighteen rows that could not be compared with
+the other twenty. Converted at the
+[European Central Bank's reference rate](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml),
+the two agree to a median of 7% across the eighteen countries both cover. They
+disagree by more than 15% for six: Finland, Romania, Poland, Norway, Sweden and
+Italy. That is a difference of method rather than an error in either. Eurostat
+averages a half-year by consumption band. The other source is a single
+collection. All three URLs are in the source, so the comparison can be run
+again.
 
 A country the source does not answer for is left alone and named. Nothing is
 interpolated, carried over, or averaged.

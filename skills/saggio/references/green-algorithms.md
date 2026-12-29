@@ -1,6 +1,6 @@
 # The arithmetic
 
-The method is Green Algorithms: Lannelongue, Grealey, and Inouye, *Green
+The method is Green Algorithms, from Lannelongue, Grealey and Inouye, *Green
 Algorithms: Quantifying the Carbon Footprint of Computation*, Advanced Science,
 2021, [doi:10.1002/advs.202100707](https://doi.org/10.1002/advs.202100707).
 
@@ -17,10 +17,10 @@ water (L)             = machine energy x water usage effectiveness (L/kWh)
 ## The distinction that is easy to lose
 
 The machine draws one amount. The building draws that amount multiplied by its
-**power usage effectiveness**, which covers cooling, lighting, and conversion loss.
-A power usage effectiveness of 1.0 would be a datacenter with none of those, which
-does not exist; a self-run server room is around 1.5, and a large cloud provider
-publishes between 1.09 and 1.2.
+**power usage effectiveness**, which covers cooling, lighting and conversion
+loss. A power usage effectiveness of 1.0 would be a datacenter with none of
+those. Such a datacenter does not exist. A self-run server room is around 1.5
+and a large cloud provider publishes between 1.09 and 1.2.
 
 Carbon and money follow the **facility** figure, because that is what the grid
 supplies and the meter counts.
@@ -55,20 +55,20 @@ gives the honest upper figure, not a hedge. With hyperthreading on, the TDP
 (thermal design power) itself is known to *understate* real draw (up to 2x in
 pathological cases), one more reason a datasheet number is `estimated`.
 
-**Storage** draws about 0.001 W per gigabyte — two orders of magnitude below
-memory — so it is excluded, as the paper excludes it. The motherboard is excluded
-for the same reason the paper gives: it serves every job on the machine at once,
-and no fraction of it is attributable to this one.
+**Storage** draws about 0.001 W per gigabyte, two orders of magnitude below
+memory, so it is excluded, as the paper excludes it. The motherboard is excluded
+for the same reason the paper gives: it serves every job on the machine at once
+and no fraction of it is attributable to the job being measured.
 
 ## The pragmatic scaling factor
 
-An analysis is rarely run once. Parameter tuning, debugging, and re-runs multiply
-the footprint by a factor the paper calls the **pragmatic scaling factor** (PSF):
-the number of times the computation was actually performed. Its worked examples
-use PSF 11 (one per energy level tested), 100 (a conservative hyper-parameter
-search), and 180 (operational forecasts per day). saggio's per-unit-of-work
-framing composes with it: the model prices one unit, and repetitions are a
-multiplication the reader can see, not a hidden assumption.
+An analysis is rarely run once. Parameter tuning, debugging and re-runs multiply
+the footprint by a factor the paper calls the **pragmatic scaling factor**
+(PSF): the number of times the computation was actually performed. Its worked
+examples use PSF 11 (one per energy level tested), 100 (a conservative
+hyper-parameter search) and 180 (operational forecasts per day). saggio's
+per-unit-of-work framing composes with it. The model prices one unit and the
+reader sees each repetition as a multiplication instead of a hidden assumption.
 
 ## Restating carbon so a reader can feel it
 
@@ -86,7 +86,7 @@ flights     = carbon / 50 000 g   (Paris-London, per passenger, economy)
 
 An equivalence is a restatement, not a new measurement: it inherits the carbon's
 status capped at `estimated`, because the tree is an average tree and the car an
-average car, and an open carbon figure gives an open equivalence.
+average car. An open carbon figure gives an open equivalence.
 
 ## Reference values worth knowing
 
@@ -95,11 +95,11 @@ average car, and an open carbon figure gives an open equivalence.
   880 (Australia, mainly coal and gas).
 - Global average datacenter PUE in 2019: **1.67**; Google publishes 1.10; the
   paper uses 1.0, with a caveat, when the machine is a laptop or the PUE unknown.
-- For a *relocation* decision the **marginal** carbon intensity — the plant that
-  answers the extra demand, usually gas — is the right figure, and the average is
-  a lower bound on the benefit of moving.
-- The Greenhouse Gas (GHG) basket behind "CO2e" is CO2, CH4, and N2O under GWP100 (IPCC), which
-  together cover 97.9% of global GHG emissions.
+- For a *relocation* decision the right figure is the **marginal** carbon
+  intensity, set by the plant that answers the extra demand (usually gas). The
+  average is a lower bound on the benefit of moving.
+- The Greenhouse Gas (GHG) basket behind "CO2e" is CO2, CH4 and N2O under GWP100
+  (IPCC), which together cover 97.9% of global GHG emissions.
 - Parallelizing has an optimum: past it, adding cores cuts runtime slower than it
   adds power, so the footprint climbs (the paper doubles emissions going from 15 to
   60 cores for a halved runtime).
@@ -110,10 +110,10 @@ average car, and an open carbon figure gives an open equivalence.
 whole run = measured slice / fraction the slice covered
 ```
 
-Defensible when the work is uniform. Less so when later stages differ in shape, or
-when a one-off cost was paid entirely inside the slice and is now being counted as
-though it recurred. The package records both caveats alongside the number, and
-refuses a fraction outside `(0, 1]`.
+Defensible when the work is uniform. Less so when later stages differ in shape
+or when a one-off cost was paid entirely inside the slice and is now being
+counted as though it recurred. The package records both caveats alongside the
+number and refuses a fraction outside `(0, 1]`.
 
 ## Projecting onto another accelerator
 
@@ -132,14 +132,14 @@ is refused rather than approximated.
 
 Peak throughput is a datasheet figure, not a benchmark. Real speedups are smaller.
 
-## What is not counted, and why
+## What is not counted and why
 
 **Making the hardware.** Embodied carbon is real and large. Amortizing it over one
 unit of work needs a lifetime and a utilization figure, both of which would be
 guesses, so it is excluded and said to be excluded in every report. A footprint
 that quietly leaves out the largest term is worse than no footprint.
 
-**The people.** Salaries, offices, and travel dwarf the electricity, and belong in
+**The people.** Salaries, offices and travel dwarf the electricity and belong in
 a different model.
 
 **Idle capacity.** This is the cost of one unit of work, not the cost of being

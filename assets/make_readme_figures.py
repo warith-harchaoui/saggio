@@ -853,10 +853,11 @@ PIPELINE: Final[dict[str, dict[str, object]]] = {
             "Nothing on the right may say anything the file does not. What nobody can supply "
             "stays TODO the whole way through — never a zero, never a plausible number.",
         ),
-        "alt": "Three sources of fact — reading the repository, running a capped slice once you "
-        "have agreed, and sourced catalogs — write one committed YAML model. The validator "
-        "checks it, and the Markdown report, the self-contained web page, the Word and PDF "
-        "documents, the team dashboard and the drift gate are all rendered from that one file.",
+        "alt": "Three sources of fact write one committed YAML model: reading the repository, "
+        "running a capped slice once you have agreed, the sourced catalogs. The validator"
+        " checks it. The Markdown report, the self-contained web page, the Word and PDF "
+        "documents, the team dashboard and the drift gate are all rendered from that one "
+        "file.",
     },
     "fr": {
         "title": "De votre dépôt à un chiffre qu'on peut citer",
@@ -940,10 +941,11 @@ PIPELINE: Final[dict[str, dict[str, object]]] = {
             "ne peut fournir reste TODO de bout en bout — jamais un zéro, jamais un chiffre "
             "plausible.",
         ),
-        "alt": "Trois sources de faits — lire le dépôt, en exécuter une tranche plafonnée une "
-        "fois l'accord donné, et les catalogues sourcés — écrivent un seul modèle YAML versionné. "
-        "Le validateur le vérifie, et le rapport Markdown, la page web autonome, les documents "
-        "Word et PDF, le tableau de bord d'équipe et le garde-fou de dérive en sont tous rendus.",
+        "alt": "Trois sources de faits écrivent un seul modèle YAML versionné : lire le dépôt, "
+        "en exécuter une tranche plafonnée une fois l'accord donné, puiser dans les "
+        "catalogues sourcés. Le validateur le vérifie. Le rapport Markdown, la page web "
+        "autonome, les documents Word et PDF, le tableau de bord d'équipe et le garde-fou"
+        " de dérive en sont tous rendus.",
     },
 }
 
@@ -1408,10 +1410,10 @@ SURFACES: Final[dict[str, dict[str, object]]] = {
             "A sixth surface is another adapter over the same functions, and USING.md says what "
             "it may and may not do.",
         ),
-        "alt": "Five surfaces — a Python library, the command line, an HTTP API, an agent "
-        "protocol and an Agent Skill — all call the same public functions, so each returns the "
-        "same model, the same rules and the same report; no surface may do what the library "
-        "cannot, and the HTTP surface runs nobody's code.",
+        "alt": "Five surfaces (a Python library, the command line, an HTTP API, an agent "
+        "protocol and an Agent Skill) all call the same public functions, so each returns"
+        " the same model, the same rules and the same report. No surface does what the "
+        "library cannot. The HTTP surface runs nobody's code.",
     },
     "fr": {
         "title": "Un seul moteur, cinq surfaces",
@@ -1462,11 +1464,11 @@ SURFACES: Final[dict[str, dict[str, object]]] = {
             "Une sixième surface est un adaptateur de plus au-dessus des mêmes fonctions, et "
             "UTILISER.md dit ce qu'elle a et n'a pas le droit de faire.",
         ),
-        "alt": "Cinq surfaces — une bibliothèque Python, la ligne de commande, une API HTTP, un "
-        "protocole d'agent et une Agent Skill — appellent toutes les mêmes fonctions publiques, "
-        "si bien que chacune rend le même modèle, les mêmes règles et le même rapport ; aucune ne "
-        "peut ce que la bibliothèque ne peut pas, et la surface HTTP n'exécute le code de "
-        "personne.",
+        "alt": "Cinq surfaces (une bibliothèque Python, la ligne de commande, une API HTTP, un "
+        "protocole d'agent et une Agent Skill) appellent toutes les mêmes fonctions "
+        "publiques, si bien que chacune rend le même modèle, les mêmes règles et le même "
+        "rapport. Aucune ne fait ce que la bibliothèque ne fait pas. La surface HTTP "
+        "n'exécute le code de personne.",
     },
 }
 

@@ -149,7 +149,7 @@ TEXT: Final[dict[str, dict[str, str]]] = {
         "foot2": "a live metrics stream is the right artifact for a daemon and the wrong "
         "one for a figure in a report, and the reverse holds too.",
         "alt": "Five families of cost and carbon tool compared on the artifact they "
-        "produce, the unit their answer is per, and what each does when an input "
+        "produce, the unit their answer is per and what each does when an input "
         "is missing.",
     },
     "fr": {

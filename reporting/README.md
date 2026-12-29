@@ -31,7 +31,7 @@ python reporting/sync.py --check   # non-zero if the two ever differ
 A contract test runs the check, so editing the packaged copy by mistake fails
 the build instead of quietly shipping.
 
-## The shell, and its tokens
+## The shell and its tokens
 
 `report.html` holds no content of its own. The renderer replaces each token and
 inlines the rest, which is what makes the finished page a single file that opens
@@ -55,9 +55,9 @@ a report with a literal `{{BODY}}` in it would be worse than a failure.
 
 ## Using it for your own reports
 
-The trio is deliberately neutral. There are no numbers in it, no project's
-wording beyond the chrome, and no framework: `report.css` is a stylesheet with
-custom properties at `:root`, `report.js` is one script with no imports.
+The trio is deliberately neutral. It holds no numbers, no project's wording
+beyond the chrome and no framework: `report.css` is a stylesheet with custom
+properties at `:root` and `report.js` is one script with no imports.
 
 To render reports of your own shape, copy `report.html`, `report.css` and
 `report.js` somewhere and substitute the tokens yourself, in whatever language
@@ -78,7 +78,7 @@ What to change first:
 
 ## What not to change without thinking
 
-The page states numbers, so it carries the rules that make them readable:
-every value shows its status, and every derived value shows what it came from.
-Remove those columns and the page still renders, but it no longer says how far
+The page states numbers, so it holds the rules that make them readable: every
+value shows its status and every derived value shows what it came from.
+Without those columns the page still renders but no longer says how far
 anything in it can be trusted, which is the only reason this report exists.

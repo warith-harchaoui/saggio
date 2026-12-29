@@ -5,7 +5,7 @@
 Merci de regarder. Les contributions les plus utiles à ce projet sont petites et
 précises. Trois d'entre elles ne demandent pas une ligne de Python.
 
-## Les trois contributions les plus faciles, et les plus précieuses
+## Les trois contributions les plus faciles et les plus précieuses
 
 ### Une ligne de catalogue
 
@@ -38,28 +38,28 @@ paquet existe pour être l'inverse. Mettez le lien : la fiche technique du
 constructeur, la page du régulateur, le rapport de durabilité de l'hébergeur. «
 Tout le monde sait qu'un A100 fait 400 watts » n'est pas une source.
 
-**Et une empreinte de fabrication demande une chose de plus : ce dont elle est
-l'empreinte.** C'est le champ qu'on attend d'un outil, et celui qu'un outil ne
-peut pas remplir. Les fiches PCF (empreinte carbone produit) de NVIDIA énoncent,
+**Une empreinte de fabrication demande une chose de plus : ce dont elle est
+l'empreinte.** C'est le champ qu'on attend d'un outil et celui qu'aucun outil ne
+sait remplir. Les fiches PCF (empreinte carbone produit) de NVIDIA énoncent,
 dans une prose qu'un analyseur trouverait du premier coup, que l'empreinte du
-berceau à la sortie d'usine d'une carte de base HGX H100 est de 1 312 kgCO2e — 2
-274 pour une HGX B200. L'unité de ce catalogue est **un accélérateur**. Le
-diviseur est sur une autre page, dans un tableau de spécifications qui dit *«
-Form Factor: 8x NVIDIA H100 SXM »*, et savoir qu'il faut diviser vient du
+berceau à la sortie d'usine d'une carte de base HGX H100 est de 1 312 kgCO2e
+(2 274 pour une HGX B200). L'unité de ce catalogue est **un accélérateur**.
+Le diviseur est sur une autre page, dans un tableau de spécifications qui dit
+*« Form Factor: 8x NVIDIA H100 SXM »*. Savoir qu'il faut diviser vient du
 schéma, pas du document.
 
-Une ligne portant `embodied_kgco2e: 1312` sous la clé `H100` serait fausse d'un
-facteur huit et paraîtrait impeccable : une vraie URL (Uniform Resource Locator) constructeur, une vraie
-date, un nombre réellement imprimé dans le document. C'est la pire sortie que ce
-paquet puisse produire, et c'est pourquoi **il n'existe aucun verbe qui lit un
-PCF et propose une ligne**. Lire le nombre est la moitié facile ; savoir ce
-qu'est une unité de destination, et écrire qu'on a divisé, est la moitié qui
-doit être faite par quelqu'un à qui l'on peut demander pourquoi.
+Une ligne avec `embodied_kgco2e: 1312` sous la clé `H100` serait fausse d'un
+facteur huit et paraîtrait impeccable : une vraie URL (Uniform Resource Locator)
+constructeur, une vraie date, un nombre imprimé tel quel dans le document. C'est
+la pire sortie que ce paquet puisse produire. Ce risque explique qu'**il
+n'existe aucun verbe qui lit un PCF et propose une ligne**. Lire le nombre est
+la moitié facile. L'autre moitié, savoir ce qu'est une unité de destination et
+écrire qu'on a divisé, revient à quelqu'un à qui l'on peut demander pourquoi.
 
-`embodied_scope` est donc obligatoire, et doit commencer par nommer une unité —
-*« One SXM 40GB card… »*, *« One of the eight GPUs on an HGX H100 baseboard:
-1312 kgCO2e… divided by eight »*. Un test de contrat refuse une empreinte qui
-n'en a pas.
+`embodied_scope` est donc obligatoire. Il doit commencer par nommer une unité,
+comme *« One SXM 40GB card… »* ou *« One of the eight GPUs on an HGX H100
+baseboard: 1312 kgCO2e… divided by eight »*. Un test de contrat refuse une
+empreinte sans ce champ.
 
 ### Un chiffre qui est faux
 
@@ -82,11 +82,11 @@ de premier niveau dans chacun :
 
 Puis `python3 reporting/sync.py`, pour que la copie empaquetée des ressources du
 rapport corresponde à celle d'origine, puis les tests. Des tests de contrat
-refusent une langue que seul l'un des deux fichiers porte, et une langue à qui
-manque une clé que la table anglaise possède. Rien d'autre ne change : le bouton
-de langue du rapport, `saggio audit --language`, le champ HTTP (HyperText
-Transfer Protocol) et l'outil d'agent sont tous construits depuis ce que ces
-fichiers contiennent.
+refusent une langue présente dans un seul des deux fichiers. Ils refusent aussi
+une langue à laquelle manque une clé de la table anglaise. Rien d'autre ne
+change : le bouton de langue du rapport, `saggio audit --language`, le champ
+HTTP (HyperText Transfer Protocol) et l'outil d'agent sont tous construits
+depuis ce que ces fichiers contiennent.
 
 ## Modifier le code
 
@@ -146,23 +146,23 @@ estimate/    Des faits et des mesures vers des chiffres.
 analyze/     Lire un dépôt, en exécuter une tranche, interroger un modèle local.
 auditor.py   Tout le travail.
 report/      Markdown, HTML, Word, PDF. Il assemble ; il n'écrit pas.
-cli/         L'analyse des arguments et l'affichage, et rien d'autre.
+cli/         L'analyse des arguments et l'affichage. Rien d'autre.
 reporting/   Ce dont le rapport HTML est fait : la coquille du document avec les
              jetons que le rendu remplit, la feuille de style, le script, les
              traductions. Des fichiers de leur propre nature, pas des chaînes
              Python.
 ```
 
-Les dépendances ne pointent que dans un sens : `cli` peut importer `report`,
-`report` peut importer `model`, et rien dans `model` n'importe quoi que ce soit
-au-dessus. Une modification qui demande une exception à cela est une
-modification qui demande d'abord une conversation.
+Les dépendances ne pointent que dans un sens : `cli` peut importer `report` et
+`report` peut importer `model`. Le code de `model` n'importe rien de ce qui se
+trouve au-dessus de lui. Une modification qui demande une exception à cela est
+une modification qui demande d'abord une conversation.
 
-`reporting/` est hors du paquet parce que ses fichiers s'éditent comme une feuille
-de style, un script et une coquille HTML, pas comme du Python. Le rendu les lit via
-`importlib.resources`, qui n'atteint que l'intérieur du paquet : une copie vit donc
-dans `saggio/data/report/`, et c'est elle que la roue livre. Modifiez les
-originaux, puis :
+`reporting/` est hors du paquet parce que ses fichiers s'éditent comme une
+feuille de style, un script et une coquille HTML, pas comme du Python. Le rendu
+les lit via `importlib.resources`, qui n'atteint que l'intérieur du paquet. Une
+copie vit donc dans `saggio/data/report/`. La roue livre cette copie. Modifiez
+les originaux, puis :
 
 ```bash
 python reporting/sync.py
@@ -182,19 +182,20 @@ python docs/sync_api.py
 Un test de contrat lance `python docs/sync_api.py --check` : une référence qui a
 dérivé du paquet fait échouer le build au lieu d'induire un lecteur en erreur.
 
-`docs/check_links.py` est le troisième, et le seul qui touche le réseau. À
+`docs/check_links.py` est le troisième et le seul qui touche le réseau. À
 lancer avant une publication :
 
 ```bash
 python docs/check_links.py
 ```
 
-Il suit chaque lien que le dépôt demande à un lecteur de suivre — dans les pages
-et dans les lignes de catalogue, à côté des nombres dont elles répondent — puis
-trie les réponses au lieu de les réduire à un succès ou un échec. Un 403 de
-Legifrance ou de ResearchGate est un filtre anti-robot, pas un document mort, et
-le dire mort serait le pire mensonge. Seul un serveur affirmant qu'il n'a aucun
-document de ce nom fait échouer la vérification.
+Il suit chaque lien que le dépôt demande à un lecteur de suivre, dans les pages
+comme dans les lignes de catalogue, à côté des nombres dont ces lignes
+répondent. Les réponses sont ensuite triées au lieu d'être réduites à un succès
+ou un échec. Un 403 de Legifrance ou de ResearchGate signale un filtre
+anti-robot, pas un document mort. Déclarer le document mort serait le pire
+mensonge. Seul un serveur affirmant qu'il n'a aucun document de ce nom fait
+échouer la vérification.
 
 Deux de ses catégories méritent d'être lues même quand le code de sortie est
 zéro : **redirigé** veut dire que le document a bougé et que la citation ne l'a

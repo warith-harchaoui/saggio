@@ -17,18 +17,18 @@ travail, chaque chiffre disant jusqu'où on peut lui faire confiance.
   <img src="assets/readme-report.fr.png" alt="Le rapport web que saggio écrit pour l'un de ses propres exemples. Un bandeau dit que le modèle ne vaut que son chiffre le plus faible, qui est TODO. Une barre compte les chiffres : 4 mesurés, 10 estimés, 15 encore ouverts. Dessous, le graphe des dérivations : le temps d'exécution et la puissance appelée, mesurés, donnent l'énergie de la machine ; l'énergie, le carbone et l'argent sont estimés ; l'eau et le carbone de fabrication restent à TODO." width="900">
 </picture>
 
-Voici le rapport web de l'un des exemples livrés avec le paquet. Chaque
-chiffre dit s'il a été **mesuré** par un compteur, **estimé** à partir d'une
-source, ou s'il reste ouvert (`TODO`), et le graphe montre de quels chiffres
-chacun est tiré. Changez le pays, le fournisseur ou la machine : la page
-recalcule dans votre navigateur.
+L'image montre le rapport web de l'un des exemples livrés avec le paquet.
+Chaque chiffre y indique s'il a été **mesuré** par un compteur, **estimé** à
+partir d'une source ou s'il reste ouvert (`TODO`). Le graphe relie chaque
+chiffre à ceux dont il est tiré. Changez le pays, le fournisseur ou la
+machine : la page recalcule dans votre navigateur.
 
 Une exécution vous donne :
 
 - **un modèle en YAML** (YAML Ain't Markup Language), versionné à côté du code
   et relu dans une pull request comme n'importe quel fichier ;
 - **des rapports qui en sortent** : cette page HTML (HyperText Markup
-  Language), du Markdown pour une pull request, et un document Word ou PDF
+  Language), du Markdown pour une pull request et un document Word ou PDF
   (Portable Document Format) pour qui n'ouvrira jamais un terminal ;
 - **un garde-fou pour le build** : `saggio diff` échoue quand un coût dérive
   ou qu'un chiffre perd son fondement.
@@ -66,7 +66,7 @@ Chaque chiffre porte un **statut** :
 | `placeholder` | Le champ est tenu ouvert. Ce n'est pas un nombre. |
 | `TODO` | Quelqu'un doit le remplir avant qu'on puisse faire confiance au modèle. |
 
-Et chaque chiffre dérivé nomme les chiffres dont il vient :
+Les chiffres dérivés nomment aussi ceux dont ils sont tirés :
 
 ```yaml
 costs:
@@ -92,22 +92,22 @@ cases `measured` sont ce qu'une exécution remplit quand les compteurs de la
 machine répondent ; sans eux, la chaîne est la même, d'un statut plus faible
 partout.
 
-Et la dérivation est **vérifiée, pas seulement déclarée**. Le validateur
-décompose chaque unité en dimensions de base — un watt *est* un joule par
-seconde — et recalcule la valeur depuis les apports nommés, en les multipliant
-puis, là où le produit n'atteint pas l'unité déclarée, en divisant : amortir une
-empreinte de fabrication sur une durée de vie est une division, si bien que le
-modèle nomme cette durée parmi ses apports tout pareillement. Une valeur à plus
-d'un pour cent de ce que donnent ses apports est une erreur. Là où plusieurs
-lectures atteignent l'unité et où les unités ne peuvent dire laquelle était
-visée, une valeur qui ne correspond à aucune reste une erreur, puisqu'elle est
-fausse sous toutes les lectures. Une unité qu'aucun agencement des apports ne
-peut produire est une erreur qui ne demande aucun calcul. L'erreur ainsi fermée
-est celle qui a la plus belle allure : un nombre faux de plusieurs ordres de
-grandeur, portant la liste parfaitement exacte des apports dont il est censé
-venir, paraît mieux fondé que tout le reste de la page. Et là où une unité en
-jeu n'est pas connue du paquet — une dimension que vous avez enregistrée ce
-matin — il ne dit rien plutôt que d'inventer une règle.
+La dérivation est **vérifiée, pas seulement déclarée**. Le validateur décompose
+chaque unité en dimensions de base (un watt *est* un joule par seconde) puis
+recalcule la valeur depuis les apports nommés. Il les multiplie et, là où le
+produit n'atteint pas l'unité déclarée, il divise. Amortir une empreinte de
+fabrication sur une durée de vie est une division : le modèle nomme donc cette
+durée parmi ses apports, comme les autres. Une valeur à plus d'un pour cent de
+ce que donnent ses apports est une erreur. Plusieurs lectures atteignent parfois
+l'unité sans que les unités disent laquelle était visée. Une valeur qui ne
+correspond à aucune reste alors une erreur, puisqu'elle est fausse sous toutes
+les lectures. Si aucun agencement des apports ne produit l'unité déclarée,
+l'erreur se voit sans calcul. Ces contrôles ferment l'erreur qui a la plus belle
+allure. Un nombre faux de plusieurs ordres de grandeur, accompagné de la liste
+parfaitement exacte des apports dont il est censé venir, paraît mieux fondé que
+tout le reste de la page. Quand une unité en jeu est inconnue du paquet, par
+exemple une dimension que vous avez enregistrée ce matin, le validateur se tait
+au lieu d'inventer une règle.
 
 Trois propriétés en découlent. Ce sont elles qui justifient le dessin :
 
@@ -124,11 +124,11 @@ Trois propriétés en découlent. Ce sont elles qui justifient le dessin :
 ## Ce que l'outil fait
 
 <p align="center">
-  <img src="assets/readme-pipeline.fr.svg" alt="Trois sources de faits — lire le dépôt, en exécuter une tranche plafonnée une fois l'accord donné, et les catalogues sourcés — écrivent un seul modèle YAML versionné. Le validateur le vérifie, et le rapport Markdown, la page web autonome, les documents Word et PDF, le tableau de bord d'équipe et le garde-fou de dérive en sont tous rendus." width="900">
+  <img src="assets/readme-pipeline.fr.svg" alt="Trois sources de faits écrivent un seul modèle YAML versionné : lire le dépôt, en exécuter une tranche plafonnée une fois l'accord donné, puiser dans les catalogues sourcés. Le validateur le vérifie. Le rapport Markdown, la page web autonome, les documents Word et PDF, le tableau de bord d'équipe et le garde-fou de dérive en sont tous rendus." width="900">
 </p>
 
-Lisez-la depuis le milieu : tout ce qui est à gauche écrit ce seul fichier, et
-tout ce qui est à droite en est rendu.
+Lisez ce schéma depuis le milieu : tout ce qui est à gauche écrit ce seul
+fichier et tout ce qui est à droite en est rendu.
 
 **Il lit votre dépôt.** Langages, forme de la charge de travail, frameworks,
 quantité de travail d'une exécution complète, quelles API (interface de programmation applicative) payantes vous appelez et
@@ -137,14 +137,14 @@ quantité de travail d'une exécution complète, quelles API (interface de progr
 **Il en exécute une tranche, si vous l'autorisez.** Avec `--run`, une fois votre
 accord donné, il lance une tranche plafonnée de votre vrai point d'entrée, la
 chronomètre, lit les compteurs d'énergie que la machine publie à un utilisateur
-ordinaire et profile où le temps est passé. Sous Linux, c'est l'arborescence
-powercap, zone mémoire comprise, et le capteur du pilote graphique ; sur un Mac
-Apple Silicon, ce sont les compteurs de la puce elle-même, lus sans mot de passe
-; sur toute machine dotée d'une carte NVIDIA, c'est le pilote. `saggio power`
-dit lesquels répondent ici, et affiche ce qu'il faudrait pour ouvrir les autres
-— sans jamais les ouvrir lui-même. La part du travail que couvre la tranche est
-lue dans votre propre configuration : projeter sur une exécution complète relève
-donc de l'arithmétique, pas de la devinette.
+ordinaire et profile où le temps est passé. Sous Linux, il lit l'arborescence
+powercap (zone mémoire comprise) et le capteur du pilote graphique. Sur un Mac
+Apple Silicon, il lit les compteurs de la puce elle-même, sans mot de passe.
+Avec une carte NVIDIA, c'est le pilote qui répond. `saggio power` dit lesquels
+répondent ici et affiche ce qu'il faudrait pour ouvrir les autres, sans jamais
+les ouvrir lui-même. La part du travail que couvre la tranche est lue dans votre
+propre configuration : projeter sur une exécution complète relève donc de
+l'arithmétique, pas de la devinette.
 
 **Il cherche plutôt que de supposer.** Ce que consomme un GPU (graphics processing unit), ce qu'émet un
 kilowattheure en Pologne, ce qu'ajoute un datacenter, où une API publie ses tarifs :
@@ -152,58 +152,58 @@ des catalogues YAML sourcés, chaque ligne portant l'URL (Uniform Resource Locat
 à laquelle quelqu'un l'a lue, chacune périmant selon un délai adapté à la vitesse
 à laquelle ce genre de fait bouge vraiment.
 
-**Il projette en disant ce qu'il a supposé — ou il mesure l'hypothèse.** D'une
+**Il projette en disant ce qu'il a supposé ou en mesurant l'hypothèse.** D'une
 tranche mesurée à une exécution complète. D'un accélérateur à un autre, puis
-jusqu'à l'argent et au carbone plutôt que de s'arrêter à une durée. La première
+jusqu'à l'argent et au carbone au lieu de s'arrêter à une durée. La première
 projection repose sur l'uniformité du travail. `--scaling-steps 3` remplace
 cette hypothèse par un nombre : trois tranches de tailles différentes, un
-exposant ajusté, et un refus net de projeter quand l'ajustement dit que les
-tranches ne mesurent pas un comportement cohérent. Cette seconde projection est
-un encadrement, pas un nombre : une charge est limitée par le débit arithmétique
-ou par la bande passante mémoire, les deux rapports diffèrent de plus du double
-entre une A100 et une H100, et ne rapporter que le rapport de calcul sous-
-estimerait la facture d'un tiers. Il refuse net quand le catalogue n'a aucun
-chiffre de débit pour la précision dans laquelle le travail tourne.
+exposant ajusté et un refus net de projeter quand l'ajustement montre que les
+tranches ne mesurent pas un comportement cohérent. Cette seconde projection
+donne un encadrement, pas un nombre. Une charge est limitée par le débit
+arithmétique ou par la bande passante mémoire. Les deux rapports diffèrent de
+plus du double entre une A100 et une H100. Ne retenir que le rapport de calcul
+sous-estimerait la facture d'un tiers. Il refuse net quand le catalogue n'a
+aucun chiffre de débit pour la précision dans laquelle le travail tourne.
 
 **Il compte le matériel, pas seulement l'électricité.** Fabriquer une carte mère
 HGX H100 émet 1 312 kgCO2e avant qu'elle ne calcule quoi que ce soit. Un modèle
-qui ne rapporte que l'énergie affirme que ce chiffre est zéro. La dimension
+limité à l'énergie revient à affirmer que ce chiffre est zéro. La dimension
 `embodied_carbon` amortit une empreinte carbone produit publiée sur la part de
-vie du matériel qu'une unité de travail a réservée — ce qui complète les quatre
-termes de la norme Software Carbon Intensity, publiée conjointement par
+vie du matériel qu'une unité de travail a réservée. Elle complète ainsi les
+quatre termes de la norme Software Carbon Intensity, publiée conjointement par
 l'Organisation internationale de normalisation et la Commission électrotechnique
 internationale sous la référence [ISO/IEC
-21031:2024](https://greensoftware.foundation/standards/sci/), et dont ce paquet
-avait déjà la forme.
+21031:2024](https://greensoftware.foundation/standards/sci/). Ce paquet avait
+déjà la forme de cette norme.
 
-L'arithmétique est complète ; **le catalogue ne l'est pas, et ne fera pas
-semblant.** Neuf empreintes de pièces sont livrées, cinq accélérateurs sur 25 lignes et
-quatre processeurs sur 12, et 48 machines entières avec elles : 33 Mac à puce
+L'arithmétique est complète ; **le catalogue ne l'est pas et ne fera pas
+semblant.** Neuf empreintes de pièces sont livrées (cinq accélérateurs sur 25
+lignes, quatre processeurs sur 12) avec 48 machines entières : 33 Mac à puce
 Apple et 15 serveurs et stations de travail Dell, chacun reconnu à l'identifiant
 exact que donne son firmware. Les machines sont plus nombreuses que les pièces
 parce que la plupart des fabricants publient l'empreinte du produit qu'ils
-vendent, pas celle de la puce qu'il contient. Tout le reste rapporte `TODO` — ce
-qui ne veut pas dire que sa fabrication a été gratuite — et la note qui
-l'accompagne écrit en entier la commande qui le comble. La seule base ouverte
-qui couvre les processeurs, elle, répond à propos d'une puce qu'elle n'a pas en
-lui substituant la plus proche qu'elle a : interrogée sur une Apple M4 Max, elle renvoie une Apple
+vendent, pas celle de la puce qu'il contient. Tout le reste rapporte `TODO`, ce
+qui ne veut pas dire que sa fabrication a été gratuite. La note qui l'accompagne
+écrit en entier la commande qui comble ce manque. La seule base ouverte couvrant
+les processeurs répond à propos d'une puce qu'elle n'a pas en lui substituant la
+plus proche qu'elle a. Interrogée sur une Apple M4 Max, elle renvoie une Apple
 M1 Max, quatre générations plus tôt, sans avertissement. Ces réponses-là sont
-refusées nommément plutôt qu'importées. [`NORMES.md`](NORMES.md) dit quelle part
-est satisfaite et quelle part reste la vôtre à fournir.
+refusées nommément au lieu d'être importées. [`NORMES.md`](NORMES.md) dit quelle
+part est satisfaite et quelle part reste la vôtre à fournir.
 
 **Il écrit des rapports qui se lisent.** Du Markdown pour une pull request. Une
 page HTML (HyperText Markup Language) autonome pour tous les autres : hors
-ligne, clair et sombre, anglais et français, avec un panneau qui recalcule le
-modèle pour un autre pays dans le navigateur et un graphique de ce que le réseau
-électrique ferait au carbone ailleurs. Word et PDF via `md2star` quand c'est un
-document qu'on attend, leur bloc de titre nommant ce qui les a produits et la
-date de production — qui n'est pas celle de la dernière modification du modèle,
-et le dit. Chaque chiffre de carbone connu est aussi restitué en termes qu'un
-lecteur peut ressentir — des mois-arbre de séquestration, des kilomètres en
-voiture moyenne, une fraction d'un vol Paris–Londres — avec les coefficients de
-[Green Algorithms](https://doi.org/10.1002/advs.202100707), et sans gagner en
-confiance au passage : un chiffre ouvert reste ouvert, et un chiffre mesuré se
-lit `estimated`, parce que l'arbre est un arbre moyen.
+ligne, clair et sombre, anglais et français. Elle contient un panneau qui
+recalcule le modèle pour un autre pays dans le navigateur et un graphique de ce
+que le réseau électrique ferait au carbone ailleurs. Word et PDF via `md2star`
+quand on attend un document. Leur bloc de titre nomme ce qui les a produits et
+la date de production. Le bloc précise que cette date n'est pas celle de la
+dernière modification du modèle. Chaque chiffre de carbone connu est aussi
+restitué en termes qu'un lecteur ressent (des mois-arbre de séquestration, des
+kilomètres en voiture moyenne, une fraction d'un vol Paris–Londres) avec les
+coefficients de [Green Algorithms](https://doi.org/10.1002/advs.202100707). Le
+chiffre n'y gagne aucune confiance. Un chiffre ouvert reste ouvert. Un chiffre
+mesuré se lit `estimated`, parce que l'arbre est un arbre moyen.
 
 **Il montre l'équipe, pas seulement le projet.** `saggio dashboard` rend tous les
 modèles de coût commités sur une seule page. Elle ouvre sur la seule comparaison
@@ -254,8 +254,8 @@ conda activate env-for-saggio
 ### Complétion
 
 La ligne de commande complète ses verbes, ses sous-verbes et les valeurs de
-chaque choix — les quatre formats de rapport, les deux langues, les six sortes
-de catalogue. Elle vient de click et non de quoi que ce soit écrit ici, et elle
+chaque choix (les quatre formats de rapport, les deux langues, les six sortes
+de catalogue). Cette complétion vient de click et non d'un code écrit ici. Elle
 reste éteinte jusqu'à ce qu'un interpréteur sache où la prendre :
 
 ```bash
@@ -276,7 +276,7 @@ saggio validate cost_of_running.yaml
 # Lire un dépôt et en écrire le modèle.
 saggio audit . --country FR -o cost_of_running.yaml
 
-# Le lire, et exécuter une tranche plafonnée pour mesurer ce qu'il coûte vraiment.
+# Le lire puis exécuter une tranche plafonnée pour mesurer ce qu'il coûte vraiment.
 saggio audit . --country FR --run -o cost_of_running.yaml
 
 # Ça coûterait quoi sur un H100, à partir d'une mesure prise sur un 4090 ?
@@ -286,7 +286,7 @@ saggio audit . --country FR --run \
 # Mesurer une commande à vous.
 saggio measure -- python train.py --steps 100
 
-# Cette machine, c'est quoi, et le catalogue connaît-il ses composants ?
+# Cette machine, c'est quoi ? Le catalogue connaît-il ses composants ?
 saggio machine
 
 # Transformer le modèle en quelque chose qui se lit.
@@ -336,14 +336,14 @@ Sans lui, `--run` ne fait rien et l'audit se poursuit sur la seule lecture. Une
 session sans terminal est refusée plutôt que traitée par défaut : un serveur
 d'intégration ne peut jamais accepter à votre place.
 
-Trois choses qui en font une décision plutôt qu'une formalité. Les conditions
-sont **affichées avant tout enregistrement**, par `consent grant` autant que par
-la question de l'audit — un oui à des conditions que personne n'a montrées n'est
-pas un oui. Elles sont affichées **dans votre langue**, parce que quelqu'un qui
-ne peut pas les lire n'a pas été interrogé. Et l'enregistrement dit **à quelles
-conditions** on a consenti et dans quelle langue elles ont été lues : si la
-formulation est un jour modifiée, la question est posée à nouveau, avec une ligne
-qui dit pourquoi.
+Cet accord devient une décision plutôt qu'une formalité grâce à trois garanties.
+Les conditions sont **affichées avant tout enregistrement**, par `consent grant`
+autant que par la question de l'audit (un oui à des conditions que personne n'a
+montrées n'est pas un oui). Elles sont affichées **dans votre langue**, parce
+que quelqu'un qui ne peut pas les lire n'a pas été interrogé. L'enregistrement
+dit **à quelles conditions** on a consenti et dans quelle langue elles ont été
+lues. Si la formulation change un jour, la question est posée à nouveau, avec
+une ligne qui dit pourquoi.
 
 ## Ce que l'outil ne fait jamais
 
@@ -351,13 +351,13 @@ Il ne met jamais dans un fichier un chiffre que personne n'a choisi. Le pays est
 indiqué par une personne, ou déduit du fuseau horaire de la machine et étiqueté
 comme déduction ; il n'est jamais lu dans une locale puis écrit comme un fait.
 
-Il n'analyse jamais une page de tarification, ni ne demande à un modèle ce
-qu'une page raconte. Avec `--fetch-prices`, il lit des tarifs dans des sources
+Il n'analyse jamais une page de tarification et ne demande pas à un modèle ce
+que contient une page. Avec `--fetch-prices`, il lit des tarifs dans des sources
 publiées *en tant que données*, note quel modèle le code nomme et à quelle
 ligne, puis estampille chaque tarif de l'endroit et de la date de lecture. Un
 tarif venu de l'API de prix du vendeur et un tarif venu de la transcription d'un
-tiers sont tous deux `estimated` : chacun porte donc en plus un `source_kind`
-qui dit lequel, et la porte de dérive échoue quand celui-ci s'affaiblit. Sans le
+tiers sont tous deux `estimated`. Chacun reçoit en plus un `source_kind` qui dit
+lequel. La porte de dérive échoue quand ce type de source s'affaiblit. Sans le
 drapeau, rien ne touche le réseau et le tarif reste ouvert, pointant la page où
 vit le chiffre du jour.
 
@@ -387,10 +387,10 @@ catalogue. Les trois chiffres sont recalculés par des tests de contrat depuis l
 rapport qu'ils décrivent, parce qu'un nombre dans une phrase se périme sans
 mentir.
 
-Et il ne compte jamais ce qu'il ne peut pas compter. La fabrication du matériel,
-les gens, les bureaux : tout cela est listé comme exclu dans le rapport, parce
-qu'une empreinte qui laisse discrètement de côté le plus gros terme est pire
-qu'aucune empreinte.
+Ce qu'il ne sait pas compter, il ne le compte jamais. La fabrication du
+matériel, les gens, les bureaux : tout cela est listé comme exclu dans le
+rapport, parce qu'une empreinte qui laisse discrètement de côté le plus gros
+terme est pire qu'aucune empreinte.
 
 La capacité au repos est celle qui a changé de réponse. Quand la puissance est
 une plaque signalétique, elle est réellement exclue, comme le dit le rapport.
@@ -400,26 +400,25 @@ la machine faisait par ailleurs y est — et le rapport dit *cela* à la place,
 avec le plancher que la machine tirait à côté. Une liste d'exclusions identique
 dans les deux cas serait fausse dans l'un des deux.
 
-Il ne surveille jamais en continu. Chaque valeur ici est *par unité de travail*
-; un démon n'a pas d'unité de travail : il devrait répartir un flux entre ce qui
-se trouvait tourner, c'est-à-dire l'attribution que ce paquet a mesurée comme la
-moins reproductible des trois — une étendue de 67 % à 190 % sur cinq exécutions,
-contre 8 % à 49 % pour le total au compteur. Une valeur dont on ne sait pas
-borner l'écart ne peut pas dire jusqu'où on peut lui faire confiance, ce qui est
-l'unique raison d'être de chaque chiffre d'ici. `saggio measure` exécute une
-tranche que vous avez choisie, et s'arrête.
+Il ne surveille jamais en continu. Chaque valeur ici est *par unité de travail*.
+Un démon n'a pas d'unité de travail. Il devrait répartir un flux entre ce qui se
+trouvait tourner, soit l'attribution que ce paquet a mesurée comme la moins
+reproductible des trois (une étendue de 67 % à 190 % sur cinq exécutions, contre
+8 % à 49 % pour le total au compteur). Sans borne sur son écart, une valeur ne
+dit plus jusqu'où lui faire confiance. C'est pourtant l'unique raison d'être de
+chaque chiffre d'ici. `saggio measure` exécute une tranche que vous avez choisie
+et s'arrête.
 
-Il lit l'empreinte produit publiée par un constructeur. Ce n'est pas en
-contradiction avec la phrase ci-dessous : c'est la même règle qui aboutit à
-l'inverse. Un PCF énonce une valeur **et dit de quoi elle est l'empreinte** ;
-une facture énonce un total et laisse la répartition à qui en veut une. Donc
-`saggio catalog read-pcf <url>` lit le document, montre la phrase dont il tire
-la valeur et la ligne dont il tire le diviseur, imprime un brouillon de ligne —
-et s'arrête. Il n'écrit rien. Quand le document donne une valeur pour une carte
-de base sans jamais dire combien d'accélérateurs elle porte, il **refuse**
-plutôt que de diviser par un nombre que personne n'a écrit. Une ligne de
-catalogue est une affirmation que quelqu'un fait, et celui qui la fait est celui
-à qui l'on peut demander pourquoi.
+Il lit l'empreinte produit publiée par un constructeur, mais jamais votre
+facture cloud : la même règle répond oui à l'une et non à l'autre. Un PCF énonce
+une valeur **et dit de quoi elle est l'empreinte**. Une facture énonce un total
+et laisse la répartition à qui en veut une. `saggio catalog read-pcf <url>` lit
+le document, montre la phrase dont il tire la valeur et la ligne dont il tire le
+diviseur, imprime un brouillon de ligne puis s'arrête. Il n'écrit rien. Quand le
+document donne une valeur pour une carte de base sans jamais dire combien
+d'accélérateurs elle compte, il **refuse** au lieu de diviser par un nombre que
+personne n'a écrit. Une ligne de catalogue est l'affirmation de quelqu'un. Celui
+qui l'affirme est celui à qui l'on peut demander pourquoi.
 
 Il ne lit jamais votre facture cloud. Une facture énonce de l'argent pour un
 compte sur un mois ; la répartir entre des unités de travail demande une clé que
@@ -466,14 +465,14 @@ les catalogues dignes de confiance.
 model/      Ce qu'un modèle de coût veut dire : la taxonomie, la quantité, les
             dimensions, le schéma, la validation. Aucune E/S, aucun réseau,
             aucun sous-processus.
-catalog/    Des faits sourcés sur le monde, et la règle qu'une ligne sans
+catalog/    Des faits sourcés sur le monde, avec la règle qu'une ligne sans
             provenance n'entre pas.
 estimate/   Des faits et des mesures vers des chiffres : la machine, le
             déploiement, la chaîne Green Algorithms, les projections.
-analyze/    Ce qu'est un dépôt : le lire, en exécuter une tranche, et interroger
+analyze/    Ce qu'est un dépôt : le lire, en exécuter une tranche puis interroger
             un modèle local sur sa forme (jamais sur ses chiffres).
 auditor.py  Tout le travail, dans une fonction.
-diff.py     Ce qui a changé entre deux modèles, et si cela fait échouer le seuil.
+diff.py     Ce qui a changé entre deux modèles et si cela fait échouer le seuil.
 templates.py  Les modèles de départ que le paquet livre.
 report/     Markdown, HTML, Word, PDF.
 cli/        L'analyse des arguments et l'affichage. Rien d'autre.
@@ -484,11 +483,11 @@ peut rien faire qu'un appelant de la bibliothèque ne puisse faire.
 
 Les pièces du rapport HTML s'écrivent hors du paquet, dans
 [`reporting/`](reporting/) : la coquille du document avec les jetons que le
-rendu remplit, la feuille de style, le script, les traductions. Ce sont là une
-feuille de style et un script plutôt que des chaînes citées dans du Python ;
-`reporting/sync.py` les recopie dans le paquet qui les livre, et un test fait
-échouer le build si les deux viennent à diverger. Copiez ce trio pour produire
-des rapports d'une autre forme.
+rendu remplit, la feuille de style, le script, les traductions. La feuille de
+style et le script y sont des fichiers à part entière au lieu de chaînes
+citées dans du Python. `reporting/sync.py` les recopie dans le paquet qui les
+livre. Un test fait échouer le build si les deux copies divergent. Copiez ce
+trio pour produire des rapports d'une autre forme.
 
 ## Cinq façons de l'atteindre
 
@@ -499,13 +498,13 @@ n'installeront jamais un paquet Python.
 | Surface | Pour | Comment |
 |---|---|---|
 | Bibliothèque | Un script, un notebook, un autre paquet | `import saggio` |
-| Ligne de commande | Un terminal, et l'intégration continue | `saggio audit .` |
+| Ligne de commande | Un terminal et l'intégration continue | `saggio audit .` |
 | API HTTP | Un navigateur, un service interne, une chaîne de reporting | `pip install "saggio[api]"`, puis `uvicorn saggio.api.app:app` |
 | Protocole d'agent | Poser la question avec ses mots, dans sa langue | `uvicorn saggio.api.mcp:app`, outils sur `/mcp` |
-| Skill | Claude, et tout agent qui lit les Agent Skills | [`skills/saggio/`](https://github.com/warith-harchaoui/saggio/blob/master/skills/saggio/SKILL.md) |
+| Skill | Claude et tout agent qui lit les Agent Skills | [`skills/saggio/`](https://github.com/warith-harchaoui/saggio/blob/master/skills/saggio/SKILL.md) |
 
 <p align="center">
-  <img src="assets/readme-surfaces.fr.svg" alt="Cinq surfaces — une bibliothèque Python, la ligne de commande, une API HTTP, un protocole d'agent et une Agent Skill — appellent toutes les mêmes fonctions publiques, si bien que chacune rend le même modèle, les mêmes règles et le même rapport ; aucune ne peut ce que la bibliothèque ne peut pas, et la surface HTTP n'exécute le code de personne." width="900">
+  <img src="assets/readme-surfaces.fr.svg" alt="Cinq surfaces (une bibliothèque Python, la ligne de commande, une API HTTP, un protocole d'agent et une Agent Skill) appellent toutes les mêmes fonctions publiques, si bien que chacune rend le même modèle, les mêmes règles et le même rapport. Aucune ne fait ce que la bibliothèque ne fait pas. La surface HTTP n'exécute le code de personne." width="900">
 </p>
 
 Tout ce qui est dans la colonne de gauche finit sur le même appel. C'est la
@@ -539,11 +538,11 @@ ruff format --check .
 
 Un modèle de coût répond à ce que coûte une unité de travail. Un bilan GES (gaz
 à effet de serre) demande à qui est l'émission et sous quel scope elle se
-déclare — et la réponse tient à un seul fait que le modèle énonce déjà : qui
-exploite la machine. `saggio scopes` l'imprime, chaque rapport le porte,
+déclare. La réponse tient à un seul fait que le modèle énonce déjà : qui
+exploite la machine. `saggio scopes` l'imprime et chaque rapport le mentionne.
 [`INVENTAIRE.md`](INVENTAIRE.md) expose ce que cela donne à un vérificateur, ce
-que le chiffre de scope 2 est et n'est pas, et les six choses qu'il ne couvre
-pas.
+que le chiffre de scope 2 est et n'est pas, ainsi que les six choses qu'il ne
+couvre pas.
 
 ## Travaux voisins
 
@@ -557,10 +556,10 @@ répondent à une tout autre question.
 
 *Saggio*, en italien, c'est l'essai d'un métal : on prélève un échantillon, on
 en détermine le titre, le résultat est poinçonné avec le nom de qui l'a
-déterminé et la date. Le mot veut dire aussi l'essai qu'on écrit, et avisé. Les
-trois sens sont le propos. Cet outil prélève une tranche plafonnée d'une vraie
-exécution, dit à quel point chaque chiffre est fondé, note d'où vient chaque
-valeur et à quelle date quelqu'un l'a lue.
+déterminé et la date. Le mot désigne aussi l'essai qu'on écrit. Comme adjectif,
+il veut dire avisé. Les trois sens sont le propos. Cet outil prélève une
+tranche plafonnée d'une vraie exécution, dit à quel point chaque chiffre est
+fondé, note d'où vient chaque valeur et à quelle date quelqu'un l'a lue.
 
 ## Licence
 

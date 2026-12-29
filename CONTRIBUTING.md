@@ -5,7 +5,7 @@
 Thank you for looking. The most useful contributions to this project are small
 and specific. Three of them need no Python at all.
 
-## The three easiest contributions, and the most valuable
+## The three easiest contributions and the most valuable
 
 ### A catalog row
 
@@ -46,17 +46,18 @@ divisor is printed on another page, in a spec table reading
 *"Form Factor: 8x NVIDIA H100 SXM"*. Only the schema says that the footprint has
 to be divided.
 
-A row carrying `embodied_kgco2e: 1312` under the key `H100` would be wrong by a
+A row with `embodied_kgco2e: 1312` under the key `H100` would be wrong by a
 factor of eight and would look impeccable: a real vendor URL (Uniform Resource
 Locator), a real date, a number genuinely printed in the document. That is the
-worst output this package can produce, and it is why **there is no verb that
-reads a PCF and proposes a row**. Reading the number is the easy half; knowing
-what one unit of the destination is, and writing down that you divided, is the
-half that has to be done by somebody who can be asked why.
+worst output this package can produce. This risk is why **there is no verb that
+reads a PCF and proposes a row**. Reading the number is the easy half. The
+other half, knowing what one unit of the destination is and writing down that
+you divided, has to be done by somebody who can be asked why.
 
-So `embodied_scope` is required, and has to begin by naming one unit — *"One SXM
-40GB card…"*, *"One of the eight GPUs on an HGX H100 baseboard: 1312 kgCO2e…
-divided by eight"*. A contract test refuses a footprint without it.
+`embodied_scope` is therefore required. It has to begin by naming one unit, as
+in *"One SXM 40GB card…"* or *"One of the eight GPUs on an HGX H100 baseboard:
+1312 kgCO2e… divided by eight"*. A contract test refuses a footprint without
+this field.
 
 ### A number that is wrong
 
@@ -79,10 +80,10 @@ each:
 
 Then `python3 reporting/sync.py`, so the packaged copy of the report assets
 matches the authored one, then the tests. Contract tests refuse a language only
-one of the two files has, and a language missing any key the English table has.
-Nothing else changes: the report's language button, `saggio audit --language`,
-the HTTP (HyperText Transfer Protocol) field and the agent tool are all built
-from what those files contain.
+one of the two files has. They also refuse a language missing any key the
+English table has. Nothing else changes: the report's language button,
+`saggio audit --language`, the HTTP (HyperText Transfer Protocol) field and the
+agent tool are all built from what those files contain.
 
 ## Changing the code
 
@@ -139,16 +140,15 @@ estimate/    Facts and measurements into numbers.
 analyze/     Reading a repository, running a slice of it, asking a local model.
 auditor.py   The whole job.
 report/      Markdown, HTML, Word, PDF. It assembles; it does not author.
-cli/         Argument parsing and printing, and nothing else.
+cli/         Argument parsing and printing. Nothing else.
 reporting/   What the HTML report is made of: the document shell with the tokens
              the renderer fills, the stylesheet, the script, the translations.
              Files of their own kind, not Python strings.
 ```
 
-The dependency direction only points one way: `cli` may import `report`,
-`report` may import `model`, and nothing in `model` imports anything above it. A
-change that needs an exception to that is a change that needs a conversation
-first.
+The dependency direction only points one way: `cli` may import `report` and
+`report` may import `model`. Code in `model` imports nothing above it. A change
+that needs an exception to that is a change that needs a conversation first.
 
 `reporting/` sits outside the package because its files are edited as a
 stylesheet, a script and an HTML shell rather than as Python. The renderer reads
@@ -174,7 +174,7 @@ python docs/sync_api.py
 A contract test runs `python docs/sync_api.py --check`, so a reference that has
 drifted away from the package fails the build rather than misleading a reader.
 
-`docs/check_links.py` is the third of these, and the only one that reaches the
+`docs/check_links.py` is the third of these and the only one that reaches the
 network. Run it before a release:
 
 ```bash

@@ -2,13 +2,14 @@
 
 [🇫🇷 ANNEXE-XI.md](ANNEXE-XI.md) · 🇬🇧 English
 
-This page is for a provider of a general-purpose AI (artificial intelligence) model who has to write down
-what their model's energy consumption was. It says which part of that sentence
-this package answers, which part it does not, and what is still being written
-by the Commission. **Dates and numbering move; these were checked on
-2026-10-18, and this is a tool's documentation rather than legal advice.**
+This page is for a provider of a general-purpose AI (artificial intelligence)
+model who has to write down what their model's energy consumption was. The page
+says which part of that sentence this package answers, which part it does not
+and what is still being written by the Commission. **Dates and numbering move;
+these were checked on 2026-10-18. This is a tool's documentation rather than
+legal advice.**
 
-## What the Act asks, and the sentence this package was built around
+## What the Act asks and the sentence this package was built around
 
 Annex XI requires the provider of a general-purpose AI model to document, among
 much else, the computational resources used to train the model and its **known
@@ -25,7 +26,7 @@ has been able to enforce the general-purpose chapter since **2 August 2026**,
 with fines of up to 3% of worldwide annual turnover or €15 million. Models
 placed on the market before 2 August 2025 have until **2 August 2027**.
 
-## What is still being written, and why that matters
+## What is still being written and why that matters
 
 The methodology remains open. Between April and June 2026, the Commission ran a
 targeted consultation on **measuring the energy consumption and emissions of AI
@@ -52,7 +53,7 @@ for.
 | Known energy consumption | a figure marked `measured`, with the counter that produced it named | `scenarios[].costs.energy` |
 | Estimated energy consumption | the same figure marked `estimated`, naming the power assumption it came from | `derived_from` |
 | An estimate from the compute used | the Green Algorithms chain, sourced to the paper | `assumptions.power_draw`, `assumptions.pue` |
-| Something a reader can check | a source URL, the date it was read, and a derivation re-computed on validation | every quantity |
+| Something a reader can check | a source URL, the date it was read and a derivation re-computed on validation | every quantity |
 | Which share of the whole run this is | the scaling exponent, measured over several sizes, with its goodness of fit | `measurement.scaling` |
 
 The share of a filing that rests on estimates rather than readings — the thing
@@ -81,12 +82,12 @@ is.
 ## What a provider would actually do with it
 
 Measure a representative slice on the hardware the model really runs on, with
-`saggio audit --run --scaling-steps 3` so the projection to the whole run
-carries a measured exponent rather than an assumption. Commit the model next to
-the code. Re-run it on every release, and let `saggio diff` fail the build when
-a figure moves — a documentation duty that is satisfied once and never re-read
-is the failure mode the whole freshness mechanism in this package exists to
-prevent.
+`saggio audit --run --scaling-steps 3`, so the projection to the whole run
+rests on a measured exponent rather than an assumption. Commit the model next
+to the code. Re-run it on every release and let `saggio diff` fail the build
+when a figure moves. A documentation duty that is satisfied once and never
+re-read is the failure mode the whole freshness mechanism in this package
+exists to prevent.
 
 ## Sources
 

@@ -1,22 +1,22 @@
-# The standard this is, and the part it still lacks
+# The standard this is and the part it still lacks
 
 [🇫🇷 NORMES.md](NORMES.md) · 🇬🇧 English
 
-There is an international standard for the thing this package produces, and has
-been since 2024. The **Software Carbon Intensity** specification — the
+There is an international standard for the thing this package produces. It has
+existed since 2024. The **Software Carbon Intensity** specification is the
 International Organization for Standardization and International
 Electrotechnical Commission's [ISO/IEC
 21031:2024](https://greensoftware.foundation/standards/sci/), written by the
-Green Software Foundation — asks for emissions *per functional unit of work*,
-with the boundary declared, no offsets, and a location-based grid intensity.
+Green Software Foundation. It asks for emissions *per functional unit of work*,
+with the boundary declared, no offsets and a location-based grid intensity.
 
-That is not a shape this package was adapted to. It is the shape it was built
-in, before anybody here had read the specification: a cost model is per unit of
-work by construction, the boundary is written beside every number, nothing may
-be subtracted for a purchase, and the grid intensity comes from where the code
-actually runs. Three of the specification's four terms were already here.
+This package was built in that shape before anybody here had read the
+specification. A cost model is per unit of work by construction, the boundary
+is written beside every number and nothing may be subtracted for a purchase.
+The grid intensity comes from where the code actually runs. Three of the
+specification's four terms were already here.
 
-The fourth was missing, and it was the expensive one.
+The missing fourth was the expensive one.
 
 ## The four terms
 
@@ -28,7 +28,7 @@ SCI = (E × I + M) per R
 |---|---|---|
 | **E** | Energy the run drew | Measured from the machine's own counters where it will give them, estimated from a sourced power figure otherwise. See [`MEASURING.md`](MEASURING.md). |
 | **I** | Carbon intensity of that electricity | `assumptions.grid_carbon_intensity`, from the bundled grid catalog, by country, location-based. |
-| **M** | Carbon emitted making the hardware | `scenarios[].costs.embodied_carbon`. New, and the subject of this page. |
+| **M** | Carbon emitted making the hardware | `scenarios[].costs.embodied_carbon`. New: the subject of this page. |
 | **R** | The functional unit | `unit_of_work`. The first thing an audit asks and the thing every other number is divided by. |
 
 `E × I` is the `carbon` dimension this package has always reported. `M` is the
@@ -37,7 +37,7 @@ SCI = (E × I + M) per R
 because reporting one of them under the name of a standard would understate it
 with the standard's authority.
 
-## M, and what it costs to not have it
+## M and what it costs to not have it
 
 Manufacturing one HGX H100 baseboard emits **1,312 kgCO2e** before it has
 computed anything. A cost model that reports only the electricity is not silent
@@ -51,9 +51,9 @@ M = TE × TS × RS
 
 the total embodied emissions of the hardware, times the share of its life the
 run reserved, times the share of the hardware it reserved. On an hour of one
-H100 over a four-year life, that is 164 kg × 1 h / 35 064 h × 1 ≈ **4.7 gCO2e**
-— small next to the ~400 W-hour the same run draws, and not nothing, and
-emphatically not zero.
+H100 over a four-year life, that is 164 kg × 1 h / 35 064 h × 1 ≈ **4.7
+gCO2e**. The figure is small next to the ~400 W-hour the same run draws. It is
+still not nothing and emphatically not zero.
 
 Nine footprints ship in the catalog (**five accelerators out of 25 rows, four
 processors out of 12**). Each was read from its own primary source and states
@@ -94,29 +94,29 @@ links the method as well as the figure.
 **The four other TPU generations in that paper are not here, for a reason that
 is a column rather than a doubt.** It publishes a footprint for v4i, v5e, v6e
 and v5p as well, each as good as the v4 row. What it does not publish is a power
-figure of the kind every row here carries: `tdp_w` is a datasheet rating, and
-what the paper gives is a *measured mean across a production fleet* — a better
-number for estimating energy, and a different quantity. Putting one under the
-other's name would make the column mean two things, which is the substitution
-this package spends its time refusing. Those four need a published rating, or a
-column of their own.
+figure of the kind every row here holds. `tdp_w` is a datasheet rating. The
+paper gives a *measured mean across a production fleet*: a better number for
+estimating energy and a different quantity. Putting one under the other's name
+would make the column mean two things, which is the substitution this package
+spends its time refusing. Those four need a published rating or a column of
+their own.
 
-**What was looked for on 2026-11-07, and why only one row came of it.** NVIDIA's
+**What was looked for on 2026-11-07 and why only one row came of it.** NVIDIA's
 own archive of environmental reports still lists exactly two product carbon
-footprints, HGX H100 and HGX B200, and both were already here. The second
-reading of the first one is what added a row: the summary names its part as
-"8x NVIDIA H100 SXM", 80 GB each, which is the `H100-SXM` row exactly — the
-same chip as `H100`, under the name that states its form factor. The rest was
-refused, each for a reason that would otherwise be a substitution:
+footprints, HGX H100 and HGX B200. Both were already here. The second reading of
+the first one is what added a row. The summary names its part as "8x NVIDIA
+H100 SXM", 80 GB each, which is exactly the `H100-SXM` row, the same chip as
+`H100` under the name that states its form factor. The rest was refused, each
+for a reason that would otherwise be a substitution:
 
 - **`A100-40GB`** stays open although the A100 teardown is of a 40 GB card. The
-  teardown is of the SXM module, and detection sends a PCIe (Peripheral
-  Component Interconnect Express) A100 40 GB to that row too — a different
-  board, at a different power, under the same key.
+  teardown is of the SXM module. Detection sends a PCIe (Peripheral Component
+  Interconnect Express) A100 40 GB to that row too, a different board at a
+  different power under the same key.
 - **`A100-80GB`, `H200`, `B100`, `MI325X`** are each the nearest neighbor of a
   part that has a footprint, never the part itself: more memory, or another
   package around a related die.
-- **AMD publishes no footprint for any Instinct accelerator**, and nothing
+- **AMD publishes no footprint for any Instinct accelerator** and nothing
   published covers the consumer and workstation cards.
 - **Intel's per-processor footprints exist and cannot be cited.** They are sent
   as customer letters marked confidential, behind a login; a reader cannot
@@ -126,27 +126,26 @@ refused, each for a reason that would otherwise be a substitution:
   under the chip's key would repeat the error of a baseboard filed under a
   card, the other way round.
 
-**What a `source_url` is, and what it is not.** It exists so a reader can check
+**What a `source_url` is and what it is not.** It exists so a reader can check
 the figure beside it, which means it has to be something a person can open. Two
 of the sources here are APIs, which behave differently when a reader follows the
-link rather than a program: Boavizta answers **19.0 kgCO2e** — the default for
-an unnamed chip, and the exact figure this package refuses on import — while
-Ember answers HyperText Transfer Protocol (HTTP) 403 and `{"detail":"No API key
+link rather than a program. Boavizta answers **19.0 kgCO2e**, the default for an
+unnamed chip and the exact figure this package refuses on import. Ember answers
+HyperText Transfer Protocol (HTTP) 403 and `{"detail":"No API key
 set"}`. Four processor rows cited the first, so anybody who clicked saw a number
 with nothing to do with the processor on that row.
 
-Thirty-eight grid rows cited the second, which took three more iterations to
-fix, because this page had already noticed it and talked itself out of it:
-*unhelpful but true*. It is not true. A citation is a claim that the figure can
-be checked there, and no figure can be checked at a 403 — the row was asserting
-something about a page that does not exist for the reader. Both are now named in
-the scope or in prose, where naming an endpoint is provenance of method, and
-neither is in a field a reader is invited to follow. The grid rows cite [Ember's
-published yearly
-dataset](https://ember-energy.org/data/yearly-electricity-data/), which is the
-same series under CC (Creative Commons)-BY-4.0, needs no key, and was checked
-against the API (application programming interface) country by country before it
-was adopted rather than assumed equivalent.
+Thirty-eight grid rows cited the second. Fixing them took three more iterations,
+because this page had already noticed it and talked itself out of it: *unhelpful
+but true*. It is not true. A citation is a claim that the figure can be checked
+there. A 403 leaves no figure to check, so the row was asserting something about
+a page that does not exist for the reader. Both are now named in the scope or in
+prose, where naming an endpoint is provenance of method. The fields a reader is
+invited to follow hold neither of them. The grid rows cite [Ember's published
+yearly dataset](https://ember-energy.org/data/yearly-electricity-data/), which
+is the same series under CC (Creative Commons)-BY-4.0 and needs no key. That
+dataset was checked against the API (application programming interface) country
+by country before it was adopted, rather than assumed equivalent.
 
 **The one non-vendor figure here has been checked against an independent one.**
 The A100 number comes from a teardown with primary elemental analysis; a
@@ -163,11 +162,12 @@ different way:
 
 Two methods that share no inputs landing 3.4% apart on the A100 is the best
 evidence available that the number is about right. The H100 is a different
-story, and the paper says why itself: it estimates the memory higher than
+story. The paper itself explains why: it estimates the memory higher than
 NVIDIA does, from a different life-cycle database, while estimating the
-processor and the board lower. **The vendor figure is kept** — it is
-third-party verified under ISO 14067 and it is about the exact part — but a
-reader should know a credible independent estimate puts it a fifth higher.
+processor and the board lower. **The vendor figure is kept**, since it is
+third-party verified under ISO 14067 and is about the exact part. This page
+still tells the reader that a credible independent estimate puts that
+figure a fifth higher.
 
 The dataset is a **check, not a source**, for the same reason Eurostat is a
 check on the tariffs: it is a parametric model, a weaker claim than a
@@ -185,16 +185,16 @@ family average wearing the chip's name. Two are generic catalog defaults,
 whose footprint would be a default too.
 
 Accelerators cannot be filled this way at all. The same source, asked for any
-GPU (graphics processing unit) by name, answers 575.1 kgCO2e — the same number for a GTX 1080 Ti, an A100
-and an H100, because it holds one archetype called "Large GPU". That is three
-and a half times NVIDIA's own verified figure for an H100, and it arrives
-wearing the model name that was asked for. The refresh refuses it by name
-and says why.
+GPU (graphics processing unit) by name, answers 575.1 kgCO2e. It gives the same
+number for a GTX 1080 Ti, an A100 and an H100, because it holds one archetype
+called "Large GPU". That is three and a half times NVIDIA's own verified figure
+for an H100. The figure arrives wearing the model name that was asked for. The
+refresh refuses it by name and says why.
 
 A part with no row gives a `TODO`, with a sentence saying that nobody has read a
 footprint for it — which is not the same as it having been free to build.
 
-## Where this is not conformant, and why
+## Where this is not conformant and why
 
 The useful half of a conformance claim is the part that fails.
 
@@ -244,14 +244,15 @@ turnover; models placed on the market before 2 August 2025 have until 2 August
 2027.
 
 It asks for less than SCI does, in three ways worth knowing: it covers energy
-rather than emissions, it **ignores embodied carbon entirely**, and the
+rather than emissions, it **ignores embodied carbon entirely** and the
 disclosure goes to the regulator rather than to the public. A model that
-satisfies SCI satisfies Annex XI with room to spare; the reverse is not true.
+satisfies SCI satisfies Annex XI with room to spare, though not the other way
+round.
 
 The Green Software Foundation has mapped one onto the other in
 [SCI for AI and EU AI Act environmental compliance](https://greensoftware.foundation/policy/research/sci-ai-eu-ai-act/).
 
-### And one regulation that publishes numbers back
+### One regulation that publishes numbers back
 
 The recast Energy Efficiency Directive goes the other way: under Article 12,
 Member States must make operators of data centers above 500 kW report their
@@ -286,7 +287,7 @@ anonymized.
 ## How precisely, which is not how well founded
 
 The four statuses rank how well *founded* a number is. They say nothing about
-how precisely it is *known*, and the two come apart constantly: a grid intensity
+how precisely it is *known*. The two come apart constantly: a grid intensity
 read from a published national dataset is impeccably sourced and still only
 locates the answer within a fifth, because it is an annual average standing in
 for the mix at the hour your code ran.
@@ -312,7 +313,7 @@ narrower than the one the inputs force. Wider is allowed: widening is judgment.
 Narrower would claim a precision the inputs do not have.
 
 [`examples/uncertainty.yaml`](examples/uncertainty.yaml) is that one model,
-end to end, and taking the interval off its carbon figure makes it fail.
+end to end. Taking the interval off its carbon figure makes it fail.
 
 ### Where the interval comes from, when it comes from a judgment
 
@@ -321,10 +322,10 @@ figure whose uncertainty is a reading of *where it came from*, this package
 implements the **pedigree matrix**. Weidema and Wesnaes brought it into
 life-cycle assessment in 1996. The ecoinvent database has applied it since 2005.
 
-Five indicators, each scored one to five, one being best: how reliable the
-source, how complete, how recent, how close in geography, how close in
-technology. Each score maps to a published factor, and the factors combine into
-the square of a geometric standard deviation:
+Five indicators are each scored one to five, one being best. They measure how
+reliable the source is, how complete, how recent, how close in geography and
+how close in technology. Each score maps to a published factor. The factors
+combine into the square of a geometric standard deviation:
 
 ```yaml
 quality:
@@ -339,13 +340,13 @@ quality:
 The validator recomputes the interval from those scores and refuses one that
 does not match, exactly as it already does for a derived value.
 
-**Three refusals are built into it, and they are the reason it is worth
+**Three refusals are built into it. They are the reason it is worth
 having.**
 
-The published table leaves **two cells blank** — geographical correlation at
-four, further technological correlation at two. A blank is not 1.00. The matrix
-defines no such mode, and a model that scores one is refused rather than given
-the benefit of a doubt the source never extended.
+The published table leaves **two cells blank**: geographical correlation at
+four and further technological correlation at two. A blank is not 1.00. The
+matrix defines no such mode. A model that scores one is refused instead of
+being given the benefit of a doubt the source never extended.
 
 **A partial reading is refused.** The spread is the five indicators combined,
 so scoring four of them would understate it.
@@ -379,8 +380,8 @@ assumptions:
     notes: "Fleet replacement cycle, from our own procurement records."
 ```
 
-Leave it open and the embodied figure stays open, the SCI score stays open with
-it, and the report says which of the four terms is missing. That is the whole
+Leave it open and the embodied figure stays open. The SCI score stays open with
+it and the report names which of the four terms is missing. That is the whole
 design: a standard you half-satisfy, knowing exactly which half.
 
 ## Sources
@@ -395,7 +396,7 @@ design: a standard you half-satisfy, knowing exactly which half.
   14040/14044, the first published manufacturing figure for an AI accelerator by
   the people who designed it. The TPU v4 row comes from its Table 1.
 - [Ember's yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/)
-  (CC-BY-4.0) — the grid carbon intensities, and what the 38 grid rows cite.
+  (CC-BY-4.0), the grid carbon intensities the 38 grid rows cite.
 - *The Rising Unsustainability of AI Graphics Cards Production*,
   [arXiv:2607.01258](https://arxiv.org/abs/2607.01258), with its
   [dataset](https://doi.org/10.5281/zenodo.20321644) of 174 NVIDIA cards
@@ -405,9 +406,9 @@ design: a standard you half-satisfy, knowing exactly which half.
   processor rows cite.
 - [EU AI Act guidelines for general-purpose artificial intelligence (GPAI) providers](https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-general-purpose-ai-providers) · [SCI for AI and EU AI Act compliance](https://greensoftware.foundation/policy/research/sci-ai-eu-ai-act/)
 - [Green Algorithms](https://doi.org/10.1002/advs.202100707) — the operational arithmetic, extracted in [`skills/saggio/references/green-algorithms.md`](skills/saggio/references/green-algorithms.md).
-- [Refining the pedigree matrix approach in ecoinvent](https://lca-net.com/files/Pedigree_report_final_May2012.pdf)
-  — Ciroth 2012, which reproduces both the transformation table and the
-  combining formula this package implements, and records that ecoinvent 3
+- [Refining the pedigree matrix approach in ecoinvent](https://lca-net.com/files/Pedigree_report_final_May2012.pdf),
+  Ciroth 2012, which reproduces both the transformation table and the combining
+  formula this package implements. The paper also records that ecoinvent 3
   applies the same values with the sample-size factor removed. The table itself
   is Frischknecht and Jungbluth 2004, ecoinvent report no. 1, p. 46; the formula
   is p. 44.

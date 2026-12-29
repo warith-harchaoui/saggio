@@ -2,9 +2,9 @@
 name: saggio
 description: >-
   Builds a repository-native cost-of-running model: money, time, energy, carbon,
-  water, and any dimension the project registers, per unit of work, every number
+  water and any dimension the project registers, per unit of work, every number
   carrying an honesty status (measured / estimated / placeholder / TODO) and naming
-  what it was derived from. Renders it, and places each figure on the line of a
+  what it was derived from. Renders it, then places each figure on the line of a
   greenhouse-gas inventory it belongs to. Use when the user asks what it costs to
   run their code, says "cost per request", "coût par requête", "carbon per
   inference", "energy of this
@@ -28,10 +28,10 @@ metadata:
 
 # Cost of running code
 
-Produce a cost model for a repository that a reader can question and still trust.
-The load-bearing rule, from which everything else follows: **every number says how
-far it can be trusted, and a derived number never claims more than its weakest
-input.**
+Produce a cost model for a repository that a reader can question and still
+trust. The load-bearing rule, from which everything else follows: **every number
+says how far it can be trusted and a derived number never claims more than its
+weakest input.**
 
 ## When this applies
 
@@ -44,12 +44,13 @@ inference", "how much energy does this script use", "carbon footprint of our API
 "audit this repo for running cost", "what would this cost on an H100", "fail the
 build if this gets more expensive".
 
-**Fire on the sustainability wording too, which is the same question asked from the
-other end.** "Empreinte carbone de notre service", "bilan carbone du numérique",
-"which scope does our software fall under", "we need a figure for CSRD", "ESRS E1",
-"scope 2 location-based and market-based", "scope 3 category 1 for our cloud
-spend", "the auditor wants the source of this number". The model this skill builds
-is the evidence behind those lines, and `saggio scopes` is what places it.
+**Fire on the sustainability wording too, which is the same question asked from
+the other end.** "Empreinte carbone de notre service", "bilan carbone du
+numérique", "which scope does our software fall under", "we need a figure for
+CSRD", "ESRS E1", "scope 2 location-based and market-based", "scope 3 category 1
+for our cloud spend", "the auditor wants the source of this number". The model
+this skill builds is the evidence behind those lines and `saggio scopes` is what
+places it.
 
 **Do not fire** for a cloud-billing breakdown, for live-service observability, for
 a whole organizational inventory, or for "which GPU should we buy". Those are
@@ -58,10 +59,10 @@ different questions with better tools, listed in
 
 The boundary with an inventory is worth stating once, because it is where this
 skill is most likely to be reached for wrongly. **It does not build a bilan
-carbone.** It builds the figure for one unit of work, says how far that figure can
-be trusted, and names the inventory line it belongs on. Everything else in the
-inventory, the buildings, the commuting, the purchased hardware, the business
-travel, comes from somewhere else. See
+carbone.** It builds the figure for one unit of work, says how far that figure
+can be trusted and names the inventory line it belongs on. Everything else in
+the inventory, the buildings, the commuting, the purchased hardware, the
+business travel, comes from somewhere else. See
 [`references/inventory.md`](references/inventory.md).
 
 ## The rule you must not break
@@ -114,17 +115,19 @@ proposes a unit with status `placeholder` precisely so that a human confirms it.
 saggio audit . --country FR -o cost_of_running.yaml
 ```
 
-`--country` is an International Organization for Standardization (ISO) 3166-1 alpha-2 code and must come from the user or from
-something the repository states. Never infer it from their locale, their language,
-or where you think they are. Without it the carbon and money figures stay open, and
-that is the correct outcome.
+`--country` is an International Organization for Standardization (ISO) 3166-1
+alpha-2 code and must come from the user or from something the repository
+states. Never infer it from their locale, their language or where you think they
+are. Without it the carbon and money figures stay open, which is the correct
+outcome.
 
-**Pass `--language` when the user is not writing to you in English.** One sentence
-of the model is not read from a file: a local model is asked what shape of work the
-repository does, and it writes the answer into the `analysis` block. Everything
-else in a report can be read in the reader's language — the HyperText Markup Language (HTML) page has a
-language button — so that one sentence arriving in English is the single thing
-that makes the deliverable bilingual by accident rather than on purpose.
+**Pass `--language` when the user is not writing to you in English.** One
+sentence of the model is not read from a file: a local model is asked what shape
+of work the repository does and writes the answer into the `analysis` block.
+Everything else in a report can be read in the reader's language, since the
+HyperText Markup Language (HTML) page has a language button. Arriving in
+English, that model-written sentence alone makes the deliverable bilingual by
+accident rather than on purpose.
 
 ```bash
 saggio audit . --country FR --language fr -o cost_of_running.yaml
@@ -134,11 +137,11 @@ saggio audit . --country FR --language fr -o cost_of_running.yaml
 code change. A tag nothing is written in falls back to English and says so in the
 notes.
 
-**A language is not a country.** `--language fr` says how to write a sentence. It
-says nothing about where the code runs: French is written in Belgium, Switzerland,
-Canada, Senegal and a dozen other grids, and reading `--country FR` out of it
-would put a number in the model that nobody established — the one rule above all
-others. Ask for the country; infer the language.
+**A language is not a country.** `--language fr` says how to write a sentence.
+It says nothing about where the code runs: French is written in Belgium,
+Switzerland, Canada, Senegal and a dozen other grids. Reading `--country FR` out
+of it would put a number in the model that nobody established, which breaks the
+one rule above all others. Ask for the country and infer the language.
 
 Read the notes the audit prints to standard error. They name every catalog row
 that is missing and every projection that was refused, each with what would resolve
@@ -150,15 +153,16 @@ it.
 saggio audit . --country FR --run -o cost_of_running.yaml
 ```
 
-This executes a capped slice of the repository on their machine, with their
-permissions, with no sandbox. **Tell the user that before suggesting it**, and let
-them grant consent themselves. Never run `consent grant` on their behalf.
+This command executes a capped slice of the repository on their machine, with
+their permissions, with no sandbox. **Tell the user that before suggesting it**
+and let them grant consent themselves.
+Never run `consent grant` on their behalf.
 
 Both the audit's own question and `saggio consent grant` print the terms in full
-before anything is recorded, and print them in the language `--language` names.
-Pass the user's language so that what they are agreeing to is in it, and leave
-the answer to them: the recorded decision says which terms were agreed to, so a
-yes you typed would be a yes attributed to them.
+before anything is recorded, in the language `--language` names. Pass the user's
+language so that what they are agreeing to is in it. Leave the answer to them:
+the recorded decision says which terms were agreed to, so a yes you typed would
+be a yes attributed to them.
 
 A measured runtime turns the whole chain from `TODO` into real numbers, so it is
 worth asking for.
@@ -168,10 +172,10 @@ worth asking for.
 Work through the `TODO`s with the user, one at a time:
 
 - **The country**, if it is still open.
-- **API prices.** The model names the service, the line of code that proves it is
-  called, and the page where the price lives. Read the page, agree the number with
-  the user, and record it with `source_url` and `retrieved_date`. Do not write a
-  price from memory; they change every quarter.
+- **API prices.** The model names the service, the line of code that proves it
+  is called and the page where the price lives. Read the page, agree the number
+  with the user and record it with `source_url` and `retrieved_date`. Do not
+  write a price from memory. Prices change every quarter.
 - **The water figure**, only if their provider publishes one. Most do not. Leave it
   open rather than inventing it.
 
@@ -242,8 +246,8 @@ estimated 0.0014 gCO2e per request", not "0.0014 gCO2e per request".
 **Do not edit the YAML (YAML Ain't Markup Language) to make validation pass.** Fix what the error is pointing
 at.
 
-**Do not present a projection as a measurement.** A measured slice projected to a
-whole run is `estimated`, and a runtime scaled onto another accelerator is a
+**Do not present a projection as a measurement.** A measured slice projected to
+a whole run stays `estimated`. A runtime scaled onto another accelerator is a
 datasheet ratio that real workloads rarely reach.
 
 **Do not add up currencies.** The model carries ISO 4217 codes for this reason.
@@ -255,11 +259,11 @@ worth. Then the numbers, each with its status. Then what would improve it, in or
 of how much difference it would make. Something like:
 
 > This model is `TODO` overall: the runtime has not been measured, so energy,
-> money, and carbon are all open.
+> money and carbon are all open.
 >
 > What is established: the machine draws an estimated 600 W (RTX 4090 datasheet
 > plus a host allowance), the French grid is at an estimated 41.2 gCO2e/kWh
-> (Ember, 2025 data year, read today), and the code calls the OpenAI API from
+> (Ember, 2025 data year, read today) and the code calls the OpenAI API from
 > `app/handlers.py:14`.
 >
 > Two things would close most of it. Running `audit --run` would measure the
@@ -270,15 +274,15 @@ of how much difference it would make. Something like:
 ## References
 
 - [`references/honesty-taxonomy.md`](references/honesty-taxonomy.md) — the four
-  statuses, the weakest-link rule, and the mistakes to avoid.
+  statuses, the weakest-link rule and the mistakes to avoid.
 - [`references/schema.md`](references/schema.md) — what a cost model file looks
   like, field by field.
 - [`references/green-algorithms.md`](references/green-algorithms.md) — the
-  arithmetic, and the distinction between machine and facility energy.
+  arithmetic and the distinction between machine and facility energy.
 - [`references/code-analysis.md`](references/code-analysis.md) — which analyses
-  may produce a number, under which status, and which may not, ever.
-- [`references/inventory.md`](references/inventory.md) — which line of a corporate
-  greenhouse-gas inventory each figure belongs on, and what never to claim in
-  front of the people who file it.
+  may produce a number (and under which status) and which may not, ever.
+- [`references/inventory.md`](references/inventory.md) — which line of a
+  corporate greenhouse-gas inventory each figure belongs on and what never to
+  claim in front of the people who file it.
 - [`references/landscape.md`](references/landscape.md) — when another tool is the
   right answer.

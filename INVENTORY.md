@@ -4,9 +4,9 @@
 
 This page is for the person who has to **file** the figures, not the one who
 produced them. It says which line of a corporate greenhouse-gas inventory each
-of this tool's numbers belongs on, what it gives an assurance provider, and —
-the half that is actually useful — what it does not give you and will not
-pretend to.
+of this tool's numbers belongs on and what the tool gives an assurance
+provider. The more useful half of the page says what the tool does not give
+you and will not pretend to.
 
 ## The gap this closes
 
@@ -19,14 +19,14 @@ has an answer.
 2. **How was it arrived at?** A measurement, a vendor figure, a published
    coefficient, or somebody's guess — and the four are not interchangeable in
    front of an auditor.
-3. **Which method?** For scope 2 there are two, both required, and a grid
+3. **Which method?** For scope 2 there are two, both required. A grid
    average is only one of them.
 
 This tool answers all three in the artifact itself, because it never produces a
 number without them. `saggio scopes cost_of_running.yaml` prints the answers;
 every rendered report carries them in a section of its own.
 
-## Which scope, and why
+## Which scope and why
 
 The GHG Protocol settles the scope with one fact: **who buys the electricity and
 owns the machine.** That fact is already in the model, as `deployment.provider`,
@@ -55,7 +55,7 @@ instead of charged once in the year it was bought.
 default, no nearest guess. The two answers differ by *which legal entity
 reports the emission*. A wrong one looks exactly as tidy as a right one.
 
-## Scope 2: both halves, and which one is yours to state
+## Scope 2: both halves and which one is yours to state
 
 The carbon intensities here are national grid averages, read from
 [Ember](https://ember-energy.org/data/yearly-electricity-data/). A grid average
@@ -128,16 +128,16 @@ changes what you are accountable for, not which electrons the grid delivered.
 
 ## What an assurance provider gets
 
-Limited assurance is mostly a documentation exercise, and the part a spreadsheet
-of carbon figures fails hardest. Every quantity here carries four things,
-enforced rather than encouraged:
+Limited assurance is mostly a documentation exercise. Documentation is also the
+part a spreadsheet of carbon figures fails hardest. Every quantity here comes
+with four things, enforced rather than encouraged:
 
 | | |
 |---|---|
-| **A status** | `measured`, `estimated`, `placeholder`, or `TODO`. A derived figure may never claim to be better founded than its weakest input, and the validator fails a model that tries. |
+| **A status** | `measured`, `estimated`, `placeholder`, or `TODO`. A derived figure never claims to be better founded than its weakest input. The validator fails a model that tries. |
 | **Its provenance** | A Uniform Resource Locator (URL) and the date somebody read it — on a page a reader can actually open, which is checked. |
 | **Its derivation** | The inputs it came from, named, with the arithmetic re-computed from them and refused when it does not reconcile to within a percent. |
-| **A freshness window** | Each catalog column goes stale on its own schedule, and the gate fails a build that ships a figure nobody has re-read. |
+| **A freshness window** | Each catalog column goes stale on its own schedule. The gate fails a build that ships a figure nobody has re-read. |
 
 Two consequences worth stating plainly to an auditor.
 
@@ -147,9 +147,10 @@ says so for itself; `saggio scopes --json` counts them.
 
 **An open figure stays open.** A country nobody stated gives a `TODO`, not a
 zero. A provider that publishes no water figure gives a `TODO`, not a plausible
-one. So does a country whose power plants' water no source covers. Nothing in this tool will fill a gap with an average and let it read like a
-measurement — which is the failure mode that makes a carbon figure
-unverifiable, and the one this whole design exists to prevent.
+one. The same holds for a country whose power plants' water no source covers.
+This tool never fills a gap with an average that then reads like a
+measurement. That failure makes a carbon figure unverifiable, which is why the
+whole design exists to prevent it.
 
 ## Where this is not enough
 
@@ -175,7 +176,7 @@ The useful half of any conformance claim is the part that fails.
   whole machines ship. Everything else reports `TODO`, with the command that
   closes it written out. An open footprint does not mean the hardware was free
   to build. [`STANDARDS.md`](STANDARDS.md) has the table and the refusals.
-- **It is not an assurance opinion**, and no tool is one.
+- **It is not an assurance opinion** and no tool is one.
 
 ## The rules this is written against
 
@@ -197,10 +198,11 @@ unchanged. **If you are reading this to decide whether you are in scope, read
 the directive and ask your advisers; this page is a tool's documentation, not
 advice.**
 
-**ESRS (European Sustainability Reporting Standards) E1, and its renumbering.** Gross scopes 1, 2 and 3 were disclosure
-requirement **E1-6**; in the amended standards each requirement from E1-2 shifts
-by two, so the same disclosure becomes **E1-8**. Its text spells out the pair
-this page keeps insisting on: scope 2 *location-based and market-based*.
+**ESRS (European Sustainability Reporting Standards) E1 and its renumbering.**
+Gross scopes 1, 2 and 3 were disclosure requirement **E1-6**. In the amended
+standards each requirement from E1-2 shifts by two, so the same disclosure
+becomes **E1-8**. Its text spells out the pair this page keeps insisting on:
+scope 2 *location-based and market-based*.
 
 **France, separately.** The *bilan d'émissions de gaz à effet de serre* under
 [article L. 229-25 of the code de

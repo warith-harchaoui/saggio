@@ -103,13 +103,13 @@ LINKS: Final[dict[str, dict[str, object]]] = {
             "plausible. That refusal is the sixth column of the table above, where five other "
             "tools score higher.",
         ),
-        "alt": "The question “what does running this code cost” drawn as four links in "
-        "order: what ran and how much of it, what it drew, what that costs, and per what and how "
-        "well founded. Under each link are the tools that answer it best — the repository "
-        "and the plan readers for the first, the power meters for the second, the sourced "
-        "catalogs for the third, almost nobody for the fourth — and a pill saying what "
-        "this package's own answer is worth: measured, TODO, estimated, measured. No tool on the "
-        "page answers all four links.",
+        "alt": "The question “what does running this code cost” drawn as four links in order: "
+        "what ran and how much of it, what it drew, what that costs, per what and how "
+        "well founded. Under each link are the tools that answer it best (the repository "
+        "and the plan readers for the first, the power meters for the second, the sourced"
+        " catalogs for the third, almost nobody for the fourth). A pill beside them says "
+        "what this package's own answer is worth: measured, TODO, estimated, measured. No"
+        " tool on the page answers all four links.",
     },
     "fr": {
         "title": "Une question, quatre maillons, et personne ne les tient tous les quatre",

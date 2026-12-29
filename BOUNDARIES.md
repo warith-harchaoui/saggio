@@ -100,5 +100,5 @@ the only reason its numbers can be put beside somebody else's at all.
   summary](https://images.nvidia.com/aem-dam/Solutions/documents/HGX-H100-PCF-Summary.pdf):
   the 164.0 kgCO2e this page amortizes, ISO 14067, third-party verified.
 - [Scope 2 Guidance](https://ghgprotocol.org/scope-2-guidance) — why both methods are required.
-- [`STANDARDS.md`](STANDARDS.md) — the four terms, and where this package is deliberately not conformant.
+- [`STANDARDS.md`](STANDARDS.md): the four terms and where this package is deliberately not conformant.
 - [`INVENTORY.md`](INVENTORY.md) — which line of an inventory each figure goes on.

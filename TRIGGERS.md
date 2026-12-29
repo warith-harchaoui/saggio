@@ -2,19 +2,19 @@
 
 [🇫🇷 DECLENCHEURS.md](DECLENCHEURS.md) · 🇬🇧 English
 
-What `saggio` is for, and the phrasings, commands, files, and
-questions that should reach for it. Written for a person deciding whether this is
-the right tool, and for an agent deciding whether to invoke the
+What `saggio` is for, with the phrasings, commands, files and questions that
+should reach for it. Written for a person deciding whether this is the right
+tool and for an agent deciding whether to invoke the
 [skill](skills/saggio/SKILL.md).
 
 ## In one sentence
 
-It answers **what does it cost to run this code, per unit of work, and how much
-should I trust that answer**: money, time, energy, carbon, water, and any
-dimension a team registers, written to a YAML (YAML Ain't Markup Language) file that lives next to the code and
-rendered into reports.
+The tool answers **what does it cost to run this code per unit of work and how
+much should I trust that answer**: money, time, energy, carbon, water and any
+dimension a team registers. The answer goes into a YAML (YAML Ain't Markup
+Language) file that lives next to the code and is rendered into reports.
 
-## What it does, and how to reach it
+## What it does and how to reach it
 
 | Intent | Command | Library |
 |---|---|---|
@@ -100,7 +100,7 @@ gets more expensive", "track the carbon cost in CI (continuous integration)", "i
 
 ## What it will refuse, out loud
 
-It refuses rather than guessing, and each refusal names what would resolve it.
+The tool refuses to guess. Each refusal names what would resolve it.
 
 - **No country stated.** Carbon and money stay open. It never reads a country off
   a locale. A timezone inference is offered and labeled as an inference.
@@ -109,8 +109,8 @@ It refuses rather than guessing, and each refusal names what would resolve it.
 - **A precision the catalog does not quote.** A machine-to-machine projection is
   refused, naming the precision, because two chips do not keep the same ratio
   across precisions.
-- **A slice that failed or was cut short.** Nothing is projected from it, and the
-  model says why.
+- **A slice that failed or was cut short.** The model projects nothing from it
+  and says why.
 - **A hardware row it does not have.** It names the device and the command that
   would add it.
 - **No consent to run code.** `--run` does nothing and the audit proceeds on
@@ -118,8 +118,7 @@ It refuses rather than guessing, and each refusal names what would resolve it.
 
 ## What a number from this tool means
 
-Every value carries a status, and a derived value never outranks its weakest
-input:
+Every value has a status. A derived value never outranks its weakest input:
 
 - `measured` — a counter on the machine said so.
 - `estimated` — a sourced formula or a published figure said so.

@@ -10,8 +10,8 @@ covers, what happens to the number afterwards.
 It exists because "could not measure power" is not an answer. A laptop with no
 counter, a server whose counter is closed to everyone but root, a container that
 cannot see `/sys`, a chip nobody has taught this package to read: four different
-situations with four different remedies, and only one of them is a question for
-the reader.
+situations with four different remedies. Only one of them is a question for the
+reader.
 
 ## Contents
 
@@ -53,7 +53,7 @@ machine-wide counter.
 
 | Platform | Interface | Covers | Privilege | How it is read |
 |---|---|---|---|---|
-| Linux | [powercap / Running Average Power Limit (RAPL)](https://docs.kernel.org/power/powercap/powercap.html) | processor packages, the `psys` zone where present, and the memory zone beside them | **root by default since 5.10** | accumulating `energy_uj`, one difference per run |
+| Linux | [powercap / Running Average Power Limit (RAPL)](https://docs.kernel.org/power/powercap/powercap.html) | processor packages, the `psys` zone where present and the memory zone beside them | **root by default since 5.10** | accumulating `energy_uj`, one difference per run |
 | Linux | [`amdgpu` hwmon](https://docs.kernel.org/gpu/amdgpu/thermal.html) | the graphics board | none | `power1_average` in µW, sampled across the run |
 | Linux | [`i915`](https://www.kernel.org/doc/html/latest/gpu/i915.html) / [`xe` hwmon](https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon) | the graphics board | none | accumulating `energy1_input` in µJ |
 | Linux | [NVIDIA driver](https://developer.nvidia.com/management-library-nvml), through [`nvidia-smi`](https://docs.nvidia.com/deploy/nvidia-smi/index.html) | the whole accelerator board | none | accumulated energy where the board keeps it, otherwise sampled board power |
@@ -62,13 +62,13 @@ machine-wide counter.
 | Any server | Intelligent Platform Management Interface (IPMI) / Data Center Manageability Interface (DCMI) / [Redfish](https://www.dmtf.org/standards/redfish) | the whole node, fans and power supply losses included | controller credentials | not used by this package |
 
 **Windows is not in that table, nor will it be.** It is out of scope,
-deliberately and for good. It publishes no vendor-neutral processor energy
-counter to an unprivileged process: the [Energy Meter
-Interface](https://learn.microsoft.com/en-us/windows-hardware/drivers/powermeter/energy-meter-interface)
-exists only where a manufacturer implemented it and only through a driver, and
-`powercfg`'s per-application figures are a battery model rather than a counter.
-It publishes no machine-wide processor-time total this package can read, so the
-attribution below has nothing to divide by. And it has no POSIX (Portable
+deliberately and for good. Windows offers an unprivileged process no
+vendor-neutral processor energy counter. The
+[Energy Meter Interface](https://learn.microsoft.com/en-us/windows-hardware/drivers/powermeter/energy-meter-interface)
+exists only where a manufacturer implemented it and only through a driver. The
+per-application figures of `powercfg` are a battery model rather than a counter.
+There is no machine-wide processor-time total this package can read, so the
+attribution below has nothing to divide by. It also has no POSIX (Portable
 Operating System Interface) resource accounting, so a child process's own
 processor time is unavailable too.
 
@@ -104,7 +104,7 @@ estimates from installed capacity.
 |---|---|---|
 | `reads` | The counter answers you, now, with nothing asked for. | No, it already works. |
 | `blocked` | The counter is on this machine and closed to *you*. | **Yes.** This is the only one with a remedy. |
-| `root-only` | It exists only behind administrator rights, and this package will not reach for it. | No, by design. |
+| `root-only` | It exists only behind administrator rights. This package will not reach for it. | No, by design. |
 | `absent` | There is nothing here to read. | No, it is a property of the machine. |
 
 `absent` is not a failure. A virtual machine whose host does not pass the
@@ -120,12 +120,13 @@ fall-back to a tool that would ask for one. A measurement tool that acquires
 privileges on its own behalf is a worse problem than an estimated wattage.
 
 That rule has teeth on Linux, where the processor's counter is `blocked` for
-ordinary users on any kernel from 5.10 onwards. The kernel closed it on purpose:
-sampled fast enough, `energy_uj` recovers what *other* processes are computing —
-the [PLATYPUS attack](https://platypusattack.com/), Common Vulnerabilities and
-Exposures entry [CVE-2020-8694](https://nvd.nist.gov/vuln/detail/CVE-2020-8694).
-So `saggio
-power` prints the remedy with that reason beside it, and stops:
+ordinary users on any kernel from 5.10 onwards. The kernel closed it on purpose,
+because `energy_uj` sampled fast enough recovers what *other* processes are
+computing. This is the [PLATYPUS attack](https://platypusattack.com/), Common
+Vulnerabilities and Exposures entry
+[CVE-2020-8694](https://nvd.nist.gov/vuln/detail/CVE-2020-8694). `saggio
+power`
+therefore prints the remedy with that reason beside it and stops:
 
 ```
 to open it: Until the next reboot:  sudo chmod a+r /sys/class/powercap/*/energy_uj
@@ -162,14 +163,14 @@ report. The boundaries are worth stating once, plainly:
   and memory. Not the display, which on a laptop is a large omission.
 - **An accelerator counter** covers the board, which is the right boundary for
   the board and no boundary at all for the machine it sits in.
-- **None of them** are a meter on the power rail. RAPL is a model inside the
-  chip on every part that is not a Haswell server chip with on-board regulation,
-  and Apple says the same of its own, adding that they are not a basis for
+-  **None of them** are a meter on the power rail. RAPL is a model inside the
+  chip on every part that is not a Haswell server chip with on-board regulation.
+  Apple says the same of its own counters, adding that they are not a basis for
   comparing one machine against another. Within one machine, across one run,
-  against that machine's own idle, they are exactly the right instrument, and
-  that is all this package asks of them.
+  against that machine's own idle, they are exactly the right instrument. This
+  package asks nothing more of them.
 - **A counter that passed its ceiling** once during a long run is unwrapped from
-  its published range, and the figure carries the wattage above which that
+  its published range. The figure then states the wattage above which that
   recovery would have been wrong. A counter that was *reset* rather than wrapped
   is refused outright.
 
@@ -208,7 +209,7 @@ counter skips it without being asked: a second spent watching an instrument
 that does not exist buys a reading that says `not measured`, which the meter
 can say at once.
 
-## The second answer, and why there are two
+## The second answer and why there are two
 
 Subtracting a baseline rests on something nobody checked: that the rest of the
 machine kept doing what it was doing. There is another way to ask the same
@@ -242,9 +243,10 @@ attributed_scope: the processor cores alone, which is the only part a share of
 **A share of processor work may only price processor energy.** A run that keeps
 an accelerator busy on almost no processor time would be attributed almost none
 of a draw that was mostly the accelerator's. Where the machine publishes its
-subsystems apart — every Apple Silicon chip does — the processor's own figure is
-used and the report says so. Where it publishes one number covering a GPU (graphics processing unit), there
-is nothing to apply the share to, and no attributed figure is offered.
+subsystems apart, as every Apple Silicon chip does, the processor's own figure
+is used and the report says so. Where it publishes one number covering a GPU
+(graphics processing unit), the share has nothing to apply to and no attributed
+figure is offered.
 
 The two answers are reported together on purpose. Where they agree, the figure
 is robust to either assumption being wrong. Where they disagree by more than
@@ -278,24 +280,24 @@ is in the figure and nothing could tell it apart from the work. Both figures non
 carried the same word, `measured`, in a four-state vocabulary whose entire
 proposition is saying how far a number can be trusted.
 
-No fifth state was invented for this — inventing one before measuring the thing
+No fifth state was invented for this: inventing one before measuring the thing
 it would describe is how the problem started. What was added is a number beside
-the number. `--repeat N` runs the command N times; the model carries **one real
-run**, the one whose runtime was the median, and records the range the others
+the number. `--repeat N` runs the command N times. The model keeps **one real
+run** (the one whose runtime was the median) and records the range the others
 fell in. One run rather than a median per field, because a model's energy is
 its runtime times its power and medians taken from different runs would state a
-pair that never occurred together — which also means the power figure a model
-carries is *not* the middle power of the series, and its notes say so.
+pair that never occurred together. It also follows that the power figure a
+model holds is *not* the middle power of the series. The model's notes say so.
 
 A figure measured once says *that*, in the same place: silence reads as
-stability, and the power is the figure that is not stable.
+stability. Power is the figure that is not stable.
 
 A spread wider than 10% — the threshold `saggio diff` gates a release on — is
 reported as a warning rather than left to a reader to notice.
 
 ### What a range of five runs is worth
 
-A range is not a bound, and the package now says by how much. For **any**
+A range is not a bound. The package now says by how much. For **any**
 continuous distribution, the probability that the next run falls outside the
 range of the `n` before it is exactly
 
@@ -313,23 +315,23 @@ both. No shape is assumed and none is estimated.
 | 11 | one time in 6 |
 | 21 | one time in 11 |
 
-So a five-run range is exceeded by work that **did not change** one time in
-three, and the lever is in the table: to halve the surprise, roughly double the
-runs. The one assumption is that nothing changed between the runs — which is
-exactly the proposition a drift gate is testing, so this is the rate at which
-such a gate cries wolf.
+A five-run range is exceeded by work that **did not change** one time in
+three. The lever is in the table: to halve the surprise, roughly double the
+runs. The one assumption is that nothing changed between the runs. A drift gate
+tests exactly that proposition, so this is the rate at which such a gate cries
+wolf.
 
 `saggio diff` therefore says it where it matters. A movement excused for
 landing inside a band is reported as *"a 5-run range, exceeded by unchanged
 work one time in 3"*, because a gate that excuses something should say how
 often the excuse is wrong.
 
-**And it is why this page quotes orders rather than factors.** The three
-attributions above kept their ranking across three independent series; the
+**That is also why this page quotes orders rather than factors.** The three
+attributions above kept their ranking across three independent series. The
 factor between them did not, moving from about four to about fifteen. A
 ranking survives a range being wide. A ratio of two ranges does not.
 
-### What this is not: Kepler's formula, and how far it differs
+### What this is not: Kepler's formula and how far it differs
 
 Kepler v0.10 removed its eBPF engine and now reads `/proc` and `/sys` without
 privileges — the same two files this page reads, for the same reason. But its
@@ -339,13 +341,13 @@ attribution splits the node's power **by activity** before dividing it:
 
 where active power is the measured total with the idle baseline subtracted out.
 This package splits **by hardware domain** instead: the share multiplies the
-processor cores' own counter, which is a figure a meter produced rather than a
-subtraction, and which is why the attributed value may only price processor
+processor cores' own counter, a figure a meter produced rather than a
+subtraction, which is why the attributed value may only price processor
 energy.
 
-The two are not interchangeable, and `examples/render.yaml` says by how much.
-Its measurement block carries a **21.9%** share, a **17.87 W** total, a
-**13.56 W** floor and a **15.718 W** processor domain:
+The two are not interchangeable and `examples/render.yaml` says by how much.
+Its measurement block holds a **21.9%** share, a **17.87 W** total, a **13.56
+W** floor and a **15.718 W** processor domain:
 
 | | | |
 |---|---|---|
@@ -355,14 +357,15 @@ Its measurement block carries a **21.9%** share, a **17.87 W** total, a
 **A factor of nearly four on the same run, from the same numbers.** The gap is
 the idle share of the processor's own draw, which a domain counter cannot
 separate and a subtraction can. Neither figure is wrong; they answer different
-questions. And the factor is not a constant: an earlier measurement of this same
-model — a third as idle — gave 2.65 W against 1.68 W, a factor of 1.58.
+questions. The factor is not a constant either: an earlier measurement of this
+same model (a third as idle) gave 2.65 W against 1.68 W, a factor of 1.58.
 
-### Which one this package uses, and why
+### Which one this package uses and why
 
-**It attributes by hardware domain, and refuses the subtraction.** Not as a
-preference: the three answers were measured side by side over five runs of one
-command, three times, and the refusal is what the numbers say.
+**This package attributes by hardware domain and refuses the subtraction.**
+The choice is not a preference: the three answers were measured side by side
+over five runs of one command, three times. The refusal follows from what they
+showed.
 
 | | Range over five runs | Spread |
 |---|---|---|
@@ -436,14 +439,14 @@ a derived value may never claim to be better founded than the worst of its
 inputs.
 
 This is also the shape the [Software Carbon Intensity
-specification](https://sci.greensoftware.foundation/) asks for — the
-International Organization for Standardization and International
-Electrotechnical Commission's ISO/IEC 21031:2024, and, for artificial
-intelligence, [SCI for AI](https://greensoftware.foundation/standards/sci-ai/)
-above it: emissions per functional unit of work rather than a total, with the
-boundary disclosed. A saggio model is per unit of work by construction, and what
-it does *not* yet carry is the embodied term — the manufacturing of the hardware,
-which [Boavizta](https://boavizta.org/en) models bottom-up and
+specification](https://sci.greensoftware.foundation/) asks for: emissions per
+functional unit of work rather than a total, with the boundary disclosed. The
+specification is the International Organization for Standardization and
+International Electrotechnical Commission's ISO/IEC 21031:2024, with [SCI for
+AI](https://greensoftware.foundation/standards/sci-ai/) above it for artificial
+intelligence. A saggio model is per unit of work by construction. What it does
+*not* yet hold is the embodied term, the manufacturing of the hardware, which
+[Boavizta](https://boavizta.org/en) models bottom-up and
 [EcoLogits](https://ecologits.ai/) uses for inference. That absence is an open
 figure in this package, not a zero.
 
@@ -462,10 +465,10 @@ something else, both saying what they assumed:
   bandwidth give different ratios (3.2 and 2.2 between an A100 and an H100). A real
   run lands between them. The projection refuses outright when the catalog has no
   throughput figure for that precision.
-- **To another processor**: a processor has *two* speeds and they do not move
+-  **To another processor**: a processor has *two* speeds, which do not move
   together. One thread on one core is the first; every core busy at once is the
   second. A part with many slow cores wins the second and loses the first, so
-  "the faster chip" is not a question with one answer, and the two speeds are the
+  "the faster chip" is not a question with one answer. The two speeds are the
   two ends of the bracket.
 
 Which end applies is the one thing here that does not have to be assumed. The
@@ -473,8 +476,8 @@ low-level measurement already answers it: processor-seconds over wall-clock
 seconds is how many cores the run kept busy on average. Near one, the run follows
 the single-threaded ratio and a many-core target makes it *slower*. Near the
 machine's core count, it follows the throughput ratio. Between the two, nothing
-is settled, and the slower end is quoted — the longer run, the larger bill, the
-number a reader is not harmed by having believed.
+is settled. In that case the slower end is quoted, meaning the longer run, the
+larger bill, the number a reader is not harmed by having believed.
 
 A processor also publishes no peak figure worth scaling by. Clock speed and core
 count do not give one, because the work done per cycle differs between parts.
@@ -488,9 +491,9 @@ row. A score of one benchmark is never divided by a score of another. That
 division is refused by name.
 
 Peak throughput is a datasheet figure, not a benchmark. A real run reaches a
-fraction of it, and the fraction differs by chip; a workload bound by storage, by
-the data loader, or by the host processor will gain from neither ratio. The
-bracket says so, and so does the report. See
+fraction of it and the fraction differs by chip. A workload bound by storage, by
+the data loader or by the host processor will gain from neither ratio. The
+bracket states it, as does the report. See
 [EXAMPLES.md](EXAMPLES.md#projecting-onto-other-hardware).
 
 ## Checking it yourself
@@ -502,18 +505,18 @@ saggio power --json
 ```
 
 prints every interface, every state, the exact filesystem paths that would be
-read, so a figure can be reproduced by hand — `cat` the counter, wait, `cat` it
+read, so a figure can be reproduced by hand: `cat` the counter, wait, `cat` it
 again, divide. On macOS, `sudo powermetrics --samplers cpu_power -n 1` is the
-comparison Apple ships; this package will not run it for you, and the numbers
-should agree.
+comparison Apple ships. This package will not run it for you. When you run it
+yourself, the numbers should agree.
 
-**And the package checks this about itself, on every machine it runs on.** Two
-tests take a real slice and compare the capability report with what the run
+**The package also checks this about itself, on every machine it runs on.**
+Two tests take a real slice and compare the capability report with what the run
 came back with. On a machine whose counters answer, an unmeasured reading fails
-the suite; on a machine with none, a reading that produced a figure anyway
-fails it too, and so does one that offers no reason. They are the only tests
-here whose verdict depends on the machine underneath them, and they run on
-Linux and on macOS on every push. Without them, a counter that stopped
+the suite. On a machine with none, a reading that produced a figure anyway
+fails it too, as does one that offers no reason. These are the only tests here
+whose verdict depends on the machine underneath them. They run on Linux and on
+macOS on every push. Without them, a counter that stopped
 answering would be reported as `absent` and estimated around, quietly, for as
 long as nobody looked.
 

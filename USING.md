@@ -21,13 +21,13 @@ Two consequences, both checked by tests rather than left to discipline:
 - **A surface may do nothing the library cannot.** Anything it could do on its
   own would be a capability every library caller is locked out of, reachable only
   by whoever happened to pick the right door.
-- **Two surfaces may not answer the same question differently.** The placement of
-  a figure in a greenhouse-gas inventory was assembled inside the command line
-  once, where the other surfaces could only have reached it by copying. It now
-  lives in `placed_model`, and a test asserts that the HTTP (HyperText Transfer Protocol) route returns exactly
-  what the library returns, field for field. A package that disagreed with itself
-  about which line a number goes on would have no business settling the question
-  at all.
+- **Two surfaces may not answer the same question differently.** The placement
+  of a figure in a greenhouse-gas inventory was assembled inside the command
+  line once, where the other surfaces could only have reached it by copying.
+  That placement now lives in `placed_model`. A test checks that the HTTP
+  (HyperText Transfer Protocol) route returns exactly what the library returns,
+  field for field. A package that disagreed with itself about which line a
+  number goes on would have no business settling the question at all.
 
 ## 1. The library
 
@@ -41,13 +41,13 @@ print(saggio.overall_status(result.model))
 print(saggio.placed_model(result.model)["placements"])
 ```
 
-Everything the other four surfaces do is in `saggio.__all__`, and a test fails
-the build when a name in it stops existing. The reference is
+Everything the other four surfaces do is in `saggio.__all__`. A test fails the
+build when a name in it stops existing. The reference is
 [`docs/api.md`](docs/api.md), generated from the docstrings.
 
 ## 2. The command line
 
-For a person at a terminal, and for continuous integration — the same caller
+For a person at a terminal and for continuous integration, the same caller
 with no hands.
 
 ```bash
@@ -58,11 +58,11 @@ saggio render cost_of_running.yaml -f html -o cost_of_running.html
 saggio diff cost_of_running.yaml /tmp/now.yaml --threshold 10
 ```
 
-This is the only surface that will run your code, and only on a consent recorded
-once by a person who was asked. That is not an accident of where the feature
-landed: measuring executes a slice of a repository with the permissions of
-whoever started the process, and a terminal is the one place there is somebody
-to ask.
+This is the only surface that will run your code. It does so only on a consent
+recorded once by a person who was asked. The feature did not land there by
+accident: measuring executes a slice of a repository with the permissions of
+whoever started the process. A terminal is the one place there is somebody to
+ask.
 
 ## 3. The HTTP application programming interface (API)
 
@@ -77,19 +77,19 @@ uvicorn saggio.api.app:app --host 127.0.0.1 --port 8000
 The interactive documentation is then at `/docs`. It is the one thing here that
 reaches the network: the page is drawn by a script and a stylesheet the
 framework loads from a content delivery network, so on a machine with no route
-out it comes up blank. Every route below answers without it, and `/openapi.json`
-is the same description as a file.
+out it comes up blank. Every route below answers without the content delivery
+network. The same description comes as a file at `/openapi.json`.
 
 The routes:
 
 | Route | What it answers |
 |---|---|
-| `GET /health` | Which version is running, and what this deployment will refuse. |
+| `GET /health` | Which version is running and what this deployment will refuse. |
 | `POST /validate` | Does this model obey the rules, including the weakest-link rule? |
-| `POST /next` | Which open field would close the most numbers, and what would it close? |
+| `POST /next` | Which open field would close the most numbers? What would it close? |
 | `POST /scopes` | Which line of a greenhouse-gas inventory does each figure go on? |
 | `POST /render` | The report, as Markdown or as a self-contained HyperText Markup Language (HTML) page. |
-| `POST /diff` | What moved between two models, and did it pass the gate? |
+| `POST /diff` | What moved between two models? Did it pass the gate? |
 | `GET /catalog` and `GET /catalog/{name}` | The facts the package carries, each row with the source it was read from. |
 | `GET /freshness` | Which figures nobody has re-read inside their own window. |
 | `POST /audit` | Read a repository and return the model it implies. |
@@ -139,11 +139,12 @@ route for it.
 ## 5. The skill
 
 For Claude, or any agent that reads [Agent
-Skills](https://code.claude.com/docs/en/skills). It lives in
-[`skills/saggio/`](skills/saggio/SKILL.md), and is not a wrapper around the
-other four: it is the method, written down. Which question to ask before
-auditing, which numbers an agent may never write from memory, how to report a
-figure with its status, and when to say that another tool is the right answer.
+Skills](https://code.claude.com/docs/en/skills). The skill lives in
+[`skills/saggio/`](skills/saggio/SKILL.md) and is not a wrapper around the
+other four: it is the method, written down. It says which question to ask
+before auditing, which numbers an agent may never write from memory, how to
+report a figure with its status and when to say that another tool is the
+right answer.
 
 Its triggers are the part most worth getting right, because a skill that does
 not load is a skill that does not exist. [`TRIGGERS.md`](TRIGGERS.md) lists the
@@ -172,18 +173,18 @@ both halves.
 
 ## The language all five answer in
 
-A reader's language is not presentation, and its two halves are not the same
-problem.
+A reader's language is not presentation. Its two halves are different
+problems.
 
 **The interface.** Every label on the HTML (HyperText Markup Language) report
-comes from one translation file, and the page carries a language button built
-from whatever that file contains, so a reader switches language in their browser
-with no network and no second file to ship.
+comes from one translation file. The page includes a language button built from
+whatever that file contains, so a reader switches language in their browser with
+no network and no second file to ship.
 
-**The prose.** One sentence of a cost model is not read from a file: a local
+**The prose.** One sentence of a cost model is not read from a file. A local
 model is asked what shape of work the repository does, then writes the answer
-into the `analysis` block. That sentence is the one thing that can arrive in the
-wrong language, and the surfaces take the language the same way:
+into the `analysis` block. That sentence alone risks arriving in the wrong
+language. The surfaces all take the language the same way:
 
 ```bash
 saggio audit . --country FR --language fr -o cost_of_running.yaml
@@ -194,9 +195,9 @@ saggio.audit(".", options=saggio.AuditOptions(country="FR", language="fr"))
 ```
 
 **The question.** Before an audit runs a line of somebody's code it asks, in the
-same language: a person who cannot read the terms has not been asked. `saggio
-consent grant --language fr` prints them too, and the recorded decision names
-which terms were agreed to and in which language they were read.
+same language: a person who cannot read the terms has not been asked.
+`saggio consent grant --language fr` prints them too. The recorded decision
+names which terms were agreed to and in which language they were read.
 
 **Every route that answers with prose takes a `language` field**, from one
 definition. The command line attaches `--language` to every verb from one place
@@ -219,19 +220,18 @@ key one language has and another lacks, wording nothing reaches and a translatio
 that renames an argument. On 2026-10-19, once the inventory placements had moved
 (the first module), **11% of a static report** came out in French.
 
-**What the button alone does not switch, measured.** It exchanges **6.8%** of the
-visible text on a rendered report. The structure moves:
-headings, column names, the what-if labels, the equivalence sentences. The
-substance does not: the notes, the methods, the caveats and the refusals are
-written where the measurement happens, which is **202 prose literals of four
-words or more across 36 modules**, only 4% of them under `report/`. One
-definition, written out in `tests/contract/test_languages.py` and recomputed
-there, so the count cannot go stale on its own: run against the tree that first
-quoted 709, the same definition counts 801, which is the comparison a reader
-can check — 801 to 202, and 53 modules to 36. Saying "the
-report is bilingual" would be a claim nobody established. The *documentation* is
-bilingual, page for page; a rendered report is a French frame around English
-evidence.
+**What the button alone does not switch, measured.** It exchanges **6.8%** of
+the visible text on a rendered report. The structure moves: headings, column
+names, the what-if labels, the equivalence sentences. The substance does not
+move. The notes, the methods, the caveats and the refusals are written where the
+measurement happens. That makes **202 prose literals of four words or more
+across 36 modules**, only 4% of them under `report/`. One definition, written
+out in `tests/contract/test_languages.py` and recomputed there, keeps the count
+from going stale. Run against the tree that first quoted 709, the same
+definition counts 801. A reader can check that comparison, 801 to 202 and 53
+modules to 36. Saying "the report is bilingual" would be a claim nobody
+established. The *documentation* is bilingual, page for page; a rendered report
+is a French frame around English evidence.
 
 **A language is not a country.** `--language fr` says how to write a sentence
 and nothing about where the code runs: French is written on a dozen different
@@ -247,11 +247,11 @@ generated inside it in another is one deliverable in two languages.
 What you do **not** write is how the language handles a figure. The decimal
 separator, the digit grouping, the space before a per-cent sign, which plural
 form a count takes, how a list is joined, the name of every country: all of it
-comes from the Common Locale Data Repository — the Unicode Consortium's database
-of such things, read through Babel. Four of those were kept here by hand until
-2026-10-20 and two were wrong, which is the argument for not keeping them: the
-space before a French per-cent sign is the no-break space and this had the
-narrow one, and the plural rule covered two languages and would have broken on a
+comes from the Common Locale Data Repository, the Unicode Consortium's database
+of such things, read through Babel. Of the four this package kept by hand until
+2026-10-20, two were wrong, which is the argument for not keeping them. This
+package had the narrow space before a French per-cent sign, which takes the
+no-break space. The plural rule covered two languages and would have broken on a
 third.
 
 One thing the database does not carry is collation, so sorting a list of names
@@ -262,7 +262,7 @@ letters another one accents.
 ## Adding a sixth
 
 Write the function in the library first, with its docstring example. Then the
-adapter, which should be short enough to read in one screen. Then the contract
-test that says the new surface answers what the library answers. If the adapter
-is growing logic, the logic is in the wrong place, and the fix is to move it
-down rather than to test it twice.
+adapter, short enough to read in one screen. Then the contract test that says
+the new surface answers what the library answers. If the adapter is growing
+logic, the logic is in the wrong place. The fix is to move it down instead of
+testing it twice.

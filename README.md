@@ -6,9 +6,9 @@
 
 [🇫🇷 LISEZMOI.md](https://github.com/warith-harchaoui/saggio/blob/master/LISEZMOI.md) · 🇬🇧 English
 
-**What does it cost to run your code?** Money, time, energy, carbon, water, and
+**What does it cost to run your code?** Money, time, energy, carbon, water and
 any other dimension you decide to watch, per unit of work, with every number
-saying how far it can be trusted.
+stating how far it can be trusted.
 
 ## What you get
 
@@ -17,11 +17,11 @@ saying how far it can be trusted.
   <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-report.png" alt="The web report saggio writes for one of its own examples. A banner says the model is only as good as its weakest number, which is TODO. A bar counts the numbers: 4 measured, 10 estimated, 15 still open. Below it, the derivation graph: runtime and power draw, measured, feed the machine's energy; energy, carbon and money are estimated; water and embodied carbon stay TODO." width="900">
 </picture>
 
-That is the web report for one of the bundled examples. Every number says
-whether a counter **measured** it, a sourced figure **estimated** it, or it is
-still open (`TODO`), and the graph shows which numbers each one was computed
-from. Change the country, the provider or the machine, and the page recomputes
-in your browser.
+The picture above is the web report for one of the bundled examples. Every
+number shows whether a counter **measured** it or a sourced figure
+**estimated** it, with `TODO` for a number still open. The graph links each
+number to the numbers it was computed from. Change the country, the provider
+or the machine and the page recomputes in your browser.
 
 From one run you get:
 
@@ -64,7 +64,7 @@ Every number carries a **status**:
 | `placeholder` | The field is being held open. It is not a number. |
 | `TODO` | A human has to supply this before the model can be trusted. |
 
-And every derived number names the numbers it came from:
+Every derived number also names the numbers it was computed from:
 
 ```yaml
 costs:
@@ -119,11 +119,11 @@ design:
 ## What it does
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-pipeline.svg" alt="Three sources of fact — reading the repository, running a capped slice once you have agreed, and sourced catalogs — write one committed YAML model. The validator checks it, and the Markdown report, the self-contained web page, the Word and PDF documents, the team dashboard and the drift gate are all rendered from that one file." width="900">
+  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-pipeline.svg" alt="Three sources of fact write one committed YAML model: reading the repository, running a capped slice once you have agreed, the sourced catalogs. The validator checks it. The Markdown report, the self-contained web page, the Word and PDF documents, the team dashboard and the drift gate are all rendered from that one file." width="900">
 </p>
 
-Read it from the middle out: everything on the left writes that one file, and
-everything on the right is rendered from it.
+Read the diagram from the middle out. Everything on the left writes the
+committed model and everything on the right is rendered from it.
 
 **Reads your repository.** Languages, workload shape, frameworks, how much work a
 full run performs, which paid APIs you call and on which line. All of it
@@ -205,9 +205,9 @@ across projects — how much of each model is measured, estimated, or still open
 and says plainly that the cost rows, each per its own unit of work, do not
 compare with each other.
 
-**Fails your build when a cost drifts.** `diff` compares two models and fails on a
-cost that worsened past a threshold, on a status that weakened, and on a quantity
-that quietly disappeared.
+**Fails your build when a cost drifts.** `diff` compares two models. It fails on
+a cost that worsened past a threshold, on a status that weakened and on a
+quantity that quietly disappeared.
 
 ## Install
 
@@ -215,12 +215,13 @@ that quietly disappeared.
 pip install saggio
 ```
 
-**Linux and macOS.** Windows is out of scope, deliberately and for good: it
+**Linux and macOS.** Windows is out of scope, deliberately and for good. It
 publishes no vendor-neutral processor energy counter to an unprivileged process,
-no machine-wide processor-time total this package can read, and no POSIX (Portable Operating System Interface) resource
-accounting for a child. A tool whose whole proposition is that a number says how
-far it can be trusted should not pretend to support a platform where it could
-only ever estimate, so `import saggio` there raises rather than half-working.
+no machine-wide processor-time total this package can read and no POSIX
+(Portable Operating System Interface) resource accounting for a child. This
+package's whole proposition is that each number states how far it can be
+trusted. It should not pretend to support a platform where it could only ever
+estimate, so `import saggio` raises there rather than half-working.
 
 Five runtime dependencies, on purpose. [`os-helper`](https://pypi.org/project/os-helper/)
 answers every question about the machine and the operating system on both of
@@ -268,7 +269,7 @@ saggio validate cost_of_running.yaml
 # Read a repository and write a model for it.
 saggio audit . --country FR -o cost_of_running.yaml
 
-# Read it, and run a capped slice to measure what it really costs.
+# Read it, then run a capped slice to measure what it really costs.
 saggio audit . --country FR --run -o cost_of_running.yaml
 
 # What would this cost on an H100, from a measurement taken on a 4090?
@@ -278,7 +279,7 @@ saggio audit . --country FR --run \
 # Measure one command of your own.
 saggio measure -- python train.py --steps 100
 
-# What is this machine, and does the catalog know its parts?
+# What is this machine? Does the catalog know its parts?
 saggio machine
 
 # Turn the model into something a person reads.
@@ -298,26 +299,32 @@ print(result.report.summary())
 print(saggio.render_markdown(result.model))
 ```
 
-[`EXAMPLES.md`](https://github.com/warith-harchaoui/saggio/blob/master/EXAMPLES.md) is the cookbook, [`MEASURING.md`](https://github.com/warith-harchaoui/saggio/blob/master/MEASURING.md) is
-which counters this machine will let you read and what each of them covers,
-[`GALLERY.md`](https://github.com/warith-harchaoui/saggio/blob/master/GALLERY.md) is what it says about nanoGPT, Whisper, DINOv2,
-FastAPI and Airflow with the files committed beside it,
-[`docs/api.md`](https://github.com/warith-harchaoui/saggio/blob/master/docs/api.md) is every name `import saggio` gives you, and
-[`docs/`](https://github.com/warith-harchaoui/saggio/blob/master/docs/README.md) is the map of the rest.
+[`EXAMPLES.md`](https://github.com/warith-harchaoui/saggio/blob/master/EXAMPLES.md)
+is the cookbook.
+[`MEASURING.md`](https://github.com/warith-harchaoui/saggio/blob/master/MEASURING.md)
+lists which counters this machine will let you read and what each of them
+covers.
+[`GALLERY.md`](https://github.com/warith-harchaoui/saggio/blob/master/GALLERY.md)
+shows the audit of nanoGPT, Whisper, DINOv2, FastAPI and Airflow with the files
+committed beside it.
+[`docs/api.md`](https://github.com/warith-harchaoui/saggio/blob/master/docs/api.md)
+lists every name `import saggio` gives you.
+[`docs/`](https://github.com/warith-harchaoui/saggio/blob/master/docs/README.md)
+maps the rest.
 
 [`ANALYSIS.md`](https://github.com/warith-harchaoui/saggio/blob/master/ANALYSIS.md)
 is the investigation behind the division of labor above. It sets out what static
 and dynamic analysis have been shown to deliver for complexity and for
 consumption, which part of it belongs here and which part is refused and why.
 
-## Running your code, and what that means
+## Running your code and what that means
 
 Measuring what code costs to run means running it. There is no sandbox here and
 none is pretended: your repository under study executes as you, with your
 permissions and your network access.
 
-So consent is explicit, asked for once, and recorded where you can find and
-revoke it:
+Consent is therefore explicit, asked for once and recorded where you can
+find and revoke it:
 
 ```bash
 saggio consent grant
@@ -328,13 +335,13 @@ Without it, `--run` does nothing and the audit proceeds on reading alone. A
 session with no terminal is refused rather than defaulted, so a build server can
 never agree on your behalf.
 
-Three things that make that a decision rather than a formality. The terms are
+Three things make that a decision rather than a formality. The terms are
 **printed before anything is recorded**, by `consent grant` as well as by the
-audit's own question — a yes to terms nobody displayed is not a yes. They are
-printed **in your language**, because somebody who cannot read them has not been
-asked. And the record says **which terms** were agreed to and in which language
-they were read, so if the wording is ever edited you are asked again, with a line
-saying why.
+audit's own question, because a yes to terms nobody displayed is not a yes. They
+are printed **in your language**, because somebody who cannot read them has not
+been asked. The record also states **which terms** were agreed to and in which
+language they were read. If the wording is ever edited you are asked again, with
+a line saying why.
 
 ## What it never does
 
@@ -342,14 +349,14 @@ This package never puts a number in a file that nobody chose. The country is
 stated by a person or inferred from the machine's timezone and labeled as an
 inference; it is never read off a locale and written down as fact.
 
-It never parses a pricing page, nor asks a model what one says. With `--fetch-
-prices` it reads rates from sources published *as data*, records which model the
-code names and on which line, and stamps every rate with where it was read and
-when. A rate from the vendor's own price API and a rate from somebody else's
-transcription are both `estimated`, so each one also carries a `source_kind`
-saying which it is; the drift gate fails when that weakens. Without the flag
-nothing reaches the network and the price stays open, pointing at the page where
-the current number lives.
+It never parses a pricing page, nor asks a model what one says. With
+`--fetch-prices` it reads rates from sources published *as data* and records
+which model the code names and on which line. It stamps every rate with where
+it was read and when. A rate from the vendor's own price API and a rate from
+somebody else's transcription are both `estimated`, so each one also holds a
+`source_kind` saying which it is; the drift gate fails when that weakens.
+Without the flag nothing reaches the network and the price stays open, pointing
+at the page where the current number lives.
 
 It never lets a language model supply a number. A local model, when you have one
 running, is asked what shape of work your repository does and nothing else. Its
@@ -374,7 +381,7 @@ out French, a share that grows with the catalog. Contract tests recompute all
 three figures from the report they describe, because a number in a sentence goes
 stale without lying.
 
-And it never counts what it cannot count. Making the hardware, the people, the
+It also never counts what it cannot count. Making the hardware, the people, the
 office: all of it is listed in the report as excluded, because a footprint that
 quietly leaves out the largest term is worse than no footprint.
 
@@ -386,13 +393,13 @@ and the report says *that* instead, with the floor the machine was drawing
 beside it. An exclusions list that read the same either way would be false in
 one of the two cases.
 
-It never watches continuously. Every figure here is *per unit of work*; a daemon
-has no unit of work: it would have to split a stream across whatever happened to
-be running, which is the attribution this package measured to be the least
-reproducible of three — a range of 67% to 190% across five runs, against 8% to
-49% for the metered total. A number whose spread cannot be bounded cannot say
-how far it can be trusted, which is the one thing every number here is for.
-`saggio measure` runs a slice you chose, and stops.
+It never watches continuously. Every figure here is *per unit of work* and a
+daemon has no unit of work. A daemon would have to split a stream across
+whatever happened to be running. This package measured that attribution to be
+the least reproducible of three, with a range of 67% to 190% across five runs
+against 8% to 49% for the metered total. A number whose spread cannot be bounded
+has no way to state how far it can be trusted, which is the one thing every
+number here is for. `saggio measure` runs a slice you chose and stops.
 
 It reads a vendor's product carbon footprint (PCF). The sentence above does not
 contradict this: the same rule reaches opposite answers. A PCF states a figure
@@ -415,9 +422,9 @@ human took off the vendor's own invoice has **better** provenance than the
 ## Where the numbers come from
 
 The method is [Green Algorithms](https://doi.org/10.1002/advs.202100707)
-(Lannelongue, Grealey, and Inouye, 2021): power multiplied by time is energy,
-energy multiplied by a grid intensity is carbon, energy multiplied by a tariff is
-money, energy multiplied by a water usage effectiveness is water.
+(Lannelongue, Grealey and Inouye, 2021): power multiplied by time is energy,
+energy multiplied by a grid intensity is carbon, energy multiplied by a tariff
+is money, energy multiplied by a water usage effectiveness is water.
 
 One distinction is kept that is easy to lose. The machine draws one amount; the
 building draws that amount multiplied by its power usage effectiveness. Carbon and
@@ -445,14 +452,14 @@ catalogs worth trusting.
 ```
 model/      What a cost model means: the taxonomy, the quantity, the dimensions,
             the schema, the validation. No I/O, no network, no subprocess.
-catalog/    Sourced facts about the world, and the rule that a row without
+catalog/    Sourced facts about the world, with the rule that a row without
             provenance does not enter.
 estimate/   Facts and measurements into numbers: the machine, the deployment,
             the Green Algorithms chain, the projections.
-analyze/    What a repository is: reading it, running a slice of it, and asking a
+analyze/    What a repository is: reading it, running a slice of it, then asking a
             local model about its shape (never about its numbers).
 auditor.py  The whole job, in one function.
-diff.py     What changed between two models, and whether it fails the gate.
+diff.py     What changed between two models and whether it fails the gate.
 templates.py  The starter models the wheel ships.
 report/     Markdown, HTML, Word, PDF.
 cli/        Argument parsing and printing. Nothing else.
@@ -477,13 +484,13 @@ the person who has to file it; most readers will never install a Python package.
 | Surface | For | How |
 |---|---|---|
 | Library | A script, a notebook, another package | `import saggio` |
-| Command line | A terminal, and continuous integration | `saggio audit .` |
+| Command line | A terminal and continuous integration | `saggio audit .` |
 | HTTP API | A browser, an internal service, a reporting pipeline | `pip install "saggio[api]"`, then `uvicorn saggio.api.app:app` |
 | Agent protocol | Asking in your own words, in your own language | `uvicorn saggio.api.mcp:app`, tools at `/mcp` |
-| Skill | Claude, and any agent that reads Agent Skills | [`skills/saggio/`](https://github.com/warith-harchaoui/saggio/blob/master/skills/saggio/SKILL.md) |
+| Skill | Claude and any agent that reads Agent Skills | [`skills/saggio/`](https://github.com/warith-harchaoui/saggio/blob/master/skills/saggio/SKILL.md) |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-surfaces.svg" alt="Five surfaces — a Python library, the command line, an HTTP API, an agent protocol and an Agent Skill — all call the same public functions, so each returns the same model, the same rules and the same report; no surface may do what the library cannot, and the HTTP surface runs nobody's code." width="900">
+  <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-surfaces.svg" alt="Five surfaces (a Python library, the command line, an HTTP API, an agent protocol and an Agent Skill) all call the same public functions, so each returns the same model, the same rules and the same report. No surface does what the library cannot. The HTTP surface runs nobody's code." width="900">
 </p>
 
 Everything in the left-hand column ends in the same call. That is the rule
@@ -496,8 +503,9 @@ a capability every other caller is locked out of. The HTTP surface runs nobody's
 code, because over a network there is nobody to ask for consent. It clones a
 repository only where the operator allowed it.
 
-[`USING.md`](https://github.com/warith-harchaoui/saggio/blob/master/USING.md) is the whole of it: what each surface is for, what
-none of them may do, and how to add a sixth.
+[`USING.md`](https://github.com/warith-harchaoui/saggio/blob/master/USING.md) is
+the whole of it: what each surface is for, what none of them may do and how to
+add a sixth.
 
 ## Contributing
 
