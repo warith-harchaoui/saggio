@@ -108,7 +108,10 @@ within three weeks of its expiry). For a tag, it also builds the wheel, checks
 it with twine and installs it into an empty environment. GitHub no longer runs
 the workflows in `.github/workflows/`, which remain the definition of the steps.
 The `.githooks/pre-push` hook refuses a push while this CI is red; turn it on
-once per clone with `git config core.hooksPath .githooks`. It needs `uv`.
+once per clone with `git config core.hooksPath .githooks`. It needs `uv`. Once
+the CI is green, the hook posts a commit status named `local CI / checks` (or
+`local CI / release` for a tag) through `gh`. The green check beside a commit on
+GitHub comes from it.
 
 ### What a change needs
 

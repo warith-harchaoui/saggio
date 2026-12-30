@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Refuse a push whose local CI is red (ci/local.sh). GitHub Actions is not used.
+# A green run is then shown on GitHub as a commit status (ci/report-status.sh),
+# posted in the background once the pushed commit reaches GitHub.
 # Git gives one line per ref: <local ref> <local sha> <remote ref> <remote sha>.
 set -euo pipefail
 zero=0000000000000000000000000000000000000000
@@ -9,8 +11,17 @@ while read -r local_ref local_sha _remote_ref _remote_sha; do
         refs/tags/*) mode=release ;;
         *) mode=checks ;;
     esac
-    if ! ci/local.sh "$mode" "$local_sha"; then
+    log="$(mktemp "${TMPDIR:-/tmp}/saggio-ci-log.XXXXXX")"
+    if ! ci/local.sh "$mode" "$local_sha" 2>&1 | tee "$log"; then
         printf '\npush refused: the local CI is red on %s (%s)\n' "$local_sha" "$local_ref" >&2
         exit 1
     fi
+    counts="$(grep -Eo '[0-9]+ passed(, [0-9]+ skipped)?' "$log" | tail -1 || true)"
+    commit="$(git rev-parse "$local_sha^{commit}")"
+    if command -v gh >/dev/null 2>&1; then
+        nohup ci/report-status.sh "$commit" "$mode" \
+            "ci/local.sh green on the author's machine: ${counts:-all steps}" \
+            >/dev/null 2>&1 &
+    fi
+    rm -f "$log"
 done

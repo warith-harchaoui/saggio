@@ -112,7 +112,10 @@ construit aussi le wheel, le contrôle avec twine et l'installe dans un
 environnement vide. GitHub ne lance plus les workflows de `.github/workflows/`,
 qui restent la définition des étapes. Le crochet `.githooks/pre-push` refuse un
 push tant que cette CI est rouge ; on l'active une fois par clone avec
-`git config core.hooksPath .githooks`. Il faut `uv`.
+`git config core.hooksPath .githooks`. Il faut `uv`. Une fois la CI verte, le
+crochet publie par `gh` un statut de commit nommé `local CI / checks` (ou
+`local CI / release` pour un tag). La coche verte à côté d'un commit sur GitHub
+vient de lui.
 
 ### Ce qu'une modification doit apporter
 
