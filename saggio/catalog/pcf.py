@@ -47,8 +47,6 @@ Warith Harchaoui
 from __future__ import annotations
 
 import re
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -338,11 +336,10 @@ def _fetch(where: str) -> bytes:
     FileNotFoundError: ...
     """
     if where.startswith(("http://", "https://")):
-        request = urllib.request.Request(where, headers=_HEADERS, method="GET")  # noqa: S310
         try:
-            with urllib.request.urlopen(request, timeout=_TIMEOUT) as answer:  # noqa: S310
-                return bytes(answer.read())
-        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            answer = osh.http_request(where, headers=_HEADERS, timeout=_TIMEOUT)
+            return answer.raise_for_status().body
+        except OSError as error:
             raise FileNotFoundError(f"{where} could not be read: {error}") from error
     path = Path(where)
     if not osh.file_exists(str(path)):

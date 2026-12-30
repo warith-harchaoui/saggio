@@ -46,6 +46,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import logging
 import os
 import re
 import sys
@@ -69,6 +70,8 @@ from ..report.office import DEFAULT_AUTHOR, OFFICE_FORMATS
 from ..templates import DEFAULT_TEMPLATE, template_names
 from . import commands
 from .exit_codes import MEANINGS, OK, USAGE
+
+logger = logging.getLogger(__name__)
 
 #: The console script's name, used in help text and in the messages commands print.
 PROGRAM: Final[str] = "saggio"
@@ -645,7 +648,7 @@ def build_cli() -> VerbGroup:
             # success is the defect this replaced. Under argparse the equivalent was
             # argparse's help action raising SystemExit(0), which made a script
             # checking the exit code believe the command had worked.
-            osh.error(
+            logger.error(
                 "catalog needs an action: list, add, freshness, or refresh. "
                 f"Try `{PROGRAM} catalog -h`."
             )
@@ -816,9 +819,10 @@ def _configure_logging(args: SimpleNamespace) -> None:
     >>> osh.verbosity()
     0
     """
-    # os-helper's loggers need a handler before anything they are told reaches a
-    # terminal, and the handler writes to standard error, which keeps every human
-    # message out of a pipe that is reading the command's real output.
+    # The package's loggers (one per module) and os-helper's need a handler on
+    # the root before anything they are told reaches a terminal. The handler
+    # writes to standard error, which keeps every human message out of a pipe
+    # that is reading the command's real output.
     osh.init_logging(stdout=False)
     # Quiet by default. The library logs a great deal that is useful while
     # debugging and noise the rest of the time, and anything the user genuinely
@@ -991,7 +995,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             refused.show()
             return int(refused.exit_code)
         except click.exceptions.Abort:
-            osh.error("Interrupted.")
+            logger.error("Interrupted.")
             return USAGE
 
 

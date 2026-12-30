@@ -14,6 +14,25 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
+## Non publié
+
+### Chaque module journalise sous son propre nom
+
+Un message vient désormais de `saggio.cli.commands` ou de `saggio.catalog.pricing`
+au lieu d'`os_helper`. Il s'affiche au même endroit qu'avant. saggio lance ses
+commandes, télécharge ses pages et cherche ses programmes par os-helper (`system`,
+`http_request`, `which`, `temporary_file`). La dépendance devient
+`os-helper>=5.1.0`, sans borne supérieure. Les deux requêtes à Ember restent sur la
+bibliothèque standard. L'URL de l'API contient la clé, qu'un message d'erreur
+d'os-helper citerait. Le fichier annuel se lit pendant son téléchargement.
+
+### Un Python sous Rosetta n'est plus pris pour un Mac Intel
+
+Les compteurs d'énergie demandaient à l'architecture du processeur si la puce était
+Apple Silicon. Un Python compilé pour Intel et lancé par Rosetta répond x86_64 : on
+lui disait donc qu'il tournait sur un Mac Intel. `apple_silicon()` d'os-helper lit
+la puce à la place.
+
 ## 1.6.1 — 2026-12-30
 
 ### os-helper répond aux questions de fichiers et de plateforme

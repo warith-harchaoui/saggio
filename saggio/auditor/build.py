@@ -360,15 +360,15 @@ def audit_git_url(url: str, *, options: AuditOptions | None = None) -> AuditResu
     folder = osh.make_temporary_directory(prefix="audit-")
     target = Path(folder) / repository_name(url)
     try:
-        completed = subprocess.run(  # noqa: S603 - a list, never a shell.
-            # S607: git is resolved from PATH on purpose. Hard-coding a path would
-            # be wrong on every platform in a different way, and the alternative
-            # to trusting PATH here is not offering the feature at all.
-            ["git", "clone", "--depth", "1", "--quiet", url, str(target)],  # noqa: S607
-            capture_output=True,
-            text=True,
+        # git is resolved from PATH on purpose. Hard-coding a path would be
+        # wrong on every platform in a different way, and the alternative to
+        # trusting PATH here is not offering the feature at all. log=False: a
+        # clone URL can carry a token, which has no place in the log.
+        completed = osh.system(
+            ["git", "clone", "--depth", "1", "--quiet", url, str(target)],
+            check_exitcode=False,
             timeout=_CLONE_TIMEOUT_SECONDS,
-            check=False,
+            log=False,
         )
     except FileNotFoundError as exc:
         raise RuntimeError(say("audit.clone.no_git")) from exc
@@ -380,7 +380,7 @@ def audit_git_url(url: str, *, options: AuditOptions | None = None) -> AuditResu
                 seconds=localised(f"{_CLONE_TIMEOUT_SECONDS:g} s"),
             )
         ) from exc
-    if completed.returncode != 0:
-        detail = (completed.stderr or "").strip().splitlines()[-1:] or ["no output"]
+    if completed["code"] != 0:
+        detail = (completed["err"] or "").strip().splitlines()[-1:] or ["no output"]
         raise RuntimeError(say("audit.clone.failed", url=url, detail=detail[0]))
     return audit(target, options=options, origin=url)

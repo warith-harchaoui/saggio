@@ -149,22 +149,16 @@ def _sampler_over(readings: str, tmp_path: Path) -> AcceleratorSampler:
 def test_a_board_that_does_not_know_voids_the_query(monkeypatch: pytest.MonkeyPatch) -> None:
     # Two boards where one answers "[N/A]" is not an answer about the machine,
     # and half a machine's power presented as the machine's would be wrong.
+    monkeypatch.setattr("shutil.which", lambda _: "/usr/bin/nvidia-smi")
     monkeypatch.setattr(
-        "saggio.analyze.power.accelerator.shutil.which", lambda _: "/usr/bin/nvidia-smi"
-    )
-
-    class _Completed:
-        returncode = 0
-        stdout = "250.4\n[N/A]\n"
-
-    monkeypatch.setattr(
-        "saggio.analyze.power.accelerator.subprocess.run", lambda *a, **k: _Completed()
+        "saggio.analyze.power.accelerator.osh.system",
+        lambda *a, **k: {"out": "250.4\n[N/A]\n", "err": "", "code": 0},
     )
     assert _query_nvidia_smi("power.draw") is None
 
 
 def test_no_driver_means_no_answer(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("saggio.analyze.power.accelerator.shutil.which", lambda _: None)
+    monkeypatch.setattr("shutil.which", lambda _: None)
     assert _query_nvidia_smi("power.draw") is None
 
 

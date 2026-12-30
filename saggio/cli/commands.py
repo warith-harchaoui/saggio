@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import sys
 import textwrap
@@ -92,6 +93,8 @@ from ..report.office import OFFICE_FORMATS, render_office
 from ..templates import template_text
 from .exit_codes import DECLINED, INVALID, OK, UNAVAILABLE, USAGE
 
+logger = logging.getLogger(__name__)
+
 #: What a handler is given. Click builds a :class:`types.SimpleNamespace`; the
 #: doctests and the tests build an :class:`argparse.Namespace`. Either answers
 #: any attribute, which is all a handler asks of it.
@@ -137,7 +140,7 @@ def _write(text: str, destination: str | None) -> None:
     target = Path(destination)
     osh.make_directory(str(target.parent))
     target.write_text(text, encoding="utf-8")
-    osh.info(f"Wrote {target}")
+    logger.info(f"Wrote {target}")
 
 
 def _load(path: str) -> CostModel:
@@ -191,7 +194,7 @@ def initialise(args: Arguments) -> int:
     try:
         text = template_text(args.template)
     except ValueError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
     _write(text, args.output)
     if args.output:
@@ -226,7 +229,7 @@ def check(args: Arguments) -> int:
     try:
         model = _load(args.model)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     report = validate(model)
@@ -361,13 +364,13 @@ def scopes(args: Arguments) -> int:
     try:
         model = _load(args.model)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     try:
         placed = placed_model(model, scenario=args.scenario)
     except ValueError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     rows = placed["placements"]
@@ -462,7 +465,7 @@ def next_question(args: Arguments) -> int:
     try:
         model = _load(args.model)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     payload = questions_payload(model)
@@ -529,7 +532,7 @@ def render(args: Arguments) -> int:
     try:
         model = _load(args.model)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     if args.format in {"md", "markdown"}:
@@ -540,7 +543,7 @@ def render(args: Arguments) -> int:
         return OK
     if args.format in OFFICE_FORMATS:
         if args.output is None:
-            osh.error(say("cli.render.needs_output", format=args.format))
+            logger.error(say("cli.render.needs_output", format=args.format))
             return USAGE
         try:
             written = render_office(
@@ -553,12 +556,12 @@ def render(args: Arguments) -> int:
                 offline=args.offline,
             )
         except RuntimeError as exc:
-            osh.error(str(exc))
+            logger.error(str(exc))
             return UNAVAILABLE
-        osh.info(say("cli.fold.wrote", path=written))
+        logger.info(say("cli.fold.wrote", path=written))
         return OK
 
-    osh.error(
+    logger.error(
         say(
             "cli.render.unknown_format",
             format=repr(args.format),
@@ -592,7 +595,7 @@ def dashboard(args: Arguments) -> int:
         try:
             loaded.append(_load(path))
         except (AssertionError, ValueError) as exc:
-            osh.error(str(exc))
+            logger.error(str(exc))
             return USAGE
     _write(render_dashboard(loaded), args.output)
     return OK
@@ -638,10 +641,10 @@ def audit_command(args: Arguments) -> int:
         else:
             result = audit(target, options=options)
     except RuntimeError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return UNAVAILABLE
     except AssertionError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     if args.json:
@@ -694,11 +697,11 @@ def measure(args: Arguments) -> int:
     if command and command[0] == "--":
         command = command[1:]
     if not command:
-        osh.error(say("cli.measure.nothing"))
+        logger.error(say("cli.measure.nothing"))
         return USAGE
     repeats = int(getattr(args, "repeat", 1) or 1)
     if repeats < 1:
-        osh.error(say("repeat.cannot_run", repeats=repeats))
+        logger.error(say("repeat.cannot_run", repeats=repeats))
         return USAGE
     series = run_slices(
         command,
@@ -811,7 +814,7 @@ def measure(args: Arguments) -> int:
         for entry in result.hot_path[:5]:
             print(f"  {entry.cumulative_seconds:8.3f} s  {entry.function}")
         for warning in measurement.get("warnings", result.warnings):
-            osh.warning(warning)
+            logger.warning(warning)
     if args.into:
         return _fold_into(args, result, measurement)
     return OK
@@ -841,12 +844,12 @@ def _fold_into(args: Arguments, result: Any, measurement: Any = None) -> int:
     2
     """
     if result is not None and (result.exit_code != 0 or result.truncated):
-        osh.error(say("cli.fold.failed_run", code=result.exit_code, path=args.into))
+        logger.error(say("cli.fold.failed_run", code=result.exit_code, path=args.into))
         return USAGE
     try:
         model = _load(args.into)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
     folded = fold_measurement(
         model,
@@ -858,10 +861,10 @@ def _fold_into(args: Arguments, result: Any, measurement: Any = None) -> int:
         command=" ".join(result.command),
     )
     if folded.refused:
-        osh.error(say("cli.fold.refused", path=args.into, reason=folded.refused))
+        logger.error(say("cli.fold.refused", path=args.into, reason=folded.refused))
         return INVALID
     folded.model.save(args.into)
-    osh.info(say("cli.fold.wrote", path=args.into))
+    logger.info(say("cli.fold.wrote", path=args.into))
     for change in folded.changes:
         print(f"  {change}")
     return OK
@@ -895,7 +898,7 @@ def catalog_read_pcf(args: Arguments) -> int:
         _emit(reading.to_mapping(), as_json=True)
         return INVALID if reading.refused else OK
     if reading.refused:
-        osh.error(reading.refused)
+        logger.error(reading.refused)
         return INVALID
     # The working, before the answer. A draft whose arithmetic is hidden is a
     # draft nobody can check, and checking it is the only job left for the
@@ -943,7 +946,7 @@ def difference(args: Arguments) -> int:
     try:
         earlier, later = _load(args.before), _load(args.after)
     except (AssertionError, ValueError) as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
 
     comparison = compare(earlier, later, threshold_percent=args.threshold)
@@ -994,7 +997,7 @@ def catalog_list(args: Arguments) -> int:
     2
     """
     if args.kind not in SECTION_OF_KIND:
-        osh.error(f"Unknown kind {args.kind!r}. Known: {', '.join(sorted(SECTION_OF_KIND))}.")
+        logger.error(f"Unknown kind {args.kind!r}. Known: {', '.join(sorted(SECTION_OF_KIND))}.")
         return USAGE
     name, section = SECTION_OF_KIND[args.kind]
     rows = Catalog.load(name).rows(section)
@@ -1059,7 +1062,7 @@ def catalog_add(args: Arguments) -> int:
     for pair in args.field or []:
         name, _, raw = str(pair).partition("=")
         if not name or not raw:
-            osh.error(say("cli.catalog.bad_field", pair=repr(pair)))
+            logger.error(say("cli.catalog.bad_field", pair=repr(pair)))
             return USAGE
         # int first, then float, so 400 stays an int but 2.5e-06 — the natural
         # spelling for a per-token price — lands as a number rather than as the
@@ -1075,9 +1078,9 @@ def catalog_add(args: Arguments) -> int:
     try:
         written = add_row(args.kind, row)
     except ValueError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return USAGE
-    osh.info(say("cli.catalog.added", key=args.key, path=written))
+    logger.info(say("cli.catalog.added", key=args.key, path=written))
     return OK
 
 
@@ -1217,7 +1220,7 @@ def _refresh_embodied(args: Arguments) -> int:
     2
     """
     if getattr(args, "column", "carbon") not in ("embodied", "all"):
-        osh.error(say("cli.refresh.one_column"))
+        logger.error(say("cli.refresh.one_column"))
         return USAGE
 
     rows = Catalog.bundled("hardware").rows("cpus")
@@ -1299,7 +1302,7 @@ def _check_timezones(args: Arguments, current: dict[str, Any]) -> int:
     try:
         check = check_timezones(current)
     except RuntimeError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return UNAVAILABLE
 
     if args.json:
@@ -1330,7 +1333,7 @@ def _check_timezones(args: Arguments, current: dict[str, Any]) -> int:
             print(say("cli.refresh.timezones.read_only"))
 
     if not check.ok:
-        osh.error(say("cli.refresh.timezones.not_stamped"))
+        logger.error(say("cli.refresh.timezones.not_stamped"))
         return INVALID
 
     if args.write is not None:
@@ -1365,7 +1368,7 @@ def _refresh_losses(args: Arguments, current: dict[str, Any]) -> int:
     try:
         refresh = fetch_losses(sorted(current))
     except RuntimeError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return UNAVAILABLE
 
     moved = refresh.changed(current)
@@ -1435,7 +1438,7 @@ def _refresh_prices(args: Arguments, current: dict[str, Any]) -> int:
     try:
         refresh = fetch_prices(sorted(current), names=names)
     except RuntimeError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return UNAVAILABLE
 
     moved = refresh.changed(current)
@@ -1524,7 +1527,7 @@ def catalog_refresh(args: Arguments) -> int:
     if args.catalog == "hardware":
         return _refresh_embodied(args)
     if args.catalog != "grid":
-        osh.error(say("cli.refresh.no_source", catalog=args.catalog))
+        logger.error(say("cli.refresh.no_source", catalog=args.catalog))
         return USAGE
 
     current = Catalog.bundled("grid").rows("countries")
@@ -1553,7 +1556,7 @@ def catalog_refresh(args: Arguments) -> int:
             else fetch_grid_public(sorted(current), year=args.year)
         )
     except RuntimeError as exc:
-        osh.error(str(exc))
+        logger.error(str(exc))
         return UNAVAILABLE
 
     moved = refresh.changed(current)
@@ -1669,7 +1672,7 @@ def machine(args: Arguments) -> int:
             )
         )
         for miss in profile.catalog_misses:
-            osh.warning(miss)
+            logger.warning(miss)
     return OK
 
 

@@ -6,6 +6,7 @@ import argparse
 import io
 import json
 import pathlib
+import urllib.request
 
 import pytest
 import yaml
@@ -599,8 +600,15 @@ def test_stamping_twice_replaces_rather_than_stacks(tmp_path: pathlib.Path) -> N
 class FakeResponse:
     """The little of a urlopen response that the reader uses."""
 
+    status = 200
+
     def __init__(self, payload: str) -> None:
         self._payload = payload.encode("utf-8")
+        self.headers: dict[str, str] = {}
+
+    def geturl(self) -> str:
+        """Return where the answer came from, as urlopen would."""
+        return ""
 
     def read(self) -> bytes:
         """Return the body, as urlopen would."""
@@ -762,11 +770,8 @@ def boavizta(name: str, die_source: str, value: float = 40.66, die: object = 160
 
 def answer_embodied(monkeypatch: pytest.MonkeyPatch, body: str) -> None:
     """Make the next footprint call return this body instead of opening a socket."""
-    from saggio.catalog.refresh import embodied as module
-
-    monkeypatch.setattr(
-        module.urllib.request, "urlopen", lambda request, timeout=0: FakeResponse(body)
-    )
+    # osh.http_request opens the connection through urllib's own urlopen.
+    monkeypatch.setattr(urllib.request, "urlopen", lambda request, timeout=0: FakeResponse(body))
 
 
 def test_a_footprint_for_the_chip_that_was_asked_about_is_kept(

@@ -15,9 +15,6 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import urllib.error
-import urllib.parse
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -112,11 +109,10 @@ def _iana_zones(timeout: int) -> tuple[set[str], str]:
         ("links", TIMEZONE_LINKS_SOURCE),
         ("version", TIMEZONE_VERSION_SOURCE),
     ):
-        request = urllib.request.Request(url, headers={"Accept": "text/plain"})  # noqa: S310
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as answer:  # noqa: S310
-                pages[name] = answer.read().decode("utf-8")
-        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            answer = osh.http_request(url, headers={"Accept": "text/plain"}, timeout=timeout)
+            pages[name] = answer.raise_for_status().body.decode("utf-8")
+        except (OSError, ValueError) as exc:
             raise RuntimeError(say("refresh.timezones.no_answer", error=exc)) from exc
 
     names: set[str] = set()

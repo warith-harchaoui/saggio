@@ -12,6 +12,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 import os_helper as osh
@@ -23,6 +24,8 @@ from .languages import detect_languages
 from .running import detect_tests, find_entrypoint
 from .tables import _TRAINING_KEYS
 from .worksize import find_work_size
+
+logger = logging.getLogger(__name__)
 
 
 def read_repository(path: str | Path, *, overlay: Path | None = None) -> RepositoryReading:
@@ -61,7 +64,7 @@ def read_repository(path: str | Path, *, overlay: Path | None = None) -> Reposit
         archetype = "training"
 
     for sentence in conflicts:
-        osh.warning(sentence)
+        logger.warning(sentence)
 
     frameworks, frameworks_in_suite_only = detect_frameworks(root)
 

@@ -13,7 +13,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import os_helper as osh
+import logging
 
 from ..analyze.run import (
     SliceResult,
@@ -33,6 +33,8 @@ from ..estimate.scaling import (
     fit_power_law,
 )
 from .options import AuditOptions
+
+logger = logging.getLogger(__name__)
 
 
 def _run_a_slice(
@@ -124,7 +126,7 @@ def _run_a_slice(
         notes.append(fallback_note)
 
     if ladder:
-        osh.info(f"Running a scaling series of {len(ladder)} sizes")
+        logger.info(f"Running a scaling series of {len(ladder)} sizes")
         series = run_scaling_series(
             ladder,
             working_directory=reading.root,
@@ -159,7 +161,7 @@ def _run_a_slice(
         notes.append(fit.reading if fit.usable() else str(fit.exponent.notes))
         return primary, fit, notes
 
-    osh.info(f"Running a slice: {' '.join(command)}")
+    logger.info(f"Running a slice: {' '.join(command)}")
     result = run_slice(
         command,
         working_directory=reading.root,

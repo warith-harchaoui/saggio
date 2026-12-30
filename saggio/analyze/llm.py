@@ -32,15 +32,16 @@ Warith Harchaoui
 from __future__ import annotations
 
 import json
+import logging
 import os
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from typing import Any, Final
 
 import os_helper as osh
 
 from ..i18n import DEFAULT_LANGUAGE, language_name, phrase, resolve
+
+logger = logging.getLogger(__name__)
 
 #: Where Ollama listens by default.
 DEFAULT_HOST: Final[str] = "http://127.0.0.1:11434"
@@ -140,9 +141,8 @@ def _get(path: str, *, timeout: float) -> dict[str, Any] | None:
     True
     """
     try:
-        with urllib.request.urlopen(f"{host()}{path}", timeout=timeout) as response:  # noqa: S310
-            return json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return osh.http_request(f"{host()}{path}", timeout=timeout).raise_for_status().json()
+    except (OSError, ValueError):
         return None
 
 
@@ -415,27 +415,23 @@ def classify(
         return None
     spoken = resolve(language)
 
-    request = urllib.request.Request(  # noqa: S310 - a fixed local endpoint.
-        f"{host()}/api/generate",
-        data=json.dumps(
-            {
-                "model": chosen,
-                "prompt": _build_prompt(summary, language=spoken),
-                "stream": False,
-                "format": "json",
-                # A classification should not vary between two runs over the same
-                # repository, so the sampler is pinned as far as it can be.
-                "options": {"temperature": 0.0, "seed": 0},
-            }
-        ).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
+    request = {
+        "model": chosen,
+        "prompt": _build_prompt(summary, language=spoken),
+        "stream": False,
+        "format": "json",
+        # A classification should not vary between two runs over the same
+        # repository, so the sampler is pinned as far as it can be.
+        "options": {"temperature": 0.0, "seed": 0},
+    }
     try:
-        with urllib.request.urlopen(request, timeout=GENERATE_TIMEOUT_SECONDS) as response:  # noqa: S310
-            body = json.loads(response.read().decode("utf-8"))
+        response = osh.http_request(
+            f"{host()}/api/generate", json=request, timeout=GENERATE_TIMEOUT_SECONDS
+        )
+        body = response.raise_for_status().json()
         payload = json.loads(body.get("response", "{}"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-        osh.debug(f"Local model classification unavailable: {exc}")
+    except (OSError, ValueError) as exc:
+        logger.debug(f"Local model classification unavailable: {exc}")
         return None
     if not isinstance(payload, dict):
         return None

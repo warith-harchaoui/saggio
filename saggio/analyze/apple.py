@@ -46,7 +46,6 @@ from __future__ import annotations
 
 import ctypes
 import functools
-import platform
 import time
 from dataclasses import dataclass
 from typing import Any, Final
@@ -212,7 +211,9 @@ def _load() -> tuple[Any, Any] | None:
     >>> _load() is None or len(_load()) == 2
     True
     """
-    if not osh.macos() or platform.machine() != "arm64":
+    # apple_silicon() is also true for a Python translated by Rosetta, which
+    # platform.machine() reports as x86_64 on the same chip.
+    if not osh.macos() or not osh.apple_silicon():
         return None
     try:
         core = ctypes.CDLL(_CORE_FOUNDATION_PATH)
@@ -364,7 +365,7 @@ def unavailable_reason() -> str | None:
     """
     if not osh.macos():
         return None
-    if platform.machine() != "arm64":
+    if not osh.apple_silicon():
         return say(_INTEL_MAC_KEY)
     if _load() is None:
         return say(_UNKNOWN_LAYOUT_KEY)

@@ -42,6 +42,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import logging
 import os
 import zoneinfo
 from dataclasses import dataclass
@@ -55,6 +56,8 @@ from ..catalog.registry import country_name as named_country
 from ..i18n import say
 from ..model.quantity import Quantity
 from ..model.taxonomy import ESTIMATED, MEASURED, TODO
+
+logger = logging.getLogger(__name__)
 
 #: Environment variable a user or a container sets to state the country outright.
 COUNTRY_ENVIRONMENT_VARIABLE: Final[str] = "SAGGIO_COUNTRY"
@@ -348,7 +351,7 @@ class DeploymentContext:
             code = explicit.strip().upper()
             if code in known:
                 return code, MEASURED, say("context.country.stated")
-            osh.warning(say("context.country.not_catalogued", code=repr(code)))
+            logger.warning(say("context.country.not_catalogued", code=repr(code)))
             return code, MEASURED, say("context.country.stated_uncatalogued")
 
         from_env = os.environ.get(COUNTRY_ENVIRONMENT_VARIABLE, "").strip().upper()

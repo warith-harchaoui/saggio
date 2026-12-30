@@ -20,7 +20,6 @@ Warith Harchaoui
 from __future__ import annotations
 
 import re
-import shutil
 import subprocess
 from dataclasses import dataclass, field
 from datetime import date
@@ -176,10 +175,10 @@ def _rendered(url: str, *, timeout: int) -> str:
         nothing is the honest answer to "I could not look".
     """
     for browser in _BROWSERS:
-        if not osh.file_exists(browser) and shutil.which(browser) is None:
+        if not osh.file_exists(browser) and osh.which(browser) is None:
             continue
         try:
-            done = subprocess.run(  # noqa: S603 - a fixed argument list.
+            done = osh.system(
                 [
                     browser,
                     "--headless",
@@ -188,15 +187,13 @@ def _rendered(url: str, *, timeout: int) -> str:
                     "--virtual-time-budget=9000",
                     url,
                 ],
-                capture_output=True,
-                text=True,
+                check_exitcode=False,
                 timeout=timeout,
-                check=False,
             )
         except (subprocess.TimeoutExpired, OSError):
             continue
-        if done.stdout:
-            return done.stdout
+        if done["out"]:
+            return str(done["out"])
     return ""
 
 

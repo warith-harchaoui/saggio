@@ -109,7 +109,7 @@ def point_at(monkeypatch: pytest.MonkeyPatch, path: str) -> None:
     import saggio.report.office as office
 
     monkeypatch.setattr(office, "MD2STAR_COMMAND", path)
-    monkeypatch.setattr(office.shutil, "which", lambda _name: path)
+    monkeypatch.setattr("shutil.which", lambda _name: path)
 
 
 # --- The two guards before anything is launched --------------------------------
@@ -129,9 +129,7 @@ def test_without_the_converter_the_error_says_how_to_get_it(
     formats that need nothing extra -- otherwise somebody without Pandoc is
     simply stuck.
     """
-    import saggio.report.office as office
-
-    monkeypatch.setattr(office.shutil, "which", lambda _name: None)
+    monkeypatch.setattr("shutil.which", lambda _name: None)
     with pytest.raises(RuntimeError) as raised:
         render_office(MODEL, tmp_path / "out.docx", output_format="docx")
     message = str(raised.value)

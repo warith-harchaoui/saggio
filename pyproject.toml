@@ -55,8 +55,10 @@ dependencies = [
     # os-helper answers every question about the machine and the operating
     # system on the two this package supports: CPU model and core count,
     # installed memory, discrete GPUs, platform detection, temporary files,
-    # timers, logging. This package asks rather than re-implementing.
-    "os-helper>=4.3.0,<5",
+    # timers, logging, which program is installed, how to run it, how to
+    # fetch a URL. This package asks rather than re-implementing. Floor 5.1.0
+    # for temporary_file() and system(log=False); a floor only, never a cap.
+    "os-helper>=5.1.0",
     "PyYAML>=6.0",
     "platformdirs>=4.0",
     # Babel carries the Common Locale Data Repository (CLDR), the Unicode

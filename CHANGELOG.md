@@ -12,6 +12,24 @@ appended to and read newest-first, so an initialism's first use is in the oldest
 entry at the bottom — the one place a reader starting here will never reach, which
 is why the vocabulary is one click away instead.
 
+## Unreleased
+
+### Each module logs under its own name
+
+A message now comes from `saggio.cli.commands` or `saggio.catalog.pricing` instead
+of `os_helper`. It still prints where it printed before. saggio runs its commands,
+downloads its pages and looks for its programs through os-helper (`system`,
+`http_request`, `which`, `temporary_file`). The dependency becomes
+`os-helper>=5.1.0`, with no upper bound. Both Ember requests stay on the standard
+library: the API's URL holds the key, which an error message from os-helper would
+quote, while the yearly file is parsed as it downloads.
+
+### A Python under Rosetta is no longer taken for an Intel Mac
+
+The energy counters asked the processor architecture whether the chip was Apple
+Silicon. A Python built for Intel and run through Rosetta answers x86_64, so it was
+told it ran on an Intel Mac. os-helper's `apple_silicon()` reads the chip instead.
+
 ## 1.6.1 — 2026-12-30
 
 ### os-helper answers the file and platform questions

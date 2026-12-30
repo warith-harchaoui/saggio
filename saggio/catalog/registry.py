@@ -36,6 +36,7 @@ Warith Harchaoui
 from __future__ import annotations
 
 import copy
+import logging
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from functools import lru_cache
@@ -46,6 +47,8 @@ from typing import Any, Final
 import os_helper as osh
 import platformdirs
 import yaml
+
+logger = logging.getLogger(__name__)
 
 #: The catalog files that ship with the package, by name.
 BUNDLED_CATALOGS: Final[tuple[str, ...]] = (
@@ -171,7 +174,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
     try:
         parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:
-        osh.warning(f"Ignoring unreadable catalog {path}: {exc}")
+        logger.warning(f"Ignoring unreadable catalog {path}: {exc}")
         return {}
     return parsed if isinstance(parsed, dict) else {}
 
@@ -760,7 +763,7 @@ def _merge_rows(bundled: list[Any], overlay: list[Any]) -> list[dict[str, Any]]:
             # YAML 1.1 reads an unquoted NO as the boolean false, at which
             # point the user's Norway override would vanish without a trace.
             # Dropping the row is right; dropping it silently is not.
-            osh.warning(
+            logger.warning(
                 f"An overlay row's key reads as {key!r} rather than text; YAML "
                 'turns unquoted NO/YES/ON/OFF into booleans. Quote the key ("NO") '
                 "and the row will load."

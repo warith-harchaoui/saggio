@@ -40,7 +40,6 @@ Warith Harchaoui
 from __future__ import annotations
 
 import os
-import shutil
 import sys
 import textwrap
 from dataclasses import dataclass
@@ -260,7 +259,7 @@ def _apple_interface() -> Interface:
 
 def _powermetrics_interface() -> Interface:
     """Return the state of the tool macOS ships behind a password."""
-    present = shutil.which("powermetrics") is not None
+    present = osh.which("powermetrics") is not None
     return Interface(
         name=say("capability.powermetrics.name"),
         covers=say("capability.powermetrics.covers"),
@@ -271,7 +270,7 @@ def _powermetrics_interface() -> Interface:
 
 def _nvidia_interface() -> Interface:
     """Return the state of NVIDIA's driver."""
-    if shutil.which(NVIDIA_SMI) is None:
+    if osh.which(NVIDIA_SMI) is None:
         return Interface(
             name=say("capability.nvidia.name"),
             covers=say("capability.nvidia.covers"),

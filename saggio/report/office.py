@@ -27,7 +27,6 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -199,7 +198,7 @@ def md2star_available() -> bool:
     >>> isinstance(md2star_available(), bool)
     True
     """
-    return shutil.which(MD2STAR_COMMAND) is not None
+    return osh.which(MD2STAR_COMMAND) is not None
 
 
 def _stamp(generated: date | str | None) -> str:
@@ -315,22 +314,18 @@ def render_office(
         if offline:
             command += list(_OFFLINE_ARGUMENTS)
         try:
-            completed = subprocess.run(  # noqa: S603 - a list, never a shell.
-                command,
-                capture_output=True,
-                text=True,
-                timeout=_CONVERSION_TIMEOUT_SECONDS,
-                check=False,
+            completed = osh.system(
+                command, check_exitcode=False, timeout=_CONVERSION_TIMEOUT_SECONDS
             )
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError(
                 f"md2star did not produce the {output_format} within "
                 f"{_CONVERSION_TIMEOUT_SECONDS:g} seconds."
             ) from exc
-    if completed.returncode != 0:
+    if completed["code"] != 0:
         # The failure message must not be able to fail: whitespace-only output
         # strips to nothing, and indexing an empty tail crashed the messenger.
-        tail = (completed.stderr or completed.stdout or "").strip().splitlines()[-1:]
+        tail = (completed["err"] or completed["out"] or "").strip().splitlines()[-1:]
         detail = tail[0] if tail else "no output"
         raise RuntimeError(f"md2star could not produce the {output_format}: {detail}")
     return target

@@ -144,11 +144,30 @@ def test_a_mac_whose_counters_stay_silent_is_not_told_it_is_an_unknown_chip(
     could have done about it (report the channel names) goes unsaid.
     """
     monkeypatch.setattr(apple.osh, "macos", lambda: True)
-    monkeypatch.setattr(apple.platform, "machine", lambda: "arm64")
+    monkeypatch.setattr(apple.osh, "apple_silicon", lambda: True)
     monkeypatch.setattr(apple, "_load", lambda: (object(), object()))
     monkeypatch.setattr(apple, "_counters_answer", lambda: False)
     assert unavailable_reason() == say("apple.silent_counters")
 
     # And the chip nobody has taught this to read still gets its own sentence.
+    monkeypatch.setattr(apple, "_load", lambda: None)
+    assert unavailable_reason() == say("apple.unknown_layout")
+
+
+def test_an_intel_mac_is_told_so_and_a_translated_python_is_not(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Under Rosetta, platform.machine() says x86_64 on an Apple Silicon chip.
+
+    Reading the architecture alone told such a run it sat on an Intel Mac. The
+    chip is what decides, so an Intel Mac keeps its sentence and a translated
+    Python on Apple Silicon goes on to the counters.
+    """
+    monkeypatch.setattr(apple.osh, "macos", lambda: True)
+    monkeypatch.setattr("platform.machine", lambda: "x86_64")
+    monkeypatch.setattr(apple.osh, "apple_silicon", lambda: False)
+    assert unavailable_reason() == say("apple.intel_mac")
+
+    monkeypatch.setattr(apple.osh, "apple_silicon", lambda: True)
     monkeypatch.setattr(apple, "_load", lambda: None)
     assert unavailable_reason() == say("apple.unknown_layout")

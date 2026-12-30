@@ -38,8 +38,8 @@ Warith Harchaoui
 from __future__ import annotations
 
 import cProfile  # noqa: F401 - imported for the -m form used in the child command.
-import hashlib
 import json
+import logging
 import os
 import pstats
 import resource
@@ -59,6 +59,8 @@ import platformdirs
 from ..i18n import DEFAULT_LANGUAGE, phrase, resolve
 from .cpu import CpuShare, CpuShareMeter
 from .power import PowerMeter, PowerReading, measure_for
+
+logger = logging.getLogger(__name__)
 
 #: Application name used to locate the consent record.
 _APP_NAME: Final[str] = "saggio"
@@ -164,7 +166,9 @@ def terms_version() -> str:
     >>> terms_version() == terms_version()
     True
     """
-    return hashlib.sha256(CONSENT_PROMPT.encode("utf-8")).hexdigest()[:12]
+    # SHA-256 by name, never os-helper's default BLAKE2b: the digest is stored
+    # in every consent record on disk, which must stay valid.
+    return osh.hash_string(CONSENT_PROMPT, size=12, algorithm="sha256")
 
 
 def consent_path(path: str | Path | None = None) -> Path:
@@ -384,7 +388,7 @@ def require_consent(
         interactive if interactive is not None else bool(sys.stdin and sys.stdin.isatty())
     )
     if not at_a_terminal:
-        osh.error(phrase("prompt.consent.no_terminal", language=language))
+        logger.error(phrase("prompt.consent.no_terminal", language=language))
         return False
     recorded = consent_record(path)
     if recorded.get("granted"):
@@ -403,7 +407,7 @@ def require_consent(
     granted = answer.strip().lower() in {word, CONSENT_WORD}
     record_consent(granted, path, language=language)
     if not granted:
-        osh.info(phrase("prompt.consent.declined", language=language))
+        logger.info(phrase("prompt.consent.declined", language=language))
     return granted
 
 
@@ -1295,7 +1299,7 @@ def run_scaling_series(
         if result.succeeded() and not result.truncated:
             collected.append((float(size), result))
         else:
-            osh.info(
+            logger.info(
                 f"Scaling rung of size {size:g} did not complete "
                 f"(exit {result.exit_code}, truncated={result.truncated}); "
                 "it is left out of the fit."

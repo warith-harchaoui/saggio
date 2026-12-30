@@ -14,11 +14,11 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import shutil
 import subprocess
-import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import os_helper as osh
 
 from .tables import (
     _MINIMUM_SAMPLES,
@@ -48,25 +48,21 @@ def _query_nvidia_smi(field_name: str) -> list[str] | None:
     >>> answers is None or all(isinstance(answer, str) for answer in answers)
     True
     """
-    if shutil.which(NVIDIA_SMI) is None:
+    if osh.which(NVIDIA_SMI) is None:
         return None
     try:
-        completed = subprocess.run(  # noqa: S603 - a fixed argument list, never a shell.
-            [
-                NVIDIA_SMI,
-                f"--query-gpu={field_name}",
-                "--format=csv,noheader,nounits",
-            ],
-            capture_output=True,
-            text=True,
+        # log=False: a probe that may run once a second keeps the log readable.
+        completed = osh.system(
+            [NVIDIA_SMI, f"--query-gpu={field_name}", "--format=csv,noheader,nounits"],
+            check_exitcode=False,
             timeout=_QUERY_TIMEOUT_SECONDS,
-            check=False,
+            log=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    if completed.returncode != 0:
+    if completed["code"] != 0:
         return None
-    answers = [line.strip() for line in completed.stdout.splitlines() if line.strip()]
+    answers = [line.strip() for line in completed["out"].splitlines() if line.strip()]
     if not answers:
         return None
     # A board that does not implement the field answers "[N/A]" rather than
@@ -155,24 +151,27 @@ class AcceleratorSampler:
         answers = _query_nvidia_smi("power.draw")
         if answers is None:
             return None
-        handle = tempfile.NamedTemporaryFile(
-            mode="w", suffix=".watts", prefix="saggio-", delete=False, encoding="utf-8"
-        )
-        log_path = Path(handle.name)
-        try:
-            process = subprocess.Popen(  # noqa: S603 - a fixed argument list, never a shell.
-                [
-                    NVIDIA_SMI,
-                    "--query-gpu=power.draw",
-                    "--format=csv,noheader,nounits",
-                    f"-lms={_SAMPLE_INTERVAL_MS}",
-                ],
-                stdout=handle,
-                stderr=subprocess.DEVNULL,
-                text=True,
-            )
-        except (OSError, subprocess.SubprocessError):
-            handle.close()
+        # delete=False: the file outlives this block, which only closes this
+        # process's handle. The child holds its own, and stop() removes the file.
+        with osh.temporary_file(
+            mode="w", suffix=".watts", prefix="saggio-", delete=False
+        ) as handle:
+            log_path = Path(handle.name)
+            try:
+                process = subprocess.Popen(  # noqa: S603 - a fixed argument list, never a shell.
+                    [
+                        NVIDIA_SMI,
+                        "--query-gpu=power.draw",
+                        "--format=csv,noheader,nounits",
+                        f"-lms={_SAMPLE_INTERVAL_MS}",
+                    ],
+                    stdout=handle,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                )
+            except (OSError, subprocess.SubprocessError):
+                process = None
+        if process is None:
             log_path.unlink(missing_ok=True)
             return None
         return cls(process=process, log_path=log_path, board_count=max(len(answers), 1))

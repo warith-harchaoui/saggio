@@ -19,10 +19,6 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import json
-import urllib.error
-import urllib.parse
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -196,15 +192,15 @@ def fetch_embodied(keys: list[str] | tuple[str, ...], *, timeout: int = 30) -> E
         if not name:
             refused[key] = say("refresh.embodied.no_vendor_name")
             continue
-        request = urllib.request.Request(  # noqa: S310 - a fixed https endpoint.
-            f"{EMBODIED_CPU_API}?verbose=true&criteria=gwp",
-            data=json.dumps({"name": name}).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Accept": "application/json"},
-        )
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as answer:  # noqa: S310
-                payload = json.loads(answer.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            answer = osh.http_request(
+                f"{EMBODIED_CPU_API}?verbose=true&criteria=gwp",
+                json={"name": name},
+                headers={"Accept": "application/json"},
+                timeout=timeout,
+            )
+            payload = answer.raise_for_status().json()
+        except (OSError, ValueError) as exc:
             refused[key] = say("refresh.embodied.no_answer", error=exc)
             continue
         verbose = payload.get("verbose") or {}

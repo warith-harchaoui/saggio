@@ -30,6 +30,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import logging
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -39,6 +40,8 @@ from typing import Any, Final
 import os_helper as osh
 
 from ..catalog.registry import Catalog
+
+logger = logging.getLogger(__name__)
 
 #: Substrings that identify a CPU family in the catalog, tried in order. The
 #: first match wins, so the more specific patterns come first.
@@ -292,14 +295,10 @@ def machine_model(platform: str) -> str | None:
     answer = ""
     try:
         if platform == "darwin":
-            done = subprocess.run(
-                ["/usr/sbin/sysctl", "-n", "hw.model"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
+            done = osh.system(
+                ["/usr/sbin/sysctl", "-n", "hw.model"], check_exitcode=False, timeout=5
             )
-            answer = done.stdout if done.returncode == 0 else ""
+            answer = done["out"] if done["code"] == 0 else ""
         elif platform == "linux":
             answer = _DMI_PRODUCT_NAME.read_text(encoding="utf-8", errors="replace")
     except (OSError, subprocess.SubprocessError):
@@ -377,7 +376,7 @@ def detect_machine(*, overlay: Path | None = None) -> MachineProfile:
     try:
         info = osh.hardware_info()
     except Exception as exc:
-        osh.warning(f"Could not inspect the local machine: {exc}")
+        logger.warning(f"Could not inspect the local machine: {exc}")
         return MachineProfile(platform=osh.platform_name())
 
     catalog = Catalog.load("hardware", overlay=overlay)

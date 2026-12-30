@@ -29,9 +29,6 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import json
-import urllib.error
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -158,13 +155,12 @@ def fetch_losses(keys: list[str] | tuple[str, ...], *, timeout: float = 60.0) ->
         return LossRefresh(rows={}, years={}, skipped=skipped, source=LOSSES_CITATION)
 
     url = LOSSES_API.format(countries=";".join(sorted(wanted)))
-    request = urllib.request.Request(  # noqa: S310 - a fixed https URL.
-        url, headers={"Accept": "application/json", "User-Agent": "saggio"}
-    )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
-            payload = json.load(response)
-    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        response = osh.http_request(
+            url, headers={"Accept": "application/json", "User-Agent": "saggio"}, timeout=timeout
+        )
+        payload = response.raise_for_status().json()
+    except (OSError, ValueError) as exc:
         raise RuntimeError(say("refresh.losses.no_answer", error=exc)) from exc
     if not (isinstance(payload, list) and len(payload) == 2 and isinstance(payload[1], list)):
         # An error comes back as a one-element list carrying a message, and an

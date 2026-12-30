@@ -54,9 +54,7 @@ Warith Harchaoui
 
 from __future__ import annotations
 
-import json
-import urllib.error
-import urllib.request
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
@@ -66,6 +64,8 @@ import os_helper as osh
 
 from ..model.quantity import AGGREGATOR, Quantity
 from ..model.taxonomy import ESTIMATED, TODO
+
+logger = logging.getLogger(__name__)
 
 #: Where the structured aggregator publishes its table. A file in a public
 #: repository, fetched as a file: no HTML, no parsing, no guessing.
@@ -263,13 +263,12 @@ def _fetch_json(url: str, timeout: float) -> Any | None:
     True
     """
     try:
-        request = urllib.request.Request(  # noqa: S310 - https, and the caller's own URL.
-            url, headers={"Accept": "application/json", "User-Agent": "saggio"}
+        response = osh.http_request(
+            url, headers={"Accept": "application/json", "User-Agent": "saggio"}, timeout=timeout
         )
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
-            return json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-        osh.warning(f"Could not read published prices from {url}: {exc}")
+        return response.raise_for_status().json()
+    except (OSError, ValueError) as exc:
+        logger.warning(f"Could not read published prices from {url}: {exc}")
         return None
 
 

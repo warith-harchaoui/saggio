@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import hashlib
 import sys
 from pathlib import Path
 
@@ -175,6 +176,13 @@ def test_the_record_says_what_was_agreed_to_and_in_which_language(
     record = consent_record(consent_file)
     assert record["language"] == "fr"
     assert record["terms_version"] == terms_version()
+
+
+def test_the_terms_digest_stays_the_sha256_every_stored_record_was_written_with() -> None:
+    # A consent record on disk holds this digest. Any other function of the
+    # same terms (os-helper's default BLAKE2b, say) would revoke every
+    # consent ever given, with no word of the terms changed.
+    assert terms_version() == hashlib.sha256(CONSENT_PROMPT.encode("utf-8")).hexdigest()[:12]
 
 
 def test_a_record_that_does_not_say_what_it_agreed_to_is_not_consent(
