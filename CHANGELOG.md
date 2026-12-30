@@ -12,7 +12,7 @@ appended to and read newest-first, so an initialism's first use is in the oldest
 entry at the bottom — the one place a reader starting here will never reach, which
 is why the vocabulary is one click away instead.
 
-## Unreleased
+## 1.6.1 — 2026-12-30
 
 ### os-helper answers the file and platform questions
 
@@ -28,7 +28,8 @@ architecture check, where `platform.machine()` answers without starting
 
 The pre-push hook runs the workflow's own steps from a clean checkout of the
 commit and refuses the push when one of them fails. GitHub Actions no longer
-runs.
+runs. A green run shows on GitHub as the commit status `local CI / checks`,
+with its test counts.
 
 ### The prose reads plainer
 

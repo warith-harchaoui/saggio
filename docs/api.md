@@ -127,4 +127,4 @@ which `help()` will show you.
 
 ---
 
-Generated from the docstrings by `docs/sync_api.py`. saggio 1.6.0.
+Generated from the docstrings by `docs/sync_api.py`. saggio 1.6.1.

@@ -22,7 +22,7 @@ compatibility: >-
   the [office] extra and Pandoc.
 metadata:
   author: Warith Harchaoui
-  version: "1.6.0"
+  version: "1.6.1"
   homepage: https://github.com/warith-harchaoui/saggio
 ---
 

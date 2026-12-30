@@ -14,7 +14,7 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
-## Non publié
+## 1.6.1 — 2026-12-30
 
 ### os-helper répond aux questions de fichiers et de plateforme
 
@@ -30,7 +30,8 @@ répond sans lancer `system_profiler`.
 
 Le crochet de pré-envoi (pre-push) exécute les étapes du workflow depuis une
 extraction propre du commit. Il refuse l'envoi quand l'une d'elles échoue.
-GitHub Actions ne tourne plus.
+GitHub Actions ne tourne plus. Une CI verte apparaît sur GitHub comme le
+statut de commit `local CI / checks`, avec le nombre de tests.
 
 ### Une prose plus simple
 
