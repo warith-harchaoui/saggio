@@ -33,8 +33,14 @@ counts the water the building moved and **excludes the water used to generate
 the electricity the building bought.** That exclusion is not small. Thermal
 power stations evaporate water in their own cooling towers. Reservoirs behind
 hydroelectric dams evaporate from their surface. A figure that includes that
-water is a different quantity, sometimes written WUEsource. This package does
-not report it.
+water is a different quantity, sometimes written WUEsource. This package keeps
+it apart: `water` is the building's water, `water_generation` the power
+plants', each with its own factor and its own status.
+
+`water_generation` multiplies the building's energy by the water a country's
+power plants consume per kilowatt-hour. The factor comes from Appendix 2 of the
+World Resources Institute's 2020 guidance, for the thirty-two catalog countries
+it covers. Elsewhere the row stays `TODO`.
 
 This repository's figures are per unit of work, so the liters you see are
 `machine energy × WUE`, divided down to one invocation, one request, one
@@ -128,10 +134,10 @@ over the rooms that reported may be nothing like yours. Substituting it unasked
 would mean this package choosing an assumption on your behalf, which it refuses
 here as it does everywhere else.
 
-**What it does not model**, stated so nobody assumes otherwise: water used to
-generate the electricity, local scarcity weighting, the thermal load returned
-to a river by once-through cooling, the water embodied in manufacturing the
-hardware. Four absences, named instead of silently scoped out.
+**What it does not model**, stated so nobody assumes otherwise: local scarcity
+weighting, the thermal load returned to a river by once-through cooling, the
+water embodied in manufacturing the hardware. Three absences, named instead of
+silently scoped out.
 
 ## Where the figures come from
 
@@ -139,6 +145,7 @@ hardware. Four absences, named instead of silently scoped out.
 |---|---|
 | The definition of water usage effectiveness | The Green Grid, which defined the ratio |
 | `on-prem-eu`, 0.58 L/kWh | [COM(2026) 500 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf), the Commission's first assessment under Article 12 of the recast Energy Efficiency Directive — a Union-wide average over the 458 data centers that reported water above zero, which excludes dry-cooled rooms and therefore overstates the typical one |
+| Power plants' water per country, `water_generation` | [Guidance for Calculating Water Use Embedded in Purchased Electricity](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity), World Resources Institute, 2020, Appendix 2, cited per row in `saggio/data/grid.yaml` |
 | Cloud providers' figures | Each operator's own sustainability page, cited per row in `saggio/data/providers.yaml` |
 
 Every one of them is in the catalog with its address and the date it was read.

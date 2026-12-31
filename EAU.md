@@ -35,8 +35,14 @@ site : il compte l'eau que le bâtiment a déplacée et **exclut l'eau qui a ser
 à produire l'électricité que le bâtiment a achetée.** Cette exclusion n'est pas
 mince : les centrales thermiques évaporent de l'eau dans leurs propres tours, et
 les retenues des barrages s'évaporent par leur surface. Le chiffre qui
-l'inclurait est une autre grandeur, parfois notée WUEsource, et ce paquet ne la
-rend pas.
+l'inclurait est une autre grandeur, parfois notée WUEsource. Ce paquet la tient
+à part : `water` compte l'eau du bâtiment, `water_generation` celle des
+centrales, chacune avec son facteur et son statut.
+
+`water_generation` multiplie l'énergie du bâtiment par l'eau que les centrales
+d'un pays consomment par kilowattheure. Le facteur vient de l'annexe 2 du guide
+publié en 2020 par le World Resources Institute, pour les trente-deux pays du
+catalogue qu'il couvre. Ailleurs, la ligne reste `TODO`.
 
 Les chiffres d'ici sont par unité de travail : les litres affichés valent
 `énergie machine × WUE`, ramenés à une invocation, une requête, un
@@ -132,10 +138,9 @@ qu'on le demande serait ce paquet choisissant une hypothèse à votre place. La
 seule chose qu'il refuse partout ailleurs, il la refuse ici aussi.
 
 **Ce qu'il ne modélise pas**, dit pour que personne ne suppose le contraire :
-l'eau de production de l'électricité, la pondération par la rareté locale, la
-charge thermique rendue à une rivière par un refroidissement en circuit ouvert,
-et l'eau contenue dans la fabrication du matériel. Quatre absences, nommées
-plutôt que silencieusement mises hors champ.
+la pondération par la rareté locale, la charge thermique rendue à une rivière
+par un refroidissement en circuit ouvert, l'eau contenue dans la fabrication du
+matériel. Trois absences, nommées plutôt que silencieusement mises hors champ.
 
 ## D'où viennent les chiffres
 
@@ -143,6 +148,7 @@ plutôt que silencieusement mises hors champ.
 |---|---|
 | La définition de l'efficacité d'usage de l'eau | The Green Grid, qui a défini le rapport |
 | `on-prem-eu`, 0,58 L/kWh | [COM(2026) 500 final](https://data.consilium.europa.eu/doc/document/ST-13443-2026-INIT/en/pdf), première évaluation de la Commission au titre de l'article 12 de la directive efficacité énergétique refondue — moyenne européenne sur les 458 centres ayant déclaré une eau supérieure à zéro, ce qui exclut les salles en refroidissement sec et surestime donc la salle courante |
+| L'eau des centrales par pays, `water_generation` | [Guidance for Calculating Water Use Embedded in Purchased Electricity](https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity), World Resources Institute, 2020, annexe 2, citée ligne par ligne dans `saggio/data/grid.yaml` |
 | Les chiffres des fournisseurs de nuage | La page de durabilité de chaque exploitant, citée ligne par ligne dans `saggio/data/providers.yaml` |
 
 Chacun est au catalogue avec son adresse et la date de lecture, et chacun
