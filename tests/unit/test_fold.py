@@ -382,3 +382,42 @@ def test_a_model_without_an_idle_claim_is_not_given_one() -> None:
     )
     assert folded.refused is None
     assert folded.model.data["exclusions"] == kept
+
+
+def test_the_manufacturing_carbon_follows_the_measured_runtime() -> None:
+    # The share of the hardware's making a unit of work answers for is its
+    # runtime over the hardware's lifetime. A fold that measures the runtime
+    # and leaves this row behind keeps a TODO the measurement just closed.
+    from saggio.estimate.embodied import embodied_carbon
+    from saggio.model.quantity import Quantity
+
+    embodied = {
+        "value": 1500.0,
+        "unit": "kgCO2e",
+        "status": "estimated",
+        "source_url": "https://example.org/pcf",
+    }
+    lifetime = {
+        "value": 4.0,
+        "unit": "years",
+        "status": "estimated",
+        "source_url": "https://example.org/fleet",
+    }
+    model = model_with()
+    data = model.data
+    data["assumptions"] |= {"hardware_embodied_carbon": embodied, "hardware_lifetime": lifetime}
+    data["scenarios"][0]["costs"]["embodied_carbon"] = {
+        "value": None,
+        "status": "TODO",
+        "unit": "kgCO2e",
+    }
+    folded = fold_measurement(CostModel.from_mapping(data), seconds=3600.0)
+    row = folded.model.data["scenarios"][0]["costs"]["embodied_carbon"]
+    expected = embodied_carbon(
+        embodied=Quantity.from_mapping(embodied),
+        lifetime=Quantity.from_mapping(lifetime),
+        runtime=Quantity(value=3600.0, unit="s", status="measured"),
+    )
+    assert row["status"] == "estimated"
+    assert row["value"] == pytest.approx(expected.value)
+    assert "assumptions.hardware_lifetime" in row["derived_from"]

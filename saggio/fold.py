@@ -46,6 +46,7 @@ from .analyze.power import (
     workload_scope,
 )
 from .analyze.repeat import spread_note
+from .estimate.embodied import embodied_carbon
 from .estimate.energy import (
     carbon_from_energy,
     facility_energy,
@@ -73,6 +74,8 @@ _MARKET_FACTOR_PATH = "assumptions.market_carbon_intensity"
 _WUE_PATH = "assumptions.water_usage_effectiveness"
 _GENERATION_WATER_PATH = "assumptions.generation_water_intensity"
 _GRID_LOSSES_PATH = "assumptions.grid_loss_ratio"
+_EMBODIED_PATH = "assumptions.hardware_embodied_carbon"
+_LIFETIME_PATH = "assumptions.hardware_lifetime"
 _IT_ENERGY_PATH = "assumptions.machine_energy"
 _PSF_PATH = "assumptions.pragmatic_scaling_factor"
 
@@ -328,6 +331,11 @@ def fold_measurement(
         "carbon_market_based": market_carbon_from_energy(
             energy, _assumption(updated, "market_carbon_intensity")
         ).with_derivation(f"{scenario_path}.costs.energy", _MARKET_FACTOR_PATH),
+        "embodied_carbon": embodied_carbon(
+            embodied=_assumption(updated, "hardware_embodied_carbon"),
+            lifetime=_assumption(updated, "hardware_lifetime"),
+            runtime=runtime,
+        ).with_derivation(_EMBODIED_PATH, _LIFETIME_PATH, f"{scenario_path}.runtime"),
         "water": water_from_energy(
             machine_energy, _assumption(updated, "water_usage_effectiveness")
         ).with_derivation(_IT_ENERGY_PATH, _WUE_PATH),
