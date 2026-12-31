@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use saggio in your work, please cite it as below."
+type: software
+title: saggio
+abstract: "What it costs to run your code, per unit of work, with every number saying how far it can be trusted: money, time, energy, carbon, water, and any dimension you register."
+authors:
+  - family-names: Harchaoui
+    given-names: Warith
+    email: warithmetics@deraison.ai
+version: 1.6.1
+date-released: 2026-12-30
+license: BSD-3-Clause
+repository-code: "https://github.com/warith-harchaoui/saggio"
+url: "https://deraison.ai/saggio"
+keywords:
+  - cost of running
+  - green software
+  - carbon footprint
+  - energy measurement

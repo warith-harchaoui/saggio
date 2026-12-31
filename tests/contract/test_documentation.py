@@ -1167,6 +1167,21 @@ def test_the_version_the_package_reports_is_the_version_it_ships_as() -> None:
     )
 
 
+def test_the_citation_names_the_version_the_package_ships_as() -> None:
+    """CITATION.cff is what GitHub's "Cite this repository" button hands out.
+
+    A paper that cites saggio cites the version this file names. Left behind
+    on a release, it sends a reader to numbers the cited version never gave.
+    """
+    import yaml
+
+    citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert str(citation["version"]) == __version__, (
+        f"CITATION.cff names {citation['version']!r} and the package reports {__version__!r}"
+    )
+    assert citation["license"] == "BSD-3-Clause"
+
+
 def test_the_readme_links_still_work_once_it_leaves_the_repository() -> None:
     """README.md is republished elsewhere, so nothing in it can be relative.
 
