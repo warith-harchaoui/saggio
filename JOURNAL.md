@@ -16,13 +16,19 @@ endroit-là.
 
 ## Non publié
 
+### L'arbre se parcourt par os-helper
+
+Les détecteurs lisent l'arbre par `osh.recursive_glob`, fichiers cachés compris,
+dans l'ordre que donne le disque. Sur saggio, os-helper et standpoint,
+les résultats restent ceux de l'ancien parcours.
+
 ### Chaque module journalise sous son propre nom
 
 Un message vient désormais de `saggio.cli.commands` ou de `saggio.catalog.pricing`
 au lieu d'`os_helper`. Il s'affiche au même endroit qu'avant. saggio lance ses
 commandes, télécharge ses pages et cherche ses programmes par os-helper (`system`,
 `http_request`, `which`, `temporary_file`). La dépendance devient
-`os-helper>=5.1.0`, sans borne supérieure. Les deux requêtes à Ember restent sur la
+`os-helper>=5.2.0`, sans borne supérieure. Les deux requêtes à Ember restent sur la
 bibliothèque standard. L'URL de l'API contient la clé, qu'un message d'erreur
 d'os-helper citerait. Le fichier annuel se lit pendant son téléchargement.
 

@@ -56,9 +56,10 @@ dependencies = [
     # system on the two this package supports: CPU model and core count,
     # installed memory, discrete GPUs, platform detection, temporary files,
     # timers, logging, which program is installed, how to run it, how to
-    # fetch a URL. This package asks rather than re-implementing. Floor 5.1.0
-    # for temporary_file() and system(log=False); a floor only, never a cap.
-    "os-helper>=5.1.0",
+    # fetch a URL. This package asks rather than re-implementing. Floor 5.2.0
+    # for recursive_glob(include_hidden=True), on top of temporary_file() and
+    # system(log=False) from 5.1.0; a floor only, never a cap.
+    "os-helper>=5.2.0",
     "PyYAML>=6.0",
     "platformdirs>=4.0",
     # Babel carries the Common Locale Data Repository (CLDR), the Unicode

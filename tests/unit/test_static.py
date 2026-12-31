@@ -453,6 +453,31 @@ def test_a_repository_under_a_build_ancestor_is_still_read(tmp_path) -> None:
     assert any(path.name == "app.py" for path in _iter_source_files(repo))
 
 
+def test_the_walk_reads_dot_files_skips_vendored_trees_and_defers_the_suite(tmp_path) -> None:
+    # Path.rglob read dot files and dot folders; a walker that drops them loses
+    # an .env.example or a .github workflow that names a service.
+    for name in (
+        "app.py",
+        ".env.example",
+        ".github/workflows/ci.yml",
+        "tests/test_app.py",
+        "pkg/core.py",
+        "node_modules/dep/index.js",
+        "pkg/node_modules/dep/index.js",
+        ".git/config",
+    ):
+        write(tmp_path, name, "x = 1\n")
+    found = [path.relative_to(tmp_path).as_posix() for path in _iter_source_files(tmp_path)]
+    assert sorted(found) == [
+        ".env.example",
+        ".github/workflows/ci.yml",
+        "app.py",
+        "pkg/core.py",
+        "tests/test_app.py",
+    ]
+    assert found[-1] == "tests/test_app.py"
+
+
 def test_a_lookalike_package_does_not_match_a_service_hint(tmp_path) -> None:
     (tmp_path / "app.py").write_text("from openai_agents import runner\n", encoding="utf-8")
     assert all(hit.key != "openai" for hit in detect_services(tmp_path))

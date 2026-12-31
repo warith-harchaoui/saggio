@@ -14,13 +14,19 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### The tree is walked through os-helper
+
+The detectors read the tree through `osh.recursive_glob`, dot files included, in
+the order the file system lists them. On saggio, os-helper and standpoint, the
+findings match those of the old walk.
+
 ### Each module logs under its own name
 
 A message now comes from `saggio.cli.commands` or `saggio.catalog.pricing` instead
 of `os_helper`. It still prints where it printed before. saggio runs its commands,
 downloads its pages and looks for its programs through os-helper (`system`,
 `http_request`, `which`, `temporary_file`). The dependency becomes
-`os-helper>=5.1.0`, with no upper bound. Both Ember requests stay on the standard
+`os-helper>=5.2.0`, with no upper bound. Both Ember requests stay on the standard
 library: the API's URL holds the key, which an error message from os-helper would
 quote, while the yearly file is parsed as it downloads.
 

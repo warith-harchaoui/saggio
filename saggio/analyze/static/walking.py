@@ -140,7 +140,14 @@ def _iter_source_files(root: Path):
     True
     """
     deferred: list[Path] = []
-    for path in root.rglob("*"):
+    # Walk order, as ``root.rglob("*")`` gave before: both follow the file
+    # system, and on saggio, os-helper and standpoint every detector reads the
+    # same findings either way. Sorting would not: two model hits of saggio's
+    # own suite trade places. Dot files are read, vendored trees never entered.
+    found = osh.recursive_glob(
+        str(root), "*", exclude=sorted(SKIPPED_DIRECTORIES), include_hidden=True
+    )
+    for path in map(Path, found):
         # Only the path *inside* the repository decides the skip: a repository
         # legitimately cloned under ~/build or /tmp/dist must not read as empty
         # because an ancestor directory happens to share a vendored-tree name.

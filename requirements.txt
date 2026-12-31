@@ -1,7 +1,7 @@
 # Runtime dependencies. Installing the package with pip reads pyproject.toml,
 # which is the source of truth; this file exists for the environments that still
 # expect one, and is kept in step by hand.
-os-helper>=5.1.0
+os-helper>=5.2.0
 PyYAML>=6.0
 platformdirs>=4.0
 Babel>=2.12
