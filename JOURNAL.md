@@ -14,7 +14,7 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
-## Non publié
+## 1.7.0 — 2026-12-31
 
 ### L'arbre se parcourt par os-helper
 

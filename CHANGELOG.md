@@ -12,7 +12,7 @@ appended to and read newest-first, so an initialism's first use is in the oldest
 entry at the bottom — the one place a reader starting here will never reach, which
 is why the vocabulary is one click away instead.
 
-## Unreleased
+## 1.7.0 — 2026-12-31
 
 ### The tree is walked through os-helper
 
