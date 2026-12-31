@@ -299,6 +299,7 @@ BILINGUAL_PAIRS: list[tuple[str, str]] = [
     ("USING.md", "UTILISER.md"),
     ("GLOSSARY.md", "GLOSSAIRE.md"),
     ("WATER.md", "EAU.md"),
+    ("TRUST.md", "CONFIANCE.md"),
     ("docs/README.md", "docs/LISEZMOI.md"),
 ]
 

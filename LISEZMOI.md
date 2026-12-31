@@ -79,9 +79,12 @@ costs:
 
 De là découle la **règle du maillon faible**, que le validateur fait respecter :
 une valeur dérivée ne peut jamais prétendre être mieux fondée que la pire de ses
-entrées. Mesurez la durée et l'énergie devient mesurée toute seule. Laissez le
-pays non renseigné et le chiffre carbone reste ouvert, parce que personne ne le
-connaît encore.
+entrées. Mesurez la durée et la puissance : l'énergie de la machine devient
+mesurée toute seule, tandis que celle du bâtiment reste estimée tant que son
+efficacité énergétique est un chiffre publié. Laissez le pays non renseigné et
+le chiffre carbone reste ouvert, parce que personne ne le connaît encore.
+[`CONFIANCE.md`](CONFIANCE.md) donne pour chaque champ son statut de départ, ce
+qui le fait monter et jusqu'où.
 
 <p align="center">
   <img src="assets/readme-weakest-link.fr.svg" alt="Une chaîne de dérivation pour une inférence : la durée et la puissance, toutes deux mesurées, donnent l'énergie de la machine ; multipliée par une efficacité énergétique du site estimée, elle donne l'énergie du bâtiment, qui n'est donc qu'estimée ; multipliée par une intensité carbone estimée, elle donne le chiffre du carbone. La branche de l'eau finit en TODO, faute d'efficacité d'usage de l'eau publiée pour une salle exploitée en propre." width="900">

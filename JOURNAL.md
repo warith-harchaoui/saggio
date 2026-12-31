@@ -14,6 +14,28 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
+## Non publié
+
+### `measure --into` met à jour le carbone de fabrication
+
+`embodied_carbon` divise l'empreinte du matériel par sa durée de vie, puis la
+multiplie par la durée d'exécution. Une intégration mesurait la durée sans
+toucher à cette ligne, qui gardait un `TODO` que la mesure venait de fermer. Elle
+est désormais recalculée avec les autres coûts.
+
+### Le statut de chaque champ, de l'audit au plafond
+
+[`CONFIANCE.md`](CONFIANCE.md) prend les champs d'un modèle un à un. Elle donne
+le statut de départ après `saggio audit`, l'étape qui le fait monter, puis le
+statut le plus haut qu'une commande atteint pour lui. Les pages sur l'eau
+comptent désormais l'eau des centrales, `water_generation`, qu'elles omettaient.
+
+### saggio se cite
+
+`CITATION.cff` alimente le bouton « Cite this repository » de GitHub.
+`CITATION.bib` donne la même référence pour LaTeX. Un test tient les deux à la
+version publiée.
+
 ## 1.7.0 — 2026-12-31
 
 ### L'arbre se parcourt par os-helper

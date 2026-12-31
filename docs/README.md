@@ -20,6 +20,7 @@ hand except [`api.md`](api.md), which is derived from the docstrings.
 | [`../STANDARDS.md`](../STANDARDS.md) | Which standard is this? Which part of it does it not yet satisfy? |
 | [`../ANNEX-XI.md`](../ANNEX-XI.md) | I have to document my model's energy consumption for the European Union (EU) artificial intelligence (AI) Act. What does this give me? What does it leave out? |
 | [`../WATER.md`](../WATER.md) | Why does a package about compute report liters, when cooling water is neither destroyed nor necessarily spoiled? |
+| [`../TRUST.md`](../TRUST.md) | Where does each field's status start after an audit, what raises it, and which fields stop at `estimated` for good? |
 | [`../BOUNDARIES.md`](../BOUNDARIES.md) | Why two published figures for one inference differ by thirty-eight times? What does mine become under each boundary? |
 | [`../INVENTORY.md`](../INVENTORY.md) | Which line of a corporate Greenhouse Gas (GHG) inventory do these numbers go on? What do they leave out? |
 

@@ -20,6 +20,7 @@ main sauf [`api.md`](api.md), qui est dérivé des docstrings.
 | [`../NORMES.md`](../NORMES.md) | Quelle norme est-ce, et quelle part n'est pas encore satisfaite ? |
 | [`../ANNEXE-XI.md`](../ANNEXE-XI.md) | Je dois documenter la consommation énergétique de mon modèle pour le règlement sur l'intelligence artificielle (IA). Qu'est-ce que cela me donne, et qu'est-ce que cela ne donne pas ? |
 | [`../EAU.md`](../EAU.md) | Pourquoi un paquet qui mesure du calcul rend-il des litres, alors que l'eau de refroidissement n'est ni détruite ni forcément souillée ? |
+| [`../CONFIANCE.md`](../CONFIANCE.md) | D'où part le statut de chaque champ après un audit, qu'est-ce qui le fait monter, et quels champs s'arrêtent pour de bon à `estimated` ? |
 | [`../FRONTIERES.md`](../FRONTIERES.md) | Pourquoi deux chiffres publiés pour une inférence diffèrent de trente-huit fois, et ce que devient le mien sous chaque frontière ? |
 | [`../INVENTAIRE.md`](../INVENTAIRE.md) | Sur quelle ligne d'un bilan gaz à effet de serre (GES) ces chiffres se rangent-ils, et que ne couvrent-ils pas ? |
 

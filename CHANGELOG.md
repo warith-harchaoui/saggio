@@ -12,6 +12,26 @@ appended to and read newest-first, so an initialism's first use is in the oldest
 entry at the bottom — the one place a reader starting here will never reach, which
 is why the vocabulary is one click away instead.
 
+## Unreleased
+
+### `measure --into` updates the manufacturing carbon
+
+`embodied_carbon` divides the hardware's footprint by its lifetime, times the
+runtime. A fold measured the runtime but left this row as it was, so it kept a
+`TODO` the measurement had just closed. It is now recomputed with the other costs.
+
+### Each field's status, from audit to ceiling
+
+[`TRUST.md`](TRUST.md) takes the fields of a model one at a time. It gives the
+status each starts with after `saggio audit`, the step that raises it, then the
+highest status a command reaches for it. The water pages now count the power
+plants' water as `water_generation`, which they had left out.
+
+### saggio is citable
+
+`CITATION.cff` feeds GitHub's "Cite this repository" button. `CITATION.bib`
+gives the same reference for LaTeX. A test holds both to the shipped version.
+
 ## 1.7.0 — 2026-12-31
 
 ### The tree is walked through os-helper

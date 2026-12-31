@@ -77,8 +77,11 @@ costs:
 
 From there the **weakest-link rule** follows, which the validator enforces: a
 derived value may never claim to be better founded than the worst of its inputs.
-Measure the runtime and the energy becomes measured on its own. Leave the
-country unstated and the carbon figure stays open, because nobody knows it yet.
+Measure the runtime and the power draw: the machine's energy becomes measured
+on its own, while the building's stays estimated as long as its power usage
+effectiveness is a published figure. Leave the country unstated and the carbon
+figure stays open, because nobody knows it yet. [`TRUST.md`](https://github.com/warith-harchaoui/saggio/blob/master/TRUST.md)
+gives each field its starting status, what raises it and how far it can go.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/warith-harchaoui/saggio/master/assets/readme-weakest-link.svg" alt="A derivation chain for one inference: runtime and power draw, both measured, give the machine's energy; multiplied by an estimated power usage effectiveness it gives the building's energy, which is therefore only estimated; multiplied by an estimated grid carbon intensity it gives the carbon figure. The water branch ends in TODO because no water usage effectiveness is published for a self-run room." width="900">
