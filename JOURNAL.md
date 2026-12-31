@@ -30,6 +30,16 @@ le statut de départ après `saggio audit`, l'étape qui le fait monter, puis le
 statut le plus haut qu'une commande atteint pour lui. Les pages sur l'eau
 comptent désormais l'eau des centrales, `water_generation`, qu'elles omettaient.
 
+### Une ligne du catalogue local se propose en amont
+
+`saggio catalog offer TYPE CLÉ`, lancé dans un clone de saggio, insère une ligne
+de votre catalogue local dans le fichier correspondant sous `saggio/data/`. Les
+commentaires du fichier restent en place. La ligne est commitée sur sa propre
+branche, sous votre identité git. Seul `--submit` pousse la branche et ouvre la
+demande de fusion avec `gh`. CONTRIBUER.md ne dit plus qu'aucun verbe ne lit
+une empreinte carbone produit : `saggio catalog read-pcf` rédige une ligne et
+n'écrit rien.
+
 ### saggio se cite
 
 `CITATION.cff` alimente le bouton « Cite this repository » de GitHub.

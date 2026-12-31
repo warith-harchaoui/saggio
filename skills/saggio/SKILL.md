@@ -194,6 +194,11 @@ saggio catalog add gpu H300 \
 The row is refused without a source and a date. That is the rule; do not route
 around it by editing the model directly.
 
+To offer the row upstream, run `saggio catalog offer gpu H300` from a clone of
+the user's fork. It commits the row on its own branch under the user's git
+identity. Add `--submit` only when the user asks for the pull request to be
+opened.
+
 ### 6. Validate, then report
 
 ```bash

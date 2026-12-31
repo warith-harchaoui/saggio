@@ -29,8 +29,17 @@ saggio catalog add gpu H300 \
 ```
 
 Cela l'écrit dans votre propre surcouche, où elle fonctionne immédiatement. Pour
-la proposer en amont, recopiez la ligne dans le fichier correspondant sous
-`saggio/data/` et ouvrez une pull request.
+la proposer en amont, lancez depuis un clone de votre fork de saggio :
+
+```bash
+saggio catalog offer gpu H300
+```
+
+La commande insère la ligne dans le fichier correspondant sous `saggio/data/`
+sans toucher à ses commentaires. Elle la commite ensuite sur une branche nommée
+`catalog/gpu-h300`, sous votre propre identité git. Vous la poussez puis ouvrez
+vous-même la pull request. Avec `--submit`, la commande pousse la branche et
+ouvre la pull request avec `gh`.
 
 **Une ligne sans source ni date ne sera pas fusionnée.** Non par formalisme,
 mais parce qu'un catalogue de chiffres non sourcés est du folklore, ce dont ce
@@ -51,9 +60,11 @@ schéma, pas du document.
 Une ligne avec `embodied_kgco2e: 1312` sous la clé `H100` serait fausse d'un
 facteur huit et paraîtrait impeccable : une vraie URL (Uniform Resource Locator)
 constructeur, une vraie date, un nombre imprimé tel quel dans le document. C'est
-la pire sortie que ce paquet puisse produire. Ce risque explique qu'**il
-n'existe aucun verbe qui lit un PCF et propose une ligne**. Lire le nombre est
-la moitié facile. L'autre moitié, savoir ce qu'est une unité de destination et
+la pire sortie que ce paquet puisse produire. Ce risque explique que **`saggio
+catalog read-pcf` rédige une ligne et s'arrête**. Elle montre la phrase d'où
+vient le nombre et n'écrit rien. Quand le document ne dit pas combien
+d'accélérateurs porte la carte, elle refuse au lieu de diviser. Lire le nombre
+est la moitié facile. L'autre moitié, savoir ce qu'est une unité de destination et
 écrire qu'on a divisé, revient à quelqu'un à qui l'on peut demander pourquoi.
 
 `embodied_scope` est donc obligatoire. Il doit commencer par nommer une unité,

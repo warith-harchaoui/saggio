@@ -28,8 +28,17 @@ saggio catalog add gpu H300 \
 ```
 
 That writes it to your own overlay, where it works immediately. To offer it
-upstream, copy the row into the matching file under
-`saggio/data/` and open a pull request.
+upstream, run this from a clone of your fork of saggio:
+
+```bash
+saggio catalog offer gpu H300
+```
+
+It inserts the row into the matching file under `saggio/data/`, keeping the
+file's comments, then commits it on a branch named `catalog/gpu-h300` under
+your own git identity. You push it and open the pull request yourself. With
+`--submit`, the command pushes the branch and opens the pull request with
+`gh`.
 
 **A row without a source and a date will not be merged.** Not because of
 process, but because a catalog of unsourced numbers is folklore, which this
@@ -49,10 +58,12 @@ to be divided.
 A row with `embodied_kgco2e: 1312` under the key `H100` would be wrong by a
 factor of eight and would look impeccable: a real vendor URL (Uniform Resource
 Locator), a real date, a number genuinely printed in the document. That is the
-worst output this package can produce. This risk is why **there is no verb that
-reads a PCF and proposes a row**. Reading the number is the easy half. The
-other half, knowing what one unit of the destination is and writing down that
-you divided, has to be done by somebody who can be asked why.
+worst output this package can produce. This risk is why **`saggio catalog
+read-pcf` drafts a row and stops**. It shows the sentence it took the number
+from and writes nothing. Where the document never says how many accelerators
+the board holds, it refuses instead of dividing. Reading the number is the easy
+half. The other half, knowing what one unit of the destination is and writing
+down that you divided, has to be done by somebody who can be asked why.
 
 `embodied_scope` is therefore required. It has to begin by naming one unit, as
 in *"One SXM 40GB card…"* or *"One of the eight GPUs on an HGX H100 baseboard:

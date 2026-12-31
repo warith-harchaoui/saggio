@@ -27,6 +27,15 @@ status each starts with after `saggio audit`, the step that raises it, then the
 highest status a command reaches for it. The water pages now count the power
 plants' water as `water_generation`, which they had left out.
 
+### A local catalog row can be offered upstream
+
+`saggio catalog offer KIND KEY`, run in a clone of saggio, inserts a row of your
+local catalog into the matching file under `saggio/data/`. The file's comments
+stay in place. The row is committed on a branch of its own, under your git
+identity. Only `--submit` pushes the branch and opens the pull request with
+`gh`. CONTRIBUTING.md no longer says that no verb reads a product carbon
+footprint: `saggio catalog read-pcf` drafts a row and writes nothing.
+
 ### saggio is citable
 
 `CITATION.cff` feeds GitHub's "Cite this repository" button. `CITATION.bib`

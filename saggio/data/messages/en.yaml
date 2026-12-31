@@ -1621,3 +1621,18 @@ report.chain_caption: >-
   Each box is colored by how well founded that number is. A weak color
   upstream caps everything downstream of it: that is the weakest-link rule,
   drawn.
+catalog.offer.not_in_overlay: "There is no {kind} row {key} in your local catalog. Add it with saggio catalog add first."
+catalog.offer.no_section: "The catalog file has no {section} section."
+catalog.offer.not_a_checkout: "{path} is not a checkout of saggio: {file} is missing."
+catalog.offer.already_bundled: "{key} is already in {file}. Re-read its source with saggio catalog refresh instead."
+catalog.offer.dirty: "{file} has uncommitted changes. Commit or set them aside first."
+catalog.offer.did_not_parse: "{file} no longer reads back as the row it was given, so nothing was committed."
+catalog.offer.no_tool: "{tool} is not installed or not on PATH."
+catalog.offer.tool_failed: "{command} refused: {detail}"
+cli.catalog.offered: "Committed {key} to {path} on branch {branch} ({commit}). Push it and open a pull request, or run the command again with --submit."
+cli.catalog.submitted: "Opened the pull request: {url}"
+cli.help.offer.summary: "Commit a local row into a checkout of saggio, ready for a pull request."
+cli.help.catalog.offer.key: "The key of the row in your local catalog."
+cli.help.catalog.offer.checkout: "A git checkout of saggio, your fork or a clone; the current directory by default."
+cli.help.catalog.offer.submit: "Also push the branch to origin and open the pull request with gh."
+cli.epilog.catalog_offer: "The commit is yours, under your own git identity. Nothing leaves this machine without --submit."

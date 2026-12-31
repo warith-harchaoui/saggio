@@ -1753,3 +1753,18 @@ report.chain_caption: >-
   Chaque case est colorée selon la solidité de son chiffre. Une couleur faible en
   amont plafonne tout ce qui est en aval : c'est la règle du maillon faible,
   dessinée.
+catalog.offer.not_in_overlay: "Votre catalogue local n'a pas de ligne {kind} {key}. Ajoutez-la d'abord avec saggio catalog add."
+catalog.offer.no_section: "Le fichier du catalogue n'a pas de section {section}."
+catalog.offer.not_a_checkout: "{path} n'est pas une copie de travail de saggio : {file} manque."
+catalog.offer.already_bundled: "{key} est déjà dans {file}. Relisez plutôt sa source avec saggio catalog refresh."
+catalog.offer.dirty: "{file} a des modifications non commitées. Commitez-les ou mettez-les de côté d'abord."
+catalog.offer.did_not_parse: "{file} ne se relit plus comme la ligne qu'on lui a donnée : rien n'a été commité."
+catalog.offer.no_tool: "{tool} n'est pas installé ou pas dans le PATH."
+catalog.offer.tool_failed: "{command} a refusé : {detail}"
+cli.catalog.offered: "{key} est commitée dans {path}, sur la branche {branch} ({commit}). Poussez-la puis ouvrez une demande de fusion, ou relancez la commande avec --submit."
+cli.catalog.submitted: "Demande de fusion ouverte : {url}"
+cli.help.offer.summary: "Commiter une ligne locale dans une copie de saggio, prête pour une demande de fusion."
+cli.help.catalog.offer.key: "La clé de la ligne dans votre catalogue local."
+cli.help.catalog.offer.checkout: "Une copie git de saggio, votre fork ou un clone ; le dossier courant par défaut."
+cli.help.catalog.offer.submit: "Pousser aussi la branche vers origin et ouvrir la demande de fusion avec gh."
+cli.epilog.catalog_offer: "Le commit est le vôtre, sous votre propre identité git. Rien ne quitte cette machine sans --submit."

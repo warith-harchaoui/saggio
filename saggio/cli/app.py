@@ -95,6 +95,7 @@ _HANDLERS: Final[dict[str, Callable[[SimpleNamespace], int]]] = {
     "consent": commands.consent,
     "catalog list": commands.catalog_list,
     "catalog add": commands.catalog_add,
+    "catalog offer": commands.catalog_offer,
     "catalog freshness": commands.catalog_freshness,
     "catalog refresh": commands.catalog_refresh,
     "catalog read-pcf": commands.catalog_read_pcf,
@@ -683,6 +684,21 @@ def build_cli() -> VerbGroup:
     @_language_option
     def _catalog_add_command(**given: Any) -> int:
         return _verb("catalog add")(**given)
+
+    @catalog_group.command(
+        name="offer",
+        help=say("cli.help.offer.summary"),
+        epilog=say("cli.epilog.catalog_offer"),
+    )
+    @click.argument("kind", type=click.Choice(_KINDS))
+    @click.argument("key", help=say("cli.help.catalog.offer.key"))
+    @click.option(
+        "--checkout", default=".", metavar="PATH", help=say("cli.help.catalog.offer.checkout")
+    )
+    @click.option("--submit", is_flag=True, help=say("cli.help.catalog.offer.submit"))
+    @_language_option
+    def _catalog_offer_command(**given: Any) -> int:
+        return _verb("catalog offer")(**given)
 
     @catalog_group.command(
         name="read-pcf",

@@ -49,6 +49,7 @@ from ..analyze.power import PowerMeter
 from ..analyze.repeat import run_slices
 from ..analyze.run import consent_terms, record_consent
 from ..auditor import AuditOptions, audit, audit_git_url
+from ..catalog.offer import offer_row
 from ..catalog.refresh import (
     EMBER_KEY_VARIABLE,
     EMBODIED_METHOD_URL,
@@ -1081,6 +1082,47 @@ def catalog_add(args: Arguments) -> int:
         logger.error(str(exc))
         return USAGE
     logger.info(say("cli.catalog.added", key=args.key, path=written))
+    return OK
+
+
+def catalog_offer(args: Arguments) -> int:
+    """Commit a row of the user's overlay into a checkout of saggio.
+
+    Parameters
+    ----------
+    args : Arguments
+        With ``kind``, ``key``, ``checkout`` and ``submit``.
+
+    Returns
+    -------
+    int
+        An exit code.
+
+    Examples
+    --------
+    >>> catalog_offer(argparse.Namespace(kind="gpu", key="NOT-A-ROW-ANYWHERE",
+    ...                                  checkout=".", submit=False))
+    2
+    """
+    try:
+        offer = offer_row(args.kind, args.key, Path(args.checkout), submit=args.submit)
+    except ValueError as exc:
+        logger.error(str(exc))
+        return USAGE
+    except RuntimeError as exc:
+        logger.error(str(exc))
+        return UNAVAILABLE
+    logger.info(
+        say(
+            "cli.catalog.offered",
+            key=args.key,
+            path=offer.path,
+            branch=offer.branch,
+            commit=offer.commit[:12],
+        )
+    )
+    if offer.pull_request:
+        logger.info(say("cli.catalog.submitted", url=offer.pull_request))
     return OK
 
 
