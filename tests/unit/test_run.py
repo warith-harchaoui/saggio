@@ -454,7 +454,7 @@ def test_child_processor_time_is_recorded_where_the_platform_reports_it() -> Non
         assert "cpu_seconds" in result.to_mapping()
 
 
-# --- The floor a measurement is read against ---------------------------------
+# --- The baseline a measurement is read against ------------------------------
 #
 # A counter measures the machine, not the program. On a laptop with a browser
 # open, most of what it reports was never the slice's, and a tool that quoted

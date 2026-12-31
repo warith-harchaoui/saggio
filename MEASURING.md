@@ -20,7 +20,7 @@ reader.
 - [The four states](#the-four-states)
 - [The rule about privileges](#the-rule-about-privileges)
 - [What each figure leaves out](#what-each-figure-leaves-out)
-- [The floor a measurement is read against](#the-floor-a-measurement-is-read-against)
+- [The baseline a measurement is read against](#the-baseline-a-measurement-is-read-against)
 - [The size of a watt](#the-size-of-a-watt)
 - [From a counter to a cost](#from-a-counter-to-a-cost)
 - [From this machine to another](#from-this-machine-to-another)
@@ -174,7 +174,7 @@ report. The boundaries are worth stating once, plainly:
   recovery would have been wrong. A counter that was *reset* rather than wrapped
   is refused outright.
 
-## The floor a measurement is read against
+## The baseline a measurement is read against
 
 Every counter on this page measures the **machine**. None of them measures your
 program. On a shared server that distinction is the whole ballgame; on a laptop
@@ -220,7 +220,7 @@ machine-wide, split into work and idle. Read it before the slice and after it.
 The difference is how many processor-seconds the *whole machine* spent working
 while the slice ran. The slice already knows its own, from `RUSAGE_CHILDREN`.
 The ratio is the slice's share of the work. Multiplying the measured draw by
-that share **attributes** the draw instead of subtracting a floor from it.
+that share **attributes** the draw instead of subtracting a baseline from it.
 [Kepler](https://sustainable-computing.io/) uses the same family of method to
 split a node between pods, as `GreenAlgorithms4HPC` does with a scheduler's
 accounting. The arithmetic differs, as explained below.
@@ -347,7 +347,7 @@ energy.
 
 The two are not interchangeable and `examples/render.yaml` says by how much.
 Its measurement block holds a **21.9%** share, a **17.87 W** total, a **13.56
-W** floor and a **15.718 W** processor domain:
+W** baseline and a **15.718 W** processor domain:
 
 | | | |
 |---|---|---|
@@ -371,7 +371,7 @@ showed.
 |---|---|---|
 | The metered total | 15.25 W to 23.16 W | 49% |
 | Attributed by processor work | 3.209 W to 3.646 W | **13%** |
-| Active power, total minus floor | 1.64 W to 9.83 W | **190%** |
+| Active power, total minus baseline | 1.64 W to 9.83 W | **190%** |
 
 The subtraction is a small difference between two readings that each move, so
 it inherits both and keeps almost none of the signal. Across three independent
@@ -381,7 +381,7 @@ steadier than the metered total it is derived from, because a domain counter
 does not move when something else on the machine wakes up.
 
 Every number above is in the model: `measurement.spread` records what the
-runtime, the total, the floor and the attributed share each did across the
+runtime, the total, the baseline and the attributed share each did across the
 runs, so this comparison can be redone from the file rather than taken here.
 
 **What the costs still use is the metered total.** Its stability is no reason,

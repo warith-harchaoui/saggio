@@ -389,7 +389,7 @@ Idle capacity is the one that changed its answer. When the power is a nameplate
 rating it really is excluded, as the report says. When the power was read off
 this machine's own counters it is **inside** the figure — a counter meters
 hardware, not processes, so whatever else the machine was doing is in there —
-and the report says *that* instead, with the floor the machine was drawing
+and the report says *that* instead, with the baseline the machine was drawing
 beside it. An exclusions list that read the same either way would be false in
 one of the two cases.
 

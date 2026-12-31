@@ -20,7 +20,7 @@ remèdes différents — et une seule est une question qui revient au lecteur.
 - [Les quatre états](#les-quatre-états)
 - [La règle sur les privilèges](#la-règle-sur-les-privilèges)
 - [Ce que chaque chiffre laisse de côté](#ce-que-chaque-chiffre-laisse-de-côté)
-- [Le plancher contre lequel une mesure se lit](#le-plancher-contre-lequel-une-mesure-se-lit)
+- [La consommation de repos contre laquelle une mesure se lit](#la-consommation-de-repos-contre-laquelle-une-mesure-se-lit)
 - [La taille d'un watt](#la-taille-dun-watt)
 - [Du compteur au coût](#du-compteur-au-coût)
 - [De cette machine à une autre](#de-cette-machine-à-une-autre)
@@ -180,7 +180,7 @@ dans le rapport. Les frontières méritent d'être énoncées une fois, claireme
   puissance au-delà de laquelle ce redressement aurait été faux. Un compteur
   *remis à zéro* plutôt que bouclé est refusé net.
 
-## Le plancher contre lequel une mesure se lit
+## La consommation de repos contre laquelle une mesure se lit
 
 Tous les compteurs de cette page mesurent la **machine**. Aucun ne mesure votre
 programme. Sur un serveur partagé, cette distinction fait tout ; sur un portable
@@ -206,7 +206,7 @@ Deux cas sont dits à voix haute au lieu d'être soustraits en silence :
   cessé de parler de la tranche pour parler de la machine où elle a été prise,
   si bien qu'un avertissement le dit avec les deux nombres.
 - **La machine est devenue plus calme.** Si elle tirait plus avant la tranche que
-  pendant, c'est que ce qui tournait par ailleurs s'est arrêté. La ligne de base
+  pendant, c'est que ce qui tournait par ailleurs s'est arrêté. La consommation de repos
   n'a jamais été le plancher de cette tranche : aucun chiffre marginal n'en
   découle, et aucun n'est proposé.
 
@@ -229,7 +229,7 @@ avant la tranche et après : la différence est le nombre de secondes-processeur
 la machine *entière* a passées à travailler pendant que la tranche tournait. La
 tranche connaît déjà les siennes, par `RUSAGE_CHILDREN`. Le rapport est sa part du
 travail, et multiplier la consommation mesurée par cette part **attribue** la
-consommation au lieu d'en soustraire un plancher. C'est la même famille de
+consommation au lieu d'en soustraire la consommation de repos. C'est la même famille de
 méthode que [Kepler](https://sustainable-computing.io/) emploie pour répartir un
 nœud entre ses pods et que `GreenAlgorithms4HPC` applique à la comptabilité d'un
 ordonnanceur — mais pas la même arithmétique, et l'écart est dit plus bas.
@@ -362,8 +362,8 @@ produite plutôt qu'une soustraction, ce qui est pourquoi la valeur attribuée n
 peut tarifer que de l'énergie processeur.
 
 Les deux ne sont pas interchangeables, et `examples/render.yaml` dit de combien.
-Son bloc de mesure porte une part de **21,9 %**, un total de **17,87 W**, un
-plancher de **13,56 W** et un domaine processeur de **15,718 W** :
+Son bloc de mesure porte une part de **21,9 %**, un total de **17,87 W**, une
+consommation de repos de **13,56 W** et un domaine processeur de **15,718 W** :
 
 | | | |
 |---|---|---|
@@ -389,7 +389,7 @@ chiffres.
 |---|---|---|
 | Le total au compteur | 15,25 W à 23,16 W | 49 % |
 | Attribué par le travail processeur | 3,209 W à 3,646 W | **13 %** |
-| Puissance active, total moins plancher | 1,64 W à 9,83 W | **190 %** |
+| Puissance active, total moins repos | 1,64 W à 9,83 W | **190 %** |
 
 La soustraction est une petite différence entre deux lectures qui bougent
 chacune : elle hérite des deux et ne garde presque rien du signal. Sur trois
@@ -400,7 +400,7 @@ total dont elle dérive, parce qu'un compteur de domaine ne bouge pas quand
 autre chose se réveille sur la machine.
 
 Tous les nombres ci-dessus sont dans le modèle : `measurement.spread` enregistre
-ce que le temps, le total, le plancher et la part attribuée ont fait chacun sur
+ce que le temps, le total, la consommation de repos et la part attribuée ont fait chacun sur
 les exécutions, pour que cette comparaison se refasse sur le fichier plutôt que
 de se croire ici.
 

@@ -397,7 +397,7 @@ une plaque signalétique, elle est réellement exclue, comme le dit le rapport.
 Quand la puissance a été lue sur les compteurs de cette machine, elle est
 **dedans** — un compteur mesure du matériel, pas des processus, donc tout ce que
 la machine faisait par ailleurs y est — et le rapport dit *cela* à la place,
-avec le plancher que la machine tirait à côté. Une liste d'exclusions identique
+avec la consommation de repos que la machine tirait à côté. Une liste d'exclusions identique
 dans les deux cas serait fausse dans l'un des deux.
 
 Il ne surveille jamais en continu. Chaque valeur ici est *par unité de travail*.
