@@ -36,6 +36,33 @@ def _no_personal_config(tmp_path_factory: pytest.TempPathFactory, monkeypatch) -
     )
 
 
+#: The variables through which git names the repository it acts on.
+GIT_LOCATION_VARIABLES = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_PREFIX",
+)
+
+
+@pytest.fixture(autouse=True)
+def _no_inherited_repository(monkeypatch) -> None:
+    """Drop the git variables a hook hands down, for every test.
+
+    A push from a linked worktree runs the pre-push gate with an absolute
+    ``GIT_DIR``. The offer tests build a throwaway checkout with ``git init``
+    and ``git commit``; with that variable inherited, every one of those calls
+    acted on the real repository instead (2026-12-31): it was marked bare, its
+    config got the fixture's ``user.name``, a ``catalog/gpu-h300`` branch was
+    created and the worktree's HEAD moved by three commits.
+    """
+    for name in GIT_LOCATION_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture
 def overlay(tmp_path: Path) -> Path:
     """An empty catalog overlay, so a developer's own rows never change a result."""

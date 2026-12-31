@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -136,3 +138,30 @@ def test_the_last_section_of_a_file_takes_a_row_too() -> None:
 
 def test_a_key_with_spaces_makes_a_branch_git_accepts() -> None:
     assert branch_name("machine", "HGX H100 (8x)") == "catalog/machine-hgx-h100-8x"
+
+
+PYTEST = (sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:xdist")
+
+
+def test_a_git_dir_handed_down_by_a_hook_is_never_touched(checkout: Path) -> None:
+    """The offer tests, run with an inherited ``GIT_DIR``, leave that repository alone.
+
+    ``checkout`` serves here as the decoy: a push from a linked worktree hands
+    its gate an absolute ``GIT_DIR``, and the conftest fixture must keep every
+    git call of the tests below inside their own throwaway checkouts.
+    """
+    before = git(checkout, "rev-parse", "HEAD")
+    repository = Path(__file__).resolve().parents[2]
+    environment = dict(os.environ, GIT_DIR=str(checkout / ".git"))
+    run = subprocess.run(  # noqa: S603 - a fixed argument list, never a shell.
+        [*PYTEST, __file__, "-k", "not handed_down"],
+        cwd=repository,
+        env=environment,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert git(checkout, "config", "--bool", "core.bare") == "false"
+    assert git(checkout, "rev-parse", "HEAD") == before
+    assert git(checkout, "branch", "--format=%(refname:short)") == "master"
+    assert run.returncode == 0, run.stdout[-2000:]
