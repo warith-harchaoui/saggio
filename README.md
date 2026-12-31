@@ -547,6 +547,25 @@ all three senses: it draws a capped sample of a real run, reports how well
 founded each number is, then records where every figure came from and on what
 date somebody read it.
 
+## Citing saggio
+
+GitHub's "Cite this repository" button reads
+[`CITATION.cff`](https://github.com/warith-harchaoui/saggio/blob/master/CITATION.cff).
+For LaTeX, [`CITATION.bib`](https://github.com/warith-harchaoui/saggio/blob/master/CITATION.bib)
+holds the same reference:
+
+```bibtex
+@software{harchaoui_saggio_2026,
+  author  = {Harchaoui, Warith},
+  title   = {saggio: what it costs to run your code, per unit of work},
+  year    = {2026},
+  version = {1.7.0},
+  license = {BSD-3-Clause},
+  url     = {https://github.com/warith-harchaoui/saggio},
+  note    = {Python package, \url{https://pypi.org/project/saggio/}}
+}
+```
+
 ## Licence
 
 Berkeley Software Distribution, [BSD 3-Clause](https://github.com/warith-harchaoui/saggio/blob/master/LICENSE). Warith Harchaoui, Ph.D.

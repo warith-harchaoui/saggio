@@ -1182,6 +1182,24 @@ def test_the_citation_names_the_version_the_package_ships_as() -> None:
     assert citation["license"] == "BSD-3-Clause"
 
 
+def test_the_bibtex_entry_names_the_version_and_the_readmes_quote_it_whole() -> None:
+    """CITATION.bib is the same reference for LaTeX, quoted in both READMEs.
+
+    Three copies of one entry drift apart unless something compares them: the
+    file has to name the shipped version, and each README has to quote the
+    file exactly.
+    """
+    entry = (ROOT / "CITATION.bib").read_text(encoding="utf-8").strip()
+    version = re.search(r"version\s*=\s*\{([^}]+)\}", entry)
+    assert version and version.group(1) == __version__, (
+        f"CITATION.bib names {version and version.group(1)!r}; the package reports {__version__!r}"
+    )
+    for readme in ("README.md", "LISEZMOI.md"):
+        assert f"```bibtex\n{entry}\n```" in (ROOT / readme).read_text(encoding="utf-8"), (
+            f"{readme} does not quote CITATION.bib as it stands"
+        )
+
+
 def test_the_readme_links_still_work_once_it_leaves_the_repository() -> None:
     """README.md is republished elsewhere, so nothing in it can be relative.
 

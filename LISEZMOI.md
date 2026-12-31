@@ -561,6 +561,23 @@ il veut dire avisé. Les trois sens sont le propos. Cet outil prélève une
 tranche plafonnée d'une vraie exécution, dit à quel point chaque chiffre est
 fondé, note d'où vient chaque valeur et à quelle date quelqu'un l'a lue.
 
+## Citer saggio
+
+Le bouton « Cite this repository » de GitHub lit [`CITATION.cff`](CITATION.cff).
+Pour LaTeX, [`CITATION.bib`](CITATION.bib) donne la même référence :
+
+```bibtex
+@software{harchaoui_saggio_2026,
+  author  = {Harchaoui, Warith},
+  title   = {saggio: what it costs to run your code, per unit of work},
+  year    = {2026},
+  version = {1.7.0},
+  license = {BSD-3-Clause},
+  url     = {https://github.com/warith-harchaoui/saggio},
+  note    = {Python package, \url{https://pypi.org/project/saggio/}}
+}
+```
+
 ## Licence
 
 [BSD 3-Clause](LICENSE) — Berkeley Software Distribution. Warith Harchaoui, Ph.D.
