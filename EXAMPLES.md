@@ -1166,7 +1166,7 @@ saggio catalog refresh grid --column both --write saggio/data/grid.yaml
 
 Each column holds its own `*_source_url`, its own `*_retrieved_date` and the
 period the figure describes: `carbon_data_year: 2025`,
-`price_collected: "Q3 2026"`. The date a number was *read* is not the period it
+`price_collected: "Q4 2026"`. The date a number was *read* is not the period it
 describes; a row that recorded only the first would let a figure from 2019 look
 like today's.
 

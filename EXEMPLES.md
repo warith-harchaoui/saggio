@@ -1437,7 +1437,7 @@ saggio catalog refresh grid --column both --write saggio/data/grid.yaml
 ```
 
 Chaque colonne porte son `*_source_url`, son `*_retrieved_date`, la période que
-le chiffre décrit — `carbon_data_year: 2025`, `price_collected: "Q3 2026"`. La
+le chiffre décrit — `carbon_data_year: 2025`, `price_collected: "Q4 2026"`. La
 date à laquelle un nombre a été *lu* n'est pas la période qu'il décrit ; une
 ligne qui ne noterait que la première laisserait un chiffre de 2019 passer pour
 celui d'aujourd'hui.
