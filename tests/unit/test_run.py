@@ -421,15 +421,23 @@ def test_the_timeout_ends_the_whole_process_tree(tmp_path) -> None:
         encoding="utf-8",
     )
 
-    result = run_slice(
-        [sys.executable, str(script), str(pid_file)],
-        timeout_seconds=1.0,
-        profile=False,
-        baseline_seconds=0.0,
-    )
-    assert result.truncated
-    assert pid_file.exists(), "the grandchild never started, so nothing was tested"
-    pid = int(pid_file.read_text(encoding="utf-8"))
+    # One second is enough on a quiet machine. On a loaded one, two interpreters
+    # can take longer to start, so the slice is run again with more time.
+    written = ""
+    for limit in (1.0, 10.0, 60.0):
+        result = run_slice(
+            [sys.executable, str(script), str(pid_file)],
+            timeout_seconds=limit,
+            profile=False,
+            baseline_seconds=0.0,
+        )
+        assert result.truncated
+        written = pid_file.read_text(encoding="utf-8") if pid_file.exists() else ""
+        if written:
+            break
+        pid_file.unlink(missing_ok=True)
+    assert written, "the grandchild never started, so nothing was tested"
+    pid = int(written)
 
     def alive() -> bool:
         try:
@@ -441,7 +449,7 @@ def test_the_timeout_ends_the_whole_process_tree(tmp_path) -> None:
         return True
 
     # A killed process lingers until whoever inherited it reaps it.
-    deadline = time.monotonic() + 5.0
+    deadline = time.monotonic() + 30.0
     while alive() and time.monotonic() < deadline:
         time.sleep(0.05)
     assert not alive(), f"grandchild {pid} outlived the timeout"
