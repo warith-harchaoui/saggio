@@ -1620,9 +1620,15 @@ refresh.embodied.wrong_die: >-
 refresh.embodied.no_footprint: "la réponse ne portait aucune empreinte lisible."
 
 refresh.tariffs.no_browser: >-
-  Aucun navigateur sans interface n'a répondu, et cette page écrit son tableau
-  par un script au lieu de le servir. Installez Chrome ou Chromium ; rien ici ne
-  devinera un tarif.
+  Aucun navigateur sans interface n'est installé. La page des tarifs écrit son
+  tableau par un script au lieu de le servir : installez Chrome ou Chromium.
+  Rien ici ne devinera un tarif.
+refresh.tariffs.no_page: >-
+  Un navigateur sans interface est installé, mais il n'a pas rendu la page des
+  tarifs en entier. Réessayez plus tard ; rien ici ne devinera un tarif.
+refresh.tariffs.browser_slow: >-
+  Le navigateur tournait encore au bout de {seconds} secondes, saggio l'a donc
+  arrêté.
 refresh.tariffs.not_published: "la source ne publie aucun tarif sous ce nom."
 
 refresh.timezones.no_answer: "La base des fuseaux horaires n'a pas répondu : {error}"

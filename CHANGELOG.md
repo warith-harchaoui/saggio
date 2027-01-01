@@ -14,6 +14,23 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### The tariff refresh works again with Chrome 159
+
+`saggio catalog refresh grid --column price` renders the tariff page in a
+headless browser. On macOS, Chrome 159 prints the whole page and exits, but one
+of its helper processes holds the output open for minutes. Until now, saggio
+waited for the output to close. After 90 seconds the refresh gave up and told
+the reader to install Chrome. The browser now writes into a file, which saggio
+reads only when the page is complete. Any process the browser left running is
+stopped. A missing browser and an incomplete page each have their own message.
+
+### Electricity prices for the fourth quarter of 2026
+
+The tariffs move from the third quarter to the fourth. Romania rises by 6.9%,
+from 0.233 to 0.249 USD per kWh. In the other 37 countries, prices move by less
+than 3%. Ember's carbon intensities and the time zones, re-read on the same day,
+have not changed.
+
 ### `measure --into` updates the manufacturing carbon
 
 `embodied_carbon` divides the hardware's footprint by its lifetime, times the

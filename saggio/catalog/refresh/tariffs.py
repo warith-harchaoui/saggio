@@ -19,6 +19,8 @@ Warith Harchaoui
 
 from __future__ import annotations
 
+import logging
+import os
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -29,6 +31,9 @@ from typing import Any, Final
 import os_helper as osh
 
 from ...i18n import say
+from ...processes import end_process_tree
+
+logger = logging.getLogger(__name__)
 
 #: Where the electricity tariffs come from. One page, one method, one unit: the
 #: residential price including the cost of power, distribution, transmission and
@@ -158,42 +163,73 @@ class PriceRefresh:
         return moved
 
 
+def _installed_browsers() -> list[str]:
+    """Return the browsers of :data:`_BROWSERS` this machine has.
+
+    Returns
+    -------
+    list of str
+        Paths or program names, in the order they are tried.
+    """
+    return [name for name in _BROWSERS if osh.file_exists(name) or osh.which(name) is not None]
+
+
 def _rendered(url: str, *, timeout: int) -> str:
     """Return a page's document after its scripts have run.
+
+    The browser writes into a file rather than a pipe. Chrome 159 on macOS
+    prints the document, exits, then leaves a helper process holding the output
+    open for minutes: a pipe reports its end only once that helper is gone, so
+    a complete page used to be lost to the timeout. Whatever the browser leaves
+    behind is stopped with it.
 
     Parameters
     ----------
     url : str
         The page to render.
     timeout : int
-        Seconds to allow.
+        Seconds to allow each browser.
 
     Returns
     -------
     str
-        The document, or an empty string when no browser is installed. Saying
-        nothing is the honest answer to "I could not look".
+        The document, or an empty string when no browser returned a complete
+        one. Saying nothing is the honest answer to "I could not look".
     """
-    for browser in _BROWSERS:
-        if not osh.file_exists(browser) and osh.which(browser) is None:
-            continue
-        try:
-            done = osh.system(
-                [
-                    browser,
-                    "--headless",
-                    "--disable-gpu",
-                    "--dump-dom",
-                    "--virtual-time-budget=9000",
-                    url,
-                ],
-                check_exitcode=False,
-                timeout=timeout,
-            )
-        except (subprocess.TimeoutExpired, OSError):
-            continue
-        if done["out"]:
-            return str(done["out"])
+    grouped = os.name == "posix"
+    for browser in _installed_browsers():
+        with osh.temporary_file(prefix="saggio-", suffix=".html") as page:
+            try:
+                child = subprocess.Popen(  # noqa: S603 - a fixed argument list, never a shell.
+                    [
+                        browser,
+                        "--headless",
+                        "--disable-gpu",
+                        "--dump-dom",
+                        "--virtual-time-budget=9000",
+                        url,
+                    ],
+                    stdin=subprocess.DEVNULL,
+                    stdout=page,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=grouped,
+                )
+            except OSError:
+                continue
+            stopped = False
+            try:
+                child.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                stopped = True
+            finally:
+                end_process_tree(child, grouped)
+            page.seek(0)
+            document = str(page.read().decode("utf-8", errors="replace"))
+        # Half a table would refresh half the countries and look like a success.
+        if document.rstrip().endswith("</html>"):
+            return document
+        if stopped:
+            logger.warning(say("refresh.tariffs.browser_slow", seconds=timeout))
     return ""
 
 
@@ -236,7 +272,8 @@ def fetch_prices(
     ------
     RuntimeError
         When no headless browser is installed, since the page's table is
-        written by a script rather than served.
+        written by a script rather than served. Also when one is installed and
+        returned no complete page, which the message says instead.
 
     Examples
     --------
@@ -248,7 +285,8 @@ def fetch_prices(
         return PriceRefresh(rows={}, skipped={}, source=PRICE_SOURCE)
     document = _rendered(PRICE_SOURCE, timeout=timeout)
     if not document:
-        raise RuntimeError(say("refresh.tariffs.no_browser"))
+        cause = "no_page" if _installed_browsers() else "no_browser"
+        raise RuntimeError(say(f"refresh.tariffs.{cause}"))
     table: dict[str, float] = {}
     for block in _PRICE_ROW.findall(document):
         cells = [_TAG.sub("", cell).strip() for cell in _PRICE_CELL.findall(block)]

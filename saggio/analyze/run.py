@@ -43,7 +43,6 @@ import logging
 import os
 import pstats
 import resource
-import signal
 import subprocess
 import sys
 import tempfile
@@ -57,6 +56,7 @@ import os_helper as osh
 import platformdirs
 
 from ..i18n import DEFAULT_LANGUAGE, phrase, resolve
+from ..processes import end_process_tree
 from .cpu import CpuShare, CpuShareMeter
 from .power import PowerMeter, PowerReading, measure_for
 
@@ -772,34 +772,6 @@ def _children_cpu_seconds() -> float | None:
     return float(usage.ru_utime + usage.ru_stime)
 
 
-def _end_process_tree(child: subprocess.Popen[Any], grouped: bool) -> None:
-    """Stop a timed-out slice and everything it spawned.
-
-    ``subprocess``'s own timeout kills one PID. A training script that forked
-    dataloader workers, or a server the entry point started, would survive the
-    "slice was stopped" warning and keep running as the user indefinitely.
-
-    Parameters
-    ----------
-    child : subprocess.Popen
-        The direct child.
-    grouped : bool
-        Whether the child was started as its own session, in which case the
-        whole process group is signaled; otherwise only the child can be.
-    """
-    if grouped:
-        try:
-            os.killpg(child.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):  # pragma: no cover - races with exit.
-            child.kill()
-    else:  # pragma: no cover - non-POSIX fallback.
-        child.kill()
-    try:
-        child.wait(timeout=5)
-    except subprocess.TimeoutExpired:  # pragma: no cover - kernel refused the kill.
-        pass
-
-
 def _stderr_tail(sink: Any, lines: int = 3) -> list[str]:
     """Return the last few lines of a spooled stderr file.
 
@@ -1138,7 +1110,7 @@ def run_slice(
                 truncated = True
                 exit_code = -1
                 stderr_tail = []
-                _end_process_tree(child, grouped)
+                end_process_tree(child, grouped)
         seconds = float(wall["seconds"])
         cpu_after = _children_cpu_seconds()
         cpu_seconds = (

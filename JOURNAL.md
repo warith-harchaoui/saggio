@@ -16,6 +16,24 @@ endroit-là.
 
 ## Non publié
 
+### Le rafraîchissement des tarifs fonctionne de nouveau avec Chrome 159
+
+`saggio catalog refresh grid --column price` ouvre la page des tarifs dans un
+navigateur sans interface. Sous macOS, Chrome 159 écrit la page entière et
+s'arrête, mais un de ses processus auxiliaires garde la sortie ouverte plusieurs
+minutes. Jusqu'ici, saggio attendait la fermeture de cette sortie. Au bout de 90
+secondes, la commande abandonnait et demandait d'installer Chrome. Le navigateur
+écrit maintenant dans un fichier, lu seulement si la page est complète. Les
+processus laissés par le navigateur sont arrêtés. Un navigateur absent et une
+page incomplète ont chacun leur message.
+
+### Les prix de l'électricité du quatrième trimestre 2026
+
+Les tarifs passent du troisième trimestre au quatrième. Le prix roumain augmente
+de 6,9 %, de 0,233 à 0,249 USD par kWh. Dans les 37 autres pays, les prix
+varient de moins de 3 %. Les intensités carbone d'Ember et les fuseaux horaires,
+relus le même jour, n'ont pas changé.
+
 ### `measure --into` met à jour le carbone de fabrication
 
 `embodied_carbon` divise l'empreinte du matériel par sa durée de vie, puis la

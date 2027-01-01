@@ -5,7 +5,11 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import pathlib
+import subprocess
+import sys
+import time
 import urllib.request
 
 import pytest
@@ -407,11 +411,11 @@ def test_asking_the_published_dataset_about_nothing_reaches_no_network() -> None
 # --- The tariff and timezone readers, without a network --------------------------
 #
 # Everything below feeds the readers a document and checks what they make of it.
-# What is deliberately *not* covered is the two functions that fetch one:
-# `_rendered`, which shells out to a headless browser, and `_iana_zones`, which
-# opens a socket. Testing those would be testing `subprocess` and `urllib`, and
-# would make the suite depend on a network it has no business needing. The
-# fallible half of each reader is the parsing, and the parsing is here.
+# What is deliberately *not* covered is the one function that opens a socket,
+# `_iana_zones`. Testing it would be testing `urllib`, and would make the suite
+# depend on a network it has no business needing. The fallible half of each
+# reader is the parsing, and the parsing is here. `_rendered`, which starts a
+# browser, is run further down against scripts that behave as Chrome 159 did.
 
 
 #: What the tariff page looks like once its script has run: a table of country
@@ -493,9 +497,128 @@ def test_no_browser_means_no_tariff_rather_than_a_guess(
 ) -> None:
     from saggio.catalog.refresh import tariffs as module
 
-    monkeypatch.setattr(module, "_rendered", lambda url, timeout: "")
-    with pytest.raises(RuntimeError, match="headless browser"):
+    monkeypatch.setattr(module, "_BROWSERS", ("no-such-browser-anywhere",))
+    with pytest.raises(RuntimeError, match="No headless browser is installed"):
         module.fetch_prices(["FR"], names={"FR": "France"})
+
+
+def test_a_browser_that_returns_nothing_is_not_reported_as_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    # Telling someone to install the Chrome they already have sends them to fix
+    # the wrong thing.
+    from saggio.catalog.refresh import tariffs as module
+
+    monkeypatch.setattr(module, "_BROWSERS", (_fake_browser(tmp_path, "sys.exit(1)"),))
+    with pytest.raises(RuntimeError, match="returned no complete page"):
+        module.fetch_prices(["FR"], names={"FR": "France"}, timeout=10)
+
+
+def _fake_browser(folder: pathlib.Path, behavior: str) -> str:
+    """Write an executable that stands in for a browser and return its path.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        Where to write it.
+    behavior : str
+        The Python it runs, with ``DOCUMENT``, ``subprocess``, ``sys`` and
+        ``time`` in scope.
+
+    Returns
+    -------
+    str
+        The path of the executable.
+    """
+    script = folder / "browser"
+    script.write_text(
+        f"#!{sys.executable}\n"
+        "import subprocess, sys, time\n"
+        f"DOCUMENT = {TARIFF_DOCUMENT!r}\n"
+        f"{behavior}\n",
+        encoding="utf-8",
+    )
+    script.chmod(0o755)
+    return str(script)
+
+
+def _has_ended(pid: int, within: float = 5.0) -> bool:
+    """Return whether a process is gone, allowing the system a moment to reap it."""
+    deadline = time.monotonic() + within
+    while time.monotonic() < deadline:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return True
+        time.sleep(0.05)
+    return False
+
+
+@pytest.mark.skipif(os.name != "posix", reason="the stand-in browser is a script with a shebang")
+def test_a_helper_that_outlives_the_browser_does_not_cost_the_page(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    # Chrome 159 on macOS prints the whole document, exits with status 2, then
+    # leaves a helper holding the output open for minutes. Read through a pipe,
+    # the page was complete and the refresh still said no browser had answered.
+    from saggio.catalog.refresh import tariffs as module
+
+    helper_pid = tmp_path / "helper.pid"
+    behavior = (
+        "print(DOCUMENT, flush=True)\n"
+        "helper = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+        f"open({str(helper_pid)!r}, 'w').write(str(helper.pid))\n"
+        "sys.exit(2)"
+    )
+    monkeypatch.setattr(module, "_BROWSERS", (_fake_browser(tmp_path, behavior),))
+    started = time.monotonic()
+    refresh = module.fetch_prices(["FR"], names={"FR": "France"}, timeout=60)
+    assert refresh.rows == {"FR": 0.276}
+    assert time.monotonic() - started < 30
+    assert _has_ended(int(helper_pid.read_text()))
+
+
+@pytest.mark.skipif(os.name != "posix", reason="the stand-in browser is a script with a shebang")
+def test_a_browser_that_never_exits_still_hands_over_a_complete_page(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    from saggio.catalog.refresh import tariffs as module
+
+    printed = tmp_path / "printed"
+    browser_timeout = 60
+
+    class NeverExits(subprocess.Popen):  # type: ignore[type-arg]
+        """A child whose time runs out as soon as it has printed the page."""
+
+        def wait(self, timeout: float | None = None) -> int:
+            if timeout != browser_timeout:
+                return super().wait(timeout)
+            deadline = time.monotonic() + browser_timeout
+            while not printed.exists() and time.monotonic() < deadline:
+                time.sleep(0.01)
+            raise subprocess.TimeoutExpired(self.args, browser_timeout)
+
+    behavior = f"print(DOCUMENT, flush=True)\nopen({str(printed)!r}, 'w').close()\ntime.sleep(120)"
+    monkeypatch.setattr(module, "_BROWSERS", (_fake_browser(tmp_path, behavior),))
+    monkeypatch.setattr(subprocess, "Popen", NeverExits)
+    assert "0.276" in module._rendered("https://example.invalid/", timeout=browser_timeout)
+
+
+@pytest.mark.skipif(os.name != "posix", reason="the stand-in browser is a script with a shebang")
+def test_a_page_cut_short_is_not_read_as_a_whole_one(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    # Half a table would refresh half the countries and look like a success.
+    from saggio.catalog.refresh import tariffs as module
+
+    printed = tmp_path / "printed"
+    behavior = (
+        f"print(DOCUMENT[: len(DOCUMENT) // 2], flush=True)\nopen({str(printed)!r}, 'w').close()"
+    )
+    monkeypatch.setattr(module, "_BROWSERS", (_fake_browser(tmp_path, behavior),))
+    assert module._rendered("https://example.invalid/", timeout=60) == ""
+    # Without this, a stand-in that never ran would pass for a page cut short.
+    assert printed.exists()
 
 
 #: The two files the timezone database publishes, in their real formats: a

@@ -1499,9 +1499,14 @@ refresh.embodied.wrong_die: >-
 refresh.embodied.no_footprint: "the answer carried no footprint this could read."
 
 refresh.tariffs.no_browser: >-
-  No headless browser answered, and that page writes its table with a script
-  rather than serving it. Install Chrome or Chromium; nothing here will guess at
-  a tariff.
+  No headless browser is installed. The tariff page writes its table with a
+  script rather than serving it: install Chrome or Chromium. Nothing here will
+  guess at a tariff.
+refresh.tariffs.no_page: >-
+  A headless browser is installed, but it returned no complete page from the
+  tariff source. Try again later; nothing here will guess at a tariff.
+refresh.tariffs.browser_slow: >-
+  The browser was still running after {seconds} seconds, so saggio stopped it.
 refresh.tariffs.not_published: "the source published no tariff under that name."
 
 refresh.timezones.no_answer: "The timezone database did not answer: {error}"
