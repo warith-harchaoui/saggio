@@ -1116,6 +1116,10 @@ def run_slice(
         cpu_seconds = (
             cpu_after - cpu_before if cpu_before is not None and cpu_after is not None else None
         )
+        # Before the power meter, which on an Apple chip spends up to half a second
+        # checking its counter after the closing sample. The share would otherwise
+        # be taken over a window longer than the run.
+        cpu_share = cpu_meter.stop(run_cpu_seconds=cpu_seconds)
         reading = meter.stop(seconds=seconds)
         hot_path = _read_profile(profile_path) if wrap else ()
 
@@ -1138,8 +1142,6 @@ def run_slice(
                 "point that does not accept the flag the slice was capped with; run "
                 "the command by hand to see."
             )
-
-    cpu_share = cpu_meter.stop(run_cpu_seconds=cpu_seconds)
 
     if not reading.measured():
         warnings.append(reading.scope)

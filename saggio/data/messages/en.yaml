@@ -1610,6 +1610,10 @@ apple.unknown_layout: >-
   This Apple chip publishes energy channels under names this package does not
   recognize, so nothing was measured rather than something guessed. Reporting the
   channel names in an issue is enough to add the part.
+apple.stopped_counter: >-
+  This Mac's processor counter did not move during the run or just after it, so
+  its energy total is out of date. Nothing was measured, rather than a figure
+  drawn from that total.
 apple.silent_counters: >-
   This Mac's reporting library loads, but no processor-core channel in its energy
   group answers. Nothing was measured, rather than something guessed. Three machines answer this way. On the first, the chip is reached

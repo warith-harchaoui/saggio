@@ -14,6 +14,14 @@ is why the vocabulary is one click away instead.
 
 ## Unreleased
 
+### A frozen Mac counter no longer charges one run with hours of energy
+
+On macOS 27.2 the processor's energy counter freezes, then pays out its whole
+backlog in one step. A five-second run that met this step was reported as drawing
+23,216 W. Before each run, saggio now checks for half a second that the counter
+is moving. The same check follows the run. When the counter stands still, saggio
+gives the reason instead of a power figure.
+
 ### The tariff refresh works again with Chrome 159
 
 `saggio catalog refresh grid --column price` renders the tariff page in a

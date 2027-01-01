@@ -16,6 +16,15 @@ endroit-là.
 
 ## Non publié
 
+### Un compteur de Mac figé n'impute plus des heures d'énergie à une seule exécution
+
+Sous macOS 27.2, le compteur d'énergie du processeur se fige, puis rattrape tout
+son retard d'un coup. Une exécution de cinq secondes, tombée sur ce rattrapage, a
+été créditée de 23 216 W. Avant chaque exécution, saggio vérifie désormais
+pendant une demi-seconde que le compteur avance. La même vérification suit
+l'exécution. Quand le compteur reste immobile, saggio en donne la raison à la
+place d'une puissance.
+
 ### Le rafraîchissement des tarifs fonctionne de nouveau avec Chrome 159
 
 `saggio catalog refresh grid --column price` ouvre la page des tarifs dans un

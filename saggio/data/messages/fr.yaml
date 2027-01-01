@@ -1741,6 +1741,10 @@ apple.unknown_layout: >-
   Cette puce Apple publie ses canaux d'énergie sous des noms que ce paquet ne
   reconnaît pas : rien n'a donc été mesuré plutôt que quelque chose deviné.
   Signaler les noms de canaux dans un ticket suffit à ajouter la pièce.
+apple.stopped_counter: >-
+  Le compteur du processeur de ce Mac n'a pas avancé pendant l'exécution ou juste
+  après : son total d'énergie n'est plus à jour. Rien n'a donc été mesuré, plutôt
+  qu'un chiffre tiré de ce total.
 apple.silent_counters: >-
   La bibliothèque de relevé de ce Mac se charge, mais aucun canal des cœurs
   processeur ne répond dans son groupe d'énergie. Rien n'a donc été mesuré, plutôt

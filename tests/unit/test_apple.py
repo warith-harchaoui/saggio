@@ -8,18 +8,21 @@ summed, which are refused as a double count, and how a unit label becomes joules
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import pytest
 
 from saggio.analyze import apple
 from saggio.analyze.apple import (
     _JOULES_PER_UNIT,
     SocEnergy,
+    SocMeter,
     _assemble,
     available,
     soc_model_note,
     unavailable_reason,
 )
-from saggio.analyze.power import _soc_reading
+from saggio.analyze.power import PowerMeter, _soc_reading
 from saggio.i18n import say
 
 
@@ -58,6 +61,99 @@ def test_frozen_processor_counters_are_not_a_zero_watt_reading() -> None:
     # counter kept counting. Read as a difference, that is 0 J for cores running
     # flat out, and it was printed as 0 W rather than refused.
     assert _assemble({"CPU Energy": 0.0, "GPU Energy": 3.1, "DRAM0": 0.0}) is None
+
+
+class _NoLibrary:
+    """Stands in for the two system libraries where nothing real is called."""
+
+    def CFRelease(self, reference: int) -> None:
+        """Accept an object back, as CoreFoundation does."""
+
+
+@pytest.fixture
+def counter_script(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    """Return a way to script what the processor counter adds, interval by interval.
+
+    Each call to the meter's ``_interval`` consumes one value: the joules the
+    counter moved by since the sample before it. Waiting is skipped.
+    """
+
+    def script(*cpu_joules: float) -> None:
+        pending = list(cpu_joules)
+        monkeypatch.setattr(apple.time, "sleep", lambda seconds: None)
+        monkeypatch.setattr(
+            SocMeter,
+            "_open",
+            classmethod(lambda cls: cls(_NoLibrary(), _NoLibrary(), 1, 1, 1)),
+        )
+        monkeypatch.setattr(
+            SocMeter, "_interval", lambda self: _assemble({"CPU Energy": pending.pop(0)})
+        )
+
+    return script
+
+
+#: What the counter added in one step on 1 January 2027: nine tenths of its total
+#: since the machine had started, charged to a five-second slice.
+BACKLOG_JOULES = 104_900.0
+
+
+@pytest.mark.parametrize(
+    ("before_the_run", "what_happened"),
+    [
+        ((0.0,), "the counter is frozen"),
+        ((BACKLOG_JOULES, 0.0), "the counter paid out its backlog, then froze again"),
+        ((2.0, 0.0), "the counter froze between the two windows"),
+    ],
+)
+def test_a_counter_that_is_not_moving_before_the_run_measures_nothing(
+    counter_script: Callable[..., None], before_the_run: tuple[float, ...], what_happened: str
+) -> None:
+    counter_script(*before_the_run)
+    assert SocMeter.start() is None, what_happened
+
+
+def test_a_counter_that_moves_at_both_ends_measures_the_run_and_only_the_run(
+    counter_script: Callable[..., None],
+) -> None:
+    counter_script(2.0, 2.0, 50.0, 3.0, 3.0)
+    meter = SocMeter.start()
+    assert meter is not None
+    energy = meter.stop()
+    assert energy is not None
+    assert energy.compute_joules == 50.0
+
+
+@pytest.mark.parametrize("after_the_run", [(0.0,), (BACKLOG_JOULES, 0.0)])
+def test_a_counter_that_froze_during_the_run_measures_nothing(
+    counter_script: Callable[..., None], after_the_run: tuple[float, ...]
+) -> None:
+    # The closing total is older than the end of the run, so the difference
+    # misses whatever was drawn since, and nothing in the number would show it.
+    counter_script(2.0, 2.0, 50.0, *after_the_run)
+    meter = SocMeter.start()
+    assert meter is not None
+    assert meter.stop() is None
+
+
+def test_a_counter_that_stopped_during_the_run_gets_its_own_reason(
+    counter_script: Callable[..., None],
+) -> None:
+    # The counter was there when the run began, so "this machine publishes no
+    # counter" would send the reader after the wrong cause.
+    counter_script(2.0, 2.0, 50.0, 0.0)
+    reading = PowerMeter(started_at=None, soc=SocMeter.start()).stop(seconds=5.0)
+    assert reading.watts is None
+    assert reading.scope == say("apple.stopped_counter")
+
+
+def test_the_probe_does_not_take_a_backlog_for_a_working_counter(
+    counter_script: Callable[..., None],
+) -> None:
+    counter_script(BACKLOG_JOULES, 0.0)
+    assert not apple._counters_answer.__wrapped__()
+    counter_script(2.0, 2.0)
+    assert apple._counters_answer.__wrapped__()
 
 
 def test_memory_is_kept_out_of_the_compute_figure() -> None:

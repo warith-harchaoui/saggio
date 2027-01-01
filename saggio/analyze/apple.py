@@ -76,8 +76,17 @@ _UTF8: Final[int] = 0x08000100
 #: the stack without thinking about it.
 _NAME_BUFFER_BYTES: Final[int] = 512
 
-#: How long the availability probe waits between its two samples, in seconds.
+#: How long one window of the check in :meth:`SocMeter._keeps_counting` lasts, in
+#: seconds: long enough for idle cores to draw a few millijoules.
 _PROBE_SECONDS: Final[float] = 0.25
+
+#: How many windows in a row the processor counter has to move in. One is not
+#: enough. On macOS 27.2 a frozen counter pays out its whole backlog in a single
+#: step, then freezes again: on 1 January 2027 nine tenths of the energy counted
+#: since the machine had started, two hours earlier, arrived inside a five-second
+#: run, which was reported as drawing 23,216 W. That step fills one window and
+#: leaves the next one empty.
+_PROBE_WINDOWS: Final[int] = 2
 
 #: What one unit of each label is worth in joules. A channel carries its own
 #: label, so nothing here assumes millijoules and silently reports a thousandth
@@ -134,6 +143,7 @@ _MODEL_NOTE_KEY: Final[str] = "apple.soc_model_note"
 _INTEL_MAC_KEY: Final[str] = "apple.intel_mac"
 _UNKNOWN_LAYOUT_KEY: Final[str] = "apple.unknown_layout"
 _SILENT_COUNTERS_KEY: Final[str] = "apple.silent_counters"
+_STOPPED_COUNTER_KEY: Final[str] = "apple.stopped_counter"
 
 
 def soc_scope() -> str:
@@ -302,10 +312,8 @@ def _counters_answer() -> bool:
     """Return whether a pair of samples comes back with the processor's energy.
 
     Which channels a chip publishes is a property of the machine rather than of
-    the moment, so the question is asked once per process. The pair is taken a
-    quarter of a second apart, long enough for idle cores to draw a few
-    millijoules: a processor that drew nothing in that time has counters that
-    stopped, which is the answer this question exists to give.
+    the moment, so the question is asked once per process. The answer is the one
+    a run would get: a meter only opens on a processor counter that is moving.
 
     Returns
     -------
@@ -320,8 +328,8 @@ def _counters_answer() -> bool:
     meter = SocMeter.start()
     if meter is None:
         return False
-    time.sleep(_PROBE_SECONDS)
-    return meter.stop() is not None
+    meter._release()
+    return True
 
 
 def available() -> bool:
@@ -374,6 +382,22 @@ def unavailable_reason() -> str | None:
     return None
 
 
+def stopped_counter_reason() -> str:
+    """Return why a run that began on a moving counter was not measured.
+
+    Returns
+    -------
+    str
+        The sentence, in the language in force.
+
+    Examples
+    --------
+    >>> "out of date" in stopped_counter_reason()
+    True
+    """
+    return say(_STOPPED_COUNTER_KEY)
+
+
 @dataclass(frozen=True, slots=True)
 class SocEnergy:
     """What the chip drew over one interval, by subsystem.
@@ -410,6 +434,11 @@ class SocMeter:
     computes that difference itself, which is why the subscription is held open
     for the length of the run rather than two raw totals being subtracted here.
 
+    A running total gives the right difference only when both of its ends are
+    current. So the processor counter has to be seen moving just before the
+    opening sample and just after the closing one; otherwise nothing is
+    measured. Neither check falls inside the interval that is measured.
+
     Parameters
     ----------
     core : ctypes.CDLL
@@ -421,7 +450,7 @@ class SocMeter:
     channels : int
         The channels it is subscribed to, as an address.
     first_sample : int
-        The opening sample, as an address.
+        The sample the next interval starts from, as an address.
 
     Examples
     --------
@@ -438,18 +467,36 @@ class SocMeter:
 
     @classmethod
     def start(cls) -> SocMeter | None:
-        """Open a subscription and take the opening sample.
+        """Open a subscription, see the counter move and take the opening sample.
 
         Returns
         -------
         SocMeter or None
-            A meter, or ``None`` on any machine that cannot answer.
+            A meter, or ``None`` on any machine that cannot answer or whose
+            processor counter is not moving.
 
         Examples
         --------
         >>> meter = SocMeter.start()
         >>> meter is None or meter.stop() is None or True
         True
+        """
+        meter = cls._open()
+        if meter is None:
+            return None
+        if not meter._keeps_counting():
+            meter._release()
+            return None
+        return meter
+
+    @classmethod
+    def _open(cls) -> SocMeter | None:
+        """Open a subscription and take one sample, without judging the counter.
+
+        Returns
+        -------
+        SocMeter or None
+            A meter, or ``None`` when the library or its energy group is absent.
         """
         loaded = _load()
         if loaded is None:
@@ -507,7 +554,8 @@ class SocMeter:
         -------
         SocEnergy or None
             The interval's energy by subsystem, or ``None`` when the chip's
-            channels are not ones this package recognizes.
+            channels are not ones this package recognizes or when its processor
+            counter has stopped moving, so the closing sample is out of date.
 
         Examples
         --------
@@ -516,11 +564,46 @@ class SocMeter:
         True
         """
         try:
+            energy = self._interval()
+            if energy is None or not self._keeps_counting():
+                return None
+            return energy
+        finally:
+            self._release()
+
+    def _keeps_counting(self) -> bool:
+        """Return whether the processor counter moves in every one of a few windows.
+
+        The last sample taken here becomes the start of the next interval, so the
+        run that follows is charged with none of the time spent checking.
+
+        Returns
+        -------
+        bool
+            ``False`` as soon as one window passes without the counter moving.
+        """
+        for _ in range(_PROBE_WINDOWS):
+            time.sleep(_PROBE_SECONDS)
+            if self._interval() is None:
+                return False
+        return True
+
+    def _interval(self) -> SocEnergy | None:
+        """Return the energy drawn since the last sample and start from a new one.
+
+        Returns
+        -------
+        SocEnergy or None
+            The energy by subsystem, or ``None`` when the processor counter did
+            not move or the library did not answer.
+        """
+        try:
             second = self.report.IOReportCreateSamples(self.subscription, self.channels, None)
             if not second:
                 return None
             delta = self.report.IOReportCreateSamplesDelta(self.first_sample, second, None)
-            self.core.CFRelease(second)
+            self.core.CFRelease(self.first_sample)
+            self.first_sample = second
             if not delta:
                 return None
             try:
@@ -529,8 +612,6 @@ class SocMeter:
                 self.core.CFRelease(delta)
         except (OSError, ValueError, ctypes.ArgumentError):
             return None
-        finally:
-            self._release()
         return _assemble(joules)
 
     def _read_channels(self, delta: int) -> dict[str, float]:

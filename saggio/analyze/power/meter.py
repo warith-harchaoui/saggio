@@ -306,6 +306,9 @@ class PowerMeter:
             soc_energy = self.soc.stop()
             if soc_energy is not None:
                 return _soc_reading(soc_energy, seconds=seconds)
+            # The counter moved when the meter opened, so the reasons that speak
+            # of a machine without counters would be untrue here.
+            return PowerReading(None, None, apple.stopped_counter_reason())
 
         package_joules, package_reason = self._package_joules(seconds=seconds)
         memory_joules = self._memory_joules()
