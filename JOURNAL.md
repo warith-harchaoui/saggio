@@ -14,7 +14,7 @@ première occurrence d'un sigle se trouve donc dans l'entrée la plus vieille, t
 en bas, là où personne ne descend. Le vocabulaire est à un clic plutôt qu'à cet
 endroit-là.
 
-## Non publié
+## 1.8.0 — 2027-01-02
 
 ### Un compteur de Mac figé n'impute plus des heures d'énergie à une seule exécution
 

@@ -558,11 +558,11 @@ For LaTeX, [`CITATION.bib`](https://github.com/warith-harchaoui/saggio/blob/mast
 holds the same reference:
 
 ```bibtex
-@software{harchaoui_saggio_2026,
+@software{harchaoui_saggio_2027,
   author  = {Harchaoui, Warith},
   title   = {saggio: what it costs to run your code, per unit of work},
-  year    = {2026},
-  version = {1.7.0},
+  year    = {2027},
+  version = {1.8.0},
   license = {BSD-3-Clause},
   url     = {https://github.com/warith-harchaoui/saggio},
   note    = {Python package, \url{https://pypi.org/project/saggio/}}

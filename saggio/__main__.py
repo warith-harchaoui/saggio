@@ -18,7 +18,7 @@ Usage example
 .. code-block:: console
 
    $ python -m saggio --version
-   saggio 1.7.0
+   saggio 1.8.0
 
 Author
 ------

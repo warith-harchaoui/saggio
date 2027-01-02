@@ -349,9 +349,9 @@ def build_cli() -> VerbGroup:
     @click.version_option(
         version=__version__,
         prog_name=PROGRAM,
-        # argparse printed "saggio 1.7.0" and `python -m saggio --version` is quoted
+        # argparse printed "saggio 1.8.0" and `python -m saggio --version` is quoted
         # with that answer beside it in the module's own docstring, which a contract
-        # test checks. Click's default would have said "saggio, version 1.7.0".
+        # test checks. Click's default would have said "saggio, version 1.8.0".
         message="%(prog)s %(version)s",
         help=say("cli.help.version"),
     )
